@@ -76,7 +76,7 @@ SDL_Point Point_in(const Value &v, const char *what, int l, int c) {
 		x.y = (int)num(fieldOf(v, "y"), what, "y", l, c);
 		return x;
 	}
-	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE) {
+	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE || v.type == ValueType::VECTOR) {
 		const auto &e = listOf(v, what, l, c);
 		if (e.size() != 2)
 			throw ValueError(std::string(what) + ": a Point as a list has 2 elements (x, y)", l, c);
@@ -104,7 +104,7 @@ SDL_FPoint FPoint_in(const Value &v, const char *what, int l, int c) {
 		x.y = (float)num(fieldOf(v, "y"), what, "y", l, c);
 		return x;
 	}
-	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE) {
+	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE || v.type == ValueType::VECTOR) {
 		const auto &e = listOf(v, what, l, c);
 		if (e.size() != 2)
 			throw ValueError(std::string(what) + ": a FPoint as a list has 2 elements (x, y)", l, c);
@@ -138,7 +138,7 @@ SDL_Rect Rect_in(const Value &v, const char *what, int l, int c) {
 		x.h = (int)num(fieldOf(v, "h"), what, "h", l, c);
 		return x;
 	}
-	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE) {
+	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE || v.type == ValueType::VECTOR) {
 		const auto &e = listOf(v, what, l, c);
 		if (e.size() != 4)
 			throw ValueError(std::string(what) + ": a Rect as a list has 4 elements (x, y, w, h)", l, c);
@@ -174,7 +174,7 @@ SDL_FRect FRect_in(const Value &v, const char *what, int l, int c) {
 		x.h = (float)num(fieldOf(v, "h"), what, "h", l, c);
 		return x;
 	}
-	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE) {
+	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE || v.type == ValueType::VECTOR) {
 		const auto &e = listOf(v, what, l, c);
 		if (e.size() != 4)
 			throw ValueError(std::string(what) + ": a FRect as a list has 4 elements (x, y, w, h)", l, c);
@@ -210,7 +210,7 @@ SDL_Color Color_in(const Value &v, const char *what, int l, int c) {
 		x.a = (Uint8)num(fieldOf(v, "a"), what, "a", l, c);
 		return x;
 	}
-	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE) {
+	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE || v.type == ValueType::VECTOR) {
 		const auto &e = listOf(v, what, l, c);
 		if (e.size() != 4)
 			throw ValueError(std::string(what) + ": a Color as a list has 4 elements (r, g, b, a)", l, c);
@@ -246,7 +246,7 @@ SDL_FColor FColor_in(const Value &v, const char *what, int l, int c) {
 		x.a = (float)num(fieldOf(v, "a"), what, "a", l, c);
 		return x;
 	}
-	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE) {
+	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE || v.type == ValueType::VECTOR) {
 		const auto &e = listOf(v, what, l, c);
 		if (e.size() != 4)
 			throw ValueError(std::string(what) + ": a FColor as a list has 4 elements (r, g, b, a)", l, c);
@@ -279,7 +279,7 @@ SDL_Vertex Vertex_in(const Value &v, const char *what, int l, int c) {
 		x.tex_coord = FPoint_in(fieldOf(v, "tex_coord"), what, l, c);
 		return x;
 	}
-	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE) {
+	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE || v.type == ValueType::VECTOR) {
 		const auto &e = listOf(v, what, l, c);
 		if (e.size() != 3)
 			throw ValueError(std::string(what) + ": a Vertex as a list has 3 elements (position, color, tex_coord)", l, c);
@@ -311,7 +311,7 @@ SDL_AudioSpec AudioSpec_in(const Value &v, const char *what, int l, int c) {
 		x.freq = (int)num(fieldOf(v, "freq"), what, "freq", l, c);
 		return x;
 	}
-	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE) {
+	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE || v.type == ValueType::VECTOR) {
 		const auto &e = listOf(v, what, l, c);
 		if (e.size() != 3)
 			throw ValueError(std::string(what) + ": a AudioSpec as a list has 3 elements (format, channels, freq)", l, c);
@@ -352,7 +352,7 @@ SDL_CameraSpec CameraSpec_in(const Value &v, const char *what, int l, int c) {
 		x.framerate_denominator = (int)num(fieldOf(v, "framerate_denominator"), what, "framerate_denominator", l, c);
 		return x;
 	}
-	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE) {
+	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE || v.type == ValueType::VECTOR) {
 		const auto &e = listOf(v, what, l, c);
 		if (e.size() != 6)
 			throw ValueError(std::string(what) + ": a CameraSpec as a list has 6 elements (format, colorspace, width, height, framerate_numerator, framerate_denominator)", l, c);
@@ -405,7 +405,7 @@ SDL_DateTime DateTime_in(const Value &v, const char *what, int l, int c) {
 		x.utc_offset = (int)num(fieldOf(v, "utc_offset"), what, "utc_offset", l, c);
 		return x;
 	}
-	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE) {
+	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE || v.type == ValueType::VECTOR) {
 		const auto &e = listOf(v, what, l, c);
 		if (e.size() != 9)
 			throw ValueError(std::string(what) + ": a DateTime as a list has 9 elements (year, month, day, hour, minute, second, nanosecond, day_of_week, utc_offset)", l, c);
@@ -446,7 +446,7 @@ SDL_Finger Finger_in(const Value &v, const char *what, int l, int c) {
 		x.pressure = (float)num(fieldOf(v, "pressure"), what, "pressure", l, c);
 		return x;
 	}
-	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE) {
+	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE || v.type == ValueType::VECTOR) {
 		const auto &e = listOf(v, what, l, c);
 		if (e.size() != 4)
 			throw ValueError(std::string(what) + ": a Finger as a list has 4 elements (id, x, y, pressure)", l, c);
@@ -485,7 +485,7 @@ SDL_PathInfo PathInfo_in(const Value &v, const char *what, int l, int c) {
 		x.access_time = (SDL_Time)num(fieldOf(v, "access_time"), what, "access_time", l, c);
 		return x;
 	}
-	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE) {
+	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE || v.type == ValueType::VECTOR) {
 		const auto &e = listOf(v, what, l, c);
 		if (e.size() != 5)
 			throw ValueError(std::string(what) + ": a PathInfo as a list has 5 elements (type, size, create_time, modify_time, access_time)", l, c);
@@ -500,7 +500,7 @@ SDL_PathInfo PathInfo_in(const Value &v, const char *what, int l, int c) {
 }
 Value DisplayMode_out(const SDL_DisplayMode &x) {
 	Value r = newObject(DisplayMode_cls);
-	setField(r, "displayID", Value::Int((long long)x.displayID));
+	setField(r, "display_id", Value::Int((long long)x.displayID));
 	setField(r, "format", Value::Int((long long)x.format));
 	setField(r, "w", Value::Int((long long)x.w));
 	setField(r, "h", Value::Int((long long)x.h));
@@ -511,7 +511,7 @@ Value DisplayMode_out(const SDL_DisplayMode &x) {
 	return r;
 }
 void DisplayMode_back(const Value &r, const SDL_DisplayMode &x) {
-	setField(r, "displayID", Value::Int((long long)x.displayID));
+	setField(r, "display_id", Value::Int((long long)x.displayID));
 	setField(r, "format", Value::Int((long long)x.format));
 	setField(r, "w", Value::Int((long long)x.w));
 	setField(r, "h", Value::Int((long long)x.h));
@@ -524,7 +524,7 @@ SDL_DisplayMode DisplayMode_in(const Value &v, const char *what, int l, int c) {
 	SDL_DisplayMode x;
 	memset(&x, 0, sizeof x);
 	if (isA(v, DisplayMode_cls)) {
-		x.displayID = (SDL_DisplayID)num(fieldOf(v, "displayID"), what, "displayID", l, c);
+		x.displayID = (SDL_DisplayID)num(fieldOf(v, "display_id"), what, "display_id", l, c);
 		x.format = (SDL_PixelFormat)num(fieldOf(v, "format"), what, "format", l, c);
 		x.w = (int)num(fieldOf(v, "w"), what, "w", l, c);
 		x.h = (int)num(fieldOf(v, "h"), what, "h", l, c);
@@ -534,7 +534,7 @@ SDL_DisplayMode DisplayMode_in(const Value &v, const char *what, int l, int c) {
 		x.refresh_rate_denominator = (int)num(fieldOf(v, "refresh_rate_denominator"), what, "refresh_rate_denominator", l, c);
 		return x;
 	}
-	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE) {
+	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE || v.type == ValueType::VECTOR) {
 		const auto &e = listOf(v, what, l, c);
 		if (e.size() != 8)
 			throw ValueError(std::string(what) + ": a DisplayMode as a list has 8 elements (displayID, format, w, h, pixel_density, refresh_rate, refresh_rate_numerator, refresh_rate_denominator)", l, c);
@@ -555,36 +555,36 @@ Value PixelFormatDetails_out(const SDL_PixelFormatDetails &x) {
 	setField(r, "format", Value::Int((long long)x.format));
 	setField(r, "bits_per_pixel", Value::Int((long long)x.bits_per_pixel));
 	setField(r, "bytes_per_pixel", Value::Int((long long)x.bytes_per_pixel));
-	setField(r, "Rmask", Value::Int((long long)x.Rmask));
-	setField(r, "Gmask", Value::Int((long long)x.Gmask));
-	setField(r, "Bmask", Value::Int((long long)x.Bmask));
-	setField(r, "Amask", Value::Int((long long)x.Amask));
-	setField(r, "Rbits", Value::Int((long long)x.Rbits));
-	setField(r, "Gbits", Value::Int((long long)x.Gbits));
-	setField(r, "Bbits", Value::Int((long long)x.Bbits));
-	setField(r, "Abits", Value::Int((long long)x.Abits));
-	setField(r, "Rshift", Value::Int((long long)x.Rshift));
-	setField(r, "Gshift", Value::Int((long long)x.Gshift));
-	setField(r, "Bshift", Value::Int((long long)x.Bshift));
-	setField(r, "Ashift", Value::Int((long long)x.Ashift));
+	setField(r, "rmask", Value::Int((long long)x.Rmask));
+	setField(r, "gmask", Value::Int((long long)x.Gmask));
+	setField(r, "bmask", Value::Int((long long)x.Bmask));
+	setField(r, "amask", Value::Int((long long)x.Amask));
+	setField(r, "rbits", Value::Int((long long)x.Rbits));
+	setField(r, "gbits", Value::Int((long long)x.Gbits));
+	setField(r, "bbits", Value::Int((long long)x.Bbits));
+	setField(r, "abits", Value::Int((long long)x.Abits));
+	setField(r, "rshift", Value::Int((long long)x.Rshift));
+	setField(r, "gshift", Value::Int((long long)x.Gshift));
+	setField(r, "bshift", Value::Int((long long)x.Bshift));
+	setField(r, "ashift", Value::Int((long long)x.Ashift));
 	return r;
 }
 void PixelFormatDetails_back(const Value &r, const SDL_PixelFormatDetails &x) {
 	setField(r, "format", Value::Int((long long)x.format));
 	setField(r, "bits_per_pixel", Value::Int((long long)x.bits_per_pixel));
 	setField(r, "bytes_per_pixel", Value::Int((long long)x.bytes_per_pixel));
-	setField(r, "Rmask", Value::Int((long long)x.Rmask));
-	setField(r, "Gmask", Value::Int((long long)x.Gmask));
-	setField(r, "Bmask", Value::Int((long long)x.Bmask));
-	setField(r, "Amask", Value::Int((long long)x.Amask));
-	setField(r, "Rbits", Value::Int((long long)x.Rbits));
-	setField(r, "Gbits", Value::Int((long long)x.Gbits));
-	setField(r, "Bbits", Value::Int((long long)x.Bbits));
-	setField(r, "Abits", Value::Int((long long)x.Abits));
-	setField(r, "Rshift", Value::Int((long long)x.Rshift));
-	setField(r, "Gshift", Value::Int((long long)x.Gshift));
-	setField(r, "Bshift", Value::Int((long long)x.Bshift));
-	setField(r, "Ashift", Value::Int((long long)x.Ashift));
+	setField(r, "rmask", Value::Int((long long)x.Rmask));
+	setField(r, "gmask", Value::Int((long long)x.Gmask));
+	setField(r, "bmask", Value::Int((long long)x.Bmask));
+	setField(r, "amask", Value::Int((long long)x.Amask));
+	setField(r, "rbits", Value::Int((long long)x.Rbits));
+	setField(r, "gbits", Value::Int((long long)x.Gbits));
+	setField(r, "bbits", Value::Int((long long)x.Bbits));
+	setField(r, "abits", Value::Int((long long)x.Abits));
+	setField(r, "rshift", Value::Int((long long)x.Rshift));
+	setField(r, "gshift", Value::Int((long long)x.Gshift));
+	setField(r, "bshift", Value::Int((long long)x.Bshift));
+	setField(r, "ashift", Value::Int((long long)x.Ashift));
 }
 SDL_PixelFormatDetails PixelFormatDetails_in(const Value &v, const char *what, int l, int c) {
 	SDL_PixelFormatDetails x;
@@ -593,21 +593,21 @@ SDL_PixelFormatDetails PixelFormatDetails_in(const Value &v, const char *what, i
 		x.format = (SDL_PixelFormat)num(fieldOf(v, "format"), what, "format", l, c);
 		x.bits_per_pixel = (Uint8)num(fieldOf(v, "bits_per_pixel"), what, "bits_per_pixel", l, c);
 		x.bytes_per_pixel = (Uint8)num(fieldOf(v, "bytes_per_pixel"), what, "bytes_per_pixel", l, c);
-		x.Rmask = (Uint32)num(fieldOf(v, "Rmask"), what, "Rmask", l, c);
-		x.Gmask = (Uint32)num(fieldOf(v, "Gmask"), what, "Gmask", l, c);
-		x.Bmask = (Uint32)num(fieldOf(v, "Bmask"), what, "Bmask", l, c);
-		x.Amask = (Uint32)num(fieldOf(v, "Amask"), what, "Amask", l, c);
-		x.Rbits = (Uint8)num(fieldOf(v, "Rbits"), what, "Rbits", l, c);
-		x.Gbits = (Uint8)num(fieldOf(v, "Gbits"), what, "Gbits", l, c);
-		x.Bbits = (Uint8)num(fieldOf(v, "Bbits"), what, "Bbits", l, c);
-		x.Abits = (Uint8)num(fieldOf(v, "Abits"), what, "Abits", l, c);
-		x.Rshift = (Uint8)num(fieldOf(v, "Rshift"), what, "Rshift", l, c);
-		x.Gshift = (Uint8)num(fieldOf(v, "Gshift"), what, "Gshift", l, c);
-		x.Bshift = (Uint8)num(fieldOf(v, "Bshift"), what, "Bshift", l, c);
-		x.Ashift = (Uint8)num(fieldOf(v, "Ashift"), what, "Ashift", l, c);
+		x.Rmask = (Uint32)num(fieldOf(v, "rmask"), what, "rmask", l, c);
+		x.Gmask = (Uint32)num(fieldOf(v, "gmask"), what, "gmask", l, c);
+		x.Bmask = (Uint32)num(fieldOf(v, "bmask"), what, "bmask", l, c);
+		x.Amask = (Uint32)num(fieldOf(v, "amask"), what, "amask", l, c);
+		x.Rbits = (Uint8)num(fieldOf(v, "rbits"), what, "rbits", l, c);
+		x.Gbits = (Uint8)num(fieldOf(v, "gbits"), what, "gbits", l, c);
+		x.Bbits = (Uint8)num(fieldOf(v, "bbits"), what, "bbits", l, c);
+		x.Abits = (Uint8)num(fieldOf(v, "abits"), what, "abits", l, c);
+		x.Rshift = (Uint8)num(fieldOf(v, "rshift"), what, "rshift", l, c);
+		x.Gshift = (Uint8)num(fieldOf(v, "gshift"), what, "gshift", l, c);
+		x.Bshift = (Uint8)num(fieldOf(v, "bshift"), what, "bshift", l, c);
+		x.Ashift = (Uint8)num(fieldOf(v, "ashift"), what, "ashift", l, c);
 		return x;
 	}
-	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE) {
+	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE || v.type == ValueType::VECTOR) {
 		const auto &e = listOf(v, what, l, c);
 		if (e.size() != 15)
 			throw ValueError(std::string(what) + ": a PixelFormatDetails as a list has 15 elements (format, bits_per_pixel, bytes_per_pixel, Rmask, Gmask, Bmask, Amask, Rbits, Gbits, Bbits, Abits, Rshift, Gshift, Bshift, Ashift)", l, c);
@@ -646,7 +646,7 @@ SDL_Locale Locale_in(const Value &v, const char *what, int l, int c) {
 	if (isA(v, Locale_cls)) {
 		return x;
 	}
-	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE) {
+	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE || v.type == ValueType::VECTOR) {
 		const auto &e = listOf(v, what, l, c);
 		if (e.size() != 0)
 			throw ValueError(std::string(what) + ": a Locale as a list has 0 elements ()", l, c);
@@ -669,7 +669,7 @@ SDL_GUID GUID_in(const Value &v, const char *what, int l, int c) {
 		{ const auto &xs = listOf(fieldOf(v, "data"), what, l, c); if (xs.size() != sizeof x.data / sizeof x.data[0]) throw ValueError(std::string(what) + ".data: wrong number of elements", l, c); for (size_t i = 0; i < xs.size(); i++) x.data[i] = (std::remove_reference<decltype(x.data[0])>::type)num(xs[i], what, "data", l, c); }
 		return x;
 	}
-	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE) {
+	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE || v.type == ValueType::VECTOR) {
 		const auto &e = listOf(v, what, l, c);
 		if (e.size() != 1)
 			throw ValueError(std::string(what) + ": a GUID as a list has 1 elements (data)", l, c);
@@ -699,7 +699,7 @@ SDL_MessageBoxColor MessageBoxColor_in(const Value &v, const char *what, int l, 
 		x.b = (Uint8)num(fieldOf(v, "b"), what, "b", l, c);
 		return x;
 	}
-	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE) {
+	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE || v.type == ValueType::VECTOR) {
 		const auto &e = listOf(v, what, l, c);
 		if (e.size() != 3)
 			throw ValueError(std::string(what) + ": a MessageBoxColor as a list has 3 elements (r, g, b)", l, c);
@@ -728,7 +728,7 @@ SDL_CommonEvent CommonEvent_in(const Value &v, const char *what, int l, int c) {
 		x.timestamp = (Uint64)num(fieldOf(v, "timestamp"), what, "timestamp", l, c);
 		return x;
 	}
-	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE) {
+	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE || v.type == ValueType::VECTOR) {
 		const auto &e = listOf(v, what, l, c);
 		if (e.size() != 2)
 			throw ValueError(std::string(what) + ": a CommonEvent as a list has 2 elements (type, timestamp)", l, c);
@@ -742,7 +742,7 @@ Value DisplayEvent_out(const SDL_DisplayEvent &x) {
 	Value r = newObject(DisplayEvent_cls);
 	setField(r, "type", Value::Int((long long)x.type));
 	setField(r, "timestamp", Value::Int((long long)x.timestamp));
-	setField(r, "displayID", Value::Int((long long)x.displayID));
+	setField(r, "display_id", Value::Int((long long)x.displayID));
 	setField(r, "data1", Value::Int((long long)x.data1));
 	setField(r, "data2", Value::Int((long long)x.data2));
 	return r;
@@ -750,7 +750,7 @@ Value DisplayEvent_out(const SDL_DisplayEvent &x) {
 void DisplayEvent_back(const Value &r, const SDL_DisplayEvent &x) {
 	setField(r, "type", Value::Int((long long)x.type));
 	setField(r, "timestamp", Value::Int((long long)x.timestamp));
-	setField(r, "displayID", Value::Int((long long)x.displayID));
+	setField(r, "display_id", Value::Int((long long)x.displayID));
 	setField(r, "data1", Value::Int((long long)x.data1));
 	setField(r, "data2", Value::Int((long long)x.data2));
 }
@@ -760,12 +760,12 @@ SDL_DisplayEvent DisplayEvent_in(const Value &v, const char *what, int l, int c)
 	if (isA(v, DisplayEvent_cls)) {
 		x.type = (SDL_EventType)num(fieldOf(v, "type"), what, "type", l, c);
 		x.timestamp = (Uint64)num(fieldOf(v, "timestamp"), what, "timestamp", l, c);
-		x.displayID = (SDL_DisplayID)num(fieldOf(v, "displayID"), what, "displayID", l, c);
+		x.displayID = (SDL_DisplayID)num(fieldOf(v, "display_id"), what, "display_id", l, c);
 		x.data1 = (Sint32)num(fieldOf(v, "data1"), what, "data1", l, c);
 		x.data2 = (Sint32)num(fieldOf(v, "data2"), what, "data2", l, c);
 		return x;
 	}
-	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE) {
+	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE || v.type == ValueType::VECTOR) {
 		const auto &e = listOf(v, what, l, c);
 		if (e.size() != 5)
 			throw ValueError(std::string(what) + ": a DisplayEvent as a list has 5 elements (type, timestamp, displayID, data1, data2)", l, c);
@@ -782,7 +782,7 @@ Value WindowEvent_out(const SDL_WindowEvent &x) {
 	Value r = newObject(WindowEvent_cls);
 	setField(r, "type", Value::Int((long long)x.type));
 	setField(r, "timestamp", Value::Int((long long)x.timestamp));
-	setField(r, "windowID", Value::Int((long long)x.windowID));
+	setField(r, "window_id", Value::Int((long long)x.windowID));
 	setField(r, "data1", Value::Int((long long)x.data1));
 	setField(r, "data2", Value::Int((long long)x.data2));
 	return r;
@@ -790,7 +790,7 @@ Value WindowEvent_out(const SDL_WindowEvent &x) {
 void WindowEvent_back(const Value &r, const SDL_WindowEvent &x) {
 	setField(r, "type", Value::Int((long long)x.type));
 	setField(r, "timestamp", Value::Int((long long)x.timestamp));
-	setField(r, "windowID", Value::Int((long long)x.windowID));
+	setField(r, "window_id", Value::Int((long long)x.windowID));
 	setField(r, "data1", Value::Int((long long)x.data1));
 	setField(r, "data2", Value::Int((long long)x.data2));
 }
@@ -800,12 +800,12 @@ SDL_WindowEvent WindowEvent_in(const Value &v, const char *what, int l, int c) {
 	if (isA(v, WindowEvent_cls)) {
 		x.type = (SDL_EventType)num(fieldOf(v, "type"), what, "type", l, c);
 		x.timestamp = (Uint64)num(fieldOf(v, "timestamp"), what, "timestamp", l, c);
-		x.windowID = (SDL_WindowID)num(fieldOf(v, "windowID"), what, "windowID", l, c);
+		x.windowID = (SDL_WindowID)num(fieldOf(v, "window_id"), what, "window_id", l, c);
 		x.data1 = (Sint32)num(fieldOf(v, "data1"), what, "data1", l, c);
 		x.data2 = (Sint32)num(fieldOf(v, "data2"), what, "data2", l, c);
 		return x;
 	}
-	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE) {
+	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE || v.type == ValueType::VECTOR) {
 		const auto &e = listOf(v, what, l, c);
 		if (e.size() != 5)
 			throw ValueError(std::string(what) + ": a WindowEvent as a list has 5 elements (type, timestamp, windowID, data1, data2)", l, c);
@@ -839,7 +839,7 @@ SDL_KeyboardDeviceEvent KeyboardDeviceEvent_in(const Value &v, const char *what,
 		x.which = (SDL_KeyboardID)num(fieldOf(v, "which"), what, "which", l, c);
 		return x;
 	}
-	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE) {
+	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE || v.type == ValueType::VECTOR) {
 		const auto &e = listOf(v, what, l, c);
 		if (e.size() != 3)
 			throw ValueError(std::string(what) + ": a KeyboardDeviceEvent as a list has 3 elements (type, timestamp, which)", l, c);
@@ -854,7 +854,7 @@ Value KeyboardEvent_out(const SDL_KeyboardEvent &x) {
 	Value r = newObject(KeyboardEvent_cls);
 	setField(r, "type", Value::Int((long long)x.type));
 	setField(r, "timestamp", Value::Int((long long)x.timestamp));
-	setField(r, "windowID", Value::Int((long long)x.windowID));
+	setField(r, "window_id", Value::Int((long long)x.windowID));
 	setField(r, "which", Value::Int((long long)x.which));
 	setField(r, "scancode", Value::Int((long long)x.scancode));
 	setField(r, "key", Value::Int((long long)x.key));
@@ -867,7 +867,7 @@ Value KeyboardEvent_out(const SDL_KeyboardEvent &x) {
 void KeyboardEvent_back(const Value &r, const SDL_KeyboardEvent &x) {
 	setField(r, "type", Value::Int((long long)x.type));
 	setField(r, "timestamp", Value::Int((long long)x.timestamp));
-	setField(r, "windowID", Value::Int((long long)x.windowID));
+	setField(r, "window_id", Value::Int((long long)x.windowID));
 	setField(r, "which", Value::Int((long long)x.which));
 	setField(r, "scancode", Value::Int((long long)x.scancode));
 	setField(r, "key", Value::Int((long long)x.key));
@@ -882,7 +882,7 @@ SDL_KeyboardEvent KeyboardEvent_in(const Value &v, const char *what, int l, int 
 	if (isA(v, KeyboardEvent_cls)) {
 		x.type = (SDL_EventType)num(fieldOf(v, "type"), what, "type", l, c);
 		x.timestamp = (Uint64)num(fieldOf(v, "timestamp"), what, "timestamp", l, c);
-		x.windowID = (SDL_WindowID)num(fieldOf(v, "windowID"), what, "windowID", l, c);
+		x.windowID = (SDL_WindowID)num(fieldOf(v, "window_id"), what, "window_id", l, c);
 		x.which = (SDL_KeyboardID)num(fieldOf(v, "which"), what, "which", l, c);
 		x.scancode = (SDL_Scancode)num(fieldOf(v, "scancode"), what, "scancode", l, c);
 		x.key = (SDL_Keycode)num(fieldOf(v, "key"), what, "key", l, c);
@@ -892,7 +892,7 @@ SDL_KeyboardEvent KeyboardEvent_in(const Value &v, const char *what, int l, int 
 		x.repeat = truth(fieldOf(v, "repeat"), what, "repeat", l, c);
 		return x;
 	}
-	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE) {
+	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE || v.type == ValueType::VECTOR) {
 		const auto &e = listOf(v, what, l, c);
 		if (e.size() != 10)
 			throw ValueError(std::string(what) + ": a KeyboardEvent as a list has 10 elements (type, timestamp, windowID, which, scancode, key, mod, raw, down, repeat)", l, c);
@@ -914,7 +914,7 @@ Value TextEditingEvent_out(const SDL_TextEditingEvent &x) {
 	Value r = newObject(TextEditingEvent_cls);
 	setField(r, "type", Value::Int((long long)x.type));
 	setField(r, "timestamp", Value::Int((long long)x.timestamp));
-	setField(r, "windowID", Value::Int((long long)x.windowID));
+	setField(r, "window_id", Value::Int((long long)x.windowID));
 	setField(r, "text", str(x.text));
 	setField(r, "start", Value::Int((long long)x.start));
 	setField(r, "length", Value::Int((long long)x.length));
@@ -923,7 +923,7 @@ Value TextEditingEvent_out(const SDL_TextEditingEvent &x) {
 void TextEditingEvent_back(const Value &r, const SDL_TextEditingEvent &x) {
 	setField(r, "type", Value::Int((long long)x.type));
 	setField(r, "timestamp", Value::Int((long long)x.timestamp));
-	setField(r, "windowID", Value::Int((long long)x.windowID));
+	setField(r, "window_id", Value::Int((long long)x.windowID));
 	setField(r, "text", str(x.text));
 	setField(r, "start", Value::Int((long long)x.start));
 	setField(r, "length", Value::Int((long long)x.length));
@@ -934,12 +934,12 @@ SDL_TextEditingEvent TextEditingEvent_in(const Value &v, const char *what, int l
 	if (isA(v, TextEditingEvent_cls)) {
 		x.type = (SDL_EventType)num(fieldOf(v, "type"), what, "type", l, c);
 		x.timestamp = (Uint64)num(fieldOf(v, "timestamp"), what, "timestamp", l, c);
-		x.windowID = (SDL_WindowID)num(fieldOf(v, "windowID"), what, "windowID", l, c);
+		x.windowID = (SDL_WindowID)num(fieldOf(v, "window_id"), what, "window_id", l, c);
 		x.start = (Sint32)num(fieldOf(v, "start"), what, "start", l, c);
 		x.length = (Sint32)num(fieldOf(v, "length"), what, "length", l, c);
 		return x;
 	}
-	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE) {
+	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE || v.type == ValueType::VECTOR) {
 		const auto &e = listOf(v, what, l, c);
 		if (e.size() != 5)
 			throw ValueError(std::string(what) + ": a TextEditingEvent as a list has 5 elements (type, timestamp, windowID, start, length)", l, c);
@@ -956,7 +956,7 @@ Value TextEditingCandidatesEvent_out(const SDL_TextEditingCandidatesEvent &x) {
 	Value r = newObject(TextEditingCandidatesEvent_cls);
 	setField(r, "type", Value::Int((long long)x.type));
 	setField(r, "timestamp", Value::Int((long long)x.timestamp));
-	setField(r, "windowID", Value::Int((long long)x.windowID));
+	setField(r, "window_id", Value::Int((long long)x.windowID));
 	setField(r, "num_candidates", Value::Int((long long)x.num_candidates));
 	setField(r, "selected_candidate", Value::Int((long long)x.selected_candidate));
 	setField(r, "horizontal", Value::Bool(x.horizontal));
@@ -965,7 +965,7 @@ Value TextEditingCandidatesEvent_out(const SDL_TextEditingCandidatesEvent &x) {
 void TextEditingCandidatesEvent_back(const Value &r, const SDL_TextEditingCandidatesEvent &x) {
 	setField(r, "type", Value::Int((long long)x.type));
 	setField(r, "timestamp", Value::Int((long long)x.timestamp));
-	setField(r, "windowID", Value::Int((long long)x.windowID));
+	setField(r, "window_id", Value::Int((long long)x.windowID));
 	setField(r, "num_candidates", Value::Int((long long)x.num_candidates));
 	setField(r, "selected_candidate", Value::Int((long long)x.selected_candidate));
 	setField(r, "horizontal", Value::Bool(x.horizontal));
@@ -976,13 +976,13 @@ SDL_TextEditingCandidatesEvent TextEditingCandidatesEvent_in(const Value &v, con
 	if (isA(v, TextEditingCandidatesEvent_cls)) {
 		x.type = (SDL_EventType)num(fieldOf(v, "type"), what, "type", l, c);
 		x.timestamp = (Uint64)num(fieldOf(v, "timestamp"), what, "timestamp", l, c);
-		x.windowID = (SDL_WindowID)num(fieldOf(v, "windowID"), what, "windowID", l, c);
+		x.windowID = (SDL_WindowID)num(fieldOf(v, "window_id"), what, "window_id", l, c);
 		x.num_candidates = (Sint32)num(fieldOf(v, "num_candidates"), what, "num_candidates", l, c);
 		x.selected_candidate = (Sint32)num(fieldOf(v, "selected_candidate"), what, "selected_candidate", l, c);
 		x.horizontal = truth(fieldOf(v, "horizontal"), what, "horizontal", l, c);
 		return x;
 	}
-	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE) {
+	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE || v.type == ValueType::VECTOR) {
 		const auto &e = listOf(v, what, l, c);
 		if (e.size() != 6)
 			throw ValueError(std::string(what) + ": a TextEditingCandidatesEvent as a list has 6 elements (type, timestamp, windowID, num_candidates, selected_candidate, horizontal)", l, c);
@@ -1000,14 +1000,14 @@ Value TextInputEvent_out(const SDL_TextInputEvent &x) {
 	Value r = newObject(TextInputEvent_cls);
 	setField(r, "type", Value::Int((long long)x.type));
 	setField(r, "timestamp", Value::Int((long long)x.timestamp));
-	setField(r, "windowID", Value::Int((long long)x.windowID));
+	setField(r, "window_id", Value::Int((long long)x.windowID));
 	setField(r, "text", str(x.text));
 	return r;
 }
 void TextInputEvent_back(const Value &r, const SDL_TextInputEvent &x) {
 	setField(r, "type", Value::Int((long long)x.type));
 	setField(r, "timestamp", Value::Int((long long)x.timestamp));
-	setField(r, "windowID", Value::Int((long long)x.windowID));
+	setField(r, "window_id", Value::Int((long long)x.windowID));
 	setField(r, "text", str(x.text));
 }
 SDL_TextInputEvent TextInputEvent_in(const Value &v, const char *what, int l, int c) {
@@ -1016,10 +1016,10 @@ SDL_TextInputEvent TextInputEvent_in(const Value &v, const char *what, int l, in
 	if (isA(v, TextInputEvent_cls)) {
 		x.type = (SDL_EventType)num(fieldOf(v, "type"), what, "type", l, c);
 		x.timestamp = (Uint64)num(fieldOf(v, "timestamp"), what, "timestamp", l, c);
-		x.windowID = (SDL_WindowID)num(fieldOf(v, "windowID"), what, "windowID", l, c);
+		x.windowID = (SDL_WindowID)num(fieldOf(v, "window_id"), what, "window_id", l, c);
 		return x;
 	}
-	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE) {
+	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE || v.type == ValueType::VECTOR) {
 		const auto &e = listOf(v, what, l, c);
 		if (e.size() != 3)
 			throw ValueError(std::string(what) + ": a TextInputEvent as a list has 3 elements (type, timestamp, windowID)", l, c);
@@ -1051,7 +1051,7 @@ SDL_MouseDeviceEvent MouseDeviceEvent_in(const Value &v, const char *what, int l
 		x.which = (SDL_MouseID)num(fieldOf(v, "which"), what, "which", l, c);
 		return x;
 	}
-	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE) {
+	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE || v.type == ValueType::VECTOR) {
 		const auto &e = listOf(v, what, l, c);
 		if (e.size() != 3)
 			throw ValueError(std::string(what) + ": a MouseDeviceEvent as a list has 3 elements (type, timestamp, which)", l, c);
@@ -1066,7 +1066,7 @@ Value MouseMotionEvent_out(const SDL_MouseMotionEvent &x) {
 	Value r = newObject(MouseMotionEvent_cls);
 	setField(r, "type", Value::Int((long long)x.type));
 	setField(r, "timestamp", Value::Int((long long)x.timestamp));
-	setField(r, "windowID", Value::Int((long long)x.windowID));
+	setField(r, "window_id", Value::Int((long long)x.windowID));
 	setField(r, "which", Value::Int((long long)x.which));
 	setField(r, "state", Value::Int((long long)x.state));
 	setField(r, "x", Value::Float(x.x));
@@ -1078,7 +1078,7 @@ Value MouseMotionEvent_out(const SDL_MouseMotionEvent &x) {
 void MouseMotionEvent_back(const Value &r, const SDL_MouseMotionEvent &x) {
 	setField(r, "type", Value::Int((long long)x.type));
 	setField(r, "timestamp", Value::Int((long long)x.timestamp));
-	setField(r, "windowID", Value::Int((long long)x.windowID));
+	setField(r, "window_id", Value::Int((long long)x.windowID));
 	setField(r, "which", Value::Int((long long)x.which));
 	setField(r, "state", Value::Int((long long)x.state));
 	setField(r, "x", Value::Float(x.x));
@@ -1092,7 +1092,7 @@ SDL_MouseMotionEvent MouseMotionEvent_in(const Value &v, const char *what, int l
 	if (isA(v, MouseMotionEvent_cls)) {
 		x.type = (SDL_EventType)num(fieldOf(v, "type"), what, "type", l, c);
 		x.timestamp = (Uint64)num(fieldOf(v, "timestamp"), what, "timestamp", l, c);
-		x.windowID = (SDL_WindowID)num(fieldOf(v, "windowID"), what, "windowID", l, c);
+		x.windowID = (SDL_WindowID)num(fieldOf(v, "window_id"), what, "window_id", l, c);
 		x.which = (SDL_MouseID)num(fieldOf(v, "which"), what, "which", l, c);
 		x.state = (SDL_MouseButtonFlags)num(fieldOf(v, "state"), what, "state", l, c);
 		x.x = (float)num(fieldOf(v, "x"), what, "x", l, c);
@@ -1101,7 +1101,7 @@ SDL_MouseMotionEvent MouseMotionEvent_in(const Value &v, const char *what, int l
 		x.yrel = (float)num(fieldOf(v, "yrel"), what, "yrel", l, c);
 		return x;
 	}
-	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE) {
+	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE || v.type == ValueType::VECTOR) {
 		const auto &e = listOf(v, what, l, c);
 		if (e.size() != 9)
 			throw ValueError(std::string(what) + ": a MouseMotionEvent as a list has 9 elements (type, timestamp, windowID, which, state, x, y, xrel, yrel)", l, c);
@@ -1122,7 +1122,7 @@ Value MouseButtonEvent_out(const SDL_MouseButtonEvent &x) {
 	Value r = newObject(MouseButtonEvent_cls);
 	setField(r, "type", Value::Int((long long)x.type));
 	setField(r, "timestamp", Value::Int((long long)x.timestamp));
-	setField(r, "windowID", Value::Int((long long)x.windowID));
+	setField(r, "window_id", Value::Int((long long)x.windowID));
 	setField(r, "which", Value::Int((long long)x.which));
 	setField(r, "button", Value::Int((long long)x.button));
 	setField(r, "down", Value::Bool(x.down));
@@ -1134,7 +1134,7 @@ Value MouseButtonEvent_out(const SDL_MouseButtonEvent &x) {
 void MouseButtonEvent_back(const Value &r, const SDL_MouseButtonEvent &x) {
 	setField(r, "type", Value::Int((long long)x.type));
 	setField(r, "timestamp", Value::Int((long long)x.timestamp));
-	setField(r, "windowID", Value::Int((long long)x.windowID));
+	setField(r, "window_id", Value::Int((long long)x.windowID));
 	setField(r, "which", Value::Int((long long)x.which));
 	setField(r, "button", Value::Int((long long)x.button));
 	setField(r, "down", Value::Bool(x.down));
@@ -1148,7 +1148,7 @@ SDL_MouseButtonEvent MouseButtonEvent_in(const Value &v, const char *what, int l
 	if (isA(v, MouseButtonEvent_cls)) {
 		x.type = (SDL_EventType)num(fieldOf(v, "type"), what, "type", l, c);
 		x.timestamp = (Uint64)num(fieldOf(v, "timestamp"), what, "timestamp", l, c);
-		x.windowID = (SDL_WindowID)num(fieldOf(v, "windowID"), what, "windowID", l, c);
+		x.windowID = (SDL_WindowID)num(fieldOf(v, "window_id"), what, "window_id", l, c);
 		x.which = (SDL_MouseID)num(fieldOf(v, "which"), what, "which", l, c);
 		x.button = (Uint8)num(fieldOf(v, "button"), what, "button", l, c);
 		x.down = truth(fieldOf(v, "down"), what, "down", l, c);
@@ -1157,7 +1157,7 @@ SDL_MouseButtonEvent MouseButtonEvent_in(const Value &v, const char *what, int l
 		x.y = (float)num(fieldOf(v, "y"), what, "y", l, c);
 		return x;
 	}
-	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE) {
+	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE || v.type == ValueType::VECTOR) {
 		const auto &e = listOf(v, what, l, c);
 		if (e.size() != 9)
 			throw ValueError(std::string(what) + ": a MouseButtonEvent as a list has 9 elements (type, timestamp, windowID, which, button, down, clicks, x, y)", l, c);
@@ -1178,7 +1178,7 @@ Value MouseWheelEvent_out(const SDL_MouseWheelEvent &x) {
 	Value r = newObject(MouseWheelEvent_cls);
 	setField(r, "type", Value::Int((long long)x.type));
 	setField(r, "timestamp", Value::Int((long long)x.timestamp));
-	setField(r, "windowID", Value::Int((long long)x.windowID));
+	setField(r, "window_id", Value::Int((long long)x.windowID));
 	setField(r, "which", Value::Int((long long)x.which));
 	setField(r, "x", Value::Float(x.x));
 	setField(r, "y", Value::Float(x.y));
@@ -1192,7 +1192,7 @@ Value MouseWheelEvent_out(const SDL_MouseWheelEvent &x) {
 void MouseWheelEvent_back(const Value &r, const SDL_MouseWheelEvent &x) {
 	setField(r, "type", Value::Int((long long)x.type));
 	setField(r, "timestamp", Value::Int((long long)x.timestamp));
-	setField(r, "windowID", Value::Int((long long)x.windowID));
+	setField(r, "window_id", Value::Int((long long)x.windowID));
 	setField(r, "which", Value::Int((long long)x.which));
 	setField(r, "x", Value::Float(x.x));
 	setField(r, "y", Value::Float(x.y));
@@ -1208,7 +1208,7 @@ SDL_MouseWheelEvent MouseWheelEvent_in(const Value &v, const char *what, int l, 
 	if (isA(v, MouseWheelEvent_cls)) {
 		x.type = (SDL_EventType)num(fieldOf(v, "type"), what, "type", l, c);
 		x.timestamp = (Uint64)num(fieldOf(v, "timestamp"), what, "timestamp", l, c);
-		x.windowID = (SDL_WindowID)num(fieldOf(v, "windowID"), what, "windowID", l, c);
+		x.windowID = (SDL_WindowID)num(fieldOf(v, "window_id"), what, "window_id", l, c);
 		x.which = (SDL_MouseID)num(fieldOf(v, "which"), what, "which", l, c);
 		x.x = (float)num(fieldOf(v, "x"), what, "x", l, c);
 		x.y = (float)num(fieldOf(v, "y"), what, "y", l, c);
@@ -1219,7 +1219,7 @@ SDL_MouseWheelEvent MouseWheelEvent_in(const Value &v, const char *what, int l, 
 		x.integer_y = (Sint32)num(fieldOf(v, "integer_y"), what, "integer_y", l, c);
 		return x;
 	}
-	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE) {
+	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE || v.type == ValueType::VECTOR) {
 		const auto &e = listOf(v, what, l, c);
 		if (e.size() != 11)
 			throw ValueError(std::string(what) + ": a MouseWheelEvent as a list has 11 elements (type, timestamp, windowID, which, x, y, direction, mouse_x, mouse_y, integer_x, integer_y)", l, c);
@@ -1259,7 +1259,7 @@ SDL_JoyDeviceEvent JoyDeviceEvent_in(const Value &v, const char *what, int l, in
 		x.which = (SDL_JoystickID)num(fieldOf(v, "which"), what, "which", l, c);
 		return x;
 	}
-	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE) {
+	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE || v.type == ValueType::VECTOR) {
 		const auto &e = listOf(v, what, l, c);
 		if (e.size() != 3)
 			throw ValueError(std::string(what) + ": a JoyDeviceEvent as a list has 3 elements (type, timestamp, which)", l, c);
@@ -1297,7 +1297,7 @@ SDL_JoyAxisEvent JoyAxisEvent_in(const Value &v, const char *what, int l, int c)
 		x.value = (Sint16)num(fieldOf(v, "value"), what, "value", l, c);
 		return x;
 	}
-	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE) {
+	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE || v.type == ValueType::VECTOR) {
 		const auto &e = listOf(v, what, l, c);
 		if (e.size() != 5)
 			throw ValueError(std::string(what) + ": a JoyAxisEvent as a list has 5 elements (type, timestamp, which, axis, value)", l, c);
@@ -1340,7 +1340,7 @@ SDL_JoyBallEvent JoyBallEvent_in(const Value &v, const char *what, int l, int c)
 		x.yrel = (Sint16)num(fieldOf(v, "yrel"), what, "yrel", l, c);
 		return x;
 	}
-	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE) {
+	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE || v.type == ValueType::VECTOR) {
 		const auto &e = listOf(v, what, l, c);
 		if (e.size() != 6)
 			throw ValueError(std::string(what) + ": a JoyBallEvent as a list has 6 elements (type, timestamp, which, ball, xrel, yrel)", l, c);
@@ -1381,7 +1381,7 @@ SDL_JoyHatEvent JoyHatEvent_in(const Value &v, const char *what, int l, int c) {
 		x.value = (Uint8)num(fieldOf(v, "value"), what, "value", l, c);
 		return x;
 	}
-	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE) {
+	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE || v.type == ValueType::VECTOR) {
 		const auto &e = listOf(v, what, l, c);
 		if (e.size() != 5)
 			throw ValueError(std::string(what) + ": a JoyHatEvent as a list has 5 elements (type, timestamp, which, hat, value)", l, c);
@@ -1421,7 +1421,7 @@ SDL_JoyButtonEvent JoyButtonEvent_in(const Value &v, const char *what, int l, in
 		x.down = truth(fieldOf(v, "down"), what, "down", l, c);
 		return x;
 	}
-	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE) {
+	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE || v.type == ValueType::VECTOR) {
 		const auto &e = listOf(v, what, l, c);
 		if (e.size() != 5)
 			throw ValueError(std::string(what) + ": a JoyButtonEvent as a list has 5 elements (type, timestamp, which, button, down)", l, c);
@@ -1461,7 +1461,7 @@ SDL_JoyBatteryEvent JoyBatteryEvent_in(const Value &v, const char *what, int l, 
 		x.percent = (int)num(fieldOf(v, "percent"), what, "percent", l, c);
 		return x;
 	}
-	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE) {
+	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE || v.type == ValueType::VECTOR) {
 		const auto &e = listOf(v, what, l, c);
 		if (e.size() != 5)
 			throw ValueError(std::string(what) + ": a JoyBatteryEvent as a list has 5 elements (type, timestamp, which, state, percent)", l, c);
@@ -1495,7 +1495,7 @@ SDL_GamepadDeviceEvent GamepadDeviceEvent_in(const Value &v, const char *what, i
 		x.which = (SDL_JoystickID)num(fieldOf(v, "which"), what, "which", l, c);
 		return x;
 	}
-	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE) {
+	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE || v.type == ValueType::VECTOR) {
 		const auto &e = listOf(v, what, l, c);
 		if (e.size() != 3)
 			throw ValueError(std::string(what) + ": a GamepadDeviceEvent as a list has 3 elements (type, timestamp, which)", l, c);
@@ -1533,7 +1533,7 @@ SDL_GamepadAxisEvent GamepadAxisEvent_in(const Value &v, const char *what, int l
 		x.value = (Sint16)num(fieldOf(v, "value"), what, "value", l, c);
 		return x;
 	}
-	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE) {
+	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE || v.type == ValueType::VECTOR) {
 		const auto &e = listOf(v, what, l, c);
 		if (e.size() != 5)
 			throw ValueError(std::string(what) + ": a GamepadAxisEvent as a list has 5 elements (type, timestamp, which, axis, value)", l, c);
@@ -1573,7 +1573,7 @@ SDL_GamepadButtonEvent GamepadButtonEvent_in(const Value &v, const char *what, i
 		x.down = truth(fieldOf(v, "down"), what, "down", l, c);
 		return x;
 	}
-	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE) {
+	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE || v.type == ValueType::VECTOR) {
 		const auto &e = listOf(v, what, l, c);
 		if (e.size() != 5)
 			throw ValueError(std::string(what) + ": a GamepadButtonEvent as a list has 5 elements (type, timestamp, which, button, down)", l, c);
@@ -1622,7 +1622,7 @@ SDL_GamepadTouchpadEvent GamepadTouchpadEvent_in(const Value &v, const char *wha
 		x.pressure = (float)num(fieldOf(v, "pressure"), what, "pressure", l, c);
 		return x;
 	}
-	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE) {
+	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE || v.type == ValueType::VECTOR) {
 		const auto &e = listOf(v, what, l, c);
 		if (e.size() != 8)
 			throw ValueError(std::string(what) + ": a GamepadTouchpadEvent as a list has 8 elements (type, timestamp, which, touchpad, finger, x, y, pressure)", l, c);
@@ -1668,7 +1668,7 @@ SDL_GamepadSensorEvent GamepadSensorEvent_in(const Value &v, const char *what, i
 		x.sensor_timestamp = (Uint64)num(fieldOf(v, "sensor_timestamp"), what, "sensor_timestamp", l, c);
 		return x;
 	}
-	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE) {
+	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE || v.type == ValueType::VECTOR) {
 		const auto &e = listOf(v, what, l, c);
 		if (e.size() != 6)
 			throw ValueError(std::string(what) + ": a GamepadSensorEvent as a list has 6 elements (type, timestamp, which, sensor, data, sensor_timestamp)", l, c);
@@ -1706,7 +1706,7 @@ SDL_AudioDeviceEvent AudioDeviceEvent_in(const Value &v, const char *what, int l
 		x.recording = truth(fieldOf(v, "recording"), what, "recording", l, c);
 		return x;
 	}
-	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE) {
+	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE || v.type == ValueType::VECTOR) {
 		const auto &e = listOf(v, what, l, c);
 		if (e.size() != 4)
 			throw ValueError(std::string(what) + ": a AudioDeviceEvent as a list has 4 elements (type, timestamp, which, recording)", l, c);
@@ -1739,7 +1739,7 @@ SDL_CameraDeviceEvent CameraDeviceEvent_in(const Value &v, const char *what, int
 		x.which = (SDL_CameraID)num(fieldOf(v, "which"), what, "which", l, c);
 		return x;
 	}
-	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE) {
+	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE || v.type == ValueType::VECTOR) {
 		const auto &e = listOf(v, what, l, c);
 		if (e.size() != 3)
 			throw ValueError(std::string(what) + ": a CameraDeviceEvent as a list has 3 elements (type, timestamp, which)", l, c);
@@ -1777,7 +1777,7 @@ SDL_SensorEvent SensorEvent_in(const Value &v, const char *what, int l, int c) {
 		x.sensor_timestamp = (Uint64)num(fieldOf(v, "sensor_timestamp"), what, "sensor_timestamp", l, c);
 		return x;
 	}
-	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE) {
+	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE || v.type == ValueType::VECTOR) {
 		const auto &e = listOf(v, what, l, c);
 		if (e.size() != 5)
 			throw ValueError(std::string(what) + ": a SensorEvent as a list has 5 elements (type, timestamp, which, data, sensor_timestamp)", l, c);
@@ -1808,7 +1808,7 @@ SDL_QuitEvent QuitEvent_in(const Value &v, const char *what, int l, int c) {
 		x.timestamp = (Uint64)num(fieldOf(v, "timestamp"), what, "timestamp", l, c);
 		return x;
 	}
-	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE) {
+	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE || v.type == ValueType::VECTOR) {
 		const auto &e = listOf(v, what, l, c);
 		if (e.size() != 2)
 			throw ValueError(std::string(what) + ": a QuitEvent as a list has 2 elements (type, timestamp)", l, c);
@@ -1822,14 +1822,14 @@ Value UserEvent_out(const SDL_UserEvent &x) {
 	Value r = newObject(UserEvent_cls);
 	setField(r, "type", Value::Int((long long)x.type));
 	setField(r, "timestamp", Value::Int((long long)x.timestamp));
-	setField(r, "windowID", Value::Int((long long)x.windowID));
+	setField(r, "window_id", Value::Int((long long)x.windowID));
 	setField(r, "code", Value::Int((long long)x.code));
 	return r;
 }
 void UserEvent_back(const Value &r, const SDL_UserEvent &x) {
 	setField(r, "type", Value::Int((long long)x.type));
 	setField(r, "timestamp", Value::Int((long long)x.timestamp));
-	setField(r, "windowID", Value::Int((long long)x.windowID));
+	setField(r, "window_id", Value::Int((long long)x.windowID));
 	setField(r, "code", Value::Int((long long)x.code));
 }
 SDL_UserEvent UserEvent_in(const Value &v, const char *what, int l, int c) {
@@ -1838,11 +1838,11 @@ SDL_UserEvent UserEvent_in(const Value &v, const char *what, int l, int c) {
 	if (isA(v, UserEvent_cls)) {
 		x.type = (Uint32)num(fieldOf(v, "type"), what, "type", l, c);
 		x.timestamp = (Uint64)num(fieldOf(v, "timestamp"), what, "timestamp", l, c);
-		x.windowID = (SDL_WindowID)num(fieldOf(v, "windowID"), what, "windowID", l, c);
+		x.windowID = (SDL_WindowID)num(fieldOf(v, "window_id"), what, "window_id", l, c);
 		x.code = (Sint32)num(fieldOf(v, "code"), what, "code", l, c);
 		return x;
 	}
-	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE) {
+	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE || v.type == ValueType::VECTOR) {
 		const auto &e = listOf(v, what, l, c);
 		if (e.size() != 4)
 			throw ValueError(std::string(what) + ": a UserEvent as a list has 4 elements (type, timestamp, windowID, code)", l, c);
@@ -1858,27 +1858,27 @@ Value TouchFingerEvent_out(const SDL_TouchFingerEvent &x) {
 	Value r = newObject(TouchFingerEvent_cls);
 	setField(r, "type", Value::Int((long long)x.type));
 	setField(r, "timestamp", Value::Int((long long)x.timestamp));
-	setField(r, "touchID", Value::Int((long long)x.touchID));
-	setField(r, "fingerID", Value::Int((long long)x.fingerID));
+	setField(r, "touch_id", Value::Int((long long)x.touchID));
+	setField(r, "finger_id", Value::Int((long long)x.fingerID));
 	setField(r, "x", Value::Float(x.x));
 	setField(r, "y", Value::Float(x.y));
 	setField(r, "dx", Value::Float(x.dx));
 	setField(r, "dy", Value::Float(x.dy));
 	setField(r, "pressure", Value::Float(x.pressure));
-	setField(r, "windowID", Value::Int((long long)x.windowID));
+	setField(r, "window_id", Value::Int((long long)x.windowID));
 	return r;
 }
 void TouchFingerEvent_back(const Value &r, const SDL_TouchFingerEvent &x) {
 	setField(r, "type", Value::Int((long long)x.type));
 	setField(r, "timestamp", Value::Int((long long)x.timestamp));
-	setField(r, "touchID", Value::Int((long long)x.touchID));
-	setField(r, "fingerID", Value::Int((long long)x.fingerID));
+	setField(r, "touch_id", Value::Int((long long)x.touchID));
+	setField(r, "finger_id", Value::Int((long long)x.fingerID));
 	setField(r, "x", Value::Float(x.x));
 	setField(r, "y", Value::Float(x.y));
 	setField(r, "dx", Value::Float(x.dx));
 	setField(r, "dy", Value::Float(x.dy));
 	setField(r, "pressure", Value::Float(x.pressure));
-	setField(r, "windowID", Value::Int((long long)x.windowID));
+	setField(r, "window_id", Value::Int((long long)x.windowID));
 }
 SDL_TouchFingerEvent TouchFingerEvent_in(const Value &v, const char *what, int l, int c) {
 	SDL_TouchFingerEvent x;
@@ -1886,17 +1886,17 @@ SDL_TouchFingerEvent TouchFingerEvent_in(const Value &v, const char *what, int l
 	if (isA(v, TouchFingerEvent_cls)) {
 		x.type = (SDL_EventType)num(fieldOf(v, "type"), what, "type", l, c);
 		x.timestamp = (Uint64)num(fieldOf(v, "timestamp"), what, "timestamp", l, c);
-		x.touchID = (SDL_TouchID)num(fieldOf(v, "touchID"), what, "touchID", l, c);
-		x.fingerID = (SDL_FingerID)num(fieldOf(v, "fingerID"), what, "fingerID", l, c);
+		x.touchID = (SDL_TouchID)num(fieldOf(v, "touch_id"), what, "touch_id", l, c);
+		x.fingerID = (SDL_FingerID)num(fieldOf(v, "finger_id"), what, "finger_id", l, c);
 		x.x = (float)num(fieldOf(v, "x"), what, "x", l, c);
 		x.y = (float)num(fieldOf(v, "y"), what, "y", l, c);
 		x.dx = (float)num(fieldOf(v, "dx"), what, "dx", l, c);
 		x.dy = (float)num(fieldOf(v, "dy"), what, "dy", l, c);
 		x.pressure = (float)num(fieldOf(v, "pressure"), what, "pressure", l, c);
-		x.windowID = (SDL_WindowID)num(fieldOf(v, "windowID"), what, "windowID", l, c);
+		x.windowID = (SDL_WindowID)num(fieldOf(v, "window_id"), what, "window_id", l, c);
 		return x;
 	}
-	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE) {
+	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE || v.type == ValueType::VECTOR) {
 		const auto &e = listOf(v, what, l, c);
 		if (e.size() != 10)
 			throw ValueError(std::string(what) + ": a TouchFingerEvent as a list has 10 elements (type, timestamp, touchID, fingerID, x, y, dx, dy, pressure, windowID)", l, c);
@@ -1919,14 +1919,14 @@ Value PinchFingerEvent_out(const SDL_PinchFingerEvent &x) {
 	setField(r, "type", Value::Int((long long)x.type));
 	setField(r, "timestamp", Value::Int((long long)x.timestamp));
 	setField(r, "scale", Value::Float(x.scale));
-	setField(r, "windowID", Value::Int((long long)x.windowID));
+	setField(r, "window_id", Value::Int((long long)x.windowID));
 	return r;
 }
 void PinchFingerEvent_back(const Value &r, const SDL_PinchFingerEvent &x) {
 	setField(r, "type", Value::Int((long long)x.type));
 	setField(r, "timestamp", Value::Int((long long)x.timestamp));
 	setField(r, "scale", Value::Float(x.scale));
-	setField(r, "windowID", Value::Int((long long)x.windowID));
+	setField(r, "window_id", Value::Int((long long)x.windowID));
 }
 SDL_PinchFingerEvent PinchFingerEvent_in(const Value &v, const char *what, int l, int c) {
 	SDL_PinchFingerEvent x;
@@ -1935,10 +1935,10 @@ SDL_PinchFingerEvent PinchFingerEvent_in(const Value &v, const char *what, int l
 		x.type = (SDL_EventType)num(fieldOf(v, "type"), what, "type", l, c);
 		x.timestamp = (Uint64)num(fieldOf(v, "timestamp"), what, "timestamp", l, c);
 		x.scale = (float)num(fieldOf(v, "scale"), what, "scale", l, c);
-		x.windowID = (SDL_WindowID)num(fieldOf(v, "windowID"), what, "windowID", l, c);
+		x.windowID = (SDL_WindowID)num(fieldOf(v, "window_id"), what, "window_id", l, c);
 		return x;
 	}
-	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE) {
+	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE || v.type == ValueType::VECTOR) {
 		const auto &e = listOf(v, what, l, c);
 		if (e.size() != 4)
 			throw ValueError(std::string(what) + ": a PinchFingerEvent as a list has 4 elements (type, timestamp, scale, windowID)", l, c);
@@ -1954,7 +1954,7 @@ Value PenProximityEvent_out(const SDL_PenProximityEvent &x) {
 	Value r = newObject(PenProximityEvent_cls);
 	setField(r, "type", Value::Int((long long)x.type));
 	setField(r, "timestamp", Value::Int((long long)x.timestamp));
-	setField(r, "windowID", Value::Int((long long)x.windowID));
+	setField(r, "window_id", Value::Int((long long)x.windowID));
 	setField(r, "which", Value::Int((long long)x.which));
 	setField(r, "pen_state", Value::Int((long long)x.pen_state));
 	setField(r, "device_type", Value::Int((long long)x.device_type));
@@ -1963,7 +1963,7 @@ Value PenProximityEvent_out(const SDL_PenProximityEvent &x) {
 void PenProximityEvent_back(const Value &r, const SDL_PenProximityEvent &x) {
 	setField(r, "type", Value::Int((long long)x.type));
 	setField(r, "timestamp", Value::Int((long long)x.timestamp));
-	setField(r, "windowID", Value::Int((long long)x.windowID));
+	setField(r, "window_id", Value::Int((long long)x.windowID));
 	setField(r, "which", Value::Int((long long)x.which));
 	setField(r, "pen_state", Value::Int((long long)x.pen_state));
 	setField(r, "device_type", Value::Int((long long)x.device_type));
@@ -1974,13 +1974,13 @@ SDL_PenProximityEvent PenProximityEvent_in(const Value &v, const char *what, int
 	if (isA(v, PenProximityEvent_cls)) {
 		x.type = (SDL_EventType)num(fieldOf(v, "type"), what, "type", l, c);
 		x.timestamp = (Uint64)num(fieldOf(v, "timestamp"), what, "timestamp", l, c);
-		x.windowID = (SDL_WindowID)num(fieldOf(v, "windowID"), what, "windowID", l, c);
+		x.windowID = (SDL_WindowID)num(fieldOf(v, "window_id"), what, "window_id", l, c);
 		x.which = (SDL_PenID)num(fieldOf(v, "which"), what, "which", l, c);
 		x.pen_state = (SDL_PenInputFlags)num(fieldOf(v, "pen_state"), what, "pen_state", l, c);
 		x.device_type = (SDL_PenDeviceType)num(fieldOf(v, "device_type"), what, "device_type", l, c);
 		return x;
 	}
-	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE) {
+	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE || v.type == ValueType::VECTOR) {
 		const auto &e = listOf(v, what, l, c);
 		if (e.size() != 6)
 			throw ValueError(std::string(what) + ": a PenProximityEvent as a list has 6 elements (type, timestamp, windowID, which, pen_state, device_type)", l, c);
@@ -1998,7 +1998,7 @@ Value PenTouchEvent_out(const SDL_PenTouchEvent &x) {
 	Value r = newObject(PenTouchEvent_cls);
 	setField(r, "type", Value::Int((long long)x.type));
 	setField(r, "timestamp", Value::Int((long long)x.timestamp));
-	setField(r, "windowID", Value::Int((long long)x.windowID));
+	setField(r, "window_id", Value::Int((long long)x.windowID));
 	setField(r, "which", Value::Int((long long)x.which));
 	setField(r, "pen_state", Value::Int((long long)x.pen_state));
 	setField(r, "x", Value::Float(x.x));
@@ -2011,7 +2011,7 @@ Value PenTouchEvent_out(const SDL_PenTouchEvent &x) {
 void PenTouchEvent_back(const Value &r, const SDL_PenTouchEvent &x) {
 	setField(r, "type", Value::Int((long long)x.type));
 	setField(r, "timestamp", Value::Int((long long)x.timestamp));
-	setField(r, "windowID", Value::Int((long long)x.windowID));
+	setField(r, "window_id", Value::Int((long long)x.windowID));
 	setField(r, "which", Value::Int((long long)x.which));
 	setField(r, "pen_state", Value::Int((long long)x.pen_state));
 	setField(r, "x", Value::Float(x.x));
@@ -2026,7 +2026,7 @@ SDL_PenTouchEvent PenTouchEvent_in(const Value &v, const char *what, int l, int 
 	if (isA(v, PenTouchEvent_cls)) {
 		x.type = (SDL_EventType)num(fieldOf(v, "type"), what, "type", l, c);
 		x.timestamp = (Uint64)num(fieldOf(v, "timestamp"), what, "timestamp", l, c);
-		x.windowID = (SDL_WindowID)num(fieldOf(v, "windowID"), what, "windowID", l, c);
+		x.windowID = (SDL_WindowID)num(fieldOf(v, "window_id"), what, "window_id", l, c);
 		x.which = (SDL_PenID)num(fieldOf(v, "which"), what, "which", l, c);
 		x.pen_state = (SDL_PenInputFlags)num(fieldOf(v, "pen_state"), what, "pen_state", l, c);
 		x.x = (float)num(fieldOf(v, "x"), what, "x", l, c);
@@ -2036,7 +2036,7 @@ SDL_PenTouchEvent PenTouchEvent_in(const Value &v, const char *what, int l, int 
 		x.device_type = (SDL_PenDeviceType)num(fieldOf(v, "device_type"), what, "device_type", l, c);
 		return x;
 	}
-	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE) {
+	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE || v.type == ValueType::VECTOR) {
 		const auto &e = listOf(v, what, l, c);
 		if (e.size() != 10)
 			throw ValueError(std::string(what) + ": a PenTouchEvent as a list has 10 elements (type, timestamp, windowID, which, pen_state, x, y, eraser, down, device_type)", l, c);
@@ -2058,7 +2058,7 @@ Value PenMotionEvent_out(const SDL_PenMotionEvent &x) {
 	Value r = newObject(PenMotionEvent_cls);
 	setField(r, "type", Value::Int((long long)x.type));
 	setField(r, "timestamp", Value::Int((long long)x.timestamp));
-	setField(r, "windowID", Value::Int((long long)x.windowID));
+	setField(r, "window_id", Value::Int((long long)x.windowID));
 	setField(r, "which", Value::Int((long long)x.which));
 	setField(r, "pen_state", Value::Int((long long)x.pen_state));
 	setField(r, "x", Value::Float(x.x));
@@ -2069,7 +2069,7 @@ Value PenMotionEvent_out(const SDL_PenMotionEvent &x) {
 void PenMotionEvent_back(const Value &r, const SDL_PenMotionEvent &x) {
 	setField(r, "type", Value::Int((long long)x.type));
 	setField(r, "timestamp", Value::Int((long long)x.timestamp));
-	setField(r, "windowID", Value::Int((long long)x.windowID));
+	setField(r, "window_id", Value::Int((long long)x.windowID));
 	setField(r, "which", Value::Int((long long)x.which));
 	setField(r, "pen_state", Value::Int((long long)x.pen_state));
 	setField(r, "x", Value::Float(x.x));
@@ -2082,7 +2082,7 @@ SDL_PenMotionEvent PenMotionEvent_in(const Value &v, const char *what, int l, in
 	if (isA(v, PenMotionEvent_cls)) {
 		x.type = (SDL_EventType)num(fieldOf(v, "type"), what, "type", l, c);
 		x.timestamp = (Uint64)num(fieldOf(v, "timestamp"), what, "timestamp", l, c);
-		x.windowID = (SDL_WindowID)num(fieldOf(v, "windowID"), what, "windowID", l, c);
+		x.windowID = (SDL_WindowID)num(fieldOf(v, "window_id"), what, "window_id", l, c);
 		x.which = (SDL_PenID)num(fieldOf(v, "which"), what, "which", l, c);
 		x.pen_state = (SDL_PenInputFlags)num(fieldOf(v, "pen_state"), what, "pen_state", l, c);
 		x.x = (float)num(fieldOf(v, "x"), what, "x", l, c);
@@ -2090,7 +2090,7 @@ SDL_PenMotionEvent PenMotionEvent_in(const Value &v, const char *what, int l, in
 		x.device_type = (SDL_PenDeviceType)num(fieldOf(v, "device_type"), what, "device_type", l, c);
 		return x;
 	}
-	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE) {
+	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE || v.type == ValueType::VECTOR) {
 		const auto &e = listOf(v, what, l, c);
 		if (e.size() != 8)
 			throw ValueError(std::string(what) + ": a PenMotionEvent as a list has 8 elements (type, timestamp, windowID, which, pen_state, x, y, device_type)", l, c);
@@ -2110,7 +2110,7 @@ Value PenButtonEvent_out(const SDL_PenButtonEvent &x) {
 	Value r = newObject(PenButtonEvent_cls);
 	setField(r, "type", Value::Int((long long)x.type));
 	setField(r, "timestamp", Value::Int((long long)x.timestamp));
-	setField(r, "windowID", Value::Int((long long)x.windowID));
+	setField(r, "window_id", Value::Int((long long)x.windowID));
 	setField(r, "which", Value::Int((long long)x.which));
 	setField(r, "pen_state", Value::Int((long long)x.pen_state));
 	setField(r, "x", Value::Float(x.x));
@@ -2123,7 +2123,7 @@ Value PenButtonEvent_out(const SDL_PenButtonEvent &x) {
 void PenButtonEvent_back(const Value &r, const SDL_PenButtonEvent &x) {
 	setField(r, "type", Value::Int((long long)x.type));
 	setField(r, "timestamp", Value::Int((long long)x.timestamp));
-	setField(r, "windowID", Value::Int((long long)x.windowID));
+	setField(r, "window_id", Value::Int((long long)x.windowID));
 	setField(r, "which", Value::Int((long long)x.which));
 	setField(r, "pen_state", Value::Int((long long)x.pen_state));
 	setField(r, "x", Value::Float(x.x));
@@ -2138,7 +2138,7 @@ SDL_PenButtonEvent PenButtonEvent_in(const Value &v, const char *what, int l, in
 	if (isA(v, PenButtonEvent_cls)) {
 		x.type = (SDL_EventType)num(fieldOf(v, "type"), what, "type", l, c);
 		x.timestamp = (Uint64)num(fieldOf(v, "timestamp"), what, "timestamp", l, c);
-		x.windowID = (SDL_WindowID)num(fieldOf(v, "windowID"), what, "windowID", l, c);
+		x.windowID = (SDL_WindowID)num(fieldOf(v, "window_id"), what, "window_id", l, c);
 		x.which = (SDL_PenID)num(fieldOf(v, "which"), what, "which", l, c);
 		x.pen_state = (SDL_PenInputFlags)num(fieldOf(v, "pen_state"), what, "pen_state", l, c);
 		x.x = (float)num(fieldOf(v, "x"), what, "x", l, c);
@@ -2148,7 +2148,7 @@ SDL_PenButtonEvent PenButtonEvent_in(const Value &v, const char *what, int l, in
 		x.device_type = (SDL_PenDeviceType)num(fieldOf(v, "device_type"), what, "device_type", l, c);
 		return x;
 	}
-	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE) {
+	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE || v.type == ValueType::VECTOR) {
 		const auto &e = listOf(v, what, l, c);
 		if (e.size() != 10)
 			throw ValueError(std::string(what) + ": a PenButtonEvent as a list has 10 elements (type, timestamp, windowID, which, pen_state, x, y, button, down, device_type)", l, c);
@@ -2170,7 +2170,7 @@ Value PenAxisEvent_out(const SDL_PenAxisEvent &x) {
 	Value r = newObject(PenAxisEvent_cls);
 	setField(r, "type", Value::Int((long long)x.type));
 	setField(r, "timestamp", Value::Int((long long)x.timestamp));
-	setField(r, "windowID", Value::Int((long long)x.windowID));
+	setField(r, "window_id", Value::Int((long long)x.windowID));
 	setField(r, "which", Value::Int((long long)x.which));
 	setField(r, "pen_state", Value::Int((long long)x.pen_state));
 	setField(r, "x", Value::Float(x.x));
@@ -2183,7 +2183,7 @@ Value PenAxisEvent_out(const SDL_PenAxisEvent &x) {
 void PenAxisEvent_back(const Value &r, const SDL_PenAxisEvent &x) {
 	setField(r, "type", Value::Int((long long)x.type));
 	setField(r, "timestamp", Value::Int((long long)x.timestamp));
-	setField(r, "windowID", Value::Int((long long)x.windowID));
+	setField(r, "window_id", Value::Int((long long)x.windowID));
 	setField(r, "which", Value::Int((long long)x.which));
 	setField(r, "pen_state", Value::Int((long long)x.pen_state));
 	setField(r, "x", Value::Float(x.x));
@@ -2198,7 +2198,7 @@ SDL_PenAxisEvent PenAxisEvent_in(const Value &v, const char *what, int l, int c)
 	if (isA(v, PenAxisEvent_cls)) {
 		x.type = (SDL_EventType)num(fieldOf(v, "type"), what, "type", l, c);
 		x.timestamp = (Uint64)num(fieldOf(v, "timestamp"), what, "timestamp", l, c);
-		x.windowID = (SDL_WindowID)num(fieldOf(v, "windowID"), what, "windowID", l, c);
+		x.windowID = (SDL_WindowID)num(fieldOf(v, "window_id"), what, "window_id", l, c);
 		x.which = (SDL_PenID)num(fieldOf(v, "which"), what, "which", l, c);
 		x.pen_state = (SDL_PenInputFlags)num(fieldOf(v, "pen_state"), what, "pen_state", l, c);
 		x.x = (float)num(fieldOf(v, "x"), what, "x", l, c);
@@ -2208,7 +2208,7 @@ SDL_PenAxisEvent PenAxisEvent_in(const Value &v, const char *what, int l, int c)
 		x.device_type = (SDL_PenDeviceType)num(fieldOf(v, "device_type"), what, "device_type", l, c);
 		return x;
 	}
-	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE) {
+	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE || v.type == ValueType::VECTOR) {
 		const auto &e = listOf(v, what, l, c);
 		if (e.size() != 10)
 			throw ValueError(std::string(what) + ": a PenAxisEvent as a list has 10 elements (type, timestamp, windowID, which, pen_state, x, y, axis, value, device_type)", l, c);
@@ -2230,13 +2230,13 @@ Value RenderEvent_out(const SDL_RenderEvent &x) {
 	Value r = newObject(RenderEvent_cls);
 	setField(r, "type", Value::Int((long long)x.type));
 	setField(r, "timestamp", Value::Int((long long)x.timestamp));
-	setField(r, "windowID", Value::Int((long long)x.windowID));
+	setField(r, "window_id", Value::Int((long long)x.windowID));
 	return r;
 }
 void RenderEvent_back(const Value &r, const SDL_RenderEvent &x) {
 	setField(r, "type", Value::Int((long long)x.type));
 	setField(r, "timestamp", Value::Int((long long)x.timestamp));
-	setField(r, "windowID", Value::Int((long long)x.windowID));
+	setField(r, "window_id", Value::Int((long long)x.windowID));
 }
 SDL_RenderEvent RenderEvent_in(const Value &v, const char *what, int l, int c) {
 	SDL_RenderEvent x;
@@ -2244,10 +2244,10 @@ SDL_RenderEvent RenderEvent_in(const Value &v, const char *what, int l, int c) {
 	if (isA(v, RenderEvent_cls)) {
 		x.type = (SDL_EventType)num(fieldOf(v, "type"), what, "type", l, c);
 		x.timestamp = (Uint64)num(fieldOf(v, "timestamp"), what, "timestamp", l, c);
-		x.windowID = (SDL_WindowID)num(fieldOf(v, "windowID"), what, "windowID", l, c);
+		x.windowID = (SDL_WindowID)num(fieldOf(v, "window_id"), what, "window_id", l, c);
 		return x;
 	}
-	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE) {
+	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE || v.type == ValueType::VECTOR) {
 		const auto &e = listOf(v, what, l, c);
 		if (e.size() != 3)
 			throw ValueError(std::string(what) + ": a RenderEvent as a list has 3 elements (type, timestamp, windowID)", l, c);
@@ -2262,7 +2262,7 @@ Value DropEvent_out(const SDL_DropEvent &x) {
 	Value r = newObject(DropEvent_cls);
 	setField(r, "type", Value::Int((long long)x.type));
 	setField(r, "timestamp", Value::Int((long long)x.timestamp));
-	setField(r, "windowID", Value::Int((long long)x.windowID));
+	setField(r, "window_id", Value::Int((long long)x.windowID));
 	setField(r, "x", Value::Float(x.x));
 	setField(r, "y", Value::Float(x.y));
 	setField(r, "source", str(x.source));
@@ -2272,7 +2272,7 @@ Value DropEvent_out(const SDL_DropEvent &x) {
 void DropEvent_back(const Value &r, const SDL_DropEvent &x) {
 	setField(r, "type", Value::Int((long long)x.type));
 	setField(r, "timestamp", Value::Int((long long)x.timestamp));
-	setField(r, "windowID", Value::Int((long long)x.windowID));
+	setField(r, "window_id", Value::Int((long long)x.windowID));
 	setField(r, "x", Value::Float(x.x));
 	setField(r, "y", Value::Float(x.y));
 	setField(r, "source", str(x.source));
@@ -2284,12 +2284,12 @@ SDL_DropEvent DropEvent_in(const Value &v, const char *what, int l, int c) {
 	if (isA(v, DropEvent_cls)) {
 		x.type = (SDL_EventType)num(fieldOf(v, "type"), what, "type", l, c);
 		x.timestamp = (Uint64)num(fieldOf(v, "timestamp"), what, "timestamp", l, c);
-		x.windowID = (SDL_WindowID)num(fieldOf(v, "windowID"), what, "windowID", l, c);
+		x.windowID = (SDL_WindowID)num(fieldOf(v, "window_id"), what, "window_id", l, c);
 		x.x = (float)num(fieldOf(v, "x"), what, "x", l, c);
 		x.y = (float)num(fieldOf(v, "y"), what, "y", l, c);
 		return x;
 	}
-	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE) {
+	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE || v.type == ValueType::VECTOR) {
 		const auto &e = listOf(v, what, l, c);
 		if (e.size() != 5)
 			throw ValueError(std::string(what) + ": a DropEvent as a list has 5 elements (type, timestamp, windowID, x, y)", l, c);
@@ -2326,7 +2326,7 @@ SDL_ClipboardEvent ClipboardEvent_in(const Value &v, const char *what, int l, in
 		x.num_mime_types = (Sint32)num(fieldOf(v, "num_mime_types"), what, "num_mime_types", l, c);
 		return x;
 	}
-	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE) {
+	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE || v.type == ValueType::VECTOR) {
 		const auto &e = listOf(v, what, l, c);
 		if (e.size() != 4)
 			throw ValueError(std::string(what) + ": a ClipboardEvent as a list has 4 elements (type, timestamp, owner, num_mime_types)", l, c);
@@ -2591,6 +2591,7 @@ void registerStructs(Module &m) {
 	{
 		Class &C = m.cls("Point", "SDL_Point: a value with fields x, y; a list in this order is accepted wherever one is asked");
 		Point_cls = &C;
+		addClass(&C);
 		C.ctor({{"x?", "int"}, {"y?", "int"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			SDL_Point x;
 			memset(&x, 0, sizeof x);
@@ -2603,6 +2604,7 @@ void registerStructs(Module &m) {
 	{
 		Class &C = m.cls("FPoint", "SDL_FPoint: a value with fields x, y; a list in this order is accepted wherever one is asked");
 		FPoint_cls = &C;
+		addClass(&C);
 		C.ctor({{"x?", "float"}, {"y?", "float"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			SDL_FPoint x;
 			memset(&x, 0, sizeof x);
@@ -2615,6 +2617,7 @@ void registerStructs(Module &m) {
 	{
 		Class &C = m.cls("Rect", "SDL_Rect: a value with fields x, y, w, h; a list in this order is accepted wherever one is asked");
 		Rect_cls = &C;
+		addClass(&C);
 		C.ctor({{"x?", "int"}, {"y?", "int"}, {"w?", "int"}, {"h?", "int"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			SDL_Rect x;
 			memset(&x, 0, sizeof x);
@@ -2629,6 +2632,7 @@ void registerStructs(Module &m) {
 	{
 		Class &C = m.cls("FRect", "SDL_FRect: a value with fields x, y, w, h; a list in this order is accepted wherever one is asked");
 		FRect_cls = &C;
+		addClass(&C);
 		C.ctor({{"x?", "float"}, {"y?", "float"}, {"w?", "float"}, {"h?", "float"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			SDL_FRect x;
 			memset(&x, 0, sizeof x);
@@ -2643,6 +2647,7 @@ void registerStructs(Module &m) {
 	{
 		Class &C = m.cls("Color", "SDL_Color: a value with fields r, g, b, a; a list in this order is accepted wherever one is asked");
 		Color_cls = &C;
+		addClass(&C);
 		C.ctor({{"r?", "int"}, {"g?", "int"}, {"b?", "int"}, {"a?", "int"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			SDL_Color x;
 			memset(&x, 0, sizeof x);
@@ -2657,6 +2662,7 @@ void registerStructs(Module &m) {
 	{
 		Class &C = m.cls("FColor", "SDL_FColor: a value with fields r, g, b, a; a list in this order is accepted wherever one is asked");
 		FColor_cls = &C;
+		addClass(&C);
 		C.ctor({{"r?", "float"}, {"g?", "float"}, {"b?", "float"}, {"a?", "float"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			SDL_FColor x;
 			memset(&x, 0, sizeof x);
@@ -2671,7 +2677,8 @@ void registerStructs(Module &m) {
 	{
 		Class &C = m.cls("Vertex", "SDL_Vertex: a value with fields position, color, tex_coord; a list in this order is accepted wherever one is asked");
 		Vertex_cls = &C;
-		C.ctor({{"position?", "FPoint | list"}, {"color?", "FColor | list"}, {"tex_coord?", "FPoint | list"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
+		addClass(&C);
+		C.ctor({{"position?", "FPoint | vector | list"}, {"color?", "FColor | vector | list"}, {"tex_coord?", "FPoint | vector | list"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			SDL_Vertex x;
 			memset(&x, 0, sizeof x);
 			if (a.has(0)) x.position = FPoint_in(a.v(0), "Vertex", a.line, a.col);
@@ -2684,6 +2691,7 @@ void registerStructs(Module &m) {
 	{
 		Class &C = m.cls("AudioSpec", "SDL_AudioSpec: a value with fields format, channels, freq; a list in this order is accepted wherever one is asked");
 		AudioSpec_cls = &C;
+		addClass(&C);
 		C.ctor({{"format?", "int"}, {"channels?", "int"}, {"freq?", "int"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			SDL_AudioSpec x;
 			memset(&x, 0, sizeof x);
@@ -2697,6 +2705,7 @@ void registerStructs(Module &m) {
 	{
 		Class &C = m.cls("CameraSpec", "SDL_CameraSpec: a value with fields format, colorspace, width, height, framerate_numerator, framerate_denominator; a list in this order is accepted wherever one is asked");
 		CameraSpec_cls = &C;
+		addClass(&C);
 		C.ctor({{"format?", "int"}, {"colorspace?", "int"}, {"width?", "int"}, {"height?", "int"}, {"framerate_numerator?", "int"}, {"framerate_denominator?", "int"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			SDL_CameraSpec x;
 			memset(&x, 0, sizeof x);
@@ -2713,6 +2722,7 @@ void registerStructs(Module &m) {
 	{
 		Class &C = m.cls("DateTime", "SDL_DateTime: a value with fields year, month, day, hour, minute, second, nanosecond, day_of_week, utc_offset; a list in this order is accepted wherever one is asked");
 		DateTime_cls = &C;
+		addClass(&C);
 		C.ctor({{"year?", "int"}, {"month?", "int"}, {"day?", "int"}, {"hour?", "int"}, {"minute?", "int"}, {"second?", "int"}, {"nanosecond?", "int"}, {"day_of_week?", "int"}, {"utc_offset?", "int"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			SDL_DateTime x;
 			memset(&x, 0, sizeof x);
@@ -2732,6 +2742,7 @@ void registerStructs(Module &m) {
 	{
 		Class &C = m.cls("Finger", "SDL_Finger: a value with fields id, x, y, pressure; a list in this order is accepted wherever one is asked");
 		Finger_cls = &C;
+		addClass(&C);
 		C.ctor({{"id?", "int"}, {"x?", "float"}, {"y?", "float"}, {"pressure?", "float"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			SDL_Finger x;
 			memset(&x, 0, sizeof x);
@@ -2746,6 +2757,7 @@ void registerStructs(Module &m) {
 	{
 		Class &C = m.cls("PathInfo", "SDL_PathInfo: a value with fields type, size, create_time, modify_time, access_time; a list in this order is accepted wherever one is asked");
 		PathInfo_cls = &C;
+		addClass(&C);
 		C.ctor({{"type?", "int"}, {"size?", "int"}, {"create_time?", "int"}, {"modify_time?", "int"}, {"access_time?", "int"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			SDL_PathInfo x;
 			memset(&x, 0, sizeof x);
@@ -2761,7 +2773,8 @@ void registerStructs(Module &m) {
 	{
 		Class &C = m.cls("DisplayMode", "SDL_DisplayMode: a value with fields displayID, format, w, h, pixel_density, refresh_rate, refresh_rate_numerator, refresh_rate_denominator; a list in this order is accepted wherever one is asked");
 		DisplayMode_cls = &C;
-		C.ctor({{"displayID?", "int"}, {"format?", "int"}, {"w?", "int"}, {"h?", "int"}, {"pixel_density?", "float"}, {"refresh_rate?", "float"}, {"refresh_rate_numerator?", "int"}, {"refresh_rate_denominator?", "int"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
+		addClass(&C);
+		C.ctor({{"display_id?", "int"}, {"format?", "int"}, {"w?", "int"}, {"h?", "int"}, {"pixel_density?", "float"}, {"refresh_rate?", "float"}, {"refresh_rate_numerator?", "int"}, {"refresh_rate_denominator?", "int"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			SDL_DisplayMode x;
 			memset(&x, 0, sizeof x);
 			if (a.has(0)) x.displayID = (SDL_DisplayID)num(a.v(0), "DisplayMode", "displayID", a.line, a.col);
@@ -2779,7 +2792,8 @@ void registerStructs(Module &m) {
 	{
 		Class &C = m.cls("PixelFormatDetails", "SDL_PixelFormatDetails: a value with fields format, bits_per_pixel, bytes_per_pixel, Rmask, Gmask, Bmask, Amask, Rbits, Gbits, Bbits, Abits, Rshift, Gshift, Bshift, Ashift; a list in this order is accepted wherever one is asked");
 		PixelFormatDetails_cls = &C;
-		C.ctor({{"format?", "int"}, {"bits_per_pixel?", "int"}, {"bytes_per_pixel?", "int"}, {"Rmask?", "int"}, {"Gmask?", "int"}, {"Bmask?", "int"}, {"Amask?", "int"}, {"Rbits?", "int"}, {"Gbits?", "int"}, {"Bbits?", "int"}, {"Abits?", "int"}, {"Rshift?", "int"}, {"Gshift?", "int"}, {"Bshift?", "int"}, {"Ashift?", "int"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
+		addClass(&C);
+		C.ctor({{"format?", "int"}, {"bits_per_pixel?", "int"}, {"bytes_per_pixel?", "int"}, {"rmask?", "int"}, {"gmask?", "int"}, {"bmask?", "int"}, {"amask?", "int"}, {"rbits?", "int"}, {"gbits?", "int"}, {"bbits?", "int"}, {"abits?", "int"}, {"rshift?", "int"}, {"gshift?", "int"}, {"bshift?", "int"}, {"ashift?", "int"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			SDL_PixelFormatDetails x;
 			memset(&x, 0, sizeof x);
 			if (a.has(0)) x.format = (SDL_PixelFormat)num(a.v(0), "PixelFormatDetails", "format", a.line, a.col);
@@ -2804,6 +2818,7 @@ void registerStructs(Module &m) {
 	{
 		Class &C = m.cls("Locale", "SDL_Locale: a value with fields ; a list in this order is accepted wherever one is asked");
 		Locale_cls = &C;
+		addClass(&C);
 		C.ctor({}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			SDL_Locale x;
 			memset(&x, 0, sizeof x);
@@ -2814,6 +2829,7 @@ void registerStructs(Module &m) {
 	{
 		Class &C = m.cls("GUID", "SDL_GUID: a value with fields data; a list in this order is accepted wherever one is asked");
 		GUID_cls = &C;
+		addClass(&C);
 		C.ctor({{"data?", "list"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			SDL_GUID x;
 			memset(&x, 0, sizeof x);
@@ -2825,6 +2841,7 @@ void registerStructs(Module &m) {
 	{
 		Class &C = m.cls("MessageBoxColor", "SDL_MessageBoxColor: a value with fields r, g, b; a list in this order is accepted wherever one is asked");
 		MessageBoxColor_cls = &C;
+		addClass(&C);
 		C.ctor({{"r?", "int"}, {"g?", "int"}, {"b?", "int"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			SDL_MessageBoxColor x;
 			memset(&x, 0, sizeof x);
@@ -2838,6 +2855,7 @@ void registerStructs(Module &m) {
 	{
 		Class &C = m.cls("CommonEvent", "An event of SDL (fields as in SDL_CommonEvent)");
 		CommonEvent_cls = &C;
+		addClass(&C);
 		C.ctor({{"type?", "int"}, {"timestamp?", "int"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			SDL_CommonEvent x;
 			memset(&x, 0, sizeof x);
@@ -2850,7 +2868,8 @@ void registerStructs(Module &m) {
 	{
 		Class &C = m.cls("DisplayEvent", "An event of SDL (fields as in SDL_DisplayEvent)");
 		DisplayEvent_cls = &C;
-		C.ctor({{"type?", "int"}, {"timestamp?", "int"}, {"displayID?", "int"}, {"data1?", "int"}, {"data2?", "int"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
+		addClass(&C);
+		C.ctor({{"type?", "int"}, {"timestamp?", "int"}, {"display_id?", "int"}, {"data1?", "int"}, {"data2?", "int"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			SDL_DisplayEvent x;
 			memset(&x, 0, sizeof x);
 			if (a.has(0)) x.type = (SDL_EventType)num(a.v(0), "DisplayEvent", "type", a.line, a.col);
@@ -2865,7 +2884,8 @@ void registerStructs(Module &m) {
 	{
 		Class &C = m.cls("WindowEvent", "An event of SDL (fields as in SDL_WindowEvent)");
 		WindowEvent_cls = &C;
-		C.ctor({{"type?", "int"}, {"timestamp?", "int"}, {"windowID?", "int"}, {"data1?", "int"}, {"data2?", "int"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
+		addClass(&C);
+		C.ctor({{"type?", "int"}, {"timestamp?", "int"}, {"window_id?", "int"}, {"data1?", "int"}, {"data2?", "int"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			SDL_WindowEvent x;
 			memset(&x, 0, sizeof x);
 			if (a.has(0)) x.type = (SDL_EventType)num(a.v(0), "WindowEvent", "type", a.line, a.col);
@@ -2880,6 +2900,7 @@ void registerStructs(Module &m) {
 	{
 		Class &C = m.cls("KeyboardDeviceEvent", "An event of SDL (fields as in SDL_KeyboardDeviceEvent)");
 		KeyboardDeviceEvent_cls = &C;
+		addClass(&C);
 		C.ctor({{"type?", "int"}, {"timestamp?", "int"}, {"which?", "int"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			SDL_KeyboardDeviceEvent x;
 			memset(&x, 0, sizeof x);
@@ -2893,7 +2914,8 @@ void registerStructs(Module &m) {
 	{
 		Class &C = m.cls("KeyboardEvent", "An event of SDL (fields as in SDL_KeyboardEvent)");
 		KeyboardEvent_cls = &C;
-		C.ctor({{"type?", "int"}, {"timestamp?", "int"}, {"windowID?", "int"}, {"which?", "int"}, {"scancode?", "int"}, {"key?", "int"}, {"mod?", "int"}, {"raw?", "int"}, {"down?", "bool"}, {"repeat?", "bool"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
+		addClass(&C);
+		C.ctor({{"type?", "int"}, {"timestamp?", "int"}, {"window_id?", "int"}, {"which?", "int"}, {"scancode?", "int"}, {"key?", "int"}, {"mod?", "int"}, {"raw?", "int"}, {"down?", "bool"}, {"repeat?", "bool"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			SDL_KeyboardEvent x;
 			memset(&x, 0, sizeof x);
 			if (a.has(0)) x.type = (SDL_EventType)num(a.v(0), "KeyboardEvent", "type", a.line, a.col);
@@ -2913,7 +2935,8 @@ void registerStructs(Module &m) {
 	{
 		Class &C = m.cls("TextEditingEvent", "An event of SDL (fields as in SDL_TextEditingEvent)");
 		TextEditingEvent_cls = &C;
-		C.ctor({{"type?", "int"}, {"timestamp?", "int"}, {"windowID?", "int"}, {"start?", "int"}, {"length?", "int"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
+		addClass(&C);
+		C.ctor({{"type?", "int"}, {"timestamp?", "int"}, {"window_id?", "int"}, {"start?", "int"}, {"length?", "int"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			SDL_TextEditingEvent x;
 			memset(&x, 0, sizeof x);
 			if (a.has(0)) x.type = (SDL_EventType)num(a.v(0), "TextEditingEvent", "type", a.line, a.col);
@@ -2928,7 +2951,8 @@ void registerStructs(Module &m) {
 	{
 		Class &C = m.cls("TextEditingCandidatesEvent", "An event of SDL (fields as in SDL_TextEditingCandidatesEvent)");
 		TextEditingCandidatesEvent_cls = &C;
-		C.ctor({{"type?", "int"}, {"timestamp?", "int"}, {"windowID?", "int"}, {"num_candidates?", "int"}, {"selected_candidate?", "int"}, {"horizontal?", "bool"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
+		addClass(&C);
+		C.ctor({{"type?", "int"}, {"timestamp?", "int"}, {"window_id?", "int"}, {"num_candidates?", "int"}, {"selected_candidate?", "int"}, {"horizontal?", "bool"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			SDL_TextEditingCandidatesEvent x;
 			memset(&x, 0, sizeof x);
 			if (a.has(0)) x.type = (SDL_EventType)num(a.v(0), "TextEditingCandidatesEvent", "type", a.line, a.col);
@@ -2944,7 +2968,8 @@ void registerStructs(Module &m) {
 	{
 		Class &C = m.cls("TextInputEvent", "An event of SDL (fields as in SDL_TextInputEvent)");
 		TextInputEvent_cls = &C;
-		C.ctor({{"type?", "int"}, {"timestamp?", "int"}, {"windowID?", "int"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
+		addClass(&C);
+		C.ctor({{"type?", "int"}, {"timestamp?", "int"}, {"window_id?", "int"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			SDL_TextInputEvent x;
 			memset(&x, 0, sizeof x);
 			if (a.has(0)) x.type = (SDL_EventType)num(a.v(0), "TextInputEvent", "type", a.line, a.col);
@@ -2957,6 +2982,7 @@ void registerStructs(Module &m) {
 	{
 		Class &C = m.cls("MouseDeviceEvent", "An event of SDL (fields as in SDL_MouseDeviceEvent)");
 		MouseDeviceEvent_cls = &C;
+		addClass(&C);
 		C.ctor({{"type?", "int"}, {"timestamp?", "int"}, {"which?", "int"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			SDL_MouseDeviceEvent x;
 			memset(&x, 0, sizeof x);
@@ -2970,7 +2996,8 @@ void registerStructs(Module &m) {
 	{
 		Class &C = m.cls("MouseMotionEvent", "An event of SDL (fields as in SDL_MouseMotionEvent)");
 		MouseMotionEvent_cls = &C;
-		C.ctor({{"type?", "int"}, {"timestamp?", "int"}, {"windowID?", "int"}, {"which?", "int"}, {"state?", "int"}, {"x?", "float"}, {"y?", "float"}, {"xrel?", "float"}, {"yrel?", "float"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
+		addClass(&C);
+		C.ctor({{"type?", "int"}, {"timestamp?", "int"}, {"window_id?", "int"}, {"which?", "int"}, {"state?", "int"}, {"x?", "float"}, {"y?", "float"}, {"xrel?", "float"}, {"yrel?", "float"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			SDL_MouseMotionEvent x;
 			memset(&x, 0, sizeof x);
 			if (a.has(0)) x.type = (SDL_EventType)num(a.v(0), "MouseMotionEvent", "type", a.line, a.col);
@@ -2989,7 +3016,8 @@ void registerStructs(Module &m) {
 	{
 		Class &C = m.cls("MouseButtonEvent", "An event of SDL (fields as in SDL_MouseButtonEvent)");
 		MouseButtonEvent_cls = &C;
-		C.ctor({{"type?", "int"}, {"timestamp?", "int"}, {"windowID?", "int"}, {"which?", "int"}, {"button?", "int"}, {"down?", "bool"}, {"clicks?", "int"}, {"x?", "float"}, {"y?", "float"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
+		addClass(&C);
+		C.ctor({{"type?", "int"}, {"timestamp?", "int"}, {"window_id?", "int"}, {"which?", "int"}, {"button?", "int"}, {"down?", "bool"}, {"clicks?", "int"}, {"x?", "float"}, {"y?", "float"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			SDL_MouseButtonEvent x;
 			memset(&x, 0, sizeof x);
 			if (a.has(0)) x.type = (SDL_EventType)num(a.v(0), "MouseButtonEvent", "type", a.line, a.col);
@@ -3008,7 +3036,8 @@ void registerStructs(Module &m) {
 	{
 		Class &C = m.cls("MouseWheelEvent", "An event of SDL (fields as in SDL_MouseWheelEvent)");
 		MouseWheelEvent_cls = &C;
-		C.ctor({{"type?", "int"}, {"timestamp?", "int"}, {"windowID?", "int"}, {"which?", "int"}, {"x?", "float"}, {"y?", "float"}, {"direction?", "int"}, {"mouse_x?", "float"}, {"mouse_y?", "float"}, {"integer_x?", "int"}, {"integer_y?", "int"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
+		addClass(&C);
+		C.ctor({{"type?", "int"}, {"timestamp?", "int"}, {"window_id?", "int"}, {"which?", "int"}, {"x?", "float"}, {"y?", "float"}, {"direction?", "int"}, {"mouse_x?", "float"}, {"mouse_y?", "float"}, {"integer_x?", "int"}, {"integer_y?", "int"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			SDL_MouseWheelEvent x;
 			memset(&x, 0, sizeof x);
 			if (a.has(0)) x.type = (SDL_EventType)num(a.v(0), "MouseWheelEvent", "type", a.line, a.col);
@@ -3029,6 +3058,7 @@ void registerStructs(Module &m) {
 	{
 		Class &C = m.cls("JoyDeviceEvent", "An event of SDL (fields as in SDL_JoyDeviceEvent)");
 		JoyDeviceEvent_cls = &C;
+		addClass(&C);
 		C.ctor({{"type?", "int"}, {"timestamp?", "int"}, {"which?", "int"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			SDL_JoyDeviceEvent x;
 			memset(&x, 0, sizeof x);
@@ -3042,6 +3072,7 @@ void registerStructs(Module &m) {
 	{
 		Class &C = m.cls("JoyAxisEvent", "An event of SDL (fields as in SDL_JoyAxisEvent)");
 		JoyAxisEvent_cls = &C;
+		addClass(&C);
 		C.ctor({{"type?", "int"}, {"timestamp?", "int"}, {"which?", "int"}, {"axis?", "int"}, {"value?", "int"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			SDL_JoyAxisEvent x;
 			memset(&x, 0, sizeof x);
@@ -3057,6 +3088,7 @@ void registerStructs(Module &m) {
 	{
 		Class &C = m.cls("JoyBallEvent", "An event of SDL (fields as in SDL_JoyBallEvent)");
 		JoyBallEvent_cls = &C;
+		addClass(&C);
 		C.ctor({{"type?", "int"}, {"timestamp?", "int"}, {"which?", "int"}, {"ball?", "int"}, {"xrel?", "int"}, {"yrel?", "int"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			SDL_JoyBallEvent x;
 			memset(&x, 0, sizeof x);
@@ -3073,6 +3105,7 @@ void registerStructs(Module &m) {
 	{
 		Class &C = m.cls("JoyHatEvent", "An event of SDL (fields as in SDL_JoyHatEvent)");
 		JoyHatEvent_cls = &C;
+		addClass(&C);
 		C.ctor({{"type?", "int"}, {"timestamp?", "int"}, {"which?", "int"}, {"hat?", "int"}, {"value?", "int"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			SDL_JoyHatEvent x;
 			memset(&x, 0, sizeof x);
@@ -3088,6 +3121,7 @@ void registerStructs(Module &m) {
 	{
 		Class &C = m.cls("JoyButtonEvent", "An event of SDL (fields as in SDL_JoyButtonEvent)");
 		JoyButtonEvent_cls = &C;
+		addClass(&C);
 		C.ctor({{"type?", "int"}, {"timestamp?", "int"}, {"which?", "int"}, {"button?", "int"}, {"down?", "bool"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			SDL_JoyButtonEvent x;
 			memset(&x, 0, sizeof x);
@@ -3103,6 +3137,7 @@ void registerStructs(Module &m) {
 	{
 		Class &C = m.cls("JoyBatteryEvent", "An event of SDL (fields as in SDL_JoyBatteryEvent)");
 		JoyBatteryEvent_cls = &C;
+		addClass(&C);
 		C.ctor({{"type?", "int"}, {"timestamp?", "int"}, {"which?", "int"}, {"state?", "int"}, {"percent?", "int"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			SDL_JoyBatteryEvent x;
 			memset(&x, 0, sizeof x);
@@ -3118,6 +3153,7 @@ void registerStructs(Module &m) {
 	{
 		Class &C = m.cls("GamepadDeviceEvent", "An event of SDL (fields as in SDL_GamepadDeviceEvent)");
 		GamepadDeviceEvent_cls = &C;
+		addClass(&C);
 		C.ctor({{"type?", "int"}, {"timestamp?", "int"}, {"which?", "int"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			SDL_GamepadDeviceEvent x;
 			memset(&x, 0, sizeof x);
@@ -3131,6 +3167,7 @@ void registerStructs(Module &m) {
 	{
 		Class &C = m.cls("GamepadAxisEvent", "An event of SDL (fields as in SDL_GamepadAxisEvent)");
 		GamepadAxisEvent_cls = &C;
+		addClass(&C);
 		C.ctor({{"type?", "int"}, {"timestamp?", "int"}, {"which?", "int"}, {"axis?", "int"}, {"value?", "int"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			SDL_GamepadAxisEvent x;
 			memset(&x, 0, sizeof x);
@@ -3146,6 +3183,7 @@ void registerStructs(Module &m) {
 	{
 		Class &C = m.cls("GamepadButtonEvent", "An event of SDL (fields as in SDL_GamepadButtonEvent)");
 		GamepadButtonEvent_cls = &C;
+		addClass(&C);
 		C.ctor({{"type?", "int"}, {"timestamp?", "int"}, {"which?", "int"}, {"button?", "int"}, {"down?", "bool"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			SDL_GamepadButtonEvent x;
 			memset(&x, 0, sizeof x);
@@ -3161,6 +3199,7 @@ void registerStructs(Module &m) {
 	{
 		Class &C = m.cls("GamepadTouchpadEvent", "An event of SDL (fields as in SDL_GamepadTouchpadEvent)");
 		GamepadTouchpadEvent_cls = &C;
+		addClass(&C);
 		C.ctor({{"type?", "int"}, {"timestamp?", "int"}, {"which?", "int"}, {"touchpad?", "int"}, {"finger?", "int"}, {"x?", "float"}, {"y?", "float"}, {"pressure?", "float"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			SDL_GamepadTouchpadEvent x;
 			memset(&x, 0, sizeof x);
@@ -3179,6 +3218,7 @@ void registerStructs(Module &m) {
 	{
 		Class &C = m.cls("GamepadSensorEvent", "An event of SDL (fields as in SDL_GamepadSensorEvent)");
 		GamepadSensorEvent_cls = &C;
+		addClass(&C);
 		C.ctor({{"type?", "int"}, {"timestamp?", "int"}, {"which?", "int"}, {"sensor?", "int"}, {"data?", "list"}, {"sensor_timestamp?", "int"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			SDL_GamepadSensorEvent x;
 			memset(&x, 0, sizeof x);
@@ -3195,6 +3235,7 @@ void registerStructs(Module &m) {
 	{
 		Class &C = m.cls("AudioDeviceEvent", "An event of SDL (fields as in SDL_AudioDeviceEvent)");
 		AudioDeviceEvent_cls = &C;
+		addClass(&C);
 		C.ctor({{"type?", "int"}, {"timestamp?", "int"}, {"which?", "int"}, {"recording?", "bool"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			SDL_AudioDeviceEvent x;
 			memset(&x, 0, sizeof x);
@@ -3209,6 +3250,7 @@ void registerStructs(Module &m) {
 	{
 		Class &C = m.cls("CameraDeviceEvent", "An event of SDL (fields as in SDL_CameraDeviceEvent)");
 		CameraDeviceEvent_cls = &C;
+		addClass(&C);
 		C.ctor({{"type?", "int"}, {"timestamp?", "int"}, {"which?", "int"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			SDL_CameraDeviceEvent x;
 			memset(&x, 0, sizeof x);
@@ -3222,6 +3264,7 @@ void registerStructs(Module &m) {
 	{
 		Class &C = m.cls("SensorEvent", "An event of SDL (fields as in SDL_SensorEvent)");
 		SensorEvent_cls = &C;
+		addClass(&C);
 		C.ctor({{"type?", "int"}, {"timestamp?", "int"}, {"which?", "int"}, {"data?", "list"}, {"sensor_timestamp?", "int"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			SDL_SensorEvent x;
 			memset(&x, 0, sizeof x);
@@ -3237,6 +3280,7 @@ void registerStructs(Module &m) {
 	{
 		Class &C = m.cls("QuitEvent", "An event of SDL (fields as in SDL_QuitEvent)");
 		QuitEvent_cls = &C;
+		addClass(&C);
 		C.ctor({{"type?", "int"}, {"timestamp?", "int"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			SDL_QuitEvent x;
 			memset(&x, 0, sizeof x);
@@ -3249,7 +3293,8 @@ void registerStructs(Module &m) {
 	{
 		Class &C = m.cls("UserEvent", "An event of SDL (fields as in SDL_UserEvent)");
 		UserEvent_cls = &C;
-		C.ctor({{"type?", "int"}, {"timestamp?", "int"}, {"windowID?", "int"}, {"code?", "int"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
+		addClass(&C);
+		C.ctor({{"type?", "int"}, {"timestamp?", "int"}, {"window_id?", "int"}, {"code?", "int"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			SDL_UserEvent x;
 			memset(&x, 0, sizeof x);
 			if (a.has(0)) x.type = (Uint32)num(a.v(0), "UserEvent", "type", a.line, a.col);
@@ -3263,7 +3308,8 @@ void registerStructs(Module &m) {
 	{
 		Class &C = m.cls("TouchFingerEvent", "An event of SDL (fields as in SDL_TouchFingerEvent)");
 		TouchFingerEvent_cls = &C;
-		C.ctor({{"type?", "int"}, {"timestamp?", "int"}, {"touchID?", "int"}, {"fingerID?", "int"}, {"x?", "float"}, {"y?", "float"}, {"dx?", "float"}, {"dy?", "float"}, {"pressure?", "float"}, {"windowID?", "int"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
+		addClass(&C);
+		C.ctor({{"type?", "int"}, {"timestamp?", "int"}, {"touch_id?", "int"}, {"finger_id?", "int"}, {"x?", "float"}, {"y?", "float"}, {"dx?", "float"}, {"dy?", "float"}, {"pressure?", "float"}, {"window_id?", "int"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			SDL_TouchFingerEvent x;
 			memset(&x, 0, sizeof x);
 			if (a.has(0)) x.type = (SDL_EventType)num(a.v(0), "TouchFingerEvent", "type", a.line, a.col);
@@ -3283,7 +3329,8 @@ void registerStructs(Module &m) {
 	{
 		Class &C = m.cls("PinchFingerEvent", "An event of SDL (fields as in SDL_PinchFingerEvent)");
 		PinchFingerEvent_cls = &C;
-		C.ctor({{"type?", "int"}, {"timestamp?", "int"}, {"scale?", "float"}, {"windowID?", "int"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
+		addClass(&C);
+		C.ctor({{"type?", "int"}, {"timestamp?", "int"}, {"scale?", "float"}, {"window_id?", "int"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			SDL_PinchFingerEvent x;
 			memset(&x, 0, sizeof x);
 			if (a.has(0)) x.type = (SDL_EventType)num(a.v(0), "PinchFingerEvent", "type", a.line, a.col);
@@ -3297,7 +3344,8 @@ void registerStructs(Module &m) {
 	{
 		Class &C = m.cls("PenProximityEvent", "An event of SDL (fields as in SDL_PenProximityEvent)");
 		PenProximityEvent_cls = &C;
-		C.ctor({{"type?", "int"}, {"timestamp?", "int"}, {"windowID?", "int"}, {"which?", "int"}, {"pen_state?", "int"}, {"device_type?", "int"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
+		addClass(&C);
+		C.ctor({{"type?", "int"}, {"timestamp?", "int"}, {"window_id?", "int"}, {"which?", "int"}, {"pen_state?", "int"}, {"device_type?", "int"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			SDL_PenProximityEvent x;
 			memset(&x, 0, sizeof x);
 			if (a.has(0)) x.type = (SDL_EventType)num(a.v(0), "PenProximityEvent", "type", a.line, a.col);
@@ -3313,7 +3361,8 @@ void registerStructs(Module &m) {
 	{
 		Class &C = m.cls("PenTouchEvent", "An event of SDL (fields as in SDL_PenTouchEvent)");
 		PenTouchEvent_cls = &C;
-		C.ctor({{"type?", "int"}, {"timestamp?", "int"}, {"windowID?", "int"}, {"which?", "int"}, {"pen_state?", "int"}, {"x?", "float"}, {"y?", "float"}, {"eraser?", "bool"}, {"down?", "bool"}, {"device_type?", "int"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
+		addClass(&C);
+		C.ctor({{"type?", "int"}, {"timestamp?", "int"}, {"window_id?", "int"}, {"which?", "int"}, {"pen_state?", "int"}, {"x?", "float"}, {"y?", "float"}, {"eraser?", "bool"}, {"down?", "bool"}, {"device_type?", "int"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			SDL_PenTouchEvent x;
 			memset(&x, 0, sizeof x);
 			if (a.has(0)) x.type = (SDL_EventType)num(a.v(0), "PenTouchEvent", "type", a.line, a.col);
@@ -3333,7 +3382,8 @@ void registerStructs(Module &m) {
 	{
 		Class &C = m.cls("PenMotionEvent", "An event of SDL (fields as in SDL_PenMotionEvent)");
 		PenMotionEvent_cls = &C;
-		C.ctor({{"type?", "int"}, {"timestamp?", "int"}, {"windowID?", "int"}, {"which?", "int"}, {"pen_state?", "int"}, {"x?", "float"}, {"y?", "float"}, {"device_type?", "int"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
+		addClass(&C);
+		C.ctor({{"type?", "int"}, {"timestamp?", "int"}, {"window_id?", "int"}, {"which?", "int"}, {"pen_state?", "int"}, {"x?", "float"}, {"y?", "float"}, {"device_type?", "int"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			SDL_PenMotionEvent x;
 			memset(&x, 0, sizeof x);
 			if (a.has(0)) x.type = (SDL_EventType)num(a.v(0), "PenMotionEvent", "type", a.line, a.col);
@@ -3351,7 +3401,8 @@ void registerStructs(Module &m) {
 	{
 		Class &C = m.cls("PenButtonEvent", "An event of SDL (fields as in SDL_PenButtonEvent)");
 		PenButtonEvent_cls = &C;
-		C.ctor({{"type?", "int"}, {"timestamp?", "int"}, {"windowID?", "int"}, {"which?", "int"}, {"pen_state?", "int"}, {"x?", "float"}, {"y?", "float"}, {"button?", "int"}, {"down?", "bool"}, {"device_type?", "int"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
+		addClass(&C);
+		C.ctor({{"type?", "int"}, {"timestamp?", "int"}, {"window_id?", "int"}, {"which?", "int"}, {"pen_state?", "int"}, {"x?", "float"}, {"y?", "float"}, {"button?", "int"}, {"down?", "bool"}, {"device_type?", "int"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			SDL_PenButtonEvent x;
 			memset(&x, 0, sizeof x);
 			if (a.has(0)) x.type = (SDL_EventType)num(a.v(0), "PenButtonEvent", "type", a.line, a.col);
@@ -3371,7 +3422,8 @@ void registerStructs(Module &m) {
 	{
 		Class &C = m.cls("PenAxisEvent", "An event of SDL (fields as in SDL_PenAxisEvent)");
 		PenAxisEvent_cls = &C;
-		C.ctor({{"type?", "int"}, {"timestamp?", "int"}, {"windowID?", "int"}, {"which?", "int"}, {"pen_state?", "int"}, {"x?", "float"}, {"y?", "float"}, {"axis?", "int"}, {"value?", "float"}, {"device_type?", "int"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
+		addClass(&C);
+		C.ctor({{"type?", "int"}, {"timestamp?", "int"}, {"window_id?", "int"}, {"which?", "int"}, {"pen_state?", "int"}, {"x?", "float"}, {"y?", "float"}, {"axis?", "int"}, {"value?", "float"}, {"device_type?", "int"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			SDL_PenAxisEvent x;
 			memset(&x, 0, sizeof x);
 			if (a.has(0)) x.type = (SDL_EventType)num(a.v(0), "PenAxisEvent", "type", a.line, a.col);
@@ -3391,7 +3443,8 @@ void registerStructs(Module &m) {
 	{
 		Class &C = m.cls("RenderEvent", "An event of SDL (fields as in SDL_RenderEvent)");
 		RenderEvent_cls = &C;
-		C.ctor({{"type?", "int"}, {"timestamp?", "int"}, {"windowID?", "int"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
+		addClass(&C);
+		C.ctor({{"type?", "int"}, {"timestamp?", "int"}, {"window_id?", "int"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			SDL_RenderEvent x;
 			memset(&x, 0, sizeof x);
 			if (a.has(0)) x.type = (SDL_EventType)num(a.v(0), "RenderEvent", "type", a.line, a.col);
@@ -3404,7 +3457,8 @@ void registerStructs(Module &m) {
 	{
 		Class &C = m.cls("DropEvent", "An event of SDL (fields as in SDL_DropEvent)");
 		DropEvent_cls = &C;
-		C.ctor({{"type?", "int"}, {"timestamp?", "int"}, {"windowID?", "int"}, {"x?", "float"}, {"y?", "float"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
+		addClass(&C);
+		C.ctor({{"type?", "int"}, {"timestamp?", "int"}, {"window_id?", "int"}, {"x?", "float"}, {"y?", "float"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			SDL_DropEvent x;
 			memset(&x, 0, sizeof x);
 			if (a.has(0)) x.type = (SDL_EventType)num(a.v(0), "DropEvent", "type", a.line, a.col);
@@ -3419,6 +3473,7 @@ void registerStructs(Module &m) {
 	{
 		Class &C = m.cls("ClipboardEvent", "An event of SDL (fields as in SDL_ClipboardEvent)");
 		ClipboardEvent_cls = &C;
+		addClass(&C);
 		C.ctor({{"type?", "int"}, {"timestamp?", "int"}, {"owner?", "bool"}, {"num_mime_types?", "int"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			SDL_ClipboardEvent x;
 			memset(&x, 0, sizeof x);
@@ -3431,5 +3486,6 @@ void registerStructs(Module &m) {
 		});
 	}
 	Event_cls = &m.cls("Event", "An event from PollEvent or WaitEvent: type, timestamp, and one field named as the member of SDL_Event its type uses (key, motion, button, window, ...), holding that event's fields.");
+	addClass(Event_cls);
 }
 } // namespace ysdl

@@ -1,109 +1,114 @@
 # SDL for y--
 
-[SDL](https://libsdl.org) 3.4.22 in one module, `SDL`, under SDL's names without the `SDL_` prefix:
-`SDL.CreateWindow`, `SDL.RenderFillRect`, `SDL.INIT_VIDEO`, `SDL.EVENT_QUIT`; key codes `SDLK_a` are `SDL.K_a`. The
-build fetches SDL at a pinned version and links it statically into `liby-sdl.so`.
-
-928 functions are bound (814 generated from SDL's headers, 114 written by hand), the GPU API included; 343 are
-left out on purpose, each with its reason in `src_gen/coverage.txt`. Most of those are `SDL_stdinc` (C library
-replacements), threads, mutexes and atomics (the planned threads library), the destroy and release functions
-(objects do that) and platform plumbing (Android, iOS, Windows hooks, Xbox).
+[SDL](https://libsdl.org) 3.4.22 as y-- objects, the GPU API included. The build fetches SDL at a pinned version
+and links it statically into `liby-sdl.so`.
 
 ```ymm
 import SDL
 
 define function main(): {
-    let win = SDL.CreateWindow("hello", 640, 480, 0)
-    let ren = SDL.CreateRenderer(win, None)
+    let win = SDL.Window("hello", 640, 480, SDL.WindowFlags.RESIZABLE)
+    let ren = win.create_renderer(None)
     let running = true
     let e = None
     while running do: {
-        while SDL.PollEvent(@e) do: {
-            if e.type === SDL.EVENT_QUIT: { running = false }
-            if e.type === SDL.EVENT_KEY_DOWN and e.key.key === SDL.K_ESCAPE: { running = false }
+        while SDL.poll_event(@e) do: {
+            if e.type === SDL.EventType.QUIT: { running = false }
+            if e.type === SDL.EventType.KEY_DOWN and e.key.key === SDL.Keycode.ESCAPE: { running = false }
         }
-        SDL.SetRenderDrawColor(ren, 30, 30, 60, 255)
-        SDL.RenderClear(ren)
-        SDL.SetRenderDrawColor(ren, 255, 200, 0, 255)
-        SDL.RenderFillRect(ren, [270, 190, 100, 100])
-        SDL.RenderPresent(ren)
+        ren.set_draw_color(30, 30, 60, 255)
+        ren.clear()
+        ren.set_draw_color(255, 200, 0, 255)
+        ren.fill_rect([270, 190, 100, 100])
+        ren.draw_line(0.0, 0.0, 640.0, 480.0)
+        ren.present()
     }
 }
 ```
 
+## The objects
+
+| Object | Made with | Some of its methods |
+|---|---|---|
+| `Window` | `SDL.Window(title, w, h, flags)` | `create_renderer`, `renderer`, `size`, `set_title`, `show`, `hide`, `maximize`, `set_fullscreen`, `surface`, `display`, `start_text_input`, `gl_create_context` |
+| `Renderer` | `win.create_renderer(name)` | `clear`, `present`, `set_draw_color`, `fill_rect`, `draw_line`, `draw_rect`, `draw_point`, `draw_geometry`, `draw_texture`, `create_texture`, `set_target`, `read_pixels`, `set_logical_presentation` |
+| `Texture` | `ren.create_texture(...)`, `ren.create_texture_from_surface(s)` | `update`, `lock`, `lock_to_surface`, `set_blend_mode`, `set_color_mod`, `size`; fields `w`, `h`, `format` |
+| `Surface` | `SDL.Surface(w, h, format)`, `Surface.load_bmp(path)`, `Surface.load_png(path)` | `fill_rect`, `blit`, `scale`, `convert`, `read_pixel`, `write_pixel`, `pixels`, `set_pixels`, `save_bmp`, `save_png`, `map_rgba`; fields `w`, `h`, `pitch`, `format` |
+| `Event` | `SDL.poll_event(@e)`, `SDL.wait_event()`, `SDL.Event()` | fields `type`, `timestamp` and the member for the type (`e.key`, `e.motion`, `e.button`, `e.window`, ...); `push`, `window`, `description` |
+| `AudioStream`, `AudioDevice` | `SDL.AudioStream(src_spec, dst_spec)`, `AudioStream.open_device(id, spec)`, `SDL.AudioDevice(id, spec)` | `put_data` (floats or bytes), `data`, `flush`, `available`, `set_gain`; `dev.bind(stream)`, `dev.pause`, `dev.resume` |
+| `Gamepad`, `Joystick`, `Haptic`, `Sensor`, `Camera` | `SDL.Gamepad(id)`, `SDL.Joystick(id)`, `joy.open_haptic()` | `button`, `axis`, `name`, `rumble`, `bindings`; `Gamepad.all()`, `Gamepad.name_for_id(id)` |
+| `Display` | `SDL.Display.primary()`, `SDL.Display.all()`, `win.display()` | `name`, `bounds`, `usable_bounds`, `current_mode`, `desktop_mode`, `content_scale` |
+| `IOStream` | `SDL.IOStream(path, mode)`, `IOStream.from_mem(bytes)` | `read`, `write`, `seek`, `tell`, `size`, `printf`, `load_all`, `read_u32_le`, ... |
+| `Properties` | `SDL.Properties()`, `win.properties()` | `set_number`, `get_number`, `set_string`, `get_string`, `has`, `enumerate` |
+| `Process`, `Storage`, `AsyncIO`, `AsyncIOQueue`, `Tray`, `Cursor`, `Palette`, `HidDevice`, `Timer`, `GLContext` | `SDL.Process(args, pipe)`, `Storage.file(path)`, `SDL.AsyncIO(path, mode)`, `SDL.Tray(icon, tooltip)`, `Cursor.system(id)`, `SDL.Timer(ms, fn)` | `read`, `kill`, `wait`; `read_file`, `write_file`; `read`, `write`; `create_menu`; `use`; ... |
+| `GPUDevice` and its objects | `SDL.GPUDevice(formats, debug, name)` | `create_buffer`, `create_texture`, `create_shader`, `create_graphics_pipeline`, `create_compute_pipeline`, `acquire_command_buffer`, `claim_window`; `cmd.begin_render_pass`, `pass.bind_graphics_pipeline`, `pass.draw_primitives`, `copy.upload_to_buffer`, `transfer.write(dev, data)` |
+| `Keyboard`, `Mouse`, `Touch`, `Pen`, `Clipboard`, `Hint`, `Log` | used through the class | `Keyboard.state()`, `Mouse.state(@x, @y)`, `Clipboard.set_text(t)`, `Hint.set(Hint.VIDEO_DRIVER, "x11")`, `Log.info(category, text)` |
+| `Rect`, `FRect`, `Point`, `FPoint`, `Color`, `FColor`, `Vertex`, `AudioSpec`, ... | `SDL.Rect(x, y, w, h)` or a list or vector | `rect.has_intersection(other)`, `rect.intersection(other, result)`, `rect.union(other, result)` |
+
+Functions that belong to no object are module functions with snake_case names: the event queue
+(`SDL.poll_event`, `SDL.wait_event`, `SDL.peep_events`, `SDL.set_event_filter`; an event is pushed with `event.push()`), time
+(`SDL.get_ticks`, `SDL.delay`), files (`SDL.load_file`, `SDL.get_base_path`, `SDL.glob_directory`), dialogs
+(`SDL.show_open_file_dialog`), CPU and power information, errors, pixel and audio conversions.
+
+C enums and flag families are y-- enums without their prefix: `SDL.EventType.QUIT`, `SDL.Scancode.SPACE`,
+`SDL.Keycode.A`, `SDL.Keymod.CTRL`, `SDL.WindowFlags.RESIZABLE`, `SDL.PixelFormat.RGBA32`, `SDL.AudioFormat.F32`,
+`SDL.GPUTextureFormat.R8G8B8A8_UNORM`, `SDL.GPUBufferUsage.VERTEX`, with `names()`, `name(v)` and the other Enum
+methods. A member that would start with a digit gets an `N` in front (`SDL.GPUTextureType.N2D`, `SDL.Scancode.N1`).
+Hint and property names are constants of `SDL.Hint` and `SDL.Prop`.
+
 ## No init, no quit, no destroy
 
-- Subsystems start on first use: a window starts video, `OpenGamepad` the gamepad subsystem, `PollEvent` events,
-  an audio function audio. They stay up until the program ends. There is no `Init` or `Quit`.
-- Every SDL object (Window, Renderer, Texture, Surface, IOStream, Gamepad, Joystick, Haptic, Sensor, Camera,
-  AudioStream, AudioDevice, Cursor, Palette, Storage, Process, Tray, HidDevice, AsyncIO, AsyncIOQueue, Properties,
-  Timer, GLContext) is released when its last reference goes, or with `close()`.
-- An object keeps alive what must outlive it: a texture its renderer, a renderer its window, a popup its parent, a
-  window surface its window, a gamepad's joystick its gamepad, a tray menu its tray, a bound stream its device.
-- A pointer SDL returns again gives an object sharing the same handle: `SDL.GetRenderer(win)` is the renderer you
-  made. Passing `closeio = true` hands the stream to SDL; the IOStream object then reports that it is closed.
+- Subsystems start on first use (a window starts video, a gamepad the gamepad subsystem, `poll_event` events) and
+  stay up until the program ends. There is no `Init` or `Quit`.
+- Every object is released when its last reference goes, or with `close()`. An object keeps alive what must outlive
+  it: a texture its renderer, a renderer its window, a popup its parent, a window surface its window, a gamepad's
+  joystick its gamepad, a tray menu its tray, a bound stream its device, a GPU resource its device.
+- A command buffer is usable until submitted or cancelled, a pass until it ends; after that the object reports that
+  it is closed. Passing `closeio = true` hands a stream to SDL in the same way.
 
 ## How C things look in y--
 
-- **Structs** (Rect, FRect, Point, FPoint, Color, FColor, Vertex, AudioSpec, CameraSpec, DateTime, DisplayMode,
-  Finger, PathInfo, Locale, GUID, PixelFormatDetails, MessageBoxColor and every event struct) are objects with
-  fields; a list in field order works wherever one is asked: `SDL.RenderFillRect(ren, [10, 10, 50, 50])`.
-- **Out-parameters**: a pointer to a number is a reference, `SDL.GetWindowSize(win, @w, @h)`; a pointer to a struct
-  takes an object to fill, `SDL.GetDisplayBounds(id, rect)`, or a reference that receives a new one (`@rect`).
-- **Errors**: a function that returns false or NULL on failure raises an IOError with `SDL_GetError()`'s text.
-- **Arrays** come back as lists (`GetDisplays`, `GetJoysticks`, `GetWindows`, `GlobDirectory`) and go in as lists
-  (`RenderLines(ren, points)`; the count is the list's length).
-- **Bytes** are `list[int]` (a str is accepted as its bytes): `ReadIO`, `LoadFile`, `GetClipboardData`, pixels,
-  HID reports. `PutAudioStreamData` also takes floats from -1 to 1 and converts them to the stream's format.
-  `GetSurfacePixels` and `SetSurfacePixels` read and write a surface's pixel bytes (C reads the field directly).
-- **Events**: `SDL.PollEvent(@e)` as in C, or `SDL.PollEvent()` returning the Event or None. An Event has `type`,
-  `timestamp` and one field named as SDL_Event's member for that type: `e.key.key`, `e.motion.x`, `e.window.data1`.
-  `PushEvent` takes such an object.
-- **Varargs**: `Log`, `LogWarn`, `SetError`, `IOprintf`, `RenderDebugTextFormat` take text formatted in y--.
-- **Callbacks** run only on the program's thread. Those SDL calls on it run at once (event filters, enumerations,
-  hit tests, log output); those it may call on another thread run at the next `PollEvent`, `WaitEvent` or
-  `PumpEvents` (timers, file dialogs, events added from other threads). A Timer object stops its timer when it goes.
-- **Clipboard data** is offered as a dict from mime type to bytes: `SDL.SetClipboardData({"text/plain": "hi"})`.
-- **Haptic effects** and **virtual joysticks** are described with dicts that use the C struct's field names.
-
-## The GPU API
-
-- `CreateGPUDevice` gives a GPUDevice; every buffer, texture, sampler, shader, pipeline and fence made from it is
-  released through it when its object goes, and keeps the device alive. Windows the device claimed are released
-  from it before it goes.
-- Create-info and binding structs are dicts with the C field names, or objects of the same name (`GPUColorTargetInfo`,
-  `GPUTextureCreateInfo`, ...); nested structs are dicts too, arrays are lists, shader code is bytes
-  (`SDL.LoadFile("shader.spv")`): `SDL.CreateGPUBuffer(dev, {"usage": SDL.GPU_BUFFERUSAGE_VERTEX, "size": 1024})`.
-- A command buffer is usable until it is submitted or cancelled, a pass until it ends; after that its object reports
-  that it is closed.
-- Transfer buffers: `WriteGPUTransferBuffer(dev, tb, data)` and `ReadGPUTransferBuffer(dev, tb)` map, copy and
-  unmap (C writes through the mapped pointer). Data given as floats is stored as 32-bit floats;
-  `PackData(values, layout)` and `UnpackData(bytes, layout)` convert other layouts ("f32", "i32", "u16", "u8", ...).
-- Uniform data (`PushGPUVertexUniformData` and the like) takes floats or bytes.
-- `AcquireGPUSwapchainTexture(cmd, window)` returns the texture (or None this frame) and also fills references.
+- Structs (`Rect`, `FRect`, `Point`, `FPoint`, `Color`, `Vertex`, `AudioSpec`, `DisplayMode`, events, ...) are objects
+  with snake_case fields (`e.window.window_id`); wherever one is asked, a list or a built-in vector `<x, y>` in field
+  order works too.
+- A pointer to a number is a reference: `win.size(@w, @h)`. A pointer to a struct takes an object to fill
+  (`display.bounds(rect)`) or a reference that receives a new one (`@rect`).
+- A function that fails raises an IOError with SDL's message (`SDL.Window: ...`, `Surface.from_pixels: ...`).
+- Bytes are lists of ints (a str is accepted as its bytes); a list with floats in it is stored as 32-bit floats
+  (uniforms, vertex data, audio samples). `SDL.pack_data(values, layout)` and `SDL.unpack_data(bytes, layout)` convert
+  other layouts.
+- GPU create-info structs are dicts with the C field names, or objects of the same name (`GPUColorTargetInfo`).
+- Callbacks run only on the program's thread: event filters, enumerations, hit tests and log output at once; timers,
+  file dialogs and events added from other threads at the next `poll_event`, `wait_event` or `pump_events`.
 
 ## Building and testing
 
 With `y---lang` and `y-lib-kit` next to this folder: `bash ../y-lib-kit/libtest.sh . ../y---lang` builds the
 library, runs `tests/` on the VM, from `.ymc` and as a native executable, and writes `docs/` (`sdl.txt`, `sdl.man`,
-`sdl.json`). The tests use the offscreen video driver and the dummy audio driver, so they need no display or sound
-card: properties, surfaces, BMP files, streams, events, timers, rendering read back pixel by pixel, textures, audio
-stream conversion and devices, a child process, asynchronous I/O, a virtual gamepad, event filters and watches, hint
-and log callbacks, enumerations and storage; and on the GPU (Vulkan, shaders compiled with glslc in
-`tests/shaders/`), a compute shader that scales a buffer and a triangle drawn into a texture, both read back. All
-pass under AddressSanitizer (the binding's code instrumented).
+`sdl.json`).
 
-The bindings are generated: `python3 gen/parse.py <SDL source>` reads SDL's headers into `gen/api.json`, and
-`python3 gen/generate.py` writes `src_gen/`. Do not edit `src_gen/`; change the generator, or the hand-written
-files in `src/` (`events.cpp` callbacks and events, `data.cpp` buffers, `ui.cpp` dialogs and structs with pointers,
-`handles.cpp` object lifetimes, `gpu.cpp` transfer buffers, swapchain and fences).
+- `core.ymm` (offscreen video, dummy audio): properties, surfaces, BMP files, streams, events, timers, a window and
+  renderer read back pixel by pixel, textures, audio streams and devices, a child process, asynchronous I/O, errors.
+- `input.ymm`: a virtual gamepad, event filters and watches, hint and log callbacks, enumerations, storage.
+- `gpu.ymm` (Vulkan; shaders compiled with glslc in `tests/shaders/`): a compute shader that scales a buffer and a
+  triangle drawn into a texture, both read back, and the device's lifetime.
+
+All three pass under AddressSanitizer.
+
+The bindings are generated: `gen/parse.py <SDL source>` reads SDL's headers into `gen/api.json`;
+`gen/generate.py` writes `src_gen/`, and `gen/objects.py` decides which object or class each function belongs to
+and its y-- name. Do not edit `src_gen/`. `src_gen/coverage.txt` lists all 1271 functions (928 bound, 343 left out on
+purpose with the reason) and `src_gen/map.cpp` where each went; SDL's name is also in each function's doc. The
+hand-written parts are in `src/` (`events.cpp` events and callbacks, `data.cpp` buffers, `ui.cpp` dialogs and
+structs with pointers, `gpu.cpp` transfer buffers, swapchain and fences, `handles.cpp` lifetimes, `bind.cpp` the
+placement of every binding).
 
 ## Not covered
 
-- `SDL_GPUVulkanOptions` (native Vulkan feature pointers) and `GDKSuspendGPU`/`GDKResumeGPU` (Xbox).
-- Audio callbacks (stream get/put, postmix) and `PutAudioStreamDataNoCopy`: they run on the audio thread, where y--
-  code never runs. Streams are fed with `PutAudioStreamData` and read with `GetAudioStreamData` instead.
+- `SDL_stdinc` (C library replacements), threads, mutexes and atomics (the planned threads library), platform
+  plumbing (Android, iOS, Windows hooks, Xbox), `SDL_GPUVulkanOptions`.
+- Audio callbacks (stream get/put, postmix) and `PutAudioStreamDataNoCopy`: they run on the audio thread.
 - Streams and storage implemented in y-- (`OpenIO`, `OpenStorage`): SDL may call them from any thread.
-- Not run here: a real window with input, real gamepads, haptics, sensors, cameras, file dialogs, message boxes,
-  tray icons, audio you can hear, a GPU swapchain on a visible window, and the GPU 2D renderer (the offscreen video
-  driver needs `VK_EXT_headless_surface`, which this machine's NVIDIA driver lacks).
+- Not run here: a real window with input, real gamepads, haptics, sensors, cameras, file dialogs, message boxes, tray
+  icons, audio you can hear, a GPU swapchain on a visible window, and the GPU 2D renderer (needs
+  `VK_EXT_headless_surface`, missing from this machine's driver).

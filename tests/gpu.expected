@@ -1,9 +1,9 @@
 true
 vulkan true
-SDL: this GPUCopyPass was given to SDL and is closed
+SDL: this GPUCopyPass is closed (ended, submitted, or handed to SDL)
 true
 64 [0.0, 3.0, 6.0, 9.0, 12.0] 189.0
-SDL: this GPUCommandBuffer was given to SDL and is closed
+SDL: this GPUCommandBuffer is closed (ended, submitted, or handed to SDL)
 1024 [0, 0, 255, 255] [255, 0, 0, 255]
 4 SDL_PIXELFORMAT_ABGR8888
 [1, 2, 0] [1, 2]

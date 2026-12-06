@@ -4,173 +4,173 @@
 
 namespace ysdl {
 void registerGenerated2(Module &m) {
-	m.fn("GetScancodeFromKey", {{"key", "int"}, {"modstate?", "any"}}, "int", "Get the scancode corresponding to the given key code according to the current keyboard layout. key: the desired SDL_Keycode to query. modstate: a pointer to the modifier state that would be used when the scancode generates this key, may be NULL. Returns the SDL_Scancode that corresponds to the given SDL_Keycode.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "GetScancodeFromKey", a.line, a.col);
+	bindAs(m, "SDL_GetScancodeFromKey", {{"key", "int"}, {"modstate?", "any"}}, "int", "Get the scancode corresponding to the given key code according to the current keyboard layout. key: the desired SDL_Keycode to query. modstate: a pointer to the modifier state that would be used when the scancode generates this key, may be NULL. Returns the SDL_Scancode that corresponds to the given SDL_Keycode.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "Keyboard.scancode_from_key", a.line, a.col);
 		SDL_Keymod p1 = a.has(1) ? (SDL_Keymod)num(deref(a.v(1)), "modstate", "", a.line, a.col) : (SDL_Keymod)0;
 		long long r = (long long)::SDL_GetScancodeFromKey((SDL_Keycode)a.i(0), &p1);
 		if (1 < a.size()) writeBack(a.v(1), Value::Int((long long)p1));
 		return Value::Int(r);
 	});
-	m.fn("SetScancodeName", {{"scancode", "int"}, {"name", "str | None"}}, "None", "Set a human-readable name for a scancode. scancode: the desired SDL_Scancode. name: the name to use for the scancode, encoded as UTF-8. The string is not copied, so the pointer given to this function must stay valid while SDL is being used. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "SetScancodeName", a.line, a.col);
+	bindAs(m, "SDL_SetScancodeName", {{"scancode", "int"}, {"name", "str | None"}}, "None", "Set a human-readable name for a scancode. scancode: the desired SDL_Scancode. name: the name to use for the scancode, encoded as UTF-8. The string is not copied, so the pointer given to this function must stay valid while SDL is being used. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "Keyboard.set_scancode_name", a.line, a.col);
 		std::string s1 = a.has(1) ? a.s(1) : std::string();
-		if (!::SDL_SetScancodeName((SDL_Scancode)a.i(0), (a.has(1) ? s1.c_str() : nullptr))) fail("SetScancodeName", a.line, a.col);
+		if (!::SDL_SetScancodeName((SDL_Scancode)a.i(0), (a.has(1) ? s1.c_str() : nullptr))) fail("Keyboard.set_scancode_name", a.line, a.col);
 		return Value::None();
 	});
-	m.fn("GetScancodeName", {{"scancode", "int"}}, "str | None", "Get a human-readable name for a scancode. scancode: the desired SDL_Scancode to query. Returns a pointer to the name for the scancode. If the scancode doesn't have a name this function returns an empty string (\"\").", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "GetScancodeName", a.line, a.col);
+	bindAs(m, "SDL_GetScancodeName", {{"scancode", "int"}}, "str | None", "Get a human-readable name for a scancode. scancode: the desired SDL_Scancode to query. Returns a pointer to the name for the scancode. If the scancode doesn't have a name this function returns an empty string (\"\").", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "Keyboard.scancode_name", a.line, a.col);
 		const char *r  = ::SDL_GetScancodeName((SDL_Scancode)a.i(0));
 		Value out = str(r);
 		return out;
 	});
-	m.fn("GetScancodeFromName", {{"name", "str | None"}}, "int", "Get a scancode from a human-readable name. name: the human-readable scancode name. Returns the SDL_Scancode, or `SDL_SCANCODE_UNKNOWN` if the name wasn't recognized; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "GetScancodeFromName", a.line, a.col);
+	bindAs(m, "SDL_GetScancodeFromName", {{"name", "str | None"}}, "int", "Get a scancode from a human-readable name. name: the human-readable scancode name. Returns the SDL_Scancode, or `SDL_SCANCODE_UNKNOWN` if the name wasn't recognized; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "Keyboard.scancode_from_name", a.line, a.col);
 		std::string s0 = a.has(0) ? a.s(0) : std::string();
 		long long r = (long long)::SDL_GetScancodeFromName((a.has(0) ? s0.c_str() : nullptr));
 		return Value::Int(r);
 	});
-	m.fn("GetKeyName", {{"key", "int"}}, "str | None", "Get a human-readable name for a key. key: the desired SDL_Keycode to query. Returns a UTF-8 encoded string of the key name.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "GetKeyName", a.line, a.col);
+	bindAs(m, "SDL_GetKeyName", {{"key", "int"}}, "str | None", "Get a human-readable name for a key. key: the desired SDL_Keycode to query. Returns a UTF-8 encoded string of the key name.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "Keyboard.key_name", a.line, a.col);
 		const char *r  = ::SDL_GetKeyName((SDL_Keycode)a.i(0));
 		Value out = str(r);
 		return out;
 	});
-	m.fn("GetKeyFromName", {{"name", "str | None"}}, "int", "Get a key code from a human-readable name. name: the human-readable key name. Returns key code, or `SDLK_UNKNOWN` if the name wasn't recognized; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "GetKeyFromName", a.line, a.col);
+	bindAs(m, "SDL_GetKeyFromName", {{"name", "str | None"}}, "int", "Get a key code from a human-readable name. name: the human-readable key name. Returns key code, or `SDLK_UNKNOWN` if the name wasn't recognized; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "Keyboard.key_from_name", a.line, a.col);
 		std::string s0 = a.has(0) ? a.s(0) : std::string();
 		long long r = (long long)::SDL_GetKeyFromName((a.has(0) ? s0.c_str() : nullptr));
 		return Value::Int(r);
 	});
-	m.fn("StartTextInput", {{"window", "Window | None"}}, "None", "Start accepting Unicode text input events in a window. window: the window to enable text input. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "StartTextInput", a.line, a.col);
+	bindAs(m, "SDL_StartTextInput", {{"window", "Window | None"}}, "None", "Start accepting Unicode text input events in a window. window: the window to enable text input. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "Window.start_text_input", a.line, a.col);
 		auto *p0 = (SDL_Window *)ptrOrNull(a.v(0), K_Window, a.line, a.col);
-		if (!::SDL_StartTextInput(p0)) fail("StartTextInput", a.line, a.col);
+		if (!::SDL_StartTextInput(p0)) fail("Window.start_text_input", a.line, a.col);
 		return Value::None();
 	});
-	m.fn("StartTextInputWithProperties", {{"window", "Window | None"}, {"props", "Properties | int"}}, "None", "Start accepting Unicode text input events in a window, with properties describing the input. window: the window to enable text input. props: the properties to use. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "StartTextInputWithProperties", a.line, a.col);
+	bindAs(m, "SDL_StartTextInputWithProperties", {{"window", "Window | None"}, {"props", "Properties | int"}}, "None", "Start accepting Unicode text input events in a window, with properties describing the input. window: the window to enable text input. props: the properties to use. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "Window.start_text_input_with_properties", a.line, a.col);
 		auto *p0 = (SDL_Window *)ptrOrNull(a.v(0), K_Window, a.line, a.col);
-		if (!::SDL_StartTextInputWithProperties(p0, (SDL_PropertiesID)idOf(a.v(1), K_Properties, a.line, a.col))) fail("StartTextInputWithProperties", a.line, a.col);
+		if (!::SDL_StartTextInputWithProperties(p0, (SDL_PropertiesID)idOf(a.v(1), K_Properties, a.line, a.col))) fail("Window.start_text_input_with_properties", a.line, a.col);
 		return Value::None();
 	});
-	m.fn("TextInputActive", {{"window", "Window | None"}}, "bool", "Check whether or not Unicode text input events are enabled for a window. window: the window to check. Returns true if text input events are enabled else false.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "TextInputActive", a.line, a.col);
+	bindAs(m, "SDL_TextInputActive", {{"window", "Window | None"}}, "bool", "Check whether or not Unicode text input events are enabled for a window. window: the window to check. Returns true if text input events are enabled else false.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "Window.text_input_active", a.line, a.col);
 		auto *p0 = (SDL_Window *)ptrOrNull(a.v(0), K_Window, a.line, a.col);
 		bool r = ::SDL_TextInputActive(p0);
 		return Value::Bool(r);
 	});
-	m.fn("StopTextInput", {{"window", "Window | None"}}, "None", "Stop receiving any text input events in a window. window: the window to disable text input. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "StopTextInput", a.line, a.col);
+	bindAs(m, "SDL_StopTextInput", {{"window", "Window | None"}}, "None", "Stop receiving any text input events in a window. window: the window to disable text input. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "Window.stop_text_input", a.line, a.col);
 		auto *p0 = (SDL_Window *)ptrOrNull(a.v(0), K_Window, a.line, a.col);
-		if (!::SDL_StopTextInput(p0)) fail("StopTextInput", a.line, a.col);
+		if (!::SDL_StopTextInput(p0)) fail("Window.stop_text_input", a.line, a.col);
 		return Value::None();
 	});
-	m.fn("ClearComposition", {{"window", "Window | None"}}, "None", "Dismiss the composition window/IME without disabling the subsystem. window: the window to affect. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "ClearComposition", a.line, a.col);
+	bindAs(m, "SDL_ClearComposition", {{"window", "Window | None"}}, "None", "Dismiss the composition window/IME without disabling the subsystem. window: the window to affect. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "Window.clear_composition", a.line, a.col);
 		auto *p0 = (SDL_Window *)ptrOrNull(a.v(0), K_Window, a.line, a.col);
-		if (!::SDL_ClearComposition(p0)) fail("ClearComposition", a.line, a.col);
+		if (!::SDL_ClearComposition(p0)) fail("Window.clear_composition", a.line, a.col);
 		return Value::None();
 	});
-	m.fn("SetTextInputArea", {{"window", "Window | None"}, {"rect", "Rect | list | None"}, {"cursor", "int"}}, "None", "Set the area used to type Unicode text input. window: the window for which to set the text input area. rect: the SDL_Rect representing the text input area, in window coordinates, or NULL to clear it. cursor: the offset of the current cursor location relative to `rect->x`, in window coordinates. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "SetTextInputArea", a.line, a.col);
+	bindAs(m, "SDL_SetTextInputArea", {{"window", "Window | None"}, {"rect", "Rect | vector | list | None"}, {"cursor", "int"}}, "None", "Set the area used to type Unicode text input. window: the window for which to set the text input area. rect: the SDL_Rect representing the text input area, in window coordinates, or NULL to clear it. cursor: the offset of the current cursor location relative to `rect->x`, in window coordinates. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "Window.set_text_input_area", a.line, a.col);
 		auto *p0 = (SDL_Window *)ptrOrNull(a.v(0), K_Window, a.line, a.col);
 		SDL_Rect p1; if (a.has(1)) p1 = Rect_in(a.v(1), "rect", a.line, a.col);
-		if (!::SDL_SetTextInputArea(p0, (a.has(1) ? &p1 : nullptr), (int)a.i(2))) fail("SetTextInputArea", a.line, a.col);
+		if (!::SDL_SetTextInputArea(p0, (a.has(1) ? &p1 : nullptr), (int)a.i(2))) fail("Window.set_text_input_area", a.line, a.col);
 		return Value::None();
 	});
-	m.fn("GetTextInputArea", {{"window", "Window | None"}, {"rect?", "any"}, {"cursor?", "any"}}, "None", "Get the area used to type Unicode text input. window: the window for which to query the text input area. rect: a pointer to an SDL_Rect filled in with the text input area, may be NULL. cursor: a pointer to the offset of the current cursor location relative to `rect->x`, may be NULL. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "GetTextInputArea", a.line, a.col);
+	bindAs(m, "SDL_GetTextInputArea", {{"window", "Window | None"}, {"rect?", "any"}, {"cursor?", "any"}}, "None", "Get the area used to type Unicode text input. window: the window for which to query the text input area. rect: a pointer to an SDL_Rect filled in with the text input area, may be NULL. cursor: a pointer to the offset of the current cursor location relative to `rect->x`, may be NULL. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "Window.text_input_area", a.line, a.col);
 		auto *p0 = (SDL_Window *)ptrOrNull(a.v(0), K_Window, a.line, a.col);
 		SDL_Rect p1; memset(&p1, 0, sizeof p1); if (a.has(1) && isA(deref(a.v(1)), Rect_cls)) p1 = Rect_in(deref(a.v(1)), "rect", a.line, a.col);
 		int p2 = a.has(2) ? (int)num(deref(a.v(2)), "cursor", "", a.line, a.col) : (int)0;
-		if (!::SDL_GetTextInputArea(p0, &p1, &p2)) fail("GetTextInputArea", a.line, a.col);
+		if (!::SDL_GetTextInputArea(p0, &p1, &p2)) fail("Window.text_input_area", a.line, a.col);
 		if (1 < a.size()) { if (a.v(1).type == ValueType::REFERENCE) writeBack(a.v(1), Rect_out(p1)); else if (isA(a.v(1), Rect_cls)) Rect_back(a.v(1), p1); }
 		if (2 < a.size()) writeBack(a.v(2), Value::Int((long long)p2));
 		return Value::None();
 	});
-	m.fn("HasScreenKeyboardSupport", {}, "bool", "Check whether the platform has screen keyboard support. Returns true if the platform has some screen keyboard support or false if not.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "HasScreenKeyboardSupport", a.line, a.col);
+	bindAs(m, "SDL_HasScreenKeyboardSupport", {}, "bool", "Check whether the platform has screen keyboard support. Returns true if the platform has some screen keyboard support or false if not.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "Keyboard.has_screen_support", a.line, a.col);
 		bool r = ::SDL_HasScreenKeyboardSupport();
 		return Value::Bool(r);
 	});
-	m.fn("ScreenKeyboardShown", {{"window", "Window | None"}}, "bool", "Check whether the screen keyboard is shown for given window. window: the window for which screen keyboard should be queried. Returns true if screen keyboard is shown or false if not.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "ScreenKeyboardShown", a.line, a.col);
+	bindAs(m, "SDL_ScreenKeyboardShown", {{"window", "Window | None"}}, "bool", "Check whether the screen keyboard is shown for given window. window: the window for which screen keyboard should be queried. Returns true if screen keyboard is shown or false if not.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "Window.screen_keyboard_shown", a.line, a.col);
 		auto *p0 = (SDL_Window *)ptrOrNull(a.v(0), K_Window, a.line, a.col);
 		bool r = ::SDL_ScreenKeyboardShown(p0);
 		return Value::Bool(r);
 	});
-	m.fn("GetPreferredLocales", {}, "list", "Report the user's preferred locale. count: a pointer filled in with the number of locales returned, may be NULL. Returns a NULL terminated array of locale pointers, or NULL on failure; call SDL_GetError() for more information. This is a single allocation that should be freed with SDL_free() when it is no longer needed.", [](Args &a) -> Value {
+	bindAs(m, "SDL_GetPreferredLocales", {}, "list", "Report the user's preferred locale. count: a pointer filled in with the number of locales returned, may be NULL. Returns a NULL terminated array of locale pointers, or NULL on failure; call SDL_GetError() for more information. This is a single allocation that should be freed with SDL_free() when it is no longer needed.", [](Args &a) -> Value {
 		int n0 = 0;
 		auto *r = ::SDL_GetPreferredLocales(&n0);
-		if (!r) fail("GetPreferredLocales", a.line, a.col);
+		if (!r) fail("SDL.get_preferred_locales", a.line, a.col);
 		std::vector<Value> out;
 		for (int k = 0; k < n0; k++) out.push_back(Locale_out(*r[k]));
 		SDL_free((void *)r);
 		return Value::List(out);
 	});
-	m.fn("SetLogPriorities", {{"priority", "int"}}, "None", "Set the priority of all log categories. priority: the SDL_LogPriority to assign.", [](Args &a) -> Value {
+	bindAs(m, "SDL_SetLogPriorities", {{"priority", "int"}}, "None", "Set the priority of all log categories. priority: the SDL_LogPriority to assign.", [](Args &a) -> Value {
 		::SDL_SetLogPriorities((SDL_LogPriority)a.i(0));
 		return Value::None();
 	});
-	m.fn("SetLogPriority", {{"category", "int"}, {"priority", "int"}}, "None", "Set the priority of a particular log category. category: the category to assign a priority to. priority: the SDL_LogPriority to assign.", [](Args &a) -> Value {
+	bindAs(m, "SDL_SetLogPriority", {{"category", "int"}, {"priority", "int"}}, "None", "Set the priority of a particular log category. category: the category to assign a priority to. priority: the SDL_LogPriority to assign.", [](Args &a) -> Value {
 		::SDL_SetLogPriority((int)a.i(0), (SDL_LogPriority)a.i(1));
 		return Value::None();
 	});
-	m.fn("GetLogPriority", {{"category", "int"}}, "int", "Get the priority of a particular log category. category: the category to query. Returns the SDL_LogPriority for the requested category.", [](Args &a) -> Value {
+	bindAs(m, "SDL_GetLogPriority", {{"category", "int"}}, "int", "Get the priority of a particular log category. category: the category to query. Returns the SDL_LogPriority for the requested category.", [](Args &a) -> Value {
 		long long r = (long long)::SDL_GetLogPriority((int)a.i(0));
 		return Value::Int(r);
 	});
-	m.fn("ResetLogPriorities", {}, "None", "Reset all priorities to default.", [](Args &a) -> Value {
+	bindAs(m, "SDL_ResetLogPriorities", {}, "None", "Reset all priorities to default.", [](Args &a) -> Value {
 		::SDL_ResetLogPriorities();
 		return Value::None();
 	});
-	m.fn("SetLogPriorityPrefix", {{"priority", "int"}, {"prefix", "str | None"}}, "None", "Set the text prepended to log messages of a given priority. priority: the SDL_LogPriority to modify. prefix: the prefix to use for that log priority, or NULL to use no prefix. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+	bindAs(m, "SDL_SetLogPriorityPrefix", {{"priority", "int"}, {"prefix", "str | None"}}, "None", "Set the text prepended to log messages of a given priority. priority: the SDL_LogPriority to modify. prefix: the prefix to use for that log priority, or NULL to use no prefix. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
 		std::string s1 = a.has(1) ? a.s(1) : std::string();
-		if (!::SDL_SetLogPriorityPrefix((SDL_LogPriority)a.i(0), (a.has(1) ? s1.c_str() : nullptr))) fail("SetLogPriorityPrefix", a.line, a.col);
+		if (!::SDL_SetLogPriorityPrefix((SDL_LogPriority)a.i(0), (a.has(1) ? s1.c_str() : nullptr))) fail("Log.set_priority_prefix", a.line, a.col);
 		return Value::None();
 	});
-	m.fn("ShowSimpleMessageBox", {{"flags", "int"}, {"title", "str | None"}, {"message", "str | None"}, {"window", "Window | None"}}, "None", "Display a simple modal message box. flags: an SDL_MessageBoxFlags value. title: UTF-8 title text. message: UTF-8 message text. window: the parent window, or NULL for no parent. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+	bindAs(m, "SDL_ShowSimpleMessageBox", {{"flags", "int"}, {"title", "str | None"}, {"message", "str | None"}, {"window", "Window | None"}}, "None", "Display a simple modal message box. flags: an SDL_MessageBoxFlags value. title: UTF-8 title text. message: UTF-8 message text. window: the parent window, or NULL for no parent. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
 		std::string s1 = a.has(1) ? a.s(1) : std::string();
 		std::string s2 = a.has(2) ? a.s(2) : std::string();
 		auto *p3 = (SDL_Window *)ptrOrNull(a.v(3), K_Window, a.line, a.col);
-		if (!::SDL_ShowSimpleMessageBox((SDL_MessageBoxFlags)a.i(0), (a.has(1) ? s1.c_str() : nullptr), (a.has(2) ? s2.c_str() : nullptr), p3)) fail("ShowSimpleMessageBox", a.line, a.col);
+		if (!::SDL_ShowSimpleMessageBox((SDL_MessageBoxFlags)a.i(0), (a.has(1) ? s1.c_str() : nullptr), (a.has(2) ? s2.c_str() : nullptr), p3)) fail("SDL.show_simple_message_box", a.line, a.col);
 		return Value::None();
 	});
-	m.fn("OpenURL", {{"url", "str | None"}}, "None", "Open a URL/URI in the browser or other appropriate external application. url: a valid URL/URI to open. Use `file:///full/path/to/file` for local files, if supported. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+	bindAs(m, "SDL_OpenURL", {{"url", "str | None"}}, "None", "Open a URL/URI in the browser or other appropriate external application. url: a valid URL/URI to open. Use `file:///full/path/to/file` for local files, if supported. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
 		std::string s0 = a.has(0) ? a.s(0) : std::string();
-		if (!::SDL_OpenURL((a.has(0) ? s0.c_str() : nullptr))) fail("OpenURL", a.line, a.col);
+		if (!::SDL_OpenURL((a.has(0) ? s0.c_str() : nullptr))) fail("SDL.open_url", a.line, a.col);
 		return Value::None();
 	});
-	m.fn("HasMouse", {}, "bool", "Return whether a mouse is currently connected. Returns true if a mouse is connected, false otherwise.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "HasMouse", a.line, a.col);
+	bindAs(m, "SDL_HasMouse", {}, "bool", "Return whether a mouse is currently connected. Returns true if a mouse is connected, false otherwise.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "Mouse.has", a.line, a.col);
 		bool r = ::SDL_HasMouse();
 		return Value::Bool(r);
 	});
-	m.fn("GetMice", {}, "list", "Get a list of currently connected mice. count: a pointer filled in with the number of mice returned, may be NULL. Returns a 0 terminated array of mouse instance IDs or NULL on failure; call SDL_GetError() for more information. This should be freed with SDL_free() when it is no longer needed.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "GetMice", a.line, a.col);
+	bindAs(m, "SDL_GetMice", {}, "list", "Get a list of currently connected mice. count: a pointer filled in with the number of mice returned, may be NULL. Returns a 0 terminated array of mouse instance IDs or NULL on failure; call SDL_GetError() for more information. This should be freed with SDL_free() when it is no longer needed.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "SDL.get_mice", a.line, a.col);
 		int n0 = 0;
 		auto *r = ::SDL_GetMice(&n0);
-		if (!r) fail("GetMice", a.line, a.col);
+		if (!r) fail("SDL.get_mice", a.line, a.col);
 		std::vector<Value> out;
 		for (int k = 0; k < n0; k++) out.push_back(Value::Int((long long)r[k]));
 		SDL_free((void *)r);
 		return Value::List(out);
 	});
-	m.fn("GetMouseNameForID", {{"instance_id", "int"}}, "str | None", "Get the name of a mouse. instance_id: the mouse instance ID. Returns the name of the selected mouse, or NULL on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "GetMouseNameForID", a.line, a.col);
+	bindAs(m, "SDL_GetMouseNameForID", {{"instance_id", "int"}}, "str | None", "Get the name of a mouse. instance_id: the mouse instance ID. Returns the name of the selected mouse, or NULL on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "Mouse.name_for_id", a.line, a.col);
 		const char *r  = ::SDL_GetMouseNameForID((SDL_MouseID)a.i(0));
-		if (!r) fail("GetMouseNameForID", a.line, a.col);
+		if (!r) fail("Mouse.name_for_id", a.line, a.col);
 		Value out = str(r);
 		return out;
 	});
-	m.fn("GetMouseFocus", {}, "Window | None", "Get the window which currently has mouse focus. Returns the window with mouse focus.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "GetMouseFocus", a.line, a.col);
+	bindAs(m, "SDL_GetMouseFocus", {}, "Window | None", "Get the window which currently has mouse focus. Returns the window with mouse focus.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "Window.mouse_focus", a.line, a.col);
 		auto *r = ::SDL_GetMouseFocus();
 		if (!r) { return Value::None(); }
 		return borrow(K_Window, r);
 	});
-	m.fn("GetMouseState", {{"x?", "any"}, {"y?", "any"}}, "int", "Query SDL's cache for the synchronous mouse button state and the window-relative SDL-cursor position. x: a pointer to receive the SDL-cursor's x-position from the focused window's top left corner, can be NULL if unused. y: a pointer to receive the SDL-cursor's y-position from the focused window's top left corner, can be NULL if unused. Returns a 32-bit bitmask of the button state that can be bitwise-compared against the SDL_BUTTON_MASK(X) macro.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "GetMouseState", a.line, a.col);
+	bindAs(m, "SDL_GetMouseState", {{"x?", "any"}, {"y?", "any"}}, "int", "Query SDL's cache for the synchronous mouse button state and the window-relative SDL-cursor position. x: a pointer to receive the SDL-cursor's x-position from the focused window's top left corner, can be NULL if unused. y: a pointer to receive the SDL-cursor's y-position from the focused window's top left corner, can be NULL if unused. Returns a 32-bit bitmask of the button state that can be bitwise-compared against the SDL_BUTTON_MASK(X) macro.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "Mouse.state", a.line, a.col);
 		float p0 = a.has(0) ? (float)num(deref(a.v(0)), "x", "", a.line, a.col) : 0;
 		float p1 = a.has(1) ? (float)num(deref(a.v(1)), "y", "", a.line, a.col) : 0;
 		long long r = (long long)::SDL_GetMouseState(&p0, &p1);
@@ -178,8 +178,8 @@ void registerGenerated2(Module &m) {
 		if (1 < a.size()) writeBack(a.v(1), Value::Float(p1));
 		return Value::Int(r);
 	});
-	m.fn("GetGlobalMouseState", {{"x?", "any"}, {"y?", "any"}}, "int", "Query the platform for the asynchronous mouse button state and the desktop-relative platform-cursor position. x: a pointer to receive the platform-cursor's x-position from the desktop's top left corner, can be NULL if unused. y: a pointer to receive the platform-cursor's y-position from the desktop's top left corner, can be NULL if unused. Returns a 32-bit bitmask of the button state that can be bitwise-compared against the SDL_BUTTON_MASK(X) macro.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "GetGlobalMouseState", a.line, a.col);
+	bindAs(m, "SDL_GetGlobalMouseState", {{"x?", "any"}, {"y?", "any"}}, "int", "Query the platform for the asynchronous mouse button state and the desktop-relative platform-cursor position. x: a pointer to receive the platform-cursor's x-position from the desktop's top left corner, can be NULL if unused. y: a pointer to receive the platform-cursor's y-position from the desktop's top left corner, can be NULL if unused. Returns a 32-bit bitmask of the button state that can be bitwise-compared against the SDL_BUTTON_MASK(X) macro.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "Mouse.global_state", a.line, a.col);
 		float p0 = a.has(0) ? (float)num(deref(a.v(0)), "x", "", a.line, a.col) : 0;
 		float p1 = a.has(1) ? (float)num(deref(a.v(1)), "y", "", a.line, a.col) : 0;
 		long long r = (long long)::SDL_GetGlobalMouseState(&p0, &p1);
@@ -187,8 +187,8 @@ void registerGenerated2(Module &m) {
 		if (1 < a.size()) writeBack(a.v(1), Value::Float(p1));
 		return Value::Int(r);
 	});
-	m.fn("GetRelativeMouseState", {{"x?", "any"}, {"y?", "any"}}, "int", "Query SDL's cache for the synchronous mouse button state and accumulated mouse delta since last call. x: a pointer to receive the x mouse delta accumulated since last call, can be NULL if unused. y: a pointer to receive the y mouse delta accumulated since last call, can be NULL if unused. Returns a 32-bit bitmask of the button state that can be bitwise-compared against the SDL_BUTTON_MASK(X) macro.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "GetRelativeMouseState", a.line, a.col);
+	bindAs(m, "SDL_GetRelativeMouseState", {{"x?", "any"}, {"y?", "any"}}, "int", "Query SDL's cache for the synchronous mouse button state and accumulated mouse delta since last call. x: a pointer to receive the x mouse delta accumulated since last call, can be NULL if unused. y: a pointer to receive the y mouse delta accumulated since last call, can be NULL if unused. Returns a 32-bit bitmask of the button state that can be bitwise-compared against the SDL_BUTTON_MASK(X) macro.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "Mouse.relative_state", a.line, a.col);
 		float p0 = a.has(0) ? (float)num(deref(a.v(0)), "x", "", a.line, a.col) : 0;
 		float p1 = a.has(1) ? (float)num(deref(a.v(1)), "y", "", a.line, a.col) : 0;
 		long long r = (long long)::SDL_GetRelativeMouseState(&p0, &p1);
@@ -196,98 +196,98 @@ void registerGenerated2(Module &m) {
 		if (1 < a.size()) writeBack(a.v(1), Value::Float(p1));
 		return Value::Int(r);
 	});
-	m.fn("WarpMouseInWindow", {{"window", "Window | None"}, {"x", "float"}, {"y", "float"}}, "None", "Move the mouse cursor to the given position within the window. window: the window to move the mouse into, or NULL for the current mouse focus. x: the x coordinate within the window. y: the y coordinate within the window.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "WarpMouseInWindow", a.line, a.col);
+	bindAs(m, "SDL_WarpMouseInWindow", {{"window", "Window | None"}, {"x", "float"}, {"y", "float"}}, "None", "Move the mouse cursor to the given position within the window. window: the window to move the mouse into, or NULL for the current mouse focus. x: the x coordinate within the window. y: the y coordinate within the window.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "Window.warp_mouse_in", a.line, a.col);
 		auto *p0 = (SDL_Window *)ptrOrNull(a.v(0), K_Window, a.line, a.col);
 		::SDL_WarpMouseInWindow(p0, (float)a.f(1), (float)a.f(2));
 		return Value::None();
 	});
-	m.fn("WarpMouseGlobal", {{"x", "float"}, {"y", "float"}}, "None", "Move the mouse to the given position in global screen space. x: the x coordinate. y: the y coordinate. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "WarpMouseGlobal", a.line, a.col);
-		if (!::SDL_WarpMouseGlobal((float)a.f(0), (float)a.f(1))) fail("WarpMouseGlobal", a.line, a.col);
+	bindAs(m, "SDL_WarpMouseGlobal", {{"x", "float"}, {"y", "float"}}, "None", "Move the mouse to the given position in global screen space. x: the x coordinate. y: the y coordinate. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "Mouse.warp_global", a.line, a.col);
+		if (!::SDL_WarpMouseGlobal((float)a.f(0), (float)a.f(1))) fail("Mouse.warp_global", a.line, a.col);
 		return Value::None();
 	});
-	m.fn("SetWindowRelativeMouseMode", {{"window", "Window | None"}, {"enabled", "bool"}}, "None", "Set relative mouse mode for a window. window: the window to change. enabled: true to enable relative mode, false to disable. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "SetWindowRelativeMouseMode", a.line, a.col);
+	bindAs(m, "SDL_SetWindowRelativeMouseMode", {{"window", "Window | None"}, {"enabled", "bool"}}, "None", "Set relative mouse mode for a window. window: the window to change. enabled: true to enable relative mode, false to disable. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "Window.set_relative_mouse_mode", a.line, a.col);
 		auto *p0 = (SDL_Window *)ptrOrNull(a.v(0), K_Window, a.line, a.col);
-		if (!::SDL_SetWindowRelativeMouseMode(p0, a.b(1))) fail("SetWindowRelativeMouseMode", a.line, a.col);
+		if (!::SDL_SetWindowRelativeMouseMode(p0, a.b(1))) fail("Window.set_relative_mouse_mode", a.line, a.col);
 		return Value::None();
 	});
-	m.fn("GetWindowRelativeMouseMode", {{"window", "Window | None"}}, "bool", "Query whether relative mouse mode is enabled for a window. window: the window to query. Returns true if relative mode is enabled for a window or false otherwise.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "GetWindowRelativeMouseMode", a.line, a.col);
+	bindAs(m, "SDL_GetWindowRelativeMouseMode", {{"window", "Window | None"}}, "bool", "Query whether relative mouse mode is enabled for a window. window: the window to query. Returns true if relative mode is enabled for a window or false otherwise.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "Window.relative_mouse_mode", a.line, a.col);
 		auto *p0 = (SDL_Window *)ptrOrNull(a.v(0), K_Window, a.line, a.col);
 		bool r = ::SDL_GetWindowRelativeMouseMode(p0);
 		return Value::Bool(r);
 	});
-	m.fn("CaptureMouse", {{"enabled", "bool"}}, "None", "Capture the mouse and to track input outside an SDL window. enabled: true to enable capturing, false to disable. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "CaptureMouse", a.line, a.col);
-		if (!::SDL_CaptureMouse(a.b(0))) fail("CaptureMouse", a.line, a.col);
+	bindAs(m, "SDL_CaptureMouse", {{"enabled", "bool"}}, "None", "Capture the mouse and to track input outside an SDL window. enabled: true to enable capturing, false to disable. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "Mouse.capture", a.line, a.col);
+		if (!::SDL_CaptureMouse(a.b(0))) fail("Mouse.capture", a.line, a.col);
 		return Value::None();
 	});
-	m.fn("CreateColorCursor", {{"surface", "Surface | None"}, {"hot_x", "int"}, {"hot_y", "int"}}, "Cursor | None", "Create a color cursor. surface: an SDL_Surface structure representing the cursor image. hot_x: the x position of the cursor hot spot. hot_y: the y position of the cursor hot spot. Returns the new cursor on success or NULL on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "CreateColorCursor", a.line, a.col);
+	bindAs(m, "SDL_CreateColorCursor", {{"surface", "Surface | None"}, {"hot_x", "int"}, {"hot_y", "int"}}, "Cursor | None", "Create a color cursor. surface: an SDL_Surface structure representing the cursor image. hot_x: the x position of the cursor hot spot. hot_y: the y position of the cursor hot spot. Returns the new cursor on success or NULL on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "Surface.create_cursor", a.line, a.col);
 		auto *p0 = (SDL_Surface *)ptrOrNull(a.v(0), K_Surface, a.line, a.col);
 		auto *r = ::SDL_CreateColorCursor(p0, (int)a.i(1), (int)a.i(2));
-		if (!r) { fail("CreateColorCursor", a.line, a.col); }
+		if (!r) { fail("Surface.create_cursor", a.line, a.col); }
 		if (a.has(0)) refreshSurface(a.v(0));
 		return own(K_Cursor, r, {handleOf(a.v(0), K_Surface, a.line, a.col)});
 	});
-	m.fn("CreateSystemCursor", {{"id", "int"}}, "Cursor | None", "Create a system cursor. id: an SDL_SystemCursor enum value. Returns a cursor on success or NULL on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "CreateSystemCursor", a.line, a.col);
+	bindAs(m, "SDL_CreateSystemCursor", {{"id", "int"}}, "Cursor | None", "Create a system cursor. id: an SDL_SystemCursor enum value. Returns a cursor on success or NULL on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "Cursor.system", a.line, a.col);
 		auto *r = ::SDL_CreateSystemCursor((SDL_SystemCursor)a.i(0));
-		if (!r) { fail("CreateSystemCursor", a.line, a.col); }
+		if (!r) { fail("Cursor.system", a.line, a.col); }
 		return own(K_Cursor, r);
 	});
-	m.fn("SetCursor", {{"cursor", "Cursor | None"}}, "None", "Set the active cursor. cursor: a cursor to make active. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "SetCursor", a.line, a.col);
+	bindAs(m, "SDL_SetCursor", {{"cursor", "Cursor | None"}}, "None", "Set the active cursor. cursor: a cursor to make active. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "Cursor.use", a.line, a.col);
 		auto *p0 = (SDL_Cursor *)ptrOrNull(a.v(0), K_Cursor, a.line, a.col);
-		if (!::SDL_SetCursor(p0)) fail("SetCursor", a.line, a.col);
+		if (!::SDL_SetCursor(p0)) fail("Cursor.use", a.line, a.col);
 		return Value::None();
 	});
-	m.fn("GetCursor", {}, "Cursor | None", "Get the active cursor. Returns the active cursor or NULL if there is no mouse.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "GetCursor", a.line, a.col);
+	bindAs(m, "SDL_GetCursor", {}, "Cursor | None", "Get the active cursor. Returns the active cursor or NULL if there is no mouse.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "Cursor.current", a.line, a.col);
 		auto *r = ::SDL_GetCursor();
 		if (!r) { return Value::None(); }
 		return borrow(K_Cursor, r);
 	});
-	m.fn("GetDefaultCursor", {}, "Cursor | None", "Get the default cursor. Returns the default cursor on success or NULL on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "GetDefaultCursor", a.line, a.col);
+	bindAs(m, "SDL_GetDefaultCursor", {}, "Cursor | None", "Get the default cursor. Returns the default cursor on success or NULL on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "Cursor.default_cursor", a.line, a.col);
 		auto *r = ::SDL_GetDefaultCursor();
-		if (!r) { fail("GetDefaultCursor", a.line, a.col); }
+		if (!r) { fail("Cursor.default_cursor", a.line, a.col); }
 		return borrow(K_Cursor, r);
 	});
-	m.fn("ShowCursor", {}, "None", "Show the cursor. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "ShowCursor", a.line, a.col);
-		if (!::SDL_ShowCursor()) fail("ShowCursor", a.line, a.col);
+	bindAs(m, "SDL_ShowCursor", {}, "None", "Show the cursor. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "Mouse.show_cursor", a.line, a.col);
+		if (!::SDL_ShowCursor()) fail("Mouse.show_cursor", a.line, a.col);
 		return Value::None();
 	});
-	m.fn("HideCursor", {}, "None", "Hide the cursor. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "HideCursor", a.line, a.col);
-		if (!::SDL_HideCursor()) fail("HideCursor", a.line, a.col);
+	bindAs(m, "SDL_HideCursor", {}, "None", "Hide the cursor. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "Mouse.hide_cursor", a.line, a.col);
+		if (!::SDL_HideCursor()) fail("Mouse.hide_cursor", a.line, a.col);
 		return Value::None();
 	});
-	m.fn("CursorVisible", {}, "bool", "Return whether the cursor is currently being shown. Returns `true` if the cursor is being shown, or `false` if the cursor is hidden.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "CursorVisible", a.line, a.col);
+	bindAs(m, "SDL_CursorVisible", {}, "bool", "Return whether the cursor is currently being shown. Returns `true` if the cursor is being shown, or `false` if the cursor is hidden.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "Mouse.cursor_visible", a.line, a.col);
 		bool r = ::SDL_CursorVisible();
 		return Value::Bool(r);
 	});
-	m.fn("GetPenDeviceType", {{"instance_id", "int"}}, "int", "Get the device type of the given pen. instance_id: the pen instance ID. Returns the device type of the given pen, or SDL_PEN_DEVICE_TYPE_INVALID on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "GetPenDeviceType", a.line, a.col);
+	bindAs(m, "SDL_GetPenDeviceType", {{"instance_id", "int"}}, "int", "Get the device type of the given pen. instance_id: the pen instance ID. Returns the device type of the given pen, or SDL_PEN_DEVICE_TYPE_INVALID on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "Pen.device_type", a.line, a.col);
 		long long r = (long long)::SDL_GetPenDeviceType((SDL_PenID)a.i(0));
 		return Value::Int(r);
 	});
-	m.fn("GetPixelFormatName", {{"format", "int"}}, "str | None", "Get the human readable name of a pixel format. format: the pixel format to query. Returns the human readable name of the specified pixel format or \"SDL_PIXELFORMAT_UNKNOWN\" if the format isn't recognized.", [](Args &a) -> Value {
+	bindAs(m, "SDL_GetPixelFormatName", {{"format", "int"}}, "str | None", "Get the human readable name of a pixel format. format: the pixel format to query. Returns the human readable name of the specified pixel format or \"SDL_PIXELFORMAT_UNKNOWN\" if the format isn't recognized.", [](Args &a) -> Value {
 		const char *r  = ::SDL_GetPixelFormatName((SDL_PixelFormat)a.i(0));
 		Value out = str(r);
 		return out;
 	});
-	m.fn("GetMasksForPixelFormat", {{"format", "int"}, {"bpp?", "any"}, {"Rmask?", "any"}, {"Gmask?", "any"}, {"Bmask?", "any"}, {"Amask?", "any"}}, "None", "Convert one of the enumerated pixel formats to a bpp value and RGBA masks. format: one of the SDL_PixelFormat values. bpp: a bits per pixel value; usually 15, 16, or 32. Rmask: a pointer filled in with the red mask for the format. Gmask: a pointer filled in with the green mask for the format. Bmask: a pointer filled in with the blue mask for the format. Amask: a pointer filled in with the alpha mask for the format. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+	bindAs(m, "SDL_GetMasksForPixelFormat", {{"format", "int"}, {"bpp?", "any"}, {"Rmask?", "any"}, {"Gmask?", "any"}, {"Bmask?", "any"}, {"Amask?", "any"}}, "None", "Convert one of the enumerated pixel formats to a bpp value and RGBA masks. format: one of the SDL_PixelFormat values. bpp: a bits per pixel value; usually 15, 16, or 32. Rmask: a pointer filled in with the red mask for the format. Gmask: a pointer filled in with the green mask for the format. Bmask: a pointer filled in with the blue mask for the format. Amask: a pointer filled in with the alpha mask for the format. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
 		int p1 = a.has(1) ? (int)num(deref(a.v(1)), "bpp", "", a.line, a.col) : (int)0;
 		Uint32 p2 = a.has(2) ? (Uint32)num(deref(a.v(2)), "Rmask", "", a.line, a.col) : (Uint32)0;
 		Uint32 p3 = a.has(3) ? (Uint32)num(deref(a.v(3)), "Gmask", "", a.line, a.col) : (Uint32)0;
 		Uint32 p4 = a.has(4) ? (Uint32)num(deref(a.v(4)), "Bmask", "", a.line, a.col) : (Uint32)0;
 		Uint32 p5 = a.has(5) ? (Uint32)num(deref(a.v(5)), "Amask", "", a.line, a.col) : (Uint32)0;
-		if (!::SDL_GetMasksForPixelFormat((SDL_PixelFormat)a.i(0), &p1, &p2, &p3, &p4, &p5)) fail("GetMasksForPixelFormat", a.line, a.col);
+		if (!::SDL_GetMasksForPixelFormat((SDL_PixelFormat)a.i(0), &p1, &p2, &p3, &p4, &p5)) fail("SDL.get_masks_for_pixel_format", a.line, a.col);
 		if (1 < a.size()) writeBack(a.v(1), Value::Int((long long)p1));
 		if (2 < a.size()) writeBack(a.v(2), Value::Int((long long)p2));
 		if (3 < a.size()) writeBack(a.v(3), Value::Int((long long)p3));
@@ -295,39 +295,39 @@ void registerGenerated2(Module &m) {
 		if (5 < a.size()) writeBack(a.v(5), Value::Int((long long)p5));
 		return Value::None();
 	});
-	m.fn("GetPixelFormatForMasks", {{"bpp", "int"}, {"Rmask", "int"}, {"Gmask", "int"}, {"Bmask", "int"}, {"Amask", "int"}}, "int", "Convert a bpp value and RGBA masks to an enumerated pixel format. bpp: a bits per pixel value; usually 15, 16, or 32. Rmask: the red mask for the format. Gmask: the green mask for the format. Bmask: the blue mask for the format. Amask: the alpha mask for the format. Returns the SDL_PixelFormat value corresponding to the format masks, or SDL_PIXELFORMAT_UNKNOWN if there isn't a match.", [](Args &a) -> Value {
+	bindAs(m, "SDL_GetPixelFormatForMasks", {{"bpp", "int"}, {"Rmask", "int"}, {"Gmask", "int"}, {"Bmask", "int"}, {"Amask", "int"}}, "int", "Convert a bpp value and RGBA masks to an enumerated pixel format. bpp: a bits per pixel value; usually 15, 16, or 32. Rmask: the red mask for the format. Gmask: the green mask for the format. Bmask: the blue mask for the format. Amask: the alpha mask for the format. Returns the SDL_PixelFormat value corresponding to the format masks, or SDL_PIXELFORMAT_UNKNOWN if there isn't a match.", [](Args &a) -> Value {
 		long long r = (long long)::SDL_GetPixelFormatForMasks((int)a.i(0), (Uint32)a.i(1), (Uint32)a.i(2), (Uint32)a.i(3), (Uint32)a.i(4));
 		return Value::Int(r);
 	});
-	m.fn("GetPixelFormatDetails", {{"format", "int"}}, "PixelFormatDetails | None", "Create an SDL_PixelFormatDetails structure corresponding to a pixel format. format: one of the SDL_PixelFormat values. Returns a pointer to a SDL_PixelFormatDetails structure or NULL on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+	bindAs(m, "SDL_GetPixelFormatDetails", {{"format", "int"}}, "PixelFormatDetails | None", "Create an SDL_PixelFormatDetails structure corresponding to a pixel format. format: one of the SDL_PixelFormat values. Returns a pointer to a SDL_PixelFormatDetails structure or NULL on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
 		auto *r = ::SDL_GetPixelFormatDetails((SDL_PixelFormat)a.i(0));
-		if (!r) { fail("GetPixelFormatDetails", a.line, a.col); }
+		if (!r) { fail("SDL.get_pixel_format_details", a.line, a.col); }
 		return PixelFormatDetails_out(*r);
 	});
-	m.fn("CreatePalette", {{"ncolors", "int"}}, "Palette | None", "Create a palette structure with the specified number of color entries. ncolors: represents the number of color entries in the color palette. Returns a new SDL_Palette structure on success or NULL on failure (e.g. if there wasn't enough memory); call SDL_GetError() for more information.", [](Args &a) -> Value {
+	bindAs(m, "SDL_CreatePalette", {{"ncolors", "int"}}, "Palette | None", "Create a palette structure with the specified number of color entries. ncolors: represents the number of color entries in the color palette. Returns a new SDL_Palette structure on success or NULL on failure (e.g. if there wasn't enough memory); call SDL_GetError() for more information.", [](Args &a) -> Value {
 		auto *r = ::SDL_CreatePalette((int)a.i(0));
-		if (!r) { fail("CreatePalette", a.line, a.col); }
+		if (!r) { fail("SDL.Palette", a.line, a.col); }
 		return own(K_Palette, r);
 	});
-	m.fn("SetPaletteColors", {{"palette", "Palette | None"}, {"colors", "Color | list | None"}, {"firstcolor", "int"}, {"ncolors", "int"}}, "None", "Set a range of colors in a palette. palette: the SDL_Palette structure to modify. colors: an array of SDL_Color structures to copy into the palette. firstcolor: the index of the first palette entry to modify. ncolors: the number of entries to modify. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+	bindAs(m, "SDL_SetPaletteColors", {{"palette", "Palette | None"}, {"colors", "Color | vector | list | None"}, {"firstcolor", "int"}, {"ncolors", "int"}}, "None", "Set a range of colors in a palette. palette: the SDL_Palette structure to modify. colors: an array of SDL_Color structures to copy into the palette. firstcolor: the index of the first palette entry to modify. ncolors: the number of entries to modify. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
 		auto *p0 = (SDL_Palette *)ptrOrNull(a.v(0), K_Palette, a.line, a.col);
 		SDL_Color p1; if (a.has(1)) p1 = Color_in(a.v(1), "colors", a.line, a.col);
-		if (!::SDL_SetPaletteColors(p0, (a.has(1) ? &p1 : nullptr), (int)a.i(2), (int)a.i(3))) fail("SetPaletteColors", a.line, a.col);
+		if (!::SDL_SetPaletteColors(p0, (a.has(1) ? &p1 : nullptr), (int)a.i(2), (int)a.i(3))) fail("Palette.set_colors", a.line, a.col);
 		return Value::None();
 	});
-	m.fn("MapRGB", {{"format", "PixelFormatDetails | list | None"}, {"palette", "Palette | None"}, {"r", "int"}, {"g", "int"}, {"b", "int"}}, "int", "Map an RGB triple to an opaque pixel value for a given pixel format. format: a pointer to SDL_PixelFormatDetails describing the pixel format. palette: an optional palette for indexed formats, may be NULL. r: the red component of the pixel in the range 0-255. g: the green component of the pixel in the range 0-255. b: the blue component of the pixel in the range 0-255. Returns a pixel value.", [](Args &a) -> Value {
+	bindAs(m, "SDL_MapRGB", {{"format", "PixelFormatDetails | vector | list | None"}, {"palette", "Palette | None"}, {"r", "int"}, {"g", "int"}, {"b", "int"}}, "int", "Map an RGB triple to an opaque pixel value for a given pixel format. format: a pointer to SDL_PixelFormatDetails describing the pixel format. palette: an optional palette for indexed formats, may be NULL. r: the red component of the pixel in the range 0-255. g: the green component of the pixel in the range 0-255. b: the blue component of the pixel in the range 0-255. Returns a pixel value.", [](Args &a) -> Value {
 		SDL_PixelFormatDetails p0; if (a.has(0)) p0 = PixelFormatDetails_in(a.v(0), "format", a.line, a.col);
 		auto *p1 = (SDL_Palette *)ptrOrNull(a.v(1), K_Palette, a.line, a.col);
 		long long r = (long long)::SDL_MapRGB((a.has(0) ? &p0 : nullptr), p1, (Uint8)a.i(2), (Uint8)a.i(3), (Uint8)a.i(4));
 		return Value::Int(r);
 	});
-	m.fn("MapRGBA", {{"format", "PixelFormatDetails | list | None"}, {"palette", "Palette | None"}, {"r", "int"}, {"g", "int"}, {"b", "int"}, {"a", "int"}}, "int", "Map an RGBA quadruple to a pixel value for a given pixel format. format: a pointer to SDL_PixelFormatDetails describing the pixel format. palette: an optional palette for indexed formats, may be NULL. r: the red component of the pixel in the range 0-255. g: the green component of the pixel in the range 0-255. b: the blue component of the pixel in the range 0-255. a: the alpha component of the pixel in the range 0-255. Returns a pixel value.", [](Args &a) -> Value {
+	bindAs(m, "SDL_MapRGBA", {{"format", "PixelFormatDetails | vector | list | None"}, {"palette", "Palette | None"}, {"r", "int"}, {"g", "int"}, {"b", "int"}, {"a", "int"}}, "int", "Map an RGBA quadruple to a pixel value for a given pixel format. format: a pointer to SDL_PixelFormatDetails describing the pixel format. palette: an optional palette for indexed formats, may be NULL. r: the red component of the pixel in the range 0-255. g: the green component of the pixel in the range 0-255. b: the blue component of the pixel in the range 0-255. a: the alpha component of the pixel in the range 0-255. Returns a pixel value.", [](Args &a) -> Value {
 		SDL_PixelFormatDetails p0; if (a.has(0)) p0 = PixelFormatDetails_in(a.v(0), "format", a.line, a.col);
 		auto *p1 = (SDL_Palette *)ptrOrNull(a.v(1), K_Palette, a.line, a.col);
 		long long r = (long long)::SDL_MapRGBA((a.has(0) ? &p0 : nullptr), p1, (Uint8)a.i(2), (Uint8)a.i(3), (Uint8)a.i(4), (Uint8)a.i(5));
 		return Value::Int(r);
 	});
-	m.fn("GetRGB", {{"pixelvalue", "int"}, {"format", "PixelFormatDetails | list | None"}, {"palette", "Palette | None"}, {"r?", "any"}, {"g?", "any"}, {"b?", "any"}}, "None", "Get RGB values from a pixel in the specified format. pixelvalue: a pixel value. format: a pointer to SDL_PixelFormatDetails describing the pixel format. palette: an optional palette for indexed formats, may be NULL. r: a pointer filled in with the red component, may be NULL. g: a pointer filled in with the green component, may be NULL. b: a pointer filled in with the blue component, may be NULL.", [](Args &a) -> Value {
+	bindAs(m, "SDL_GetRGB", {{"pixelvalue", "int"}, {"format", "PixelFormatDetails | vector | list | None"}, {"palette", "Palette | None"}, {"r?", "any"}, {"g?", "any"}, {"b?", "any"}}, "None", "Get RGB values from a pixel in the specified format. pixelvalue: a pixel value. format: a pointer to SDL_PixelFormatDetails describing the pixel format. palette: an optional palette for indexed formats, may be NULL. r: a pointer filled in with the red component, may be NULL. g: a pointer filled in with the green component, may be NULL. b: a pointer filled in with the blue component, may be NULL.", [](Args &a) -> Value {
 		SDL_PixelFormatDetails p1; if (a.has(1)) p1 = PixelFormatDetails_in(a.v(1), "format", a.line, a.col);
 		auto *p2 = (SDL_Palette *)ptrOrNull(a.v(2), K_Palette, a.line, a.col);
 		Uint8 p3 = a.has(3) ? (Uint8)num(deref(a.v(3)), "r", "", a.line, a.col) : (Uint8)0;
@@ -339,7 +339,7 @@ void registerGenerated2(Module &m) {
 		if (5 < a.size()) writeBack(a.v(5), Value::Int((long long)p5));
 		return Value::None();
 	});
-	m.fn("GetRGBA", {{"pixelvalue", "int"}, {"format", "PixelFormatDetails | list | None"}, {"palette", "Palette | None"}, {"r?", "any"}, {"g?", "any"}, {"b?", "any"}, {"a?", "any"}}, "None", "Get RGBA values from a pixel in the specified format. pixelvalue: a pixel value. format: a pointer to SDL_PixelFormatDetails describing the pixel format. palette: an optional palette for indexed formats, may be NULL. r: a pointer filled in with the red component, may be NULL. g: a pointer filled in with the green component, may be NULL. b: a pointer filled in with the blue component, may be NULL. a: a pointer filled in with the alpha component, may be NULL.", [](Args &a) -> Value {
+	bindAs(m, "SDL_GetRGBA", {{"pixelvalue", "int"}, {"format", "PixelFormatDetails | vector | list | None"}, {"palette", "Palette | None"}, {"r?", "any"}, {"g?", "any"}, {"b?", "any"}, {"a?", "any"}}, "None", "Get RGBA values from a pixel in the specified format. pixelvalue: a pixel value. format: a pointer to SDL_PixelFormatDetails describing the pixel format. palette: an optional palette for indexed formats, may be NULL. r: a pointer filled in with the red component, may be NULL. g: a pointer filled in with the green component, may be NULL. b: a pointer filled in with the blue component, may be NULL. a: a pointer filled in with the alpha component, may be NULL.", [](Args &a) -> Value {
 		SDL_PixelFormatDetails p1; if (a.has(1)) p1 = PixelFormatDetails_in(a.v(1), "format", a.line, a.col);
 		auto *p2 = (SDL_Palette *)ptrOrNull(a.v(2), K_Palette, a.line, a.col);
 		Uint8 p3 = a.has(3) ? (Uint8)num(deref(a.v(3)), "r", "", a.line, a.col) : (Uint8)0;
@@ -353,12 +353,12 @@ void registerGenerated2(Module &m) {
 		if (6 < a.size()) writeBack(a.v(6), Value::Int((long long)p6));
 		return Value::None();
 	});
-	m.fn("GetPlatform", {}, "str | None", "Get the name of the platform. Returns the name of the platform. If the correct platform name is not available, returns a string beginning with the text \"Unknown\".", [](Args &a) -> Value {
+	bindAs(m, "SDL_GetPlatform", {}, "str | None", "Get the name of the platform. Returns the name of the platform. If the correct platform name is not available, returns a string beginning with the text \"Unknown\".", [](Args &a) -> Value {
 		const char *r  = ::SDL_GetPlatform();
 		Value out = str(r);
 		return out;
 	});
-	m.fn("GetPowerInfo", {{"seconds?", "any"}, {"percent?", "any"}}, "int", "Get the current power supply details. seconds: a pointer filled in with the seconds of battery life left, or NULL to ignore. This will be filled in with -1 if we can't determine a value or there is no battery. percent: a pointer filled in with the percentage of battery life left, between 0 and 100, or NULL to ignore. This will be filled in with -1 when we can't determine a value or there is no battery. Returns the current battery state or `SDL_POWERSTATE_ERROR` on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+	bindAs(m, "SDL_GetPowerInfo", {{"seconds?", "any"}, {"percent?", "any"}}, "int", "Get the current power supply details. seconds: a pointer filled in with the seconds of battery life left, or NULL to ignore. This will be filled in with -1 if we can't determine a value or there is no battery. percent: a pointer filled in with the percentage of battery life left, between 0 and 100, or NULL to ignore. This will be filled in with -1 when we can't determine a value or there is no battery. Returns the current battery state or `SDL_POWERSTATE_ERROR` on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
 		int p0 = a.has(0) ? (int)num(deref(a.v(0)), "seconds", "", a.line, a.col) : (int)0;
 		int p1 = a.has(1) ? (int)num(deref(a.v(1)), "percent", "", a.line, a.col) : (int)0;
 		long long r = (long long)::SDL_GetPowerInfo(&p0, &p1);
@@ -366,128 +366,128 @@ void registerGenerated2(Module &m) {
 		if (1 < a.size()) writeBack(a.v(1), Value::Int((long long)p1));
 		return Value::Int(r);
 	});
-	m.fn("CreateProcessWithProperties", {{"props", "Properties | int"}}, "Process | None", "Create a new process with the specified properties. props: the properties to use. Returns the newly created and running process, or NULL if the process couldn't be created.", [](Args &a) -> Value {
+	bindAs(m, "SDL_CreateProcessWithProperties", {{"props", "Properties | int"}}, "Process | None", "Create a new process with the specified properties. props: the properties to use. Returns the newly created and running process, or NULL if the process couldn't be created.", [](Args &a) -> Value {
 		auto *r = ::SDL_CreateProcessWithProperties((SDL_PropertiesID)idOf(a.v(0), K_Properties, a.line, a.col));
 		if (!r) { return Value::None(); }
 		return own(K_Process, r);
 	});
-	m.fn("GetProcessProperties", {{"process", "Process | None"}}, "Properties | None", "Get the properties associated with a process. process: the process to query. Returns a valid property ID on success or 0 on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+	bindAs(m, "SDL_GetProcessProperties", {{"process", "Process | None"}}, "Properties | None", "Get the properties associated with a process. process: the process to query. Returns a valid property ID on success or 0 on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
 		auto *p0 = (SDL_Process *)ptrOrNull(a.v(0), K_Process, a.line, a.col);
 		auto r = ::SDL_GetProcessProperties(p0);
-		if (!r) { fail("GetProcessProperties", a.line, a.col); }
+		if (!r) { fail("Process.properties", a.line, a.col); }
 		return borrow(K_Properties, (void *)(uintptr_t)r, handleOf(a.v(0), K_Process, a.line, a.col));
 	});
-	m.fn("GetProcessInput", {{"process", "Process | None"}}, "IOStream | None", "Get the SDL_IOStream associated with process standard input. process: The process to get the input stream for. Returns the input stream or NULL on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+	bindAs(m, "SDL_GetProcessInput", {{"process", "Process | None"}}, "IOStream | None", "Get the SDL_IOStream associated with process standard input. process: The process to get the input stream for. Returns the input stream or NULL on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
 		auto *p0 = (SDL_Process *)ptrOrNull(a.v(0), K_Process, a.line, a.col);
 		auto *r = ::SDL_GetProcessInput(p0);
-		if (!r) { fail("GetProcessInput", a.line, a.col); }
+		if (!r) { fail("Process.input", a.line, a.col); }
 		return borrow(K_IOStream, r, handleOf(a.v(0), K_Process, a.line, a.col));
 	});
-	m.fn("GetProcessOutput", {{"process", "Process | None"}}, "IOStream | None", "Get the SDL_IOStream associated with process standard output. process: The process to get the output stream for. Returns the output stream or NULL on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+	bindAs(m, "SDL_GetProcessOutput", {{"process", "Process | None"}}, "IOStream | None", "Get the SDL_IOStream associated with process standard output. process: The process to get the output stream for. Returns the output stream or NULL on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
 		auto *p0 = (SDL_Process *)ptrOrNull(a.v(0), K_Process, a.line, a.col);
 		auto *r = ::SDL_GetProcessOutput(p0);
-		if (!r) { fail("GetProcessOutput", a.line, a.col); }
+		if (!r) { fail("Process.output", a.line, a.col); }
 		return borrow(K_IOStream, r, handleOf(a.v(0), K_Process, a.line, a.col));
 	});
-	m.fn("KillProcess", {{"process", "Process | None"}, {"force", "bool"}}, "None", "Stop a process. process: The process to stop. force: true to terminate the process immediately, false to try to stop the process gracefully. In general you should try to stop the process gracefully first as terminating a process may leave it with half-written data or in some other unstable state. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+	bindAs(m, "SDL_KillProcess", {{"process", "Process | None"}, {"force", "bool"}}, "None", "Stop a process. process: The process to stop. force: true to terminate the process immediately, false to try to stop the process gracefully. In general you should try to stop the process gracefully first as terminating a process may leave it with half-written data or in some other unstable state. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
 		auto *p0 = (SDL_Process *)ptrOrNull(a.v(0), K_Process, a.line, a.col);
-		if (!::SDL_KillProcess(p0, a.b(1))) fail("KillProcess", a.line, a.col);
+		if (!::SDL_KillProcess(p0, a.b(1))) fail("Process.kill", a.line, a.col);
 		return Value::None();
 	});
-	m.fn("WaitProcess", {{"process", "Process | None"}, {"block", "bool"}, {"exitcode?", "any"}}, "bool", "Wait for a process to finish. process: The process to wait for. block: If true, block until the process finishes; otherwise, report on the process' status. exitcode: a pointer filled in with the process exit code if the process has exited, may be NULL. Returns true if the process exited, false otherwise.", [](Args &a) -> Value {
+	bindAs(m, "SDL_WaitProcess", {{"process", "Process | None"}, {"block", "bool"}, {"exitcode?", "any"}}, "bool", "Wait for a process to finish. process: The process to wait for. block: If true, block until the process finishes; otherwise, report on the process' status. exitcode: a pointer filled in with the process exit code if the process has exited, may be NULL. Returns true if the process exited, false otherwise.", [](Args &a) -> Value {
 		auto *p0 = (SDL_Process *)ptrOrNull(a.v(0), K_Process, a.line, a.col);
 		int p2 = a.has(2) ? (int)num(deref(a.v(2)), "exitcode", "", a.line, a.col) : (int)0;
 		bool r = ::SDL_WaitProcess(p0, a.b(1), &p2);
 		if (2 < a.size()) writeBack(a.v(2), Value::Int((long long)p2));
 		return Value::Bool(r);
 	});
-	m.fn("GetGlobalProperties", {}, "Properties | None", "Get the global SDL properties. Returns a valid property ID on success or 0 on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+	bindAs(m, "SDL_GetGlobalProperties", {}, "Properties | None", "Get the global SDL properties. Returns a valid property ID on success or 0 on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
 		auto r = ::SDL_GetGlobalProperties();
-		if (!r) { fail("GetGlobalProperties", a.line, a.col); }
+		if (!r) { fail("SDL.get_global_properties", a.line, a.col); }
 		return borrow(K_Properties, (void *)(uintptr_t)r);
 	});
-	m.fn("CreateProperties", {}, "Properties | None", "Create a group of properties. Returns an ID for a new group of properties, or 0 on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+	bindAs(m, "SDL_CreateProperties", {}, "Properties | None", "Create a group of properties. Returns an ID for a new group of properties, or 0 on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
 		auto r = ::SDL_CreateProperties();
-		if (!r) { fail("CreateProperties", a.line, a.col); }
+		if (!r) { fail("SDL.Properties", a.line, a.col); }
 		return own(K_Properties, (void *)(uintptr_t)r);
 	});
-	m.fn("CopyProperties", {{"src", "Properties | int"}, {"dst", "Properties | int"}}, "None", "Copy a group of properties. src: the properties to copy. dst: the destination properties. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		if (!::SDL_CopyProperties((SDL_PropertiesID)idOf(a.v(0), K_Properties, a.line, a.col), (SDL_PropertiesID)idOf(a.v(1), K_Properties, a.line, a.col))) fail("CopyProperties", a.line, a.col);
+	bindAs(m, "SDL_CopyProperties", {{"src", "Properties | int"}, {"dst", "Properties | int"}}, "None", "Copy a group of properties. src: the properties to copy. dst: the destination properties. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		if (!::SDL_CopyProperties((SDL_PropertiesID)idOf(a.v(0), K_Properties, a.line, a.col), (SDL_PropertiesID)idOf(a.v(1), K_Properties, a.line, a.col))) fail("Properties.copy", a.line, a.col);
 		return Value::None();
 	});
-	m.fn("LockProperties", {{"props", "Properties | int"}}, "None", "Lock a group of properties. props: the properties to lock. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		if (!::SDL_LockProperties((SDL_PropertiesID)idOf(a.v(0), K_Properties, a.line, a.col))) fail("LockProperties", a.line, a.col);
+	bindAs(m, "SDL_LockProperties", {{"props", "Properties | int"}}, "None", "Lock a group of properties. props: the properties to lock. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		if (!::SDL_LockProperties((SDL_PropertiesID)idOf(a.v(0), K_Properties, a.line, a.col))) fail("Properties.lock", a.line, a.col);
 		return Value::None();
 	});
-	m.fn("UnlockProperties", {{"props", "Properties | int"}}, "None", "Unlock a group of properties. props: the properties to unlock.", [](Args &a) -> Value {
+	bindAs(m, "SDL_UnlockProperties", {{"props", "Properties | int"}}, "None", "Unlock a group of properties. props: the properties to unlock.", [](Args &a) -> Value {
 		::SDL_UnlockProperties((SDL_PropertiesID)idOf(a.v(0), K_Properties, a.line, a.col));
 		return Value::None();
 	});
-	m.fn("SetStringProperty", {{"props", "Properties | int"}, {"name", "str | None"}, {"value", "str | None"}}, "None", "Set a string property in a group of properties. props: the properties to modify. name: the name of the property to modify. value: the new value of the property, or NULL to delete the property. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+	bindAs(m, "SDL_SetStringProperty", {{"props", "Properties | int"}, {"name", "str | None"}, {"value", "str | None"}}, "None", "Set a string property in a group of properties. props: the properties to modify. name: the name of the property to modify. value: the new value of the property, or NULL to delete the property. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
 		std::string s1 = a.has(1) ? a.s(1) : std::string();
 		std::string s2 = a.has(2) ? a.s(2) : std::string();
-		if (!::SDL_SetStringProperty((SDL_PropertiesID)idOf(a.v(0), K_Properties, a.line, a.col), (a.has(1) ? s1.c_str() : nullptr), (a.has(2) ? s2.c_str() : nullptr))) fail("SetStringProperty", a.line, a.col);
+		if (!::SDL_SetStringProperty((SDL_PropertiesID)idOf(a.v(0), K_Properties, a.line, a.col), (a.has(1) ? s1.c_str() : nullptr), (a.has(2) ? s2.c_str() : nullptr))) fail("Properties.set_string", a.line, a.col);
 		return Value::None();
 	});
-	m.fn("SetNumberProperty", {{"props", "Properties | int"}, {"name", "str | None"}, {"value", "int"}}, "None", "Set an integer property in a group of properties. props: the properties to modify. name: the name of the property to modify. value: the new value of the property. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+	bindAs(m, "SDL_SetNumberProperty", {{"props", "Properties | int"}, {"name", "str | None"}, {"value", "int"}}, "None", "Set an integer property in a group of properties. props: the properties to modify. name: the name of the property to modify. value: the new value of the property. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
 		std::string s1 = a.has(1) ? a.s(1) : std::string();
-		if (!::SDL_SetNumberProperty((SDL_PropertiesID)idOf(a.v(0), K_Properties, a.line, a.col), (a.has(1) ? s1.c_str() : nullptr), (Sint64)a.i(2))) fail("SetNumberProperty", a.line, a.col);
+		if (!::SDL_SetNumberProperty((SDL_PropertiesID)idOf(a.v(0), K_Properties, a.line, a.col), (a.has(1) ? s1.c_str() : nullptr), (Sint64)a.i(2))) fail("Properties.set_number", a.line, a.col);
 		return Value::None();
 	});
-	m.fn("SetFloatProperty", {{"props", "Properties | int"}, {"name", "str | None"}, {"value", "float"}}, "None", "Set a floating point property in a group of properties. props: the properties to modify. name: the name of the property to modify. value: the new value of the property. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+	bindAs(m, "SDL_SetFloatProperty", {{"props", "Properties | int"}, {"name", "str | None"}, {"value", "float"}}, "None", "Set a floating point property in a group of properties. props: the properties to modify. name: the name of the property to modify. value: the new value of the property. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
 		std::string s1 = a.has(1) ? a.s(1) : std::string();
-		if (!::SDL_SetFloatProperty((SDL_PropertiesID)idOf(a.v(0), K_Properties, a.line, a.col), (a.has(1) ? s1.c_str() : nullptr), (float)a.f(2))) fail("SetFloatProperty", a.line, a.col);
+		if (!::SDL_SetFloatProperty((SDL_PropertiesID)idOf(a.v(0), K_Properties, a.line, a.col), (a.has(1) ? s1.c_str() : nullptr), (float)a.f(2))) fail("Properties.set_float", a.line, a.col);
 		return Value::None();
 	});
-	m.fn("SetBooleanProperty", {{"props", "Properties | int"}, {"name", "str | None"}, {"value", "bool"}}, "None", "Set a boolean property in a group of properties. props: the properties to modify. name: the name of the property to modify. value: the new value of the property. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+	bindAs(m, "SDL_SetBooleanProperty", {{"props", "Properties | int"}, {"name", "str | None"}, {"value", "bool"}}, "None", "Set a boolean property in a group of properties. props: the properties to modify. name: the name of the property to modify. value: the new value of the property. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
 		std::string s1 = a.has(1) ? a.s(1) : std::string();
-		if (!::SDL_SetBooleanProperty((SDL_PropertiesID)idOf(a.v(0), K_Properties, a.line, a.col), (a.has(1) ? s1.c_str() : nullptr), a.b(2))) fail("SetBooleanProperty", a.line, a.col);
+		if (!::SDL_SetBooleanProperty((SDL_PropertiesID)idOf(a.v(0), K_Properties, a.line, a.col), (a.has(1) ? s1.c_str() : nullptr), a.b(2))) fail("Properties.set_boolean", a.line, a.col);
 		return Value::None();
 	});
-	m.fn("HasProperty", {{"props", "Properties | int"}, {"name", "str | None"}}, "bool", "Return whether a property exists in a group of properties. props: the properties to query. name: the name of the property to query. Returns true if the property exists, or false if it doesn't.", [](Args &a) -> Value {
+	bindAs(m, "SDL_HasProperty", {{"props", "Properties | int"}, {"name", "str | None"}}, "bool", "Return whether a property exists in a group of properties. props: the properties to query. name: the name of the property to query. Returns true if the property exists, or false if it doesn't.", [](Args &a) -> Value {
 		std::string s1 = a.has(1) ? a.s(1) : std::string();
 		bool r = ::SDL_HasProperty((SDL_PropertiesID)idOf(a.v(0), K_Properties, a.line, a.col), (a.has(1) ? s1.c_str() : nullptr));
 		return Value::Bool(r);
 	});
-	m.fn("GetPropertyType", {{"props", "Properties | int"}, {"name", "str | None"}}, "int", "Get the type of a property in a group of properties. props: the properties to query. name: the name of the property to query. Returns the type of the property, or SDL_PROPERTY_TYPE_INVALID if it is not set.", [](Args &a) -> Value {
+	bindAs(m, "SDL_GetPropertyType", {{"props", "Properties | int"}, {"name", "str | None"}}, "int", "Get the type of a property in a group of properties. props: the properties to query. name: the name of the property to query. Returns the type of the property, or SDL_PROPERTY_TYPE_INVALID if it is not set.", [](Args &a) -> Value {
 		std::string s1 = a.has(1) ? a.s(1) : std::string();
 		long long r = (long long)::SDL_GetPropertyType((SDL_PropertiesID)idOf(a.v(0), K_Properties, a.line, a.col), (a.has(1) ? s1.c_str() : nullptr));
 		return Value::Int(r);
 	});
-	m.fn("GetStringProperty", {{"props", "Properties | int"}, {"name", "str | None"}, {"default_value", "str | None"}}, "str | None", "Get a string property from a group of properties. props: the properties to query. name: the name of the property to query. default_value: the default value of the property. Returns the value of the property, or `default_value` if it is not set or not a string property.", [](Args &a) -> Value {
+	bindAs(m, "SDL_GetStringProperty", {{"props", "Properties | int"}, {"name", "str | None"}, {"default_value", "str | None"}}, "str | None", "Get a string property from a group of properties. props: the properties to query. name: the name of the property to query. default_value: the default value of the property. Returns the value of the property, or `default_value` if it is not set or not a string property.", [](Args &a) -> Value {
 		std::string s1 = a.has(1) ? a.s(1) : std::string();
 		std::string s2 = a.has(2) ? a.s(2) : std::string();
 		const char *r  = ::SDL_GetStringProperty((SDL_PropertiesID)idOf(a.v(0), K_Properties, a.line, a.col), (a.has(1) ? s1.c_str() : nullptr), (a.has(2) ? s2.c_str() : nullptr));
 		Value out = str(r);
 		return out;
 	});
-	m.fn("GetNumberProperty", {{"props", "Properties | int"}, {"name", "str | None"}, {"default_value", "int"}}, "int", "Get a number property from a group of properties. props: the properties to query. name: the name of the property to query. default_value: the default value of the property. Returns the value of the property, or `default_value` if it is not set or not a number property.", [](Args &a) -> Value {
+	bindAs(m, "SDL_GetNumberProperty", {{"props", "Properties | int"}, {"name", "str | None"}, {"default_value", "int"}}, "int", "Get a number property from a group of properties. props: the properties to query. name: the name of the property to query. default_value: the default value of the property. Returns the value of the property, or `default_value` if it is not set or not a number property.", [](Args &a) -> Value {
 		std::string s1 = a.has(1) ? a.s(1) : std::string();
 		long long r = (long long)::SDL_GetNumberProperty((SDL_PropertiesID)idOf(a.v(0), K_Properties, a.line, a.col), (a.has(1) ? s1.c_str() : nullptr), (Sint64)a.i(2));
 		return Value::Int(r);
 	});
-	m.fn("GetFloatProperty", {{"props", "Properties | int"}, {"name", "str | None"}, {"default_value", "float"}}, "float", "Get a floating point property from a group of properties. props: the properties to query. name: the name of the property to query. default_value: the default value of the property. Returns the value of the property, or `default_value` if it is not set or not a float property.", [](Args &a) -> Value {
+	bindAs(m, "SDL_GetFloatProperty", {{"props", "Properties | int"}, {"name", "str | None"}, {"default_value", "float"}}, "float", "Get a floating point property from a group of properties. props: the properties to query. name: the name of the property to query. default_value: the default value of the property. Returns the value of the property, or `default_value` if it is not set or not a float property.", [](Args &a) -> Value {
 		std::string s1 = a.has(1) ? a.s(1) : std::string();
 		double r = ::SDL_GetFloatProperty((SDL_PropertiesID)idOf(a.v(0), K_Properties, a.line, a.col), (a.has(1) ? s1.c_str() : nullptr), (float)a.f(2));
 		return Value::Float(r);
 	});
-	m.fn("GetBooleanProperty", {{"props", "Properties | int"}, {"name", "str | None"}, {"default_value", "bool"}}, "bool", "Get a boolean property from a group of properties. props: the properties to query. name: the name of the property to query. default_value: the default value of the property. Returns the value of the property, or `default_value` if it is not set or not a boolean property.", [](Args &a) -> Value {
+	bindAs(m, "SDL_GetBooleanProperty", {{"props", "Properties | int"}, {"name", "str | None"}, {"default_value", "bool"}}, "bool", "Get a boolean property from a group of properties. props: the properties to query. name: the name of the property to query. default_value: the default value of the property. Returns the value of the property, or `default_value` if it is not set or not a boolean property.", [](Args &a) -> Value {
 		std::string s1 = a.has(1) ? a.s(1) : std::string();
 		bool r = ::SDL_GetBooleanProperty((SDL_PropertiesID)idOf(a.v(0), K_Properties, a.line, a.col), (a.has(1) ? s1.c_str() : nullptr), a.b(2));
 		return Value::Bool(r);
 	});
-	m.fn("ClearProperty", {{"props", "Properties | int"}, {"name", "str | None"}}, "None", "Clear a property from a group of properties. props: the properties to modify. name: the name of the property to clear. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+	bindAs(m, "SDL_ClearProperty", {{"props", "Properties | int"}, {"name", "str | None"}}, "None", "Clear a property from a group of properties. props: the properties to modify. name: the name of the property to clear. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
 		std::string s1 = a.has(1) ? a.s(1) : std::string();
-		if (!::SDL_ClearProperty((SDL_PropertiesID)idOf(a.v(0), K_Properties, a.line, a.col), (a.has(1) ? s1.c_str() : nullptr))) fail("ClearProperty", a.line, a.col);
+		if (!::SDL_ClearProperty((SDL_PropertiesID)idOf(a.v(0), K_Properties, a.line, a.col), (a.has(1) ? s1.c_str() : nullptr))) fail("Properties.clear", a.line, a.col);
 		return Value::None();
 	});
-	m.fn("HasRectIntersection", {{"A", "Rect | list | None"}, {"B", "Rect | list | None"}}, "bool", "Determine whether two rectangles intersect. A: an SDL_Rect structure representing the first rectangle. B: an SDL_Rect structure representing the second rectangle. Returns true if there is an intersection, false otherwise.", [](Args &a) -> Value {
+	bindAs(m, "SDL_HasRectIntersection", {{"A", "Rect | vector | list | None"}, {"B", "Rect | vector | list | None"}}, "bool", "Determine whether two rectangles intersect. A: an SDL_Rect structure representing the first rectangle. B: an SDL_Rect structure representing the second rectangle. Returns true if there is an intersection, false otherwise.", [](Args &a) -> Value {
 		SDL_Rect p0; if (a.has(0)) p0 = Rect_in(a.v(0), "A", a.line, a.col);
 		SDL_Rect p1; if (a.has(1)) p1 = Rect_in(a.v(1), "B", a.line, a.col);
 		bool r = ::SDL_HasRectIntersection((a.has(0) ? &p0 : nullptr), (a.has(1) ? &p1 : nullptr));
 		return Value::Bool(r);
 	});
-	m.fn("GetRectIntersection", {{"A", "Rect | list | None"}, {"B", "Rect | list | None"}, {"result?", "any"}}, "bool", "Calculate the intersection of two rectangles. A: an SDL_Rect structure representing the first rectangle. B: an SDL_Rect structure representing the second rectangle. result: an SDL_Rect structure filled in with the intersection of rectangles `A` and `B`. Returns true if there is an intersection, false otherwise.", [](Args &a) -> Value {
+	bindAs(m, "SDL_GetRectIntersection", {{"A", "Rect | vector | list | None"}, {"B", "Rect | vector | list | None"}, {"result?", "any"}}, "bool", "Calculate the intersection of two rectangles. A: an SDL_Rect structure representing the first rectangle. B: an SDL_Rect structure representing the second rectangle. result: an SDL_Rect structure filled in with the intersection of rectangles `A` and `B`. Returns true if there is an intersection, false otherwise.", [](Args &a) -> Value {
 		SDL_Rect p0; if (a.has(0)) p0 = Rect_in(a.v(0), "A", a.line, a.col);
 		SDL_Rect p1; if (a.has(1)) p1 = Rect_in(a.v(1), "B", a.line, a.col);
 		SDL_Rect p2; memset(&p2, 0, sizeof p2); if (a.has(2) && isA(deref(a.v(2)), Rect_cls)) p2 = Rect_in(deref(a.v(2)), "result", a.line, a.col);
@@ -495,15 +495,15 @@ void registerGenerated2(Module &m) {
 		if (2 < a.size()) { if (a.v(2).type == ValueType::REFERENCE) writeBack(a.v(2), Rect_out(p2)); else if (isA(a.v(2), Rect_cls)) Rect_back(a.v(2), p2); }
 		return Value::Bool(r);
 	});
-	m.fn("GetRectUnion", {{"A", "Rect | list | None"}, {"B", "Rect | list | None"}, {"result?", "any"}}, "None", "Calculate the union of two rectangles. A: an SDL_Rect structure representing the first rectangle. B: an SDL_Rect structure representing the second rectangle. result: an SDL_Rect structure filled in with the union of rectangles `A` and `B`. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+	bindAs(m, "SDL_GetRectUnion", {{"A", "Rect | vector | list | None"}, {"B", "Rect | vector | list | None"}, {"result?", "any"}}, "None", "Calculate the union of two rectangles. A: an SDL_Rect structure representing the first rectangle. B: an SDL_Rect structure representing the second rectangle. result: an SDL_Rect structure filled in with the union of rectangles `A` and `B`. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
 		SDL_Rect p0; if (a.has(0)) p0 = Rect_in(a.v(0), "A", a.line, a.col);
 		SDL_Rect p1; if (a.has(1)) p1 = Rect_in(a.v(1), "B", a.line, a.col);
 		SDL_Rect p2; memset(&p2, 0, sizeof p2); if (a.has(2) && isA(deref(a.v(2)), Rect_cls)) p2 = Rect_in(deref(a.v(2)), "result", a.line, a.col);
-		if (!::SDL_GetRectUnion((a.has(0) ? &p0 : nullptr), (a.has(1) ? &p1 : nullptr), &p2)) fail("GetRectUnion", a.line, a.col);
+		if (!::SDL_GetRectUnion((a.has(0) ? &p0 : nullptr), (a.has(1) ? &p1 : nullptr), &p2)) fail("Rect.union", a.line, a.col);
 		if (2 < a.size()) { if (a.v(2).type == ValueType::REFERENCE) writeBack(a.v(2), Rect_out(p2)); else if (isA(a.v(2), Rect_cls)) Rect_back(a.v(2), p2); }
 		return Value::None();
 	});
-	m.fn("GetRectEnclosingPoints", {{"points", "list[Point] | list | None"}, {"clip", "Rect | list | None"}, {"result?", "any"}}, "bool", "Calculate a minimal rectangle enclosing a set of points. points: an array of SDL_Point structures representing points to be enclosed. count: the number of structures in the `points` array. clip: an SDL_Rect used for clipping or NULL to enclose all points. result: an SDL_Rect structure filled in with the minimal enclosing rectangle. Returns true if any points were enclosed or false if all the points were outside of the clipping rectangle.", [](Args &a) -> Value {
+	bindAs(m, "SDL_GetRectEnclosingPoints", {{"points", "list[Point] | list | None"}, {"clip", "Rect | vector | list | None"}, {"result?", "any"}}, "bool", "Calculate a minimal rectangle enclosing a set of points. points: an array of SDL_Point structures representing points to be enclosed. count: the number of structures in the `points` array. clip: an SDL_Rect used for clipping or NULL to enclose all points. result: an SDL_Rect structure filled in with the minimal enclosing rectangle. Returns true if any points were enclosed or false if all the points were outside of the clipping rectangle.", [](Args &a) -> Value {
 		std::vector<SDL_Point> p0; if (a.has(0)) for (const auto &e : listOf(a.v(0), "points", a.line, a.col)) p0.push_back(Point_in(e, "points", a.line, a.col));
 		SDL_Rect p2; if (a.has(1)) p2 = Rect_in(a.v(1), "clip", a.line, a.col);
 		SDL_Rect p3; memset(&p3, 0, sizeof p3); if (a.has(2) && isA(deref(a.v(2)), Rect_cls)) p3 = Rect_in(deref(a.v(2)), "result", a.line, a.col);
@@ -511,7 +511,7 @@ void registerGenerated2(Module &m) {
 		if (2 < a.size()) { if (a.v(2).type == ValueType::REFERENCE) writeBack(a.v(2), Rect_out(p3)); else if (isA(a.v(2), Rect_cls)) Rect_back(a.v(2), p3); }
 		return Value::Bool(r);
 	});
-	m.fn("GetRectAndLineIntersection", {{"rect", "Rect | list | None"}, {"X1?", "any"}, {"Y1?", "any"}, {"X2?", "any"}, {"Y2?", "any"}}, "bool", "Calculate the intersection of a rectangle and line segment. rect: an SDL_Rect structure representing the rectangle to intersect. X1: a pointer to the starting X-coordinate of the line. Y1: a pointer to the starting Y-coordinate of the line. X2: a pointer to the ending X-coordinate of the line. Y2: a pointer to the ending Y-coordinate of the line. Returns true if there is an intersection, false otherwise.", [](Args &a) -> Value {
+	bindAs(m, "SDL_GetRectAndLineIntersection", {{"rect", "Rect | vector | list | None"}, {"X1?", "any"}, {"Y1?", "any"}, {"X2?", "any"}, {"Y2?", "any"}}, "bool", "Calculate the intersection of a rectangle and line segment. rect: an SDL_Rect structure representing the rectangle to intersect. X1: a pointer to the starting X-coordinate of the line. Y1: a pointer to the starting Y-coordinate of the line. X2: a pointer to the ending X-coordinate of the line. Y2: a pointer to the ending Y-coordinate of the line. Returns true if there is an intersection, false otherwise.", [](Args &a) -> Value {
 		SDL_Rect p0; if (a.has(0)) p0 = Rect_in(a.v(0), "rect", a.line, a.col);
 		int p1 = a.has(1) ? (int)num(deref(a.v(1)), "X1", "", a.line, a.col) : (int)0;
 		int p2 = a.has(2) ? (int)num(deref(a.v(2)), "Y1", "", a.line, a.col) : (int)0;
@@ -524,13 +524,13 @@ void registerGenerated2(Module &m) {
 		if (4 < a.size()) writeBack(a.v(4), Value::Int((long long)p4));
 		return Value::Bool(r);
 	});
-	m.fn("HasRectIntersectionFloat", {{"A", "FRect | list | None"}, {"B", "FRect | list | None"}}, "bool", "Determine whether two rectangles intersect with float precision. A: an SDL_FRect structure representing the first rectangle. B: an SDL_FRect structure representing the second rectangle. Returns true if there is an intersection, false otherwise.", [](Args &a) -> Value {
+	bindAs(m, "SDL_HasRectIntersectionFloat", {{"A", "FRect | vector | list | None"}, {"B", "FRect | vector | list | None"}}, "bool", "Determine whether two rectangles intersect with float precision. A: an SDL_FRect structure representing the first rectangle. B: an SDL_FRect structure representing the second rectangle. Returns true if there is an intersection, false otherwise.", [](Args &a) -> Value {
 		SDL_FRect p0; if (a.has(0)) p0 = FRect_in(a.v(0), "A", a.line, a.col);
 		SDL_FRect p1; if (a.has(1)) p1 = FRect_in(a.v(1), "B", a.line, a.col);
 		bool r = ::SDL_HasRectIntersectionFloat((a.has(0) ? &p0 : nullptr), (a.has(1) ? &p1 : nullptr));
 		return Value::Bool(r);
 	});
-	m.fn("GetRectIntersectionFloat", {{"A", "FRect | list | None"}, {"B", "FRect | list | None"}, {"result?", "any"}}, "bool", "Calculate the intersection of two rectangles with float precision. A: an SDL_FRect structure representing the first rectangle. B: an SDL_FRect structure representing the second rectangle. result: an SDL_FRect structure filled in with the intersection of rectangles `A` and `B`. Returns true if there is an intersection, false otherwise.", [](Args &a) -> Value {
+	bindAs(m, "SDL_GetRectIntersectionFloat", {{"A", "FRect | vector | list | None"}, {"B", "FRect | vector | list | None"}, {"result?", "any"}}, "bool", "Calculate the intersection of two rectangles with float precision. A: an SDL_FRect structure representing the first rectangle. B: an SDL_FRect structure representing the second rectangle. result: an SDL_FRect structure filled in with the intersection of rectangles `A` and `B`. Returns true if there is an intersection, false otherwise.", [](Args &a) -> Value {
 		SDL_FRect p0; if (a.has(0)) p0 = FRect_in(a.v(0), "A", a.line, a.col);
 		SDL_FRect p1; if (a.has(1)) p1 = FRect_in(a.v(1), "B", a.line, a.col);
 		SDL_FRect p2; memset(&p2, 0, sizeof p2); if (a.has(2) && isA(deref(a.v(2)), FRect_cls)) p2 = FRect_in(deref(a.v(2)), "result", a.line, a.col);
@@ -538,15 +538,15 @@ void registerGenerated2(Module &m) {
 		if (2 < a.size()) { if (a.v(2).type == ValueType::REFERENCE) writeBack(a.v(2), FRect_out(p2)); else if (isA(a.v(2), FRect_cls)) FRect_back(a.v(2), p2); }
 		return Value::Bool(r);
 	});
-	m.fn("GetRectUnionFloat", {{"A", "FRect | list | None"}, {"B", "FRect | list | None"}, {"result?", "any"}}, "None", "Calculate the union of two rectangles with float precision. A: an SDL_FRect structure representing the first rectangle. B: an SDL_FRect structure representing the second rectangle. result: an SDL_FRect structure filled in with the union of rectangles `A` and `B`. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+	bindAs(m, "SDL_GetRectUnionFloat", {{"A", "FRect | vector | list | None"}, {"B", "FRect | vector | list | None"}, {"result?", "any"}}, "None", "Calculate the union of two rectangles with float precision. A: an SDL_FRect structure representing the first rectangle. B: an SDL_FRect structure representing the second rectangle. result: an SDL_FRect structure filled in with the union of rectangles `A` and `B`. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
 		SDL_FRect p0; if (a.has(0)) p0 = FRect_in(a.v(0), "A", a.line, a.col);
 		SDL_FRect p1; if (a.has(1)) p1 = FRect_in(a.v(1), "B", a.line, a.col);
 		SDL_FRect p2; memset(&p2, 0, sizeof p2); if (a.has(2) && isA(deref(a.v(2)), FRect_cls)) p2 = FRect_in(deref(a.v(2)), "result", a.line, a.col);
-		if (!::SDL_GetRectUnionFloat((a.has(0) ? &p0 : nullptr), (a.has(1) ? &p1 : nullptr), &p2)) fail("GetRectUnionFloat", a.line, a.col);
+		if (!::SDL_GetRectUnionFloat((a.has(0) ? &p0 : nullptr), (a.has(1) ? &p1 : nullptr), &p2)) fail("FRect.union", a.line, a.col);
 		if (2 < a.size()) { if (a.v(2).type == ValueType::REFERENCE) writeBack(a.v(2), FRect_out(p2)); else if (isA(a.v(2), FRect_cls)) FRect_back(a.v(2), p2); }
 		return Value::None();
 	});
-	m.fn("GetRectEnclosingPointsFloat", {{"points", "list[FPoint] | list | None"}, {"clip", "FRect | list | None"}, {"result?", "any"}}, "bool", "Calculate a minimal rectangle enclosing a set of points with float precision. points: an array of SDL_FPoint structures representing points to be enclosed. count: the number of structures in the `points` array. clip: an SDL_FRect used for clipping or NULL to enclose all points. result: an SDL_FRect structure filled in with the minimal enclosing rectangle. Returns true if any points were enclosed or false if all the points were outside of the clipping rectangle.", [](Args &a) -> Value {
+	bindAs(m, "SDL_GetRectEnclosingPointsFloat", {{"points", "list[FPoint] | list | None"}, {"clip", "FRect | vector | list | None"}, {"result?", "any"}}, "bool", "Calculate a minimal rectangle enclosing a set of points with float precision. points: an array of SDL_FPoint structures representing points to be enclosed. count: the number of structures in the `points` array. clip: an SDL_FRect used for clipping or NULL to enclose all points. result: an SDL_FRect structure filled in with the minimal enclosing rectangle. Returns true if any points were enclosed or false if all the points were outside of the clipping rectangle.", [](Args &a) -> Value {
 		std::vector<SDL_FPoint> p0; if (a.has(0)) for (const auto &e : listOf(a.v(0), "points", a.line, a.col)) p0.push_back(FPoint_in(e, "points", a.line, a.col));
 		SDL_FRect p2; if (a.has(1)) p2 = FRect_in(a.v(1), "clip", a.line, a.col);
 		SDL_FRect p3; memset(&p3, 0, sizeof p3); if (a.has(2) && isA(deref(a.v(2)), FRect_cls)) p3 = FRect_in(deref(a.v(2)), "result", a.line, a.col);
@@ -554,7 +554,7 @@ void registerGenerated2(Module &m) {
 		if (2 < a.size()) { if (a.v(2).type == ValueType::REFERENCE) writeBack(a.v(2), FRect_out(p3)); else if (isA(a.v(2), FRect_cls)) FRect_back(a.v(2), p3); }
 		return Value::Bool(r);
 	});
-	m.fn("GetRectAndLineIntersectionFloat", {{"rect", "FRect | list | None"}, {"X1?", "any"}, {"Y1?", "any"}, {"X2?", "any"}, {"Y2?", "any"}}, "bool", "Calculate the intersection of a rectangle and line segment with float precision. rect: an SDL_FRect structure representing the rectangle to intersect. X1: a pointer to the starting X-coordinate of the line. Y1: a pointer to the starting Y-coordinate of the line. X2: a pointer to the ending X-coordinate of the line. Y2: a pointer to the ending Y-coordinate of the line. Returns true if there is an intersection, false otherwise.", [](Args &a) -> Value {
+	bindAs(m, "SDL_GetRectAndLineIntersectionFloat", {{"rect", "FRect | vector | list | None"}, {"X1?", "any"}, {"Y1?", "any"}, {"X2?", "any"}, {"Y2?", "any"}}, "bool", "Calculate the intersection of a rectangle and line segment with float precision. rect: an SDL_FRect structure representing the rectangle to intersect. X1: a pointer to the starting X-coordinate of the line. Y1: a pointer to the starting Y-coordinate of the line. X2: a pointer to the ending X-coordinate of the line. Y2: a pointer to the ending Y-coordinate of the line. Returns true if there is an intersection, false otherwise.", [](Args &a) -> Value {
 		SDL_FRect p0; if (a.has(0)) p0 = FRect_in(a.v(0), "rect", a.line, a.col);
 		float p1 = a.has(1) ? (float)num(deref(a.v(1)), "X1", "", a.line, a.col) : 0;
 		float p2 = a.has(2) ? (float)num(deref(a.v(2)), "Y1", "", a.line, a.col) : 0;
@@ -567,785 +567,785 @@ void registerGenerated2(Module &m) {
 		if (4 < a.size()) writeBack(a.v(4), Value::Float(p4));
 		return Value::Bool(r);
 	});
-	m.fn("GetNumRenderDrivers", {}, "int", "Get the number of 2D rendering drivers available for the current display. Returns the number of built in render drivers.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "GetNumRenderDrivers", a.line, a.col);
+	bindAs(m, "SDL_GetNumRenderDrivers", {}, "int", "Get the number of 2D rendering drivers available for the current display. Returns the number of built in render drivers.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "SDL.get_num_render_drivers", a.line, a.col);
 		long long r = (long long)::SDL_GetNumRenderDrivers();
 		return Value::Int(r);
 	});
-	m.fn("GetRenderDriver", {{"index", "int"}}, "str | None", "Use this function to get the name of a built in 2D rendering driver. index: the index of the rendering driver; the value ranges from 0 to SDL_GetNumRenderDrivers() - 1. Returns the name of the rendering driver at the requested index, or NULL if an invalid index was specified.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "GetRenderDriver", a.line, a.col);
+	bindAs(m, "SDL_GetRenderDriver", {{"index", "int"}}, "str | None", "Use this function to get the name of a built in 2D rendering driver. index: the index of the rendering driver; the value ranges from 0 to SDL_GetNumRenderDrivers() - 1. Returns the name of the rendering driver at the requested index, or NULL if an invalid index was specified.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "SDL.get_render_driver", a.line, a.col);
 		const char *r  = ::SDL_GetRenderDriver((int)a.i(0));
 		Value out = str(r);
 		return out;
 	});
-	m.fn("CreateRenderer", {{"window", "Window | None"}, {"name", "str | None"}}, "Renderer | None", "Create a 2D rendering context for a window. window: the window where rendering is displayed. name: the name of the rendering driver to initialize, or NULL to let SDL choose one. Returns a valid rendering context or NULL if there was an error; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "CreateRenderer", a.line, a.col);
+	bindAs(m, "SDL_CreateRenderer", {{"window", "Window | None"}, {"name", "str | None"}}, "Renderer | None", "Create a 2D rendering context for a window. window: the window where rendering is displayed. name: the name of the rendering driver to initialize, or NULL to let SDL choose one. Returns a valid rendering context or NULL if there was an error; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "Window.create_renderer", a.line, a.col);
 		auto *p0 = (SDL_Window *)ptrOrNull(a.v(0), K_Window, a.line, a.col);
 		std::string s1 = a.has(1) ? a.s(1) : std::string();
 		auto *r = ::SDL_CreateRenderer(p0, (a.has(1) ? s1.c_str() : nullptr));
-		if (!r) { fail("CreateRenderer", a.line, a.col); }
+		if (!r) { fail("Window.create_renderer", a.line, a.col); }
 		return own(K_Renderer, r, {handleOf(a.v(0), K_Window, a.line, a.col)});
 	});
-	m.fn("CreateRendererWithProperties", {{"props", "Properties | int"}}, "Renderer | None", "Create a 2D rendering context for a window, with the specified properties. props: the properties to use. Returns a valid rendering context or NULL if there was an error; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "CreateRendererWithProperties", a.line, a.col);
+	bindAs(m, "SDL_CreateRendererWithProperties", {{"props", "Properties | int"}}, "Renderer | None", "Create a 2D rendering context for a window, with the specified properties. props: the properties to use. Returns a valid rendering context or NULL if there was an error; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "Renderer.with_properties", a.line, a.col);
 		auto *r = ::SDL_CreateRendererWithProperties((SDL_PropertiesID)idOf(a.v(0), K_Properties, a.line, a.col));
-		if (!r) { fail("CreateRendererWithProperties", a.line, a.col); }
+		if (!r) { fail("Renderer.with_properties", a.line, a.col); }
 		return own(K_Renderer, r);
 	});
-	m.fn("CreateGPURenderer", {{"device", "GPUDevice | None"}, {"window", "Window | None"}}, "Renderer | None", "Create a 2D GPU rendering context. device: the GPU device to use with the renderer, or NULL to create a device. window: the window where rendering is displayed, or NULL to create an offscreen renderer. Returns a valid rendering context or NULL if there was an error; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "CreateGPURenderer", a.line, a.col);
+	bindAs(m, "SDL_CreateGPURenderer", {{"device", "GPUDevice | None"}, {"window", "Window | None"}}, "Renderer | None", "Create a 2D GPU rendering context. device: the GPU device to use with the renderer, or NULL to create a device. window: the window where rendering is displayed, or NULL to create an offscreen renderer. Returns a valid rendering context or NULL if there was an error; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "GPUDevice.create_renderer", a.line, a.col);
 		auto *p0 = (SDL_GPUDevice *)ptrOrNull(a.v(0), K_GPUDevice, a.line, a.col);
 		auto *p1 = (SDL_Window *)ptrOrNull(a.v(1), K_Window, a.line, a.col);
 		auto *r = ::SDL_CreateGPURenderer(p0, p1);
-		if (!r) { fail("CreateGPURenderer", a.line, a.col); }
+		if (!r) { fail("GPUDevice.create_renderer", a.line, a.col); }
 		return own(K_Renderer, r, {handleOf(a.v(0), K_GPUDevice, a.line, a.col)});
 	});
-	m.fn("GetGPURendererDevice", {{"renderer", "Renderer | None"}}, "GPUDevice | None", "Return the GPU device used by a renderer. renderer: the rendering context. Returns the GPU device used by the renderer, or NULL if the renderer is not a GPU renderer; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "GetGPURendererDevice", a.line, a.col);
+	bindAs(m, "SDL_GetGPURendererDevice", {{"renderer", "Renderer | None"}}, "GPUDevice | None", "Return the GPU device used by a renderer. renderer: the rendering context. Returns the GPU device used by the renderer, or NULL if the renderer is not a GPU renderer; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "Renderer.gpu_device", a.line, a.col);
 		auto *p0 = (SDL_Renderer *)ptrOrNull(a.v(0), K_Renderer, a.line, a.col);
 		auto *r = ::SDL_GetGPURendererDevice(p0);
 		if (!r) { return Value::None(); }
 		return borrow(K_GPUDevice, r, handleOf(a.v(0), K_Renderer, a.line, a.col));
 	});
-	m.fn("CreateSoftwareRenderer", {{"surface", "Surface | None"}}, "Renderer | None", "Create a 2D software rendering context for a surface. surface: the SDL_Surface structure representing the surface where rendering is done. Returns a valid rendering context or NULL if there was an error; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "CreateSoftwareRenderer", a.line, a.col);
+	bindAs(m, "SDL_CreateSoftwareRenderer", {{"surface", "Surface | None"}}, "Renderer | None", "Create a 2D software rendering context for a surface. surface: the SDL_Surface structure representing the surface where rendering is done. Returns a valid rendering context or NULL if there was an error; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "Surface.create_renderer", a.line, a.col);
 		auto *p0 = (SDL_Surface *)ptrOrNull(a.v(0), K_Surface, a.line, a.col);
 		auto *r = ::SDL_CreateSoftwareRenderer(p0);
-		if (!r) { fail("CreateSoftwareRenderer", a.line, a.col); }
+		if (!r) { fail("Surface.create_renderer", a.line, a.col); }
 		if (a.has(0)) refreshSurface(a.v(0));
 		return own(K_Renderer, r, {handleOf(a.v(0), K_Surface, a.line, a.col)});
 	});
-	m.fn("GetRenderer", {{"window", "Window | None"}}, "Renderer | None", "Get the renderer associated with a window. window: the window to query. Returns the rendering context on success or NULL on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "GetRenderer", a.line, a.col);
+	bindAs(m, "SDL_GetRenderer", {{"window", "Window | None"}}, "Renderer | None", "Get the renderer associated with a window. window: the window to query. Returns the rendering context on success or NULL on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "Window.renderer", a.line, a.col);
 		auto *p0 = (SDL_Window *)ptrOrNull(a.v(0), K_Window, a.line, a.col);
 		auto *r = ::SDL_GetRenderer(p0);
-		if (!r) { fail("GetRenderer", a.line, a.col); }
+		if (!r) { fail("Window.renderer", a.line, a.col); }
 		return borrow(K_Renderer, r, handleOf(a.v(0), K_Window, a.line, a.col));
 	});
-	m.fn("GetRenderWindow", {{"renderer", "Renderer | None"}}, "Window | None", "Get the window associated with a renderer. renderer: the renderer to query. Returns the window on success or NULL on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "GetRenderWindow", a.line, a.col);
+	bindAs(m, "SDL_GetRenderWindow", {{"renderer", "Renderer | None"}}, "Window | None", "Get the window associated with a renderer. renderer: the renderer to query. Returns the window on success or NULL on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "Renderer.window", a.line, a.col);
 		auto *p0 = (SDL_Renderer *)ptrOrNull(a.v(0), K_Renderer, a.line, a.col);
 		auto *r = ::SDL_GetRenderWindow(p0);
-		if (!r) { fail("GetRenderWindow", a.line, a.col); }
+		if (!r) { fail("Renderer.window", a.line, a.col); }
 		return borrow(K_Window, r, handleOf(a.v(0), K_Renderer, a.line, a.col));
 	});
-	m.fn("GetRendererName", {{"renderer", "Renderer | None"}}, "str | None", "Get the name of a renderer. renderer: the rendering context. Returns the name of the selected renderer, or NULL on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "GetRendererName", a.line, a.col);
+	bindAs(m, "SDL_GetRendererName", {{"renderer", "Renderer | None"}}, "str | None", "Get the name of a renderer. renderer: the rendering context. Returns the name of the selected renderer, or NULL on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "Renderer.name", a.line, a.col);
 		auto *p0 = (SDL_Renderer *)ptrOrNull(a.v(0), K_Renderer, a.line, a.col);
 		const char *r  = ::SDL_GetRendererName(p0);
-		if (!r) fail("GetRendererName", a.line, a.col);
+		if (!r) fail("Renderer.name", a.line, a.col);
 		Value out = str(r);
 		return out;
 	});
-	m.fn("GetRendererProperties", {{"renderer", "Renderer | None"}}, "Properties | None", "Get the properties associated with a renderer. renderer: the rendering context. Returns a valid property ID on success or 0 on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "GetRendererProperties", a.line, a.col);
+	bindAs(m, "SDL_GetRendererProperties", {{"renderer", "Renderer | None"}}, "Properties | None", "Get the properties associated with a renderer. renderer: the rendering context. Returns a valid property ID on success or 0 on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "Renderer.properties", a.line, a.col);
 		auto *p0 = (SDL_Renderer *)ptrOrNull(a.v(0), K_Renderer, a.line, a.col);
 		auto r = ::SDL_GetRendererProperties(p0);
-		if (!r) { fail("GetRendererProperties", a.line, a.col); }
+		if (!r) { fail("Renderer.properties", a.line, a.col); }
 		return borrow(K_Properties, (void *)(uintptr_t)r, handleOf(a.v(0), K_Renderer, a.line, a.col));
 	});
-	m.fn("GetRenderOutputSize", {{"renderer", "Renderer | None"}, {"w?", "any"}, {"h?", "any"}}, "None", "Get the output size in pixels of a rendering context. renderer: the rendering context. w: a pointer filled in with the width in pixels. h: a pointer filled in with the height in pixels. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "GetRenderOutputSize", a.line, a.col);
+	bindAs(m, "SDL_GetRenderOutputSize", {{"renderer", "Renderer | None"}, {"w?", "any"}, {"h?", "any"}}, "None", "Get the output size in pixels of a rendering context. renderer: the rendering context. w: a pointer filled in with the width in pixels. h: a pointer filled in with the height in pixels. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "Renderer.output_size", a.line, a.col);
 		auto *p0 = (SDL_Renderer *)ptrOrNull(a.v(0), K_Renderer, a.line, a.col);
 		int p1 = a.has(1) ? (int)num(deref(a.v(1)), "w", "", a.line, a.col) : (int)0;
 		int p2 = a.has(2) ? (int)num(deref(a.v(2)), "h", "", a.line, a.col) : (int)0;
-		if (!::SDL_GetRenderOutputSize(p0, &p1, &p2)) fail("GetRenderOutputSize", a.line, a.col);
+		if (!::SDL_GetRenderOutputSize(p0, &p1, &p2)) fail("Renderer.output_size", a.line, a.col);
 		if (1 < a.size()) writeBack(a.v(1), Value::Int((long long)p1));
 		if (2 < a.size()) writeBack(a.v(2), Value::Int((long long)p2));
 		return Value::None();
 	});
-	m.fn("GetCurrentRenderOutputSize", {{"renderer", "Renderer | None"}, {"w?", "any"}, {"h?", "any"}}, "None", "Get the current output size in pixels of a rendering context. renderer: the rendering context. w: a pointer filled in with the current width. h: a pointer filled in with the current height. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "GetCurrentRenderOutputSize", a.line, a.col);
+	bindAs(m, "SDL_GetCurrentRenderOutputSize", {{"renderer", "Renderer | None"}, {"w?", "any"}, {"h?", "any"}}, "None", "Get the current output size in pixels of a rendering context. renderer: the rendering context. w: a pointer filled in with the current width. h: a pointer filled in with the current height. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "Renderer.current_output_size", a.line, a.col);
 		auto *p0 = (SDL_Renderer *)ptrOrNull(a.v(0), K_Renderer, a.line, a.col);
 		int p1 = a.has(1) ? (int)num(deref(a.v(1)), "w", "", a.line, a.col) : (int)0;
 		int p2 = a.has(2) ? (int)num(deref(a.v(2)), "h", "", a.line, a.col) : (int)0;
-		if (!::SDL_GetCurrentRenderOutputSize(p0, &p1, &p2)) fail("GetCurrentRenderOutputSize", a.line, a.col);
+		if (!::SDL_GetCurrentRenderOutputSize(p0, &p1, &p2)) fail("Renderer.current_output_size", a.line, a.col);
 		if (1 < a.size()) writeBack(a.v(1), Value::Int((long long)p1));
 		if (2 < a.size()) writeBack(a.v(2), Value::Int((long long)p2));
 		return Value::None();
 	});
-	m.fn("CreateTexture", {{"renderer", "Renderer | None"}, {"format", "int"}, {"access", "int"}, {"w", "int"}, {"h", "int"}}, "Texture | None", "Create a texture for a rendering context. renderer: the rendering context. format: one of the enumerated values in SDL_PixelFormat. access: one of the enumerated values in SDL_TextureAccess. w: the width of the texture in pixels. h: the height of the texture in pixels. Returns the created texture or NULL on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "CreateTexture", a.line, a.col);
+	bindAs(m, "SDL_CreateTexture", {{"renderer", "Renderer | None"}, {"format", "int"}, {"access", "int"}, {"w", "int"}, {"h", "int"}}, "Texture | None", "Create a texture for a rendering context. renderer: the rendering context. format: one of the enumerated values in SDL_PixelFormat. access: one of the enumerated values in SDL_TextureAccess. w: the width of the texture in pixels. h: the height of the texture in pixels. Returns the created texture or NULL on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "Renderer.create_texture", a.line, a.col);
 		auto *p0 = (SDL_Renderer *)ptrOrNull(a.v(0), K_Renderer, a.line, a.col);
 		auto *r = ::SDL_CreateTexture(p0, (SDL_PixelFormat)a.i(1), (SDL_TextureAccess)a.i(2), (int)a.i(3), (int)a.i(4));
-		if (!r) { fail("CreateTexture", a.line, a.col); }
+		if (!r) { fail("Renderer.create_texture", a.line, a.col); }
 		return own(K_Texture, r, {handleOf(a.v(0), K_Renderer, a.line, a.col)});
 	});
-	m.fn("CreateTextureFromSurface", {{"renderer", "Renderer | None"}, {"surface", "Surface | None"}}, "Texture | None", "Create a texture from an existing surface. renderer: the rendering context. surface: the SDL_Surface structure containing pixel data used to fill the texture. Returns the created texture or NULL on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "CreateTextureFromSurface", a.line, a.col);
+	bindAs(m, "SDL_CreateTextureFromSurface", {{"renderer", "Renderer | None"}, {"surface", "Surface | None"}}, "Texture | None", "Create a texture from an existing surface. renderer: the rendering context. surface: the SDL_Surface structure containing pixel data used to fill the texture. Returns the created texture or NULL on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "Renderer.create_texture_from_surface", a.line, a.col);
 		auto *p0 = (SDL_Renderer *)ptrOrNull(a.v(0), K_Renderer, a.line, a.col);
 		auto *p1 = (SDL_Surface *)ptrOrNull(a.v(1), K_Surface, a.line, a.col);
 		auto *r = ::SDL_CreateTextureFromSurface(p0, p1);
-		if (!r) { fail("CreateTextureFromSurface", a.line, a.col); }
+		if (!r) { fail("Renderer.create_texture_from_surface", a.line, a.col); }
 		if (a.has(1)) refreshSurface(a.v(1));
 		return own(K_Texture, r, {handleOf(a.v(0), K_Renderer, a.line, a.col)});
 	});
-	m.fn("CreateTextureWithProperties", {{"renderer", "Renderer | None"}, {"props", "Properties | int"}}, "Texture | None", "Create a texture for a rendering context with the specified properties. renderer: the rendering context. props: the properties to use. Returns the created texture or NULL on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "CreateTextureWithProperties", a.line, a.col);
+	bindAs(m, "SDL_CreateTextureWithProperties", {{"renderer", "Renderer | None"}, {"props", "Properties | int"}}, "Texture | None", "Create a texture for a rendering context with the specified properties. renderer: the rendering context. props: the properties to use. Returns the created texture or NULL on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "Renderer.create_texture_with_properties", a.line, a.col);
 		auto *p0 = (SDL_Renderer *)ptrOrNull(a.v(0), K_Renderer, a.line, a.col);
 		auto *r = ::SDL_CreateTextureWithProperties(p0, (SDL_PropertiesID)idOf(a.v(1), K_Properties, a.line, a.col));
-		if (!r) { fail("CreateTextureWithProperties", a.line, a.col); }
+		if (!r) { fail("Renderer.create_texture_with_properties", a.line, a.col); }
 		return own(K_Texture, r, {handleOf(a.v(0), K_Renderer, a.line, a.col)});
 	});
-	m.fn("GetTextureProperties", {{"texture", "Texture | None"}}, "Properties | None", "Get the properties associated with a texture. texture: the texture to query. Returns a valid property ID on success or 0 on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "GetTextureProperties", a.line, a.col);
+	bindAs(m, "SDL_GetTextureProperties", {{"texture", "Texture | None"}}, "Properties | None", "Get the properties associated with a texture. texture: the texture to query. Returns a valid property ID on success or 0 on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "Texture.properties", a.line, a.col);
 		auto *p0 = (SDL_Texture *)ptrOrNull(a.v(0), K_Texture, a.line, a.col);
 		auto r = ::SDL_GetTextureProperties(p0);
-		if (!r) { fail("GetTextureProperties", a.line, a.col); }
+		if (!r) { fail("Texture.properties", a.line, a.col); }
 		return borrow(K_Properties, (void *)(uintptr_t)r, handleOf(a.v(0), K_Texture, a.line, a.col));
 	});
-	m.fn("GetRendererFromTexture", {{"texture", "Texture | None"}}, "Renderer | None", "Get the renderer that created an SDL_Texture. texture: the texture to query. Returns a pointer to the SDL_Renderer that created the texture, or NULL on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "GetRendererFromTexture", a.line, a.col);
+	bindAs(m, "SDL_GetRendererFromTexture", {{"texture", "Texture | None"}}, "Renderer | None", "Get the renderer that created an SDL_Texture. texture: the texture to query. Returns a pointer to the SDL_Renderer that created the texture, or NULL on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "Texture.renderer", a.line, a.col);
 		auto *p0 = (SDL_Texture *)ptrOrNull(a.v(0), K_Texture, a.line, a.col);
 		auto *r = ::SDL_GetRendererFromTexture(p0);
-		if (!r) { fail("GetRendererFromTexture", a.line, a.col); }
+		if (!r) { fail("Texture.renderer", a.line, a.col); }
 		return borrow(K_Renderer, r, handleOf(a.v(0), K_Texture, a.line, a.col));
 	});
-	m.fn("GetTextureSize", {{"texture", "Texture | None"}, {"w?", "any"}, {"h?", "any"}}, "None", "Get the size of a texture, as floating point values. texture: the texture to query. w: a pointer filled in with the width of the texture in pixels. This argument can be NULL if you don't need this information. h: a pointer filled in with the height of the texture in pixels. This argument can be NULL if you don't need this information. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "GetTextureSize", a.line, a.col);
+	bindAs(m, "SDL_GetTextureSize", {{"texture", "Texture | None"}, {"w?", "any"}, {"h?", "any"}}, "None", "Get the size of a texture, as floating point values. texture: the texture to query. w: a pointer filled in with the width of the texture in pixels. This argument can be NULL if you don't need this information. h: a pointer filled in with the height of the texture in pixels. This argument can be NULL if you don't need this information. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "Texture.size", a.line, a.col);
 		auto *p0 = (SDL_Texture *)ptrOrNull(a.v(0), K_Texture, a.line, a.col);
 		float p1 = a.has(1) ? (float)num(deref(a.v(1)), "w", "", a.line, a.col) : 0;
 		float p2 = a.has(2) ? (float)num(deref(a.v(2)), "h", "", a.line, a.col) : 0;
-		if (!::SDL_GetTextureSize(p0, &p1, &p2)) fail("GetTextureSize", a.line, a.col);
+		if (!::SDL_GetTextureSize(p0, &p1, &p2)) fail("Texture.size", a.line, a.col);
 		if (1 < a.size()) writeBack(a.v(1), Value::Float(p1));
 		if (2 < a.size()) writeBack(a.v(2), Value::Float(p2));
 		return Value::None();
 	});
-	m.fn("SetTexturePalette", {{"texture", "Texture | None"}, {"palette", "Palette | None"}}, "None", "Set the palette used by a texture. texture: the texture to update. palette: the SDL_Palette structure to use. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "SetTexturePalette", a.line, a.col);
+	bindAs(m, "SDL_SetTexturePalette", {{"texture", "Texture | None"}, {"palette", "Palette | None"}}, "None", "Set the palette used by a texture. texture: the texture to update. palette: the SDL_Palette structure to use. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "Texture.set_palette", a.line, a.col);
 		auto *p0 = (SDL_Texture *)ptrOrNull(a.v(0), K_Texture, a.line, a.col);
 		auto *p1 = (SDL_Palette *)ptrOrNull(a.v(1), K_Palette, a.line, a.col);
-		if (!::SDL_SetTexturePalette(p0, p1)) fail("SetTexturePalette", a.line, a.col);
+		if (!::SDL_SetTexturePalette(p0, p1)) fail("Texture.set_palette", a.line, a.col);
 		return Value::None();
 	});
-	m.fn("GetTexturePalette", {{"texture", "Texture | None"}}, "Palette | None", "Get the palette used by a texture. texture: the texture to query. Returns a pointer to the palette used by the texture, or NULL if there is no palette used.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "GetTexturePalette", a.line, a.col);
+	bindAs(m, "SDL_GetTexturePalette", {{"texture", "Texture | None"}}, "Palette | None", "Get the palette used by a texture. texture: the texture to query. Returns a pointer to the palette used by the texture, or NULL if there is no palette used.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "Texture.palette", a.line, a.col);
 		auto *p0 = (SDL_Texture *)ptrOrNull(a.v(0), K_Texture, a.line, a.col);
 		auto *r = ::SDL_GetTexturePalette(p0);
 		if (!r) { return Value::None(); }
 		return borrow(K_Palette, r, handleOf(a.v(0), K_Texture, a.line, a.col));
 	});
-	m.fn("SetTextureColorMod", {{"texture", "Texture | None"}, {"r", "int"}, {"g", "int"}, {"b", "int"}}, "None", "Set an additional color value multiplied into render copy operations. texture: the texture to update. r: the red color value multiplied into copy operations. g: the green color value multiplied into copy operations. b: the blue color value multiplied into copy operations. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "SetTextureColorMod", a.line, a.col);
+	bindAs(m, "SDL_SetTextureColorMod", {{"texture", "Texture | None"}, {"r", "int"}, {"g", "int"}, {"b", "int"}}, "None", "Set an additional color value multiplied into render copy operations. texture: the texture to update. r: the red color value multiplied into copy operations. g: the green color value multiplied into copy operations. b: the blue color value multiplied into copy operations. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "Texture.set_color_mod", a.line, a.col);
 		auto *p0 = (SDL_Texture *)ptrOrNull(a.v(0), K_Texture, a.line, a.col);
-		if (!::SDL_SetTextureColorMod(p0, (Uint8)a.i(1), (Uint8)a.i(2), (Uint8)a.i(3))) fail("SetTextureColorMod", a.line, a.col);
+		if (!::SDL_SetTextureColorMod(p0, (Uint8)a.i(1), (Uint8)a.i(2), (Uint8)a.i(3))) fail("Texture.set_color_mod", a.line, a.col);
 		return Value::None();
 	});
-	m.fn("SetTextureColorModFloat", {{"texture", "Texture | None"}, {"r", "float"}, {"g", "float"}, {"b", "float"}}, "None", "Set an additional color value multiplied into render copy operations. texture: the texture to update. r: the red color value multiplied into copy operations. g: the green color value multiplied into copy operations. b: the blue color value multiplied into copy operations. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "SetTextureColorModFloat", a.line, a.col);
+	bindAs(m, "SDL_SetTextureColorModFloat", {{"texture", "Texture | None"}, {"r", "float"}, {"g", "float"}, {"b", "float"}}, "None", "Set an additional color value multiplied into render copy operations. texture: the texture to update. r: the red color value multiplied into copy operations. g: the green color value multiplied into copy operations. b: the blue color value multiplied into copy operations. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "Texture.set_color_mod_float", a.line, a.col);
 		auto *p0 = (SDL_Texture *)ptrOrNull(a.v(0), K_Texture, a.line, a.col);
-		if (!::SDL_SetTextureColorModFloat(p0, (float)a.f(1), (float)a.f(2), (float)a.f(3))) fail("SetTextureColorModFloat", a.line, a.col);
+		if (!::SDL_SetTextureColorModFloat(p0, (float)a.f(1), (float)a.f(2), (float)a.f(3))) fail("Texture.set_color_mod_float", a.line, a.col);
 		return Value::None();
 	});
-	m.fn("GetTextureColorMod", {{"texture", "Texture | None"}, {"r?", "any"}, {"g?", "any"}, {"b?", "any"}}, "None", "Get the additional color value multiplied into render copy operations. texture: the texture to query. r: a pointer filled in with the current red color value. g: a pointer filled in with the current green color value. b: a pointer filled in with the current blue color value. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "GetTextureColorMod", a.line, a.col);
+	bindAs(m, "SDL_GetTextureColorMod", {{"texture", "Texture | None"}, {"r?", "any"}, {"g?", "any"}, {"b?", "any"}}, "None", "Get the additional color value multiplied into render copy operations. texture: the texture to query. r: a pointer filled in with the current red color value. g: a pointer filled in with the current green color value. b: a pointer filled in with the current blue color value. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "Texture.color_mod", a.line, a.col);
 		auto *p0 = (SDL_Texture *)ptrOrNull(a.v(0), K_Texture, a.line, a.col);
 		Uint8 p1 = a.has(1) ? (Uint8)num(deref(a.v(1)), "r", "", a.line, a.col) : (Uint8)0;
 		Uint8 p2 = a.has(2) ? (Uint8)num(deref(a.v(2)), "g", "", a.line, a.col) : (Uint8)0;
 		Uint8 p3 = a.has(3) ? (Uint8)num(deref(a.v(3)), "b", "", a.line, a.col) : (Uint8)0;
-		if (!::SDL_GetTextureColorMod(p0, &p1, &p2, &p3)) fail("GetTextureColorMod", a.line, a.col);
+		if (!::SDL_GetTextureColorMod(p0, &p1, &p2, &p3)) fail("Texture.color_mod", a.line, a.col);
 		if (1 < a.size()) writeBack(a.v(1), Value::Int((long long)p1));
 		if (2 < a.size()) writeBack(a.v(2), Value::Int((long long)p2));
 		if (3 < a.size()) writeBack(a.v(3), Value::Int((long long)p3));
 		return Value::None();
 	});
-	m.fn("GetTextureColorModFloat", {{"texture", "Texture | None"}, {"r?", "any"}, {"g?", "any"}, {"b?", "any"}}, "None", "Get the additional color value multiplied into render copy operations. texture: the texture to query. r: a pointer filled in with the current red color value. g: a pointer filled in with the current green color value. b: a pointer filled in with the current blue color value. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "GetTextureColorModFloat", a.line, a.col);
+	bindAs(m, "SDL_GetTextureColorModFloat", {{"texture", "Texture | None"}, {"r?", "any"}, {"g?", "any"}, {"b?", "any"}}, "None", "Get the additional color value multiplied into render copy operations. texture: the texture to query. r: a pointer filled in with the current red color value. g: a pointer filled in with the current green color value. b: a pointer filled in with the current blue color value. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "Texture.color_mod_float", a.line, a.col);
 		auto *p0 = (SDL_Texture *)ptrOrNull(a.v(0), K_Texture, a.line, a.col);
 		float p1 = a.has(1) ? (float)num(deref(a.v(1)), "r", "", a.line, a.col) : 0;
 		float p2 = a.has(2) ? (float)num(deref(a.v(2)), "g", "", a.line, a.col) : 0;
 		float p3 = a.has(3) ? (float)num(deref(a.v(3)), "b", "", a.line, a.col) : 0;
-		if (!::SDL_GetTextureColorModFloat(p0, &p1, &p2, &p3)) fail("GetTextureColorModFloat", a.line, a.col);
+		if (!::SDL_GetTextureColorModFloat(p0, &p1, &p2, &p3)) fail("Texture.color_mod_float", a.line, a.col);
 		if (1 < a.size()) writeBack(a.v(1), Value::Float(p1));
 		if (2 < a.size()) writeBack(a.v(2), Value::Float(p2));
 		if (3 < a.size()) writeBack(a.v(3), Value::Float(p3));
 		return Value::None();
 	});
-	m.fn("SetTextureAlphaMod", {{"texture", "Texture | None"}, {"alpha", "int"}}, "None", "Set an additional alpha value multiplied into render copy operations. texture: the texture to update. alpha: the source alpha value multiplied into copy operations. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "SetTextureAlphaMod", a.line, a.col);
+	bindAs(m, "SDL_SetTextureAlphaMod", {{"texture", "Texture | None"}, {"alpha", "int"}}, "None", "Set an additional alpha value multiplied into render copy operations. texture: the texture to update. alpha: the source alpha value multiplied into copy operations. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "Texture.set_alpha_mod", a.line, a.col);
 		auto *p0 = (SDL_Texture *)ptrOrNull(a.v(0), K_Texture, a.line, a.col);
-		if (!::SDL_SetTextureAlphaMod(p0, (Uint8)a.i(1))) fail("SetTextureAlphaMod", a.line, a.col);
+		if (!::SDL_SetTextureAlphaMod(p0, (Uint8)a.i(1))) fail("Texture.set_alpha_mod", a.line, a.col);
 		return Value::None();
 	});
-	m.fn("SetTextureAlphaModFloat", {{"texture", "Texture | None"}, {"alpha", "float"}}, "None", "Set an additional alpha value multiplied into render copy operations. texture: the texture to update. alpha: the source alpha value multiplied into copy operations. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "SetTextureAlphaModFloat", a.line, a.col);
+	bindAs(m, "SDL_SetTextureAlphaModFloat", {{"texture", "Texture | None"}, {"alpha", "float"}}, "None", "Set an additional alpha value multiplied into render copy operations. texture: the texture to update. alpha: the source alpha value multiplied into copy operations. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "Texture.set_alpha_mod_float", a.line, a.col);
 		auto *p0 = (SDL_Texture *)ptrOrNull(a.v(0), K_Texture, a.line, a.col);
-		if (!::SDL_SetTextureAlphaModFloat(p0, (float)a.f(1))) fail("SetTextureAlphaModFloat", a.line, a.col);
+		if (!::SDL_SetTextureAlphaModFloat(p0, (float)a.f(1))) fail("Texture.set_alpha_mod_float", a.line, a.col);
 		return Value::None();
 	});
-	m.fn("GetTextureAlphaMod", {{"texture", "Texture | None"}, {"alpha?", "any"}}, "None", "Get the additional alpha value multiplied into render copy operations. texture: the texture to query. alpha: a pointer filled in with the current alpha value. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "GetTextureAlphaMod", a.line, a.col);
+	bindAs(m, "SDL_GetTextureAlphaMod", {{"texture", "Texture | None"}, {"alpha?", "any"}}, "None", "Get the additional alpha value multiplied into render copy operations. texture: the texture to query. alpha: a pointer filled in with the current alpha value. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "Texture.alpha_mod", a.line, a.col);
 		auto *p0 = (SDL_Texture *)ptrOrNull(a.v(0), K_Texture, a.line, a.col);
 		Uint8 p1 = a.has(1) ? (Uint8)num(deref(a.v(1)), "alpha", "", a.line, a.col) : (Uint8)0;
-		if (!::SDL_GetTextureAlphaMod(p0, &p1)) fail("GetTextureAlphaMod", a.line, a.col);
+		if (!::SDL_GetTextureAlphaMod(p0, &p1)) fail("Texture.alpha_mod", a.line, a.col);
 		if (1 < a.size()) writeBack(a.v(1), Value::Int((long long)p1));
 		return Value::None();
 	});
-	m.fn("GetTextureAlphaModFloat", {{"texture", "Texture | None"}, {"alpha?", "any"}}, "None", "Get the additional alpha value multiplied into render copy operations. texture: the texture to query. alpha: a pointer filled in with the current alpha value. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "GetTextureAlphaModFloat", a.line, a.col);
+	bindAs(m, "SDL_GetTextureAlphaModFloat", {{"texture", "Texture | None"}, {"alpha?", "any"}}, "None", "Get the additional alpha value multiplied into render copy operations. texture: the texture to query. alpha: a pointer filled in with the current alpha value. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "Texture.alpha_mod_float", a.line, a.col);
 		auto *p0 = (SDL_Texture *)ptrOrNull(a.v(0), K_Texture, a.line, a.col);
 		float p1 = a.has(1) ? (float)num(deref(a.v(1)), "alpha", "", a.line, a.col) : 0;
-		if (!::SDL_GetTextureAlphaModFloat(p0, &p1)) fail("GetTextureAlphaModFloat", a.line, a.col);
+		if (!::SDL_GetTextureAlphaModFloat(p0, &p1)) fail("Texture.alpha_mod_float", a.line, a.col);
 		if (1 < a.size()) writeBack(a.v(1), Value::Float(p1));
 		return Value::None();
 	});
-	m.fn("SetTextureBlendMode", {{"texture", "Texture | None"}, {"blendMode", "int"}}, "None", "Set the blend mode for a texture, used by SDL_RenderTexture(). texture: the texture to update. blendMode: the SDL_BlendMode to use for texture blending. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "SetTextureBlendMode", a.line, a.col);
+	bindAs(m, "SDL_SetTextureBlendMode", {{"texture", "Texture | None"}, {"blendMode", "int"}}, "None", "Set the blend mode for a texture, used by SDL_RenderTexture(). texture: the texture to update. blendMode: the SDL_BlendMode to use for texture blending. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "Texture.set_blend_mode", a.line, a.col);
 		auto *p0 = (SDL_Texture *)ptrOrNull(a.v(0), K_Texture, a.line, a.col);
-		if (!::SDL_SetTextureBlendMode(p0, (SDL_BlendMode)a.i(1))) fail("SetTextureBlendMode", a.line, a.col);
+		if (!::SDL_SetTextureBlendMode(p0, (SDL_BlendMode)a.i(1))) fail("Texture.set_blend_mode", a.line, a.col);
 		return Value::None();
 	});
-	m.fn("GetTextureBlendMode", {{"texture", "Texture | None"}, {"blendMode?", "any"}}, "None", "Get the blend mode used for texture copy operations. texture: the texture to query. blendMode: a pointer filled in with the current SDL_BlendMode. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "GetTextureBlendMode", a.line, a.col);
+	bindAs(m, "SDL_GetTextureBlendMode", {{"texture", "Texture | None"}, {"blendMode?", "any"}}, "None", "Get the blend mode used for texture copy operations. texture: the texture to query. blendMode: a pointer filled in with the current SDL_BlendMode. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "Texture.blend_mode", a.line, a.col);
 		auto *p0 = (SDL_Texture *)ptrOrNull(a.v(0), K_Texture, a.line, a.col);
 		SDL_BlendMode p1 = a.has(1) ? (SDL_BlendMode)num(deref(a.v(1)), "blendMode", "", a.line, a.col) : (SDL_BlendMode)0;
-		if (!::SDL_GetTextureBlendMode(p0, &p1)) fail("GetTextureBlendMode", a.line, a.col);
+		if (!::SDL_GetTextureBlendMode(p0, &p1)) fail("Texture.blend_mode", a.line, a.col);
 		if (1 < a.size()) writeBack(a.v(1), Value::Int((long long)p1));
 		return Value::None();
 	});
-	m.fn("SetTextureScaleMode", {{"texture", "Texture | None"}, {"scaleMode", "int"}}, "None", "Set the scale mode used for texture scale operations. texture: the texture to update. scaleMode: the SDL_ScaleMode to use for texture scaling. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "SetTextureScaleMode", a.line, a.col);
+	bindAs(m, "SDL_SetTextureScaleMode", {{"texture", "Texture | None"}, {"scaleMode", "int"}}, "None", "Set the scale mode used for texture scale operations. texture: the texture to update. scaleMode: the SDL_ScaleMode to use for texture scaling. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "Texture.set_scale_mode", a.line, a.col);
 		auto *p0 = (SDL_Texture *)ptrOrNull(a.v(0), K_Texture, a.line, a.col);
-		if (!::SDL_SetTextureScaleMode(p0, (SDL_ScaleMode)a.i(1))) fail("SetTextureScaleMode", a.line, a.col);
+		if (!::SDL_SetTextureScaleMode(p0, (SDL_ScaleMode)a.i(1))) fail("Texture.set_scale_mode", a.line, a.col);
 		return Value::None();
 	});
-	m.fn("GetTextureScaleMode", {{"texture", "Texture | None"}, {"scaleMode?", "any"}}, "None", "Get the scale mode used for texture scale operations. texture: the texture to query. scaleMode: a pointer filled in with the current scale mode. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "GetTextureScaleMode", a.line, a.col);
+	bindAs(m, "SDL_GetTextureScaleMode", {{"texture", "Texture | None"}, {"scaleMode?", "any"}}, "None", "Get the scale mode used for texture scale operations. texture: the texture to query. scaleMode: a pointer filled in with the current scale mode. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "Texture.scale_mode", a.line, a.col);
 		auto *p0 = (SDL_Texture *)ptrOrNull(a.v(0), K_Texture, a.line, a.col);
 		SDL_ScaleMode p1 = a.has(1) ? (SDL_ScaleMode)num(deref(a.v(1)), "scaleMode", "", a.line, a.col) : (SDL_ScaleMode)0;
-		if (!::SDL_GetTextureScaleMode(p0, &p1)) fail("GetTextureScaleMode", a.line, a.col);
+		if (!::SDL_GetTextureScaleMode(p0, &p1)) fail("Texture.scale_mode", a.line, a.col);
 		if (1 < a.size()) writeBack(a.v(1), Value::Int((long long)p1));
 		return Value::None();
 	});
-	m.fn("UnlockTexture", {{"texture", "Texture | None"}}, "None", "Unlock a texture, uploading the changes to video memory, if needed. texture: a texture locked by SDL_LockTexture().", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "UnlockTexture", a.line, a.col);
+	bindAs(m, "SDL_UnlockTexture", {{"texture", "Texture | None"}}, "None", "Unlock a texture, uploading the changes to video memory, if needed. texture: a texture locked by SDL_LockTexture().", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "Texture.unlock", a.line, a.col);
 		auto *p0 = (SDL_Texture *)ptrOrNull(a.v(0), K_Texture, a.line, a.col);
 		::SDL_UnlockTexture(p0);
 		return Value::None();
 	});
-	m.fn("SetRenderTarget", {{"renderer", "Renderer | None"}, {"texture", "Texture | None"}}, "None", "Set a texture as the current rendering target. renderer: the rendering context. texture: the targeted texture, which must be created with the `SDL_TEXTUREACCESS_TARGET` flag, or NULL to render to the window instead of a texture. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "SetRenderTarget", a.line, a.col);
+	bindAs(m, "SDL_SetRenderTarget", {{"renderer", "Renderer | None"}, {"texture", "Texture | None"}}, "None", "Set a texture as the current rendering target. renderer: the rendering context. texture: the targeted texture, which must be created with the `SDL_TEXTUREACCESS_TARGET` flag, or NULL to render to the window instead of a texture. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "Renderer.set_target", a.line, a.col);
 		auto *p0 = (SDL_Renderer *)ptrOrNull(a.v(0), K_Renderer, a.line, a.col);
 		auto *p1 = (SDL_Texture *)ptrOrNull(a.v(1), K_Texture, a.line, a.col);
-		if (!::SDL_SetRenderTarget(p0, p1)) fail("SetRenderTarget", a.line, a.col);
+		if (!::SDL_SetRenderTarget(p0, p1)) fail("Renderer.set_target", a.line, a.col);
 		return Value::None();
 	});
-	m.fn("GetRenderTarget", {{"renderer", "Renderer | None"}}, "Texture | None", "Get the current render target. renderer: the rendering context. Returns the current render target or NULL for the default render target.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "GetRenderTarget", a.line, a.col);
+	bindAs(m, "SDL_GetRenderTarget", {{"renderer", "Renderer | None"}}, "Texture | None", "Get the current render target. renderer: the rendering context. Returns the current render target or NULL for the default render target.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "Renderer.target", a.line, a.col);
 		auto *p0 = (SDL_Renderer *)ptrOrNull(a.v(0), K_Renderer, a.line, a.col);
 		auto *r = ::SDL_GetRenderTarget(p0);
 		if (!r) { return Value::None(); }
 		return borrow(K_Texture, r, handleOf(a.v(0), K_Renderer, a.line, a.col));
 	});
-	m.fn("SetRenderLogicalPresentation", {{"renderer", "Renderer | None"}, {"w", "int"}, {"h", "int"}, {"mode", "int"}}, "None", "Set a device-independent resolution and presentation mode for rendering. renderer: the rendering context. w: the width of the logical resolution. h: the height of the logical resolution. mode: the presentation mode used. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "SetRenderLogicalPresentation", a.line, a.col);
+	bindAs(m, "SDL_SetRenderLogicalPresentation", {{"renderer", "Renderer | None"}, {"w", "int"}, {"h", "int"}, {"mode", "int"}}, "None", "Set a device-independent resolution and presentation mode for rendering. renderer: the rendering context. w: the width of the logical resolution. h: the height of the logical resolution. mode: the presentation mode used. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "Renderer.set_logical_presentation", a.line, a.col);
 		auto *p0 = (SDL_Renderer *)ptrOrNull(a.v(0), K_Renderer, a.line, a.col);
-		if (!::SDL_SetRenderLogicalPresentation(p0, (int)a.i(1), (int)a.i(2), (SDL_RendererLogicalPresentation)a.i(3))) fail("SetRenderLogicalPresentation", a.line, a.col);
+		if (!::SDL_SetRenderLogicalPresentation(p0, (int)a.i(1), (int)a.i(2), (SDL_RendererLogicalPresentation)a.i(3))) fail("Renderer.set_logical_presentation", a.line, a.col);
 		return Value::None();
 	});
-	m.fn("GetRenderLogicalPresentation", {{"renderer", "Renderer | None"}, {"w?", "any"}, {"h?", "any"}, {"mode?", "any"}}, "None", "Get device independent resolution and presentation mode for rendering. renderer: the rendering context. w: an int filled with the logical presentation width. h: an int filled with the logical presentation height. mode: a variable filled with the logical presentation mode being used. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "GetRenderLogicalPresentation", a.line, a.col);
+	bindAs(m, "SDL_GetRenderLogicalPresentation", {{"renderer", "Renderer | None"}, {"w?", "any"}, {"h?", "any"}, {"mode?", "any"}}, "None", "Get device independent resolution and presentation mode for rendering. renderer: the rendering context. w: an int filled with the logical presentation width. h: an int filled with the logical presentation height. mode: a variable filled with the logical presentation mode being used. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "Renderer.logical_presentation", a.line, a.col);
 		auto *p0 = (SDL_Renderer *)ptrOrNull(a.v(0), K_Renderer, a.line, a.col);
 		int p1 = a.has(1) ? (int)num(deref(a.v(1)), "w", "", a.line, a.col) : (int)0;
 		int p2 = a.has(2) ? (int)num(deref(a.v(2)), "h", "", a.line, a.col) : (int)0;
 		SDL_RendererLogicalPresentation p3 = a.has(3) ? (SDL_RendererLogicalPresentation)num(deref(a.v(3)), "mode", "", a.line, a.col) : (SDL_RendererLogicalPresentation)0;
-		if (!::SDL_GetRenderLogicalPresentation(p0, &p1, &p2, &p3)) fail("GetRenderLogicalPresentation", a.line, a.col);
+		if (!::SDL_GetRenderLogicalPresentation(p0, &p1, &p2, &p3)) fail("Renderer.logical_presentation", a.line, a.col);
 		if (1 < a.size()) writeBack(a.v(1), Value::Int((long long)p1));
 		if (2 < a.size()) writeBack(a.v(2), Value::Int((long long)p2));
 		if (3 < a.size()) writeBack(a.v(3), Value::Int((long long)p3));
 		return Value::None();
 	});
-	m.fn("GetRenderLogicalPresentationRect", {{"renderer", "Renderer | None"}, {"rect?", "any"}}, "None", "Get the final presentation rectangle for rendering. renderer: the rendering context. rect: a pointer filled in with the final presentation rectangle, may be NULL. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "GetRenderLogicalPresentationRect", a.line, a.col);
+	bindAs(m, "SDL_GetRenderLogicalPresentationRect", {{"renderer", "Renderer | None"}, {"rect?", "any"}}, "None", "Get the final presentation rectangle for rendering. renderer: the rendering context. rect: a pointer filled in with the final presentation rectangle, may be NULL. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "Renderer.logical_presentation_rect", a.line, a.col);
 		auto *p0 = (SDL_Renderer *)ptrOrNull(a.v(0), K_Renderer, a.line, a.col);
 		SDL_FRect p1; memset(&p1, 0, sizeof p1); if (a.has(1) && isA(deref(a.v(1)), FRect_cls)) p1 = FRect_in(deref(a.v(1)), "rect", a.line, a.col);
-		if (!::SDL_GetRenderLogicalPresentationRect(p0, &p1)) fail("GetRenderLogicalPresentationRect", a.line, a.col);
+		if (!::SDL_GetRenderLogicalPresentationRect(p0, &p1)) fail("Renderer.logical_presentation_rect", a.line, a.col);
 		if (1 < a.size()) { if (a.v(1).type == ValueType::REFERENCE) writeBack(a.v(1), FRect_out(p1)); else if (isA(a.v(1), FRect_cls)) FRect_back(a.v(1), p1); }
 		return Value::None();
 	});
-	m.fn("RenderCoordinatesFromWindow", {{"renderer", "Renderer | None"}, {"window_x", "float"}, {"window_y", "float"}, {"x?", "any"}, {"y?", "any"}}, "None", "Get a point in render coordinates when given a point in window coordinates. renderer: the rendering context. window_x: the x coordinate in window coordinates. window_y: the y coordinate in window coordinates. x: a pointer filled with the x coordinate in render coordinates. y: a pointer filled with the y coordinate in render coordinates. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "RenderCoordinatesFromWindow", a.line, a.col);
+	bindAs(m, "SDL_RenderCoordinatesFromWindow", {{"renderer", "Renderer | None"}, {"window_x", "float"}, {"window_y", "float"}, {"x?", "any"}, {"y?", "any"}}, "None", "Get a point in render coordinates when given a point in window coordinates. renderer: the rendering context. window_x: the x coordinate in window coordinates. window_y: the y coordinate in window coordinates. x: a pointer filled with the x coordinate in render coordinates. y: a pointer filled with the y coordinate in render coordinates. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "Renderer.coordinates_from_window", a.line, a.col);
 		auto *p0 = (SDL_Renderer *)ptrOrNull(a.v(0), K_Renderer, a.line, a.col);
 		float p3 = a.has(3) ? (float)num(deref(a.v(3)), "x", "", a.line, a.col) : 0;
 		float p4 = a.has(4) ? (float)num(deref(a.v(4)), "y", "", a.line, a.col) : 0;
-		if (!::SDL_RenderCoordinatesFromWindow(p0, (float)a.f(1), (float)a.f(2), &p3, &p4)) fail("RenderCoordinatesFromWindow", a.line, a.col);
+		if (!::SDL_RenderCoordinatesFromWindow(p0, (float)a.f(1), (float)a.f(2), &p3, &p4)) fail("Renderer.coordinates_from_window", a.line, a.col);
 		if (3 < a.size()) writeBack(a.v(3), Value::Float(p3));
 		if (4 < a.size()) writeBack(a.v(4), Value::Float(p4));
 		return Value::None();
 	});
-	m.fn("RenderCoordinatesToWindow", {{"renderer", "Renderer | None"}, {"x", "float"}, {"y", "float"}, {"window_x?", "any"}, {"window_y?", "any"}}, "None", "Get a point in window coordinates when given a point in render coordinates. renderer: the rendering context. x: the x coordinate in render coordinates. y: the y coordinate in render coordinates. window_x: a pointer filled with the x coordinate in window coordinates. window_y: a pointer filled with the y coordinate in window coordinates. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "RenderCoordinatesToWindow", a.line, a.col);
+	bindAs(m, "SDL_RenderCoordinatesToWindow", {{"renderer", "Renderer | None"}, {"x", "float"}, {"y", "float"}, {"window_x?", "any"}, {"window_y?", "any"}}, "None", "Get a point in window coordinates when given a point in render coordinates. renderer: the rendering context. x: the x coordinate in render coordinates. y: the y coordinate in render coordinates. window_x: a pointer filled with the x coordinate in window coordinates. window_y: a pointer filled with the y coordinate in window coordinates. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "Renderer.coordinates_to_window", a.line, a.col);
 		auto *p0 = (SDL_Renderer *)ptrOrNull(a.v(0), K_Renderer, a.line, a.col);
 		float p3 = a.has(3) ? (float)num(deref(a.v(3)), "window_x", "", a.line, a.col) : 0;
 		float p4 = a.has(4) ? (float)num(deref(a.v(4)), "window_y", "", a.line, a.col) : 0;
-		if (!::SDL_RenderCoordinatesToWindow(p0, (float)a.f(1), (float)a.f(2), &p3, &p4)) fail("RenderCoordinatesToWindow", a.line, a.col);
+		if (!::SDL_RenderCoordinatesToWindow(p0, (float)a.f(1), (float)a.f(2), &p3, &p4)) fail("Renderer.coordinates_to_window", a.line, a.col);
 		if (3 < a.size()) writeBack(a.v(3), Value::Float(p3));
 		if (4 < a.size()) writeBack(a.v(4), Value::Float(p4));
 		return Value::None();
 	});
-	m.fn("SetRenderViewport", {{"renderer", "Renderer | None"}, {"rect", "Rect | list | None"}}, "None", "Set the drawing area for rendering on the current target. renderer: the rendering context. rect: the SDL_Rect structure representing the drawing area, or NULL to set the viewport to the entire target. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "SetRenderViewport", a.line, a.col);
+	bindAs(m, "SDL_SetRenderViewport", {{"renderer", "Renderer | None"}, {"rect", "Rect | vector | list | None"}}, "None", "Set the drawing area for rendering on the current target. renderer: the rendering context. rect: the SDL_Rect structure representing the drawing area, or NULL to set the viewport to the entire target. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "Renderer.set_viewport", a.line, a.col);
 		auto *p0 = (SDL_Renderer *)ptrOrNull(a.v(0), K_Renderer, a.line, a.col);
 		SDL_Rect p1; if (a.has(1)) p1 = Rect_in(a.v(1), "rect", a.line, a.col);
-		if (!::SDL_SetRenderViewport(p0, (a.has(1) ? &p1 : nullptr))) fail("SetRenderViewport", a.line, a.col);
+		if (!::SDL_SetRenderViewport(p0, (a.has(1) ? &p1 : nullptr))) fail("Renderer.set_viewport", a.line, a.col);
 		return Value::None();
 	});
-	m.fn("GetRenderViewport", {{"renderer", "Renderer | None"}, {"rect?", "any"}}, "None", "Get the drawing area for the current target. renderer: the rendering context. rect: an SDL_Rect structure filled in with the current drawing area. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "GetRenderViewport", a.line, a.col);
+	bindAs(m, "SDL_GetRenderViewport", {{"renderer", "Renderer | None"}, {"rect?", "any"}}, "None", "Get the drawing area for the current target. renderer: the rendering context. rect: an SDL_Rect structure filled in with the current drawing area. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "Renderer.viewport", a.line, a.col);
 		auto *p0 = (SDL_Renderer *)ptrOrNull(a.v(0), K_Renderer, a.line, a.col);
 		SDL_Rect p1; memset(&p1, 0, sizeof p1); if (a.has(1) && isA(deref(a.v(1)), Rect_cls)) p1 = Rect_in(deref(a.v(1)), "rect", a.line, a.col);
-		if (!::SDL_GetRenderViewport(p0, &p1)) fail("GetRenderViewport", a.line, a.col);
+		if (!::SDL_GetRenderViewport(p0, &p1)) fail("Renderer.viewport", a.line, a.col);
 		if (1 < a.size()) { if (a.v(1).type == ValueType::REFERENCE) writeBack(a.v(1), Rect_out(p1)); else if (isA(a.v(1), Rect_cls)) Rect_back(a.v(1), p1); }
 		return Value::None();
 	});
-	m.fn("RenderViewportSet", {{"renderer", "Renderer | None"}}, "bool", "Return whether an explicit rectangle was set as the viewport. renderer: the rendering context. Returns true if the viewport was set to a specific rectangle, or false if it was set to NULL (the entire target).", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "RenderViewportSet", a.line, a.col);
+	bindAs(m, "SDL_RenderViewportSet", {{"renderer", "Renderer | None"}}, "bool", "Return whether an explicit rectangle was set as the viewport. renderer: the rendering context. Returns true if the viewport was set to a specific rectangle, or false if it was set to NULL (the entire target).", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "Renderer.viewport_set", a.line, a.col);
 		auto *p0 = (SDL_Renderer *)ptrOrNull(a.v(0), K_Renderer, a.line, a.col);
 		bool r = ::SDL_RenderViewportSet(p0);
 		return Value::Bool(r);
 	});
-	m.fn("GetRenderSafeArea", {{"renderer", "Renderer | None"}, {"rect?", "any"}}, "None", "Get the safe area for rendering within the current viewport. renderer: the rendering context. rect: a pointer filled in with the area that is safe for interactive content. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "GetRenderSafeArea", a.line, a.col);
+	bindAs(m, "SDL_GetRenderSafeArea", {{"renderer", "Renderer | None"}, {"rect?", "any"}}, "None", "Get the safe area for rendering within the current viewport. renderer: the rendering context. rect: a pointer filled in with the area that is safe for interactive content. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "Renderer.safe_area", a.line, a.col);
 		auto *p0 = (SDL_Renderer *)ptrOrNull(a.v(0), K_Renderer, a.line, a.col);
 		SDL_Rect p1; memset(&p1, 0, sizeof p1); if (a.has(1) && isA(deref(a.v(1)), Rect_cls)) p1 = Rect_in(deref(a.v(1)), "rect", a.line, a.col);
-		if (!::SDL_GetRenderSafeArea(p0, &p1)) fail("GetRenderSafeArea", a.line, a.col);
+		if (!::SDL_GetRenderSafeArea(p0, &p1)) fail("Renderer.safe_area", a.line, a.col);
 		if (1 < a.size()) { if (a.v(1).type == ValueType::REFERENCE) writeBack(a.v(1), Rect_out(p1)); else if (isA(a.v(1), Rect_cls)) Rect_back(a.v(1), p1); }
 		return Value::None();
 	});
-	m.fn("SetRenderClipRect", {{"renderer", "Renderer | None"}, {"rect", "Rect | list | None"}}, "None", "Set the clip rectangle for rendering on the specified target. renderer: the rendering context. rect: an SDL_Rect structure representing the clip area, relative to the viewport, or NULL to disable clipping. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "SetRenderClipRect", a.line, a.col);
+	bindAs(m, "SDL_SetRenderClipRect", {{"renderer", "Renderer | None"}, {"rect", "Rect | vector | list | None"}}, "None", "Set the clip rectangle for rendering on the specified target. renderer: the rendering context. rect: an SDL_Rect structure representing the clip area, relative to the viewport, or NULL to disable clipping. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "Renderer.set_clip_rect", a.line, a.col);
 		auto *p0 = (SDL_Renderer *)ptrOrNull(a.v(0), K_Renderer, a.line, a.col);
 		SDL_Rect p1; if (a.has(1)) p1 = Rect_in(a.v(1), "rect", a.line, a.col);
-		if (!::SDL_SetRenderClipRect(p0, (a.has(1) ? &p1 : nullptr))) fail("SetRenderClipRect", a.line, a.col);
+		if (!::SDL_SetRenderClipRect(p0, (a.has(1) ? &p1 : nullptr))) fail("Renderer.set_clip_rect", a.line, a.col);
 		return Value::None();
 	});
-	m.fn("GetRenderClipRect", {{"renderer", "Renderer | None"}, {"rect?", "any"}}, "None", "Get the clip rectangle for the current target. renderer: the rendering context. rect: an SDL_Rect structure filled in with the current clipping area or an empty rectangle if clipping is disabled. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "GetRenderClipRect", a.line, a.col);
+	bindAs(m, "SDL_GetRenderClipRect", {{"renderer", "Renderer | None"}, {"rect?", "any"}}, "None", "Get the clip rectangle for the current target. renderer: the rendering context. rect: an SDL_Rect structure filled in with the current clipping area or an empty rectangle if clipping is disabled. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "Renderer.clip_rect", a.line, a.col);
 		auto *p0 = (SDL_Renderer *)ptrOrNull(a.v(0), K_Renderer, a.line, a.col);
 		SDL_Rect p1; memset(&p1, 0, sizeof p1); if (a.has(1) && isA(deref(a.v(1)), Rect_cls)) p1 = Rect_in(deref(a.v(1)), "rect", a.line, a.col);
-		if (!::SDL_GetRenderClipRect(p0, &p1)) fail("GetRenderClipRect", a.line, a.col);
+		if (!::SDL_GetRenderClipRect(p0, &p1)) fail("Renderer.clip_rect", a.line, a.col);
 		if (1 < a.size()) { if (a.v(1).type == ValueType::REFERENCE) writeBack(a.v(1), Rect_out(p1)); else if (isA(a.v(1), Rect_cls)) Rect_back(a.v(1), p1); }
 		return Value::None();
 	});
-	m.fn("RenderClipEnabled", {{"renderer", "Renderer | None"}}, "bool", "Get whether clipping is enabled on the given render target. renderer: the rendering context. Returns true if clipping is enabled or false if not; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "RenderClipEnabled", a.line, a.col);
+	bindAs(m, "SDL_RenderClipEnabled", {{"renderer", "Renderer | None"}}, "bool", "Get whether clipping is enabled on the given render target. renderer: the rendering context. Returns true if clipping is enabled or false if not; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "Renderer.clip_enabled", a.line, a.col);
 		auto *p0 = (SDL_Renderer *)ptrOrNull(a.v(0), K_Renderer, a.line, a.col);
 		bool r = ::SDL_RenderClipEnabled(p0);
 		return Value::Bool(r);
 	});
-	m.fn("SetRenderScale", {{"renderer", "Renderer | None"}, {"scaleX", "float"}, {"scaleY", "float"}}, "None", "Set the drawing scale for rendering on the current target. renderer: the rendering context. scaleX: the horizontal scaling factor. scaleY: the vertical scaling factor. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "SetRenderScale", a.line, a.col);
+	bindAs(m, "SDL_SetRenderScale", {{"renderer", "Renderer | None"}, {"scaleX", "float"}, {"scaleY", "float"}}, "None", "Set the drawing scale for rendering on the current target. renderer: the rendering context. scaleX: the horizontal scaling factor. scaleY: the vertical scaling factor. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "Renderer.set_scale", a.line, a.col);
 		auto *p0 = (SDL_Renderer *)ptrOrNull(a.v(0), K_Renderer, a.line, a.col);
-		if (!::SDL_SetRenderScale(p0, (float)a.f(1), (float)a.f(2))) fail("SetRenderScale", a.line, a.col);
+		if (!::SDL_SetRenderScale(p0, (float)a.f(1), (float)a.f(2))) fail("Renderer.set_scale", a.line, a.col);
 		return Value::None();
 	});
-	m.fn("GetRenderScale", {{"renderer", "Renderer | None"}, {"scaleX?", "any"}, {"scaleY?", "any"}}, "None", "Get the drawing scale for the current target. renderer: the rendering context. scaleX: a pointer filled in with the horizontal scaling factor. scaleY: a pointer filled in with the vertical scaling factor. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "GetRenderScale", a.line, a.col);
+	bindAs(m, "SDL_GetRenderScale", {{"renderer", "Renderer | None"}, {"scaleX?", "any"}, {"scaleY?", "any"}}, "None", "Get the drawing scale for the current target. renderer: the rendering context. scaleX: a pointer filled in with the horizontal scaling factor. scaleY: a pointer filled in with the vertical scaling factor. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "Renderer.scale", a.line, a.col);
 		auto *p0 = (SDL_Renderer *)ptrOrNull(a.v(0), K_Renderer, a.line, a.col);
 		float p1 = a.has(1) ? (float)num(deref(a.v(1)), "scaleX", "", a.line, a.col) : 0;
 		float p2 = a.has(2) ? (float)num(deref(a.v(2)), "scaleY", "", a.line, a.col) : 0;
-		if (!::SDL_GetRenderScale(p0, &p1, &p2)) fail("GetRenderScale", a.line, a.col);
+		if (!::SDL_GetRenderScale(p0, &p1, &p2)) fail("Renderer.scale", a.line, a.col);
 		if (1 < a.size()) writeBack(a.v(1), Value::Float(p1));
 		if (2 < a.size()) writeBack(a.v(2), Value::Float(p2));
 		return Value::None();
 	});
-	m.fn("SetRenderDrawColor", {{"renderer", "Renderer | None"}, {"r", "int"}, {"g", "int"}, {"b", "int"}, {"a", "int"}}, "None", "Set the color used for drawing operations. renderer: the rendering context. r: the red value used to draw on the rendering target. g: the green value used to draw on the rendering target. b: the blue value used to draw on the rendering target. a: the alpha value used to draw on the rendering target; usually `SDL_ALPHA_OPAQUE` (255). Use SDL_SetRenderDrawBlendMode to specify how the alpha channel is used. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "SetRenderDrawColor", a.line, a.col);
+	bindAs(m, "SDL_SetRenderDrawColor", {{"renderer", "Renderer | None"}, {"r", "int"}, {"g", "int"}, {"b", "int"}, {"a", "int"}}, "None", "Set the color used for drawing operations. renderer: the rendering context. r: the red value used to draw on the rendering target. g: the green value used to draw on the rendering target. b: the blue value used to draw on the rendering target. a: the alpha value used to draw on the rendering target; usually `SDL_ALPHA_OPAQUE` (255). Use SDL_SetRenderDrawBlendMode to specify how the alpha channel is used. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "Renderer.set_draw_color", a.line, a.col);
 		auto *p0 = (SDL_Renderer *)ptrOrNull(a.v(0), K_Renderer, a.line, a.col);
-		if (!::SDL_SetRenderDrawColor(p0, (Uint8)a.i(1), (Uint8)a.i(2), (Uint8)a.i(3), (Uint8)a.i(4))) fail("SetRenderDrawColor", a.line, a.col);
+		if (!::SDL_SetRenderDrawColor(p0, (Uint8)a.i(1), (Uint8)a.i(2), (Uint8)a.i(3), (Uint8)a.i(4))) fail("Renderer.set_draw_color", a.line, a.col);
 		return Value::None();
 	});
-	m.fn("SetRenderDrawColorFloat", {{"renderer", "Renderer | None"}, {"r", "float"}, {"g", "float"}, {"b", "float"}, {"a", "float"}}, "None", "Set the color used for drawing operations (Rect, Line and Clear). renderer: the rendering context. r: the red value used to draw on the rendering target. g: the green value used to draw on the rendering target. b: the blue value used to draw on the rendering target. a: the alpha value used to draw on the rendering target. Use SDL_SetRenderDrawBlendMode to specify how the alpha channel is used. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "SetRenderDrawColorFloat", a.line, a.col);
+	bindAs(m, "SDL_SetRenderDrawColorFloat", {{"renderer", "Renderer | None"}, {"r", "float"}, {"g", "float"}, {"b", "float"}, {"a", "float"}}, "None", "Set the color used for drawing operations (Rect, Line and Clear). renderer: the rendering context. r: the red value used to draw on the rendering target. g: the green value used to draw on the rendering target. b: the blue value used to draw on the rendering target. a: the alpha value used to draw on the rendering target. Use SDL_SetRenderDrawBlendMode to specify how the alpha channel is used. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "Renderer.set_draw_color_float", a.line, a.col);
 		auto *p0 = (SDL_Renderer *)ptrOrNull(a.v(0), K_Renderer, a.line, a.col);
-		if (!::SDL_SetRenderDrawColorFloat(p0, (float)a.f(1), (float)a.f(2), (float)a.f(3), (float)a.f(4))) fail("SetRenderDrawColorFloat", a.line, a.col);
+		if (!::SDL_SetRenderDrawColorFloat(p0, (float)a.f(1), (float)a.f(2), (float)a.f(3), (float)a.f(4))) fail("Renderer.set_draw_color_float", a.line, a.col);
 		return Value::None();
 	});
-	m.fn("GetRenderDrawColor", {{"renderer", "Renderer | None"}, {"r?", "any"}, {"g?", "any"}, {"b?", "any"}, {"a?", "any"}}, "None", "Get the color used for drawing operations (Rect, Line and Clear). renderer: the rendering context. r: a pointer filled in with the red value used to draw on the rendering target. g: a pointer filled in with the green value used to draw on the rendering target. b: a pointer filled in with the blue value used to draw on the rendering target. a: a pointer filled in with the alpha value used to draw on the rendering target; usually `SDL_ALPHA_OPAQUE` (255). Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "GetRenderDrawColor", a.line, a.col);
+	bindAs(m, "SDL_GetRenderDrawColor", {{"renderer", "Renderer | None"}, {"r?", "any"}, {"g?", "any"}, {"b?", "any"}, {"a?", "any"}}, "None", "Get the color used for drawing operations (Rect, Line and Clear). renderer: the rendering context. r: a pointer filled in with the red value used to draw on the rendering target. g: a pointer filled in with the green value used to draw on the rendering target. b: a pointer filled in with the blue value used to draw on the rendering target. a: a pointer filled in with the alpha value used to draw on the rendering target; usually `SDL_ALPHA_OPAQUE` (255). Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "Renderer.draw_color", a.line, a.col);
 		auto *p0 = (SDL_Renderer *)ptrOrNull(a.v(0), K_Renderer, a.line, a.col);
 		Uint8 p1 = a.has(1) ? (Uint8)num(deref(a.v(1)), "r", "", a.line, a.col) : (Uint8)0;
 		Uint8 p2 = a.has(2) ? (Uint8)num(deref(a.v(2)), "g", "", a.line, a.col) : (Uint8)0;
 		Uint8 p3 = a.has(3) ? (Uint8)num(deref(a.v(3)), "b", "", a.line, a.col) : (Uint8)0;
 		Uint8 p4 = a.has(4) ? (Uint8)num(deref(a.v(4)), "a", "", a.line, a.col) : (Uint8)0;
-		if (!::SDL_GetRenderDrawColor(p0, &p1, &p2, &p3, &p4)) fail("GetRenderDrawColor", a.line, a.col);
+		if (!::SDL_GetRenderDrawColor(p0, &p1, &p2, &p3, &p4)) fail("Renderer.draw_color", a.line, a.col);
 		if (1 < a.size()) writeBack(a.v(1), Value::Int((long long)p1));
 		if (2 < a.size()) writeBack(a.v(2), Value::Int((long long)p2));
 		if (3 < a.size()) writeBack(a.v(3), Value::Int((long long)p3));
 		if (4 < a.size()) writeBack(a.v(4), Value::Int((long long)p4));
 		return Value::None();
 	});
-	m.fn("GetRenderDrawColorFloat", {{"renderer", "Renderer | None"}, {"r?", "any"}, {"g?", "any"}, {"b?", "any"}, {"a?", "any"}}, "None", "Get the color used for drawing operations (Rect, Line and Clear). renderer: the rendering context. r: a pointer filled in with the red value used to draw on the rendering target. g: a pointer filled in with the green value used to draw on the rendering target. b: a pointer filled in with the blue value used to draw on the rendering target. a: a pointer filled in with the alpha value used to draw on the rendering target. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "GetRenderDrawColorFloat", a.line, a.col);
+	bindAs(m, "SDL_GetRenderDrawColorFloat", {{"renderer", "Renderer | None"}, {"r?", "any"}, {"g?", "any"}, {"b?", "any"}, {"a?", "any"}}, "None", "Get the color used for drawing operations (Rect, Line and Clear). renderer: the rendering context. r: a pointer filled in with the red value used to draw on the rendering target. g: a pointer filled in with the green value used to draw on the rendering target. b: a pointer filled in with the blue value used to draw on the rendering target. a: a pointer filled in with the alpha value used to draw on the rendering target. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "Renderer.draw_color_float", a.line, a.col);
 		auto *p0 = (SDL_Renderer *)ptrOrNull(a.v(0), K_Renderer, a.line, a.col);
 		float p1 = a.has(1) ? (float)num(deref(a.v(1)), "r", "", a.line, a.col) : 0;
 		float p2 = a.has(2) ? (float)num(deref(a.v(2)), "g", "", a.line, a.col) : 0;
 		float p3 = a.has(3) ? (float)num(deref(a.v(3)), "b", "", a.line, a.col) : 0;
 		float p4 = a.has(4) ? (float)num(deref(a.v(4)), "a", "", a.line, a.col) : 0;
-		if (!::SDL_GetRenderDrawColorFloat(p0, &p1, &p2, &p3, &p4)) fail("GetRenderDrawColorFloat", a.line, a.col);
+		if (!::SDL_GetRenderDrawColorFloat(p0, &p1, &p2, &p3, &p4)) fail("Renderer.draw_color_float", a.line, a.col);
 		if (1 < a.size()) writeBack(a.v(1), Value::Float(p1));
 		if (2 < a.size()) writeBack(a.v(2), Value::Float(p2));
 		if (3 < a.size()) writeBack(a.v(3), Value::Float(p3));
 		if (4 < a.size()) writeBack(a.v(4), Value::Float(p4));
 		return Value::None();
 	});
-	m.fn("SetRenderColorScale", {{"renderer", "Renderer | None"}, {"scale", "float"}}, "None", "Set the color scale used for render operations. renderer: the rendering context. scale: the color scale value. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "SetRenderColorScale", a.line, a.col);
+	bindAs(m, "SDL_SetRenderColorScale", {{"renderer", "Renderer | None"}, {"scale", "float"}}, "None", "Set the color scale used for render operations. renderer: the rendering context. scale: the color scale value. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "Renderer.set_color_scale", a.line, a.col);
 		auto *p0 = (SDL_Renderer *)ptrOrNull(a.v(0), K_Renderer, a.line, a.col);
-		if (!::SDL_SetRenderColorScale(p0, (float)a.f(1))) fail("SetRenderColorScale", a.line, a.col);
+		if (!::SDL_SetRenderColorScale(p0, (float)a.f(1))) fail("Renderer.set_color_scale", a.line, a.col);
 		return Value::None();
 	});
-	m.fn("GetRenderColorScale", {{"renderer", "Renderer | None"}, {"scale?", "any"}}, "None", "Get the color scale used for render operations. renderer: the rendering context. scale: a pointer filled in with the current color scale value. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "GetRenderColorScale", a.line, a.col);
+	bindAs(m, "SDL_GetRenderColorScale", {{"renderer", "Renderer | None"}, {"scale?", "any"}}, "None", "Get the color scale used for render operations. renderer: the rendering context. scale: a pointer filled in with the current color scale value. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "Renderer.color_scale", a.line, a.col);
 		auto *p0 = (SDL_Renderer *)ptrOrNull(a.v(0), K_Renderer, a.line, a.col);
 		float p1 = a.has(1) ? (float)num(deref(a.v(1)), "scale", "", a.line, a.col) : 0;
-		if (!::SDL_GetRenderColorScale(p0, &p1)) fail("GetRenderColorScale", a.line, a.col);
+		if (!::SDL_GetRenderColorScale(p0, &p1)) fail("Renderer.color_scale", a.line, a.col);
 		if (1 < a.size()) writeBack(a.v(1), Value::Float(p1));
 		return Value::None();
 	});
-	m.fn("SetRenderDrawBlendMode", {{"renderer", "Renderer | None"}, {"blendMode", "int"}}, "None", "Set the blend mode used for drawing operations. renderer: the rendering context. blendMode: the SDL_BlendMode to use for blending. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "SetRenderDrawBlendMode", a.line, a.col);
+	bindAs(m, "SDL_SetRenderDrawBlendMode", {{"renderer", "Renderer | None"}, {"blendMode", "int"}}, "None", "Set the blend mode used for drawing operations. renderer: the rendering context. blendMode: the SDL_BlendMode to use for blending. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "Renderer.set_draw_blend_mode", a.line, a.col);
 		auto *p0 = (SDL_Renderer *)ptrOrNull(a.v(0), K_Renderer, a.line, a.col);
-		if (!::SDL_SetRenderDrawBlendMode(p0, (SDL_BlendMode)a.i(1))) fail("SetRenderDrawBlendMode", a.line, a.col);
+		if (!::SDL_SetRenderDrawBlendMode(p0, (SDL_BlendMode)a.i(1))) fail("Renderer.set_draw_blend_mode", a.line, a.col);
 		return Value::None();
 	});
-	m.fn("GetRenderDrawBlendMode", {{"renderer", "Renderer | None"}, {"blendMode?", "any"}}, "None", "Get the blend mode used for drawing operations. renderer: the rendering context. blendMode: a pointer filled in with the current SDL_BlendMode. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "GetRenderDrawBlendMode", a.line, a.col);
+	bindAs(m, "SDL_GetRenderDrawBlendMode", {{"renderer", "Renderer | None"}, {"blendMode?", "any"}}, "None", "Get the blend mode used for drawing operations. renderer: the rendering context. blendMode: a pointer filled in with the current SDL_BlendMode. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "Renderer.draw_blend_mode", a.line, a.col);
 		auto *p0 = (SDL_Renderer *)ptrOrNull(a.v(0), K_Renderer, a.line, a.col);
 		SDL_BlendMode p1 = a.has(1) ? (SDL_BlendMode)num(deref(a.v(1)), "blendMode", "", a.line, a.col) : (SDL_BlendMode)0;
-		if (!::SDL_GetRenderDrawBlendMode(p0, &p1)) fail("GetRenderDrawBlendMode", a.line, a.col);
+		if (!::SDL_GetRenderDrawBlendMode(p0, &p1)) fail("Renderer.draw_blend_mode", a.line, a.col);
 		if (1 < a.size()) writeBack(a.v(1), Value::Int((long long)p1));
 		return Value::None();
 	});
-	m.fn("RenderClear", {{"renderer", "Renderer | None"}}, "None", "Clear the current rendering target with the drawing color. renderer: the rendering context. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "RenderClear", a.line, a.col);
+	bindAs(m, "SDL_RenderClear", {{"renderer", "Renderer | None"}}, "None", "Clear the current rendering target with the drawing color. renderer: the rendering context. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "Renderer.clear", a.line, a.col);
 		auto *p0 = (SDL_Renderer *)ptrOrNull(a.v(0), K_Renderer, a.line, a.col);
-		if (!::SDL_RenderClear(p0)) fail("RenderClear", a.line, a.col);
+		if (!::SDL_RenderClear(p0)) fail("Renderer.clear", a.line, a.col);
 		return Value::None();
 	});
-	m.fn("RenderPoint", {{"renderer", "Renderer | None"}, {"x", "float"}, {"y", "float"}}, "None", "Draw a point on the current rendering target at subpixel precision. renderer: the renderer which should draw a point. x: the x coordinate of the point. y: the y coordinate of the point. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "RenderPoint", a.line, a.col);
+	bindAs(m, "SDL_RenderPoint", {{"renderer", "Renderer | None"}, {"x", "float"}, {"y", "float"}}, "None", "Draw a point on the current rendering target at subpixel precision. renderer: the renderer which should draw a point. x: the x coordinate of the point. y: the y coordinate of the point. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "Renderer.draw_point", a.line, a.col);
 		auto *p0 = (SDL_Renderer *)ptrOrNull(a.v(0), K_Renderer, a.line, a.col);
-		if (!::SDL_RenderPoint(p0, (float)a.f(1), (float)a.f(2))) fail("RenderPoint", a.line, a.col);
+		if (!::SDL_RenderPoint(p0, (float)a.f(1), (float)a.f(2))) fail("Renderer.draw_point", a.line, a.col);
 		return Value::None();
 	});
-	m.fn("RenderPoints", {{"renderer", "Renderer | None"}, {"points", "list[FPoint] | list | None"}}, "None", "Draw multiple points on the current rendering target at subpixel precision. renderer: the renderer which should draw multiple points. points: the points to draw. count: the number of points to draw. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "RenderPoints", a.line, a.col);
-		auto *p0 = (SDL_Renderer *)ptrOrNull(a.v(0), K_Renderer, a.line, a.col);
-		std::vector<SDL_FPoint> p1; if (a.has(1)) for (const auto &e : listOf(a.v(1), "points", a.line, a.col)) p1.push_back(FPoint_in(e, "points", a.line, a.col));
-		if (!::SDL_RenderPoints(p0, (p1.empty() ? nullptr : (const SDL_FPoint *)p1.data()), (int)p1.size())) fail("RenderPoints", a.line, a.col);
-		return Value::None();
-	});
-	m.fn("RenderLine", {{"renderer", "Renderer | None"}, {"x1", "float"}, {"y1", "float"}, {"x2", "float"}, {"y2", "float"}}, "None", "Draw a line on the current rendering target at subpixel precision. renderer: the renderer which should draw a line. x1: the x coordinate of the start point. y1: the y coordinate of the start point. x2: the x coordinate of the end point. y2: the y coordinate of the end point. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "RenderLine", a.line, a.col);
-		auto *p0 = (SDL_Renderer *)ptrOrNull(a.v(0), K_Renderer, a.line, a.col);
-		if (!::SDL_RenderLine(p0, (float)a.f(1), (float)a.f(2), (float)a.f(3), (float)a.f(4))) fail("RenderLine", a.line, a.col);
-		return Value::None();
-	});
-	m.fn("RenderLines", {{"renderer", "Renderer | None"}, {"points", "list[FPoint] | list | None"}}, "None", "Draw a series of connected lines on the current rendering target at subpixel precision. renderer: the renderer which should draw multiple lines. points: the points along the lines. count: the number of points, drawing count-1 lines. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "RenderLines", a.line, a.col);
+	bindAs(m, "SDL_RenderPoints", {{"renderer", "Renderer | None"}, {"points", "list[FPoint] | list | None"}}, "None", "Draw multiple points on the current rendering target at subpixel precision. renderer: the renderer which should draw multiple points. points: the points to draw. count: the number of points to draw. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "Renderer.draw_points", a.line, a.col);
 		auto *p0 = (SDL_Renderer *)ptrOrNull(a.v(0), K_Renderer, a.line, a.col);
 		std::vector<SDL_FPoint> p1; if (a.has(1)) for (const auto &e : listOf(a.v(1), "points", a.line, a.col)) p1.push_back(FPoint_in(e, "points", a.line, a.col));
-		if (!::SDL_RenderLines(p0, (p1.empty() ? nullptr : (const SDL_FPoint *)p1.data()), (int)p1.size())) fail("RenderLines", a.line, a.col);
+		if (!::SDL_RenderPoints(p0, (p1.empty() ? nullptr : (const SDL_FPoint *)p1.data()), (int)p1.size())) fail("Renderer.draw_points", a.line, a.col);
 		return Value::None();
 	});
-	m.fn("RenderRect", {{"renderer", "Renderer | None"}, {"rect", "FRect | list | None"}}, "None", "Draw a rectangle on the current rendering target at subpixel precision. renderer: the renderer which should draw a rectangle. rect: a pointer to the destination rectangle, or NULL to outline the entire rendering target. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "RenderRect", a.line, a.col);
+	bindAs(m, "SDL_RenderLine", {{"renderer", "Renderer | None"}, {"x1", "float"}, {"y1", "float"}, {"x2", "float"}, {"y2", "float"}}, "None", "Draw a line on the current rendering target at subpixel precision. renderer: the renderer which should draw a line. x1: the x coordinate of the start point. y1: the y coordinate of the start point. x2: the x coordinate of the end point. y2: the y coordinate of the end point. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "Renderer.draw_line", a.line, a.col);
+		auto *p0 = (SDL_Renderer *)ptrOrNull(a.v(0), K_Renderer, a.line, a.col);
+		if (!::SDL_RenderLine(p0, (float)a.f(1), (float)a.f(2), (float)a.f(3), (float)a.f(4))) fail("Renderer.draw_line", a.line, a.col);
+		return Value::None();
+	});
+	bindAs(m, "SDL_RenderLines", {{"renderer", "Renderer | None"}, {"points", "list[FPoint] | list | None"}}, "None", "Draw a series of connected lines on the current rendering target at subpixel precision. renderer: the renderer which should draw multiple lines. points: the points along the lines. count: the number of points, drawing count-1 lines. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "Renderer.draw_lines", a.line, a.col);
+		auto *p0 = (SDL_Renderer *)ptrOrNull(a.v(0), K_Renderer, a.line, a.col);
+		std::vector<SDL_FPoint> p1; if (a.has(1)) for (const auto &e : listOf(a.v(1), "points", a.line, a.col)) p1.push_back(FPoint_in(e, "points", a.line, a.col));
+		if (!::SDL_RenderLines(p0, (p1.empty() ? nullptr : (const SDL_FPoint *)p1.data()), (int)p1.size())) fail("Renderer.draw_lines", a.line, a.col);
+		return Value::None();
+	});
+	bindAs(m, "SDL_RenderRect", {{"renderer", "Renderer | None"}, {"rect", "FRect | vector | list | None"}}, "None", "Draw a rectangle on the current rendering target at subpixel precision. renderer: the renderer which should draw a rectangle. rect: a pointer to the destination rectangle, or NULL to outline the entire rendering target. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "Renderer.draw_rect", a.line, a.col);
 		auto *p0 = (SDL_Renderer *)ptrOrNull(a.v(0), K_Renderer, a.line, a.col);
 		SDL_FRect p1; if (a.has(1)) p1 = FRect_in(a.v(1), "rect", a.line, a.col);
-		if (!::SDL_RenderRect(p0, (a.has(1) ? &p1 : nullptr))) fail("RenderRect", a.line, a.col);
+		if (!::SDL_RenderRect(p0, (a.has(1) ? &p1 : nullptr))) fail("Renderer.draw_rect", a.line, a.col);
 		return Value::None();
 	});
-	m.fn("RenderRects", {{"renderer", "Renderer | None"}, {"rects", "list[FRect] | list | None"}}, "None", "Draw some number of rectangles on the current rendering target at subpixel precision. renderer: the renderer which should draw multiple rectangles. rects: a pointer to an array of destination rectangles. count: the number of rectangles. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "RenderRects", a.line, a.col);
+	bindAs(m, "SDL_RenderRects", {{"renderer", "Renderer | None"}, {"rects", "list[FRect] | list | None"}}, "None", "Draw some number of rectangles on the current rendering target at subpixel precision. renderer: the renderer which should draw multiple rectangles. rects: a pointer to an array of destination rectangles. count: the number of rectangles. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "Renderer.draw_rects", a.line, a.col);
 		auto *p0 = (SDL_Renderer *)ptrOrNull(a.v(0), K_Renderer, a.line, a.col);
 		std::vector<SDL_FRect> p1; if (a.has(1)) for (const auto &e : listOf(a.v(1), "rects", a.line, a.col)) p1.push_back(FRect_in(e, "rects", a.line, a.col));
-		if (!::SDL_RenderRects(p0, (p1.empty() ? nullptr : (const SDL_FRect *)p1.data()), (int)p1.size())) fail("RenderRects", a.line, a.col);
+		if (!::SDL_RenderRects(p0, (p1.empty() ? nullptr : (const SDL_FRect *)p1.data()), (int)p1.size())) fail("Renderer.draw_rects", a.line, a.col);
 		return Value::None();
 	});
-	m.fn("RenderFillRect", {{"renderer", "Renderer | None"}, {"rect", "FRect | list | None"}}, "None", "Fill a rectangle on the current rendering target with the drawing color at subpixel precision. renderer: the renderer which should fill a rectangle. rect: a pointer to the destination rectangle, or NULL for the entire rendering target. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "RenderFillRect", a.line, a.col);
+	bindAs(m, "SDL_RenderFillRect", {{"renderer", "Renderer | None"}, {"rect", "FRect | vector | list | None"}}, "None", "Fill a rectangle on the current rendering target with the drawing color at subpixel precision. renderer: the renderer which should fill a rectangle. rect: a pointer to the destination rectangle, or NULL for the entire rendering target. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "Renderer.fill_rect", a.line, a.col);
 		auto *p0 = (SDL_Renderer *)ptrOrNull(a.v(0), K_Renderer, a.line, a.col);
 		SDL_FRect p1; if (a.has(1)) p1 = FRect_in(a.v(1), "rect", a.line, a.col);
-		if (!::SDL_RenderFillRect(p0, (a.has(1) ? &p1 : nullptr))) fail("RenderFillRect", a.line, a.col);
+		if (!::SDL_RenderFillRect(p0, (a.has(1) ? &p1 : nullptr))) fail("Renderer.fill_rect", a.line, a.col);
 		return Value::None();
 	});
-	m.fn("RenderFillRects", {{"renderer", "Renderer | None"}, {"rects", "list[FRect] | list | None"}}, "None", "Fill some number of rectangles on the current rendering target with the drawing color at subpixel precision. renderer: the renderer which should fill multiple rectangles. rects: a pointer to an array of destination rectangles. count: the number of rectangles. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "RenderFillRects", a.line, a.col);
+	bindAs(m, "SDL_RenderFillRects", {{"renderer", "Renderer | None"}, {"rects", "list[FRect] | list | None"}}, "None", "Fill some number of rectangles on the current rendering target with the drawing color at subpixel precision. renderer: the renderer which should fill multiple rectangles. rects: a pointer to an array of destination rectangles. count: the number of rectangles. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "Renderer.fill_rects", a.line, a.col);
 		auto *p0 = (SDL_Renderer *)ptrOrNull(a.v(0), K_Renderer, a.line, a.col);
 		std::vector<SDL_FRect> p1; if (a.has(1)) for (const auto &e : listOf(a.v(1), "rects", a.line, a.col)) p1.push_back(FRect_in(e, "rects", a.line, a.col));
-		if (!::SDL_RenderFillRects(p0, (p1.empty() ? nullptr : (const SDL_FRect *)p1.data()), (int)p1.size())) fail("RenderFillRects", a.line, a.col);
+		if (!::SDL_RenderFillRects(p0, (p1.empty() ? nullptr : (const SDL_FRect *)p1.data()), (int)p1.size())) fail("Renderer.fill_rects", a.line, a.col);
 		return Value::None();
 	});
-	m.fn("RenderTexture", {{"renderer", "Renderer | None"}, {"texture", "Texture | None"}, {"srcrect", "FRect | list | None"}, {"dstrect", "FRect | list | None"}}, "None", "Copy a portion of the texture to the current rendering target at subpixel precision. renderer: the renderer which should copy parts of a texture. texture: the source texture. srcrect: a pointer to the source rectangle, or NULL for the entire texture. dstrect: a pointer to the destination rectangle, or NULL for the entire rendering target. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "RenderTexture", a.line, a.col);
+	bindAs(m, "SDL_RenderTexture", {{"renderer", "Renderer | None"}, {"texture", "Texture | None"}, {"srcrect", "FRect | vector | list | None"}, {"dstrect", "FRect | vector | list | None"}}, "None", "Copy a portion of the texture to the current rendering target at subpixel precision. renderer: the renderer which should copy parts of a texture. texture: the source texture. srcrect: a pointer to the source rectangle, or NULL for the entire texture. dstrect: a pointer to the destination rectangle, or NULL for the entire rendering target. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "Renderer.draw_texture", a.line, a.col);
 		auto *p0 = (SDL_Renderer *)ptrOrNull(a.v(0), K_Renderer, a.line, a.col);
 		auto *p1 = (SDL_Texture *)ptrOrNull(a.v(1), K_Texture, a.line, a.col);
 		SDL_FRect p2; if (a.has(2)) p2 = FRect_in(a.v(2), "srcrect", a.line, a.col);
 		SDL_FRect p3; if (a.has(3)) p3 = FRect_in(a.v(3), "dstrect", a.line, a.col);
-		if (!::SDL_RenderTexture(p0, p1, (a.has(2) ? &p2 : nullptr), (a.has(3) ? &p3 : nullptr))) fail("RenderTexture", a.line, a.col);
+		if (!::SDL_RenderTexture(p0, p1, (a.has(2) ? &p2 : nullptr), (a.has(3) ? &p3 : nullptr))) fail("Renderer.draw_texture", a.line, a.col);
 		return Value::None();
 	});
-	m.fn("RenderTextureRotated", {{"renderer", "Renderer | None"}, {"texture", "Texture | None"}, {"srcrect", "FRect | list | None"}, {"dstrect", "FRect | list | None"}, {"angle", "float"}, {"center", "FPoint | list | None"}, {"flip", "int"}}, "None", "Copy a portion of the source texture to the current rendering target, with rotation and flipping, at subpixel precision. renderer: the renderer which should copy parts of a texture. texture: the source texture. srcrect: a pointer to the source rectangle, or NULL for the entire texture. dstrect: a pointer to the destination rectangle, or NULL for the entire rendering target. angle: an angle in degrees that indicates the rotation that will be applied to dstrect, rotating it in a clockwise direction. center: a pointer to a point indicating the point around which dstrect will be rotated (if NULL, rotation will be done around dstrect.w/2, dstrect.h/2). flip: an SDL_FlipMode value stating which flipping actions should be performed on the texture. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "RenderTextureRotated", a.line, a.col);
+	bindAs(m, "SDL_RenderTextureRotated", {{"renderer", "Renderer | None"}, {"texture", "Texture | None"}, {"srcrect", "FRect | vector | list | None"}, {"dstrect", "FRect | vector | list | None"}, {"angle", "float"}, {"center", "FPoint | vector | list | None"}, {"flip", "int"}}, "None", "Copy a portion of the source texture to the current rendering target, with rotation and flipping, at subpixel precision. renderer: the renderer which should copy parts of a texture. texture: the source texture. srcrect: a pointer to the source rectangle, or NULL for the entire texture. dstrect: a pointer to the destination rectangle, or NULL for the entire rendering target. angle: an angle in degrees that indicates the rotation that will be applied to dstrect, rotating it in a clockwise direction. center: a pointer to a point indicating the point around which dstrect will be rotated (if NULL, rotation will be done around dstrect.w/2, dstrect.h/2). flip: an SDL_FlipMode value stating which flipping actions should be performed on the texture. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "Renderer.draw_texture_rotated", a.line, a.col);
 		auto *p0 = (SDL_Renderer *)ptrOrNull(a.v(0), K_Renderer, a.line, a.col);
 		auto *p1 = (SDL_Texture *)ptrOrNull(a.v(1), K_Texture, a.line, a.col);
 		SDL_FRect p2; if (a.has(2)) p2 = FRect_in(a.v(2), "srcrect", a.line, a.col);
 		SDL_FRect p3; if (a.has(3)) p3 = FRect_in(a.v(3), "dstrect", a.line, a.col);
 		SDL_FPoint p5; if (a.has(5)) p5 = FPoint_in(a.v(5), "center", a.line, a.col);
-		if (!::SDL_RenderTextureRotated(p0, p1, (a.has(2) ? &p2 : nullptr), (a.has(3) ? &p3 : nullptr), (double)a.f(4), (a.has(5) ? &p5 : nullptr), (SDL_FlipMode)a.i(6))) fail("RenderTextureRotated", a.line, a.col);
+		if (!::SDL_RenderTextureRotated(p0, p1, (a.has(2) ? &p2 : nullptr), (a.has(3) ? &p3 : nullptr), (double)a.f(4), (a.has(5) ? &p5 : nullptr), (SDL_FlipMode)a.i(6))) fail("Renderer.draw_texture_rotated", a.line, a.col);
 		return Value::None();
 	});
-	m.fn("RenderTextureAffine", {{"renderer", "Renderer | None"}, {"texture", "Texture | None"}, {"srcrect", "FRect | list | None"}, {"origin", "FPoint | list | None"}, {"right", "FPoint | list | None"}, {"down", "FPoint | list | None"}}, "None", "Copy a portion of the source texture to the current rendering target, with affine transform, at subpixel precision. renderer: the renderer which should copy parts of a texture. texture: the source texture. srcrect: a pointer to the source rectangle, or NULL for the entire texture. origin: a pointer to a point indicating where the top-left corner of srcrect should be mapped to, or NULL for the rendering target's origin. right: a pointer to a point indicating where the top-right corner of srcrect should be mapped to, or NULL for the rendering target's top-right corner. down: a pointer to a point indicating where the bottom-left corner of srcrect should be mapped to, or NULL for the rendering target's bottom-left corner. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "RenderTextureAffine", a.line, a.col);
+	bindAs(m, "SDL_RenderTextureAffine", {{"renderer", "Renderer | None"}, {"texture", "Texture | None"}, {"srcrect", "FRect | vector | list | None"}, {"origin", "FPoint | vector | list | None"}, {"right", "FPoint | vector | list | None"}, {"down", "FPoint | vector | list | None"}}, "None", "Copy a portion of the source texture to the current rendering target, with affine transform, at subpixel precision. renderer: the renderer which should copy parts of a texture. texture: the source texture. srcrect: a pointer to the source rectangle, or NULL for the entire texture. origin: a pointer to a point indicating where the top-left corner of srcrect should be mapped to, or NULL for the rendering target's origin. right: a pointer to a point indicating where the top-right corner of srcrect should be mapped to, or NULL for the rendering target's top-right corner. down: a pointer to a point indicating where the bottom-left corner of srcrect should be mapped to, or NULL for the rendering target's bottom-left corner. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "Renderer.draw_texture_affine", a.line, a.col);
 		auto *p0 = (SDL_Renderer *)ptrOrNull(a.v(0), K_Renderer, a.line, a.col);
 		auto *p1 = (SDL_Texture *)ptrOrNull(a.v(1), K_Texture, a.line, a.col);
 		SDL_FRect p2; if (a.has(2)) p2 = FRect_in(a.v(2), "srcrect", a.line, a.col);
 		SDL_FPoint p3; if (a.has(3)) p3 = FPoint_in(a.v(3), "origin", a.line, a.col);
 		SDL_FPoint p4; if (a.has(4)) p4 = FPoint_in(a.v(4), "right", a.line, a.col);
 		SDL_FPoint p5; if (a.has(5)) p5 = FPoint_in(a.v(5), "down", a.line, a.col);
-		if (!::SDL_RenderTextureAffine(p0, p1, (a.has(2) ? &p2 : nullptr), (a.has(3) ? &p3 : nullptr), (a.has(4) ? &p4 : nullptr), (a.has(5) ? &p5 : nullptr))) fail("RenderTextureAffine", a.line, a.col);
+		if (!::SDL_RenderTextureAffine(p0, p1, (a.has(2) ? &p2 : nullptr), (a.has(3) ? &p3 : nullptr), (a.has(4) ? &p4 : nullptr), (a.has(5) ? &p5 : nullptr))) fail("Renderer.draw_texture_affine", a.line, a.col);
 		return Value::None();
 	});
-	m.fn("RenderTextureTiled", {{"renderer", "Renderer | None"}, {"texture", "Texture | None"}, {"srcrect", "FRect | list | None"}, {"scale", "float"}, {"dstrect", "FRect | list | None"}}, "None", "Tile a portion of the texture to the current rendering target at subpixel precision. renderer: the renderer which should copy parts of a texture. texture: the source texture. srcrect: a pointer to the source rectangle, or NULL for the entire texture. scale: the scale used to transform srcrect into the destination rectangle, e.g. a 32x32 texture with a scale of 2 would fill 64x64 tiles. dstrect: a pointer to the destination rectangle, or NULL for the entire rendering target. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "RenderTextureTiled", a.line, a.col);
+	bindAs(m, "SDL_RenderTextureTiled", {{"renderer", "Renderer | None"}, {"texture", "Texture | None"}, {"srcrect", "FRect | vector | list | None"}, {"scale", "float"}, {"dstrect", "FRect | vector | list | None"}}, "None", "Tile a portion of the texture to the current rendering target at subpixel precision. renderer: the renderer which should copy parts of a texture. texture: the source texture. srcrect: a pointer to the source rectangle, or NULL for the entire texture. scale: the scale used to transform srcrect into the destination rectangle, e.g. a 32x32 texture with a scale of 2 would fill 64x64 tiles. dstrect: a pointer to the destination rectangle, or NULL for the entire rendering target. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "Renderer.draw_texture_tiled", a.line, a.col);
 		auto *p0 = (SDL_Renderer *)ptrOrNull(a.v(0), K_Renderer, a.line, a.col);
 		auto *p1 = (SDL_Texture *)ptrOrNull(a.v(1), K_Texture, a.line, a.col);
 		SDL_FRect p2; if (a.has(2)) p2 = FRect_in(a.v(2), "srcrect", a.line, a.col);
 		SDL_FRect p4; if (a.has(4)) p4 = FRect_in(a.v(4), "dstrect", a.line, a.col);
-		if (!::SDL_RenderTextureTiled(p0, p1, (a.has(2) ? &p2 : nullptr), (float)a.f(3), (a.has(4) ? &p4 : nullptr))) fail("RenderTextureTiled", a.line, a.col);
+		if (!::SDL_RenderTextureTiled(p0, p1, (a.has(2) ? &p2 : nullptr), (float)a.f(3), (a.has(4) ? &p4 : nullptr))) fail("Renderer.draw_texture_tiled", a.line, a.col);
 		return Value::None();
 	});
-	m.fn("RenderTexture9Grid", {{"renderer", "Renderer | None"}, {"texture", "Texture | None"}, {"srcrect", "FRect | list | None"}, {"left_width", "float"}, {"right_width", "float"}, {"top_height", "float"}, {"bottom_height", "float"}, {"scale", "float"}, {"dstrect", "FRect | list | None"}}, "None", "Perform a scaled copy using the 9-grid algorithm to the current rendering target at subpixel precision. renderer: the renderer which should copy parts of a texture. texture: the source texture. srcrect: the SDL_Rect structure representing the rectangle to be used for the 9-grid, or NULL to use the entire texture. left_width: the width, in pixels, of the left corners in `srcrect`. right_width: the width, in pixels, of the right corners in `srcrect`. top_height: the height, in pixels, of the top corners in `srcrect`. bottom_height: the height, in pixels, of the bottom corners in `srcrect`. scale: the scale used to transform the corner of `srcrect` into the corner of `dstrect`, or 0.0f for an unscaled copy. dstrect: a pointer to the destination rectangle, or NULL for the entire rendering target. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "RenderTexture9Grid", a.line, a.col);
+	bindAs(m, "SDL_RenderTexture9Grid", {{"renderer", "Renderer | None"}, {"texture", "Texture | None"}, {"srcrect", "FRect | vector | list | None"}, {"left_width", "float"}, {"right_width", "float"}, {"top_height", "float"}, {"bottom_height", "float"}, {"scale", "float"}, {"dstrect", "FRect | vector | list | None"}}, "None", "Perform a scaled copy using the 9-grid algorithm to the current rendering target at subpixel precision. renderer: the renderer which should copy parts of a texture. texture: the source texture. srcrect: the SDL_Rect structure representing the rectangle to be used for the 9-grid, or NULL to use the entire texture. left_width: the width, in pixels, of the left corners in `srcrect`. right_width: the width, in pixels, of the right corners in `srcrect`. top_height: the height, in pixels, of the top corners in `srcrect`. bottom_height: the height, in pixels, of the bottom corners in `srcrect`. scale: the scale used to transform the corner of `srcrect` into the corner of `dstrect`, or 0.0f for an unscaled copy. dstrect: a pointer to the destination rectangle, or NULL for the entire rendering target. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "Renderer.draw_texture_9grid", a.line, a.col);
 		auto *p0 = (SDL_Renderer *)ptrOrNull(a.v(0), K_Renderer, a.line, a.col);
 		auto *p1 = (SDL_Texture *)ptrOrNull(a.v(1), K_Texture, a.line, a.col);
 		SDL_FRect p2; if (a.has(2)) p2 = FRect_in(a.v(2), "srcrect", a.line, a.col);
 		SDL_FRect p8; if (a.has(8)) p8 = FRect_in(a.v(8), "dstrect", a.line, a.col);
-		if (!::SDL_RenderTexture9Grid(p0, p1, (a.has(2) ? &p2 : nullptr), (float)a.f(3), (float)a.f(4), (float)a.f(5), (float)a.f(6), (float)a.f(7), (a.has(8) ? &p8 : nullptr))) fail("RenderTexture9Grid", a.line, a.col);
+		if (!::SDL_RenderTexture9Grid(p0, p1, (a.has(2) ? &p2 : nullptr), (float)a.f(3), (float)a.f(4), (float)a.f(5), (float)a.f(6), (float)a.f(7), (a.has(8) ? &p8 : nullptr))) fail("Renderer.draw_texture_9grid", a.line, a.col);
 		return Value::None();
 	});
-	m.fn("RenderTexture9GridTiled", {{"renderer", "Renderer | None"}, {"texture", "Texture | None"}, {"srcrect", "FRect | list | None"}, {"left_width", "float"}, {"right_width", "float"}, {"top_height", "float"}, {"bottom_height", "float"}, {"scale", "float"}, {"dstrect", "FRect | list | None"}, {"tileScale", "float"}}, "None", "Perform a scaled copy using the 9-grid algorithm to the current rendering target at subpixel precision. renderer: the renderer which should copy parts of a texture. texture: the source texture. srcrect: the SDL_Rect structure representing the rectangle to be used for the 9-grid, or NULL to use the entire texture. left_width: the width, in pixels, of the left corners in `srcrect`. right_width: the width, in pixels, of the right corners in `srcrect`. top_height: the height, in pixels, of the top corners in `srcrect`. bottom_height: the height, in pixels, of the bottom corners in `srcrect`. scale: the scale used to transform the corner of `srcrect` into the corner of `dstrect`, or 0.0f for an unscaled copy. dstrect: a pointer to the destination rectangle, or NULL for the entire rendering target. tileScale: the scale used to transform the borders and center of `srcrect` into the borders and middle of `dstrect`, or 1.0f for an unscaled copy. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "RenderTexture9GridTiled", a.line, a.col);
+	bindAs(m, "SDL_RenderTexture9GridTiled", {{"renderer", "Renderer | None"}, {"texture", "Texture | None"}, {"srcrect", "FRect | vector | list | None"}, {"left_width", "float"}, {"right_width", "float"}, {"top_height", "float"}, {"bottom_height", "float"}, {"scale", "float"}, {"dstrect", "FRect | vector | list | None"}, {"tileScale", "float"}}, "None", "Perform a scaled copy using the 9-grid algorithm to the current rendering target at subpixel precision. renderer: the renderer which should copy parts of a texture. texture: the source texture. srcrect: the SDL_Rect structure representing the rectangle to be used for the 9-grid, or NULL to use the entire texture. left_width: the width, in pixels, of the left corners in `srcrect`. right_width: the width, in pixels, of the right corners in `srcrect`. top_height: the height, in pixels, of the top corners in `srcrect`. bottom_height: the height, in pixels, of the bottom corners in `srcrect`. scale: the scale used to transform the corner of `srcrect` into the corner of `dstrect`, or 0.0f for an unscaled copy. dstrect: a pointer to the destination rectangle, or NULL for the entire rendering target. tileScale: the scale used to transform the borders and center of `srcrect` into the borders and middle of `dstrect`, or 1.0f for an unscaled copy. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "Renderer.draw_texture_9grid_tiled", a.line, a.col);
 		auto *p0 = (SDL_Renderer *)ptrOrNull(a.v(0), K_Renderer, a.line, a.col);
 		auto *p1 = (SDL_Texture *)ptrOrNull(a.v(1), K_Texture, a.line, a.col);
 		SDL_FRect p2; if (a.has(2)) p2 = FRect_in(a.v(2), "srcrect", a.line, a.col);
 		SDL_FRect p8; if (a.has(8)) p8 = FRect_in(a.v(8), "dstrect", a.line, a.col);
-		if (!::SDL_RenderTexture9GridTiled(p0, p1, (a.has(2) ? &p2 : nullptr), (float)a.f(3), (float)a.f(4), (float)a.f(5), (float)a.f(6), (float)a.f(7), (a.has(8) ? &p8 : nullptr), (float)a.f(9))) fail("RenderTexture9GridTiled", a.line, a.col);
+		if (!::SDL_RenderTexture9GridTiled(p0, p1, (a.has(2) ? &p2 : nullptr), (float)a.f(3), (float)a.f(4), (float)a.f(5), (float)a.f(6), (float)a.f(7), (a.has(8) ? &p8 : nullptr), (float)a.f(9))) fail("Renderer.draw_texture_9grid_tiled", a.line, a.col);
 		return Value::None();
 	});
-	m.fn("RenderGeometry", {{"renderer", "Renderer | None"}, {"texture", "Texture | None"}, {"vertices", "list[Vertex] | list | None"}, {"indices", "list[int] | None"}}, "None", "Render a list of triangles, optionally using a texture and indices into the vertex array Color and alpha modulation is done per vertex (SDL_SetTextureColorMod and SDL_SetTextureAlphaMod are ignored). renderer: the rendering context. texture: (optional) The SDL texture to use. vertices: vertices. num_vertices: number of vertices. indices: (optional) An array of integer indices into the 'vertices' array, if NULL all vertices will be rendered in sequential order. num_indices: number of indices. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "RenderGeometry", a.line, a.col);
+	bindAs(m, "SDL_RenderGeometry", {{"renderer", "Renderer | None"}, {"texture", "Texture | None"}, {"vertices", "list[Vertex] | list | None"}, {"indices", "list[int] | None"}}, "None", "Render a list of triangles, optionally using a texture and indices into the vertex array Color and alpha modulation is done per vertex (SDL_SetTextureColorMod and SDL_SetTextureAlphaMod are ignored). renderer: the rendering context. texture: (optional) The SDL texture to use. vertices: vertices. num_vertices: number of vertices. indices: (optional) An array of integer indices into the 'vertices' array, if NULL all vertices will be rendered in sequential order. num_indices: number of indices. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "Renderer.draw_geometry", a.line, a.col);
 		auto *p0 = (SDL_Renderer *)ptrOrNull(a.v(0), K_Renderer, a.line, a.col);
 		auto *p1 = (SDL_Texture *)ptrOrNull(a.v(1), K_Texture, a.line, a.col);
 		std::vector<SDL_Vertex> p2; if (a.has(2)) for (const auto &e : listOf(a.v(2), "vertices", a.line, a.col)) p2.push_back(Vertex_in(e, "vertices", a.line, a.col));
 		std::vector<int> p4; if (a.has(3)) for (int x : intsOf(a.v(3), "indices", a.line, a.col)) p4.push_back((int)x);
-		if (!::SDL_RenderGeometry(p0, p1, (p2.empty() ? nullptr : (const SDL_Vertex *)p2.data()), (int)p2.size(), (p4.empty() ? nullptr : (const int *)p4.data()), (int)p4.size())) fail("RenderGeometry", a.line, a.col);
+		if (!::SDL_RenderGeometry(p0, p1, (p2.empty() ? nullptr : (const SDL_Vertex *)p2.data()), (int)p2.size(), (p4.empty() ? nullptr : (const int *)p4.data()), (int)p4.size())) fail("Renderer.draw_geometry", a.line, a.col);
 		return Value::None();
 	});
-	m.fn("SetRenderTextureAddressMode", {{"renderer", "Renderer | None"}, {"u_mode", "int"}, {"v_mode", "int"}}, "None", "Set the texture addressing mode used in SDL_RenderGeometry(). renderer: the rendering context. u_mode: the SDL_TextureAddressMode to use for horizontal texture coordinates in SDL_RenderGeometry(). v_mode: the SDL_TextureAddressMode to use for vertical texture coordinates in SDL_RenderGeometry(). Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "SetRenderTextureAddressMode", a.line, a.col);
+	bindAs(m, "SDL_SetRenderTextureAddressMode", {{"renderer", "Renderer | None"}, {"u_mode", "int"}, {"v_mode", "int"}}, "None", "Set the texture addressing mode used in SDL_RenderGeometry(). renderer: the rendering context. u_mode: the SDL_TextureAddressMode to use for horizontal texture coordinates in SDL_RenderGeometry(). v_mode: the SDL_TextureAddressMode to use for vertical texture coordinates in SDL_RenderGeometry(). Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "Renderer.set_texture_address_mode", a.line, a.col);
 		auto *p0 = (SDL_Renderer *)ptrOrNull(a.v(0), K_Renderer, a.line, a.col);
-		if (!::SDL_SetRenderTextureAddressMode(p0, (SDL_TextureAddressMode)a.i(1), (SDL_TextureAddressMode)a.i(2))) fail("SetRenderTextureAddressMode", a.line, a.col);
+		if (!::SDL_SetRenderTextureAddressMode(p0, (SDL_TextureAddressMode)a.i(1), (SDL_TextureAddressMode)a.i(2))) fail("Renderer.set_texture_address_mode", a.line, a.col);
 		return Value::None();
 	});
-	m.fn("GetRenderTextureAddressMode", {{"renderer", "Renderer | None"}, {"u_mode?", "any"}, {"v_mode?", "any"}}, "None", "Get the texture addressing mode used in SDL_RenderGeometry(). renderer: the rendering context. u_mode: a pointer filled in with the SDL_TextureAddressMode to use for horizontal texture coordinates in SDL_RenderGeometry(), may be NULL. v_mode: a pointer filled in with the SDL_TextureAddressMode to use for vertical texture coordinates in SDL_RenderGeometry(), may be NULL. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "GetRenderTextureAddressMode", a.line, a.col);
+	bindAs(m, "SDL_GetRenderTextureAddressMode", {{"renderer", "Renderer | None"}, {"u_mode?", "any"}, {"v_mode?", "any"}}, "None", "Get the texture addressing mode used in SDL_RenderGeometry(). renderer: the rendering context. u_mode: a pointer filled in with the SDL_TextureAddressMode to use for horizontal texture coordinates in SDL_RenderGeometry(), may be NULL. v_mode: a pointer filled in with the SDL_TextureAddressMode to use for vertical texture coordinates in SDL_RenderGeometry(), may be NULL. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "Renderer.texture_address_mode", a.line, a.col);
 		auto *p0 = (SDL_Renderer *)ptrOrNull(a.v(0), K_Renderer, a.line, a.col);
 		SDL_TextureAddressMode p1 = a.has(1) ? (SDL_TextureAddressMode)num(deref(a.v(1)), "u_mode", "", a.line, a.col) : (SDL_TextureAddressMode)0;
 		SDL_TextureAddressMode p2 = a.has(2) ? (SDL_TextureAddressMode)num(deref(a.v(2)), "v_mode", "", a.line, a.col) : (SDL_TextureAddressMode)0;
-		if (!::SDL_GetRenderTextureAddressMode(p0, &p1, &p2)) fail("GetRenderTextureAddressMode", a.line, a.col);
+		if (!::SDL_GetRenderTextureAddressMode(p0, &p1, &p2)) fail("Renderer.texture_address_mode", a.line, a.col);
 		if (1 < a.size()) writeBack(a.v(1), Value::Int((long long)p1));
 		if (2 < a.size()) writeBack(a.v(2), Value::Int((long long)p2));
 		return Value::None();
 	});
-	m.fn("RenderReadPixels", {{"renderer", "Renderer | None"}, {"rect", "Rect | list | None"}}, "Surface | None", "Read pixels from the current rendering target. renderer: the rendering context. rect: an SDL_Rect structure representing the area to read, which will be clipped to the current viewport, or NULL for the entire viewport. Returns a new SDL_Surface on success or NULL on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "RenderReadPixels", a.line, a.col);
+	bindAs(m, "SDL_RenderReadPixels", {{"renderer", "Renderer | None"}, {"rect", "Rect | vector | list | None"}}, "Surface | None", "Read pixels from the current rendering target. renderer: the rendering context. rect: an SDL_Rect structure representing the area to read, which will be clipped to the current viewport, or NULL for the entire viewport. Returns a new SDL_Surface on success or NULL on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "Renderer.read_pixels", a.line, a.col);
 		auto *p0 = (SDL_Renderer *)ptrOrNull(a.v(0), K_Renderer, a.line, a.col);
 		SDL_Rect p1; if (a.has(1)) p1 = Rect_in(a.v(1), "rect", a.line, a.col);
 		auto *r = ::SDL_RenderReadPixels(p0, (a.has(1) ? &p1 : nullptr));
-		if (!r) { fail("RenderReadPixels", a.line, a.col); }
+		if (!r) { fail("Renderer.read_pixels", a.line, a.col); }
 		return own(K_Surface, r, {handleOf(a.v(0), K_Renderer, a.line, a.col)});
 	});
-	m.fn("RenderPresent", {{"renderer", "Renderer | None"}}, "None", "Update the screen with any rendering performed since the previous call. renderer: the rendering context. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "RenderPresent", a.line, a.col);
+	bindAs(m, "SDL_RenderPresent", {{"renderer", "Renderer | None"}}, "None", "Update the screen with any rendering performed since the previous call. renderer: the rendering context. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "Renderer.present", a.line, a.col);
 		auto *p0 = (SDL_Renderer *)ptrOrNull(a.v(0), K_Renderer, a.line, a.col);
-		if (!::SDL_RenderPresent(p0)) fail("RenderPresent", a.line, a.col);
+		if (!::SDL_RenderPresent(p0)) fail("Renderer.present", a.line, a.col);
 		return Value::None();
 	});
-	m.fn("FlushRenderer", {{"renderer", "Renderer | None"}}, "None", "Force the rendering context to flush any pending commands and state. renderer: the rendering context. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "FlushRenderer", a.line, a.col);
+	bindAs(m, "SDL_FlushRenderer", {{"renderer", "Renderer | None"}}, "None", "Force the rendering context to flush any pending commands and state. renderer: the rendering context. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "Renderer.flush", a.line, a.col);
 		auto *p0 = (SDL_Renderer *)ptrOrNull(a.v(0), K_Renderer, a.line, a.col);
-		if (!::SDL_FlushRenderer(p0)) fail("FlushRenderer", a.line, a.col);
+		if (!::SDL_FlushRenderer(p0)) fail("Renderer.flush", a.line, a.col);
 		return Value::None();
 	});
-	m.fn("SetRenderVSync", {{"renderer", "Renderer | None"}, {"vsync", "int"}}, "None", "Toggle VSync of the given renderer. renderer: the renderer to toggle. vsync: the vertical refresh sync interval. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "SetRenderVSync", a.line, a.col);
+	bindAs(m, "SDL_SetRenderVSync", {{"renderer", "Renderer | None"}, {"vsync", "int"}}, "None", "Toggle VSync of the given renderer. renderer: the renderer to toggle. vsync: the vertical refresh sync interval. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "Renderer.set_vsync", a.line, a.col);
 		auto *p0 = (SDL_Renderer *)ptrOrNull(a.v(0), K_Renderer, a.line, a.col);
-		if (!::SDL_SetRenderVSync(p0, (int)a.i(1))) fail("SetRenderVSync", a.line, a.col);
+		if (!::SDL_SetRenderVSync(p0, (int)a.i(1))) fail("Renderer.set_vsync", a.line, a.col);
 		return Value::None();
 	});
-	m.fn("GetRenderVSync", {{"renderer", "Renderer | None"}, {"vsync?", "any"}}, "None", "Get VSync of the given renderer. renderer: the renderer to toggle. vsync: an int filled with the current vertical refresh sync interval. See SDL_SetRenderVSync() for the meaning of the value. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "GetRenderVSync", a.line, a.col);
+	bindAs(m, "SDL_GetRenderVSync", {{"renderer", "Renderer | None"}, {"vsync?", "any"}}, "None", "Get VSync of the given renderer. renderer: the renderer to toggle. vsync: an int filled with the current vertical refresh sync interval. See SDL_SetRenderVSync() for the meaning of the value. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "Renderer.vsync", a.line, a.col);
 		auto *p0 = (SDL_Renderer *)ptrOrNull(a.v(0), K_Renderer, a.line, a.col);
 		int p1 = a.has(1) ? (int)num(deref(a.v(1)), "vsync", "", a.line, a.col) : (int)0;
-		if (!::SDL_GetRenderVSync(p0, &p1)) fail("GetRenderVSync", a.line, a.col);
+		if (!::SDL_GetRenderVSync(p0, &p1)) fail("Renderer.vsync", a.line, a.col);
 		if (1 < a.size()) writeBack(a.v(1), Value::Int((long long)p1));
 		return Value::None();
 	});
-	m.fn("RenderDebugText", {{"renderer", "Renderer | None"}, {"x", "float"}, {"y", "float"}, {"str", "str | None"}}, "None", "Draw debug text to an SDL_Renderer. renderer: the renderer which should draw a line of text. x: the x coordinate where the top-left corner of the text will draw. y: the y coordinate where the top-left corner of the text will draw. str: the string to render. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "RenderDebugText", a.line, a.col);
+	bindAs(m, "SDL_RenderDebugText", {{"renderer", "Renderer | None"}, {"x", "float"}, {"y", "float"}, {"str", "str | None"}}, "None", "Draw debug text to an SDL_Renderer. renderer: the renderer which should draw a line of text. x: the x coordinate where the top-left corner of the text will draw. y: the y coordinate where the top-left corner of the text will draw. str: the string to render. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "Renderer.draw_debug_text", a.line, a.col);
 		auto *p0 = (SDL_Renderer *)ptrOrNull(a.v(0), K_Renderer, a.line, a.col);
 		std::string s3 = a.has(3) ? a.s(3) : std::string();
-		if (!::SDL_RenderDebugText(p0, (float)a.f(1), (float)a.f(2), (a.has(3) ? s3.c_str() : nullptr))) fail("RenderDebugText", a.line, a.col);
+		if (!::SDL_RenderDebugText(p0, (float)a.f(1), (float)a.f(2), (a.has(3) ? s3.c_str() : nullptr))) fail("Renderer.draw_debug_text", a.line, a.col);
 		return Value::None();
 	});
-	m.fn("SetDefaultTextureScaleMode", {{"renderer", "Renderer | None"}, {"scale_mode", "int"}}, "None", "Set default scale mode for new textures for given renderer. renderer: the renderer to update. scale_mode: the scale mode to change to for new textures. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "SetDefaultTextureScaleMode", a.line, a.col);
+	bindAs(m, "SDL_SetDefaultTextureScaleMode", {{"renderer", "Renderer | None"}, {"scale_mode", "int"}}, "None", "Set default scale mode for new textures for given renderer. renderer: the renderer to update. scale_mode: the scale mode to change to for new textures. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "Renderer.set_default_texture_scale_mode", a.line, a.col);
 		auto *p0 = (SDL_Renderer *)ptrOrNull(a.v(0), K_Renderer, a.line, a.col);
-		if (!::SDL_SetDefaultTextureScaleMode(p0, (SDL_ScaleMode)a.i(1))) fail("SetDefaultTextureScaleMode", a.line, a.col);
+		if (!::SDL_SetDefaultTextureScaleMode(p0, (SDL_ScaleMode)a.i(1))) fail("Renderer.set_default_texture_scale_mode", a.line, a.col);
 		return Value::None();
 	});
-	m.fn("GetDefaultTextureScaleMode", {{"renderer", "Renderer | None"}, {"scale_mode?", "any"}}, "None", "Get default texture scale mode of the given renderer. renderer: the renderer to get data from. scale_mode: a SDL_ScaleMode filled with current default scale mode. See SDL_SetDefaultTextureScaleMode() for the meaning of the value. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "GetDefaultTextureScaleMode", a.line, a.col);
+	bindAs(m, "SDL_GetDefaultTextureScaleMode", {{"renderer", "Renderer | None"}, {"scale_mode?", "any"}}, "None", "Get default texture scale mode of the given renderer. renderer: the renderer to get data from. scale_mode: a SDL_ScaleMode filled with current default scale mode. See SDL_SetDefaultTextureScaleMode() for the meaning of the value. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "Renderer.default_texture_scale_mode", a.line, a.col);
 		auto *p0 = (SDL_Renderer *)ptrOrNull(a.v(0), K_Renderer, a.line, a.col);
 		SDL_ScaleMode p1 = a.has(1) ? (SDL_ScaleMode)num(deref(a.v(1)), "scale_mode", "", a.line, a.col) : (SDL_ScaleMode)0;
-		if (!::SDL_GetDefaultTextureScaleMode(p0, &p1)) fail("GetDefaultTextureScaleMode", a.line, a.col);
+		if (!::SDL_GetDefaultTextureScaleMode(p0, &p1)) fail("Renderer.default_texture_scale_mode", a.line, a.col);
 		if (1 < a.size()) writeBack(a.v(1), Value::Int((long long)p1));
 		return Value::None();
 	});
-	m.fn("CreateGPURenderState", {{"renderer", "Renderer | None"}, {"createinfo", "dict | GPURenderStateCreateInfo | None"}}, "GPURenderState | None", "Create custom GPU render state. renderer: the renderer to use. createinfo: a struct describing the GPU render state to create. Returns a custom GPU render state or NULL on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+	bindAs(m, "SDL_CreateGPURenderState", {{"renderer", "Renderer | None"}, {"createinfo", "dict | GPURenderStateCreateInfo | None"}}, "GPURenderState | None", "Create custom GPU render state. renderer: the renderer to use. createinfo: a struct describing the GPU render state to create. Returns a custom GPU render state or NULL on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
 		Keep keep;
-		ensure(SDL_INIT_VIDEO, "CreateGPURenderState", a.line, a.col);
+		ensure(SDL_INIT_VIDEO, "Renderer.create_gpu_state", a.line, a.col);
 		auto *p0 = (SDL_Renderer *)ptrOrNull(a.v(0), K_Renderer, a.line, a.col);
 		SDL_GPURenderStateCreateInfo p1; if (a.has(1)) p1 = GPURenderStateCreateInfo_from(a.v(1), keep, "createinfo", a.line, a.col);
 		auto *r = ::SDL_CreateGPURenderState(p0, (a.has(1) ? &p1 : nullptr));
-		if (!r) { fail("CreateGPURenderState", a.line, a.col); }
+		if (!r) { fail("Renderer.create_gpu_state", a.line, a.col); }
 		return own(K_GPURenderState, r, {handleOf(a.v(0), K_Renderer, a.line, a.col)});
 	});
-	m.fn("SetGPURenderStateFragmentUniforms", {{"state", "GPURenderState | None"}, {"slot_index", "int"}, {"data", "list | str | None"}}, "None", "Set fragment shader uniform variables in a custom GPU render state. state: the state to modify. slot_index: the fragment uniform slot to push data to. data: client data to write. length: the length of the data to write. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "SetGPURenderStateFragmentUniforms", a.line, a.col);
+	bindAs(m, "SDL_SetGPURenderStateFragmentUniforms", {{"state", "GPURenderState | None"}, {"slot_index", "int"}, {"data", "list | str | None"}}, "None", "Set fragment shader uniform variables in a custom GPU render state. state: the state to modify. slot_index: the fragment uniform slot to push data to. data: client data to write. length: the length of the data to write. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "GPURenderState.set_fragment_uniforms", a.line, a.col);
 		auto *p0 = (SDL_GPURenderState *)ptrOrNull(a.v(0), K_GPURenderState, a.line, a.col);
 		std::string p2 = a.has(2) ? bytesArg(a.v(2), "data", a.line, a.col) : std::string();
-		if (!::SDL_SetGPURenderStateFragmentUniforms(p0, (Uint32)a.i(1), (p2.empty() ? nullptr : (const void *)p2.data()), (Uint32)p2.size())) fail("SetGPURenderStateFragmentUniforms", a.line, a.col);
+		if (!::SDL_SetGPURenderStateFragmentUniforms(p0, (Uint32)a.i(1), (p2.empty() ? nullptr : (const void *)p2.data()), (Uint32)p2.size())) fail("GPURenderState.set_fragment_uniforms", a.line, a.col);
 		return Value::None();
 	});
-	m.fn("SetGPURenderState", {{"renderer", "Renderer | None"}, {"state", "GPURenderState | None"}}, "None", "Set custom GPU render state. renderer: the renderer to use. state: the state to to use, or NULL to clear custom GPU render state. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "SetGPURenderState", a.line, a.col);
+	bindAs(m, "SDL_SetGPURenderState", {{"renderer", "Renderer | None"}, {"state", "GPURenderState | None"}}, "None", "Set custom GPU render state. renderer: the renderer to use. state: the state to to use, or NULL to clear custom GPU render state. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "Renderer.set_gpu_state", a.line, a.col);
 		auto *p0 = (SDL_Renderer *)ptrOrNull(a.v(0), K_Renderer, a.line, a.col);
 		auto *p1 = (SDL_GPURenderState *)ptrOrNull(a.v(1), K_GPURenderState, a.line, a.col);
-		if (!::SDL_SetGPURenderState(p0, p1)) fail("SetGPURenderState", a.line, a.col);
+		if (!::SDL_SetGPURenderState(p0, p1)) fail("Renderer.set_gpu_state", a.line, a.col);
 		return Value::None();
 	});
-	m.fn("GetSensors", {}, "list", "Get a list of currently connected sensors. count: a pointer filled in with the number of sensors returned, may be NULL. Returns a 0 terminated array of sensor instance IDs or NULL on failure; call SDL_GetError() for more information. This should be freed with SDL_free() when it is no longer needed.", [](Args &a) -> Value {
-		ensure(SDL_INIT_SENSOR, "GetSensors", a.line, a.col);
+	bindAs(m, "SDL_GetSensors", {}, "list", "Get a list of currently connected sensors. count: a pointer filled in with the number of sensors returned, may be NULL. Returns a 0 terminated array of sensor instance IDs or NULL on failure; call SDL_GetError() for more information. This should be freed with SDL_free() when it is no longer needed.", [](Args &a) -> Value {
+		ensure(SDL_INIT_SENSOR, "Sensor.all", a.line, a.col);
 		int n0 = 0;
 		auto *r = ::SDL_GetSensors(&n0);
-		if (!r) fail("GetSensors", a.line, a.col);
+		if (!r) fail("Sensor.all", a.line, a.col);
 		std::vector<Value> out;
 		for (int k = 0; k < n0; k++) out.push_back(Value::Int((long long)r[k]));
 		SDL_free((void *)r);
 		return Value::List(out);
 	});
-	m.fn("GetSensorNameForID", {{"instance_id", "int"}}, "str | None", "Get the implementation dependent name of a sensor. instance_id: the sensor instance ID. Returns the sensor name, or NULL if `instance_id` is not valid.", [](Args &a) -> Value {
-		ensure(SDL_INIT_SENSOR, "GetSensorNameForID", a.line, a.col);
+	bindAs(m, "SDL_GetSensorNameForID", {{"instance_id", "int"}}, "str | None", "Get the implementation dependent name of a sensor. instance_id: the sensor instance ID. Returns the sensor name, or NULL if `instance_id` is not valid.", [](Args &a) -> Value {
+		ensure(SDL_INIT_SENSOR, "Sensor.name_for_id", a.line, a.col);
 		const char *r  = ::SDL_GetSensorNameForID((SDL_SensorID)a.i(0));
 		Value out = str(r);
 		return out;
 	});
-	m.fn("GetSensorTypeForID", {{"instance_id", "int"}}, "int", "Get the type of a sensor. instance_id: the sensor instance ID. Returns the SDL_SensorType, or `SDL_SENSOR_INVALID` if `instance_id` is not valid.", [](Args &a) -> Value {
-		ensure(SDL_INIT_SENSOR, "GetSensorTypeForID", a.line, a.col);
+	bindAs(m, "SDL_GetSensorTypeForID", {{"instance_id", "int"}}, "int", "Get the type of a sensor. instance_id: the sensor instance ID. Returns the SDL_SensorType, or `SDL_SENSOR_INVALID` if `instance_id` is not valid.", [](Args &a) -> Value {
+		ensure(SDL_INIT_SENSOR, "Sensor.type_for_id", a.line, a.col);
 		long long r = (long long)::SDL_GetSensorTypeForID((SDL_SensorID)a.i(0));
 		return Value::Int(r);
 	});
-	m.fn("GetSensorNonPortableTypeForID", {{"instance_id", "int"}}, "int", "Get the platform dependent type of a sensor. instance_id: the sensor instance ID. Returns the sensor platform dependent type, or -1 if `instance_id` is not valid.", [](Args &a) -> Value {
-		ensure(SDL_INIT_SENSOR, "GetSensorNonPortableTypeForID", a.line, a.col);
+	bindAs(m, "SDL_GetSensorNonPortableTypeForID", {{"instance_id", "int"}}, "int", "Get the platform dependent type of a sensor. instance_id: the sensor instance ID. Returns the sensor platform dependent type, or -1 if `instance_id` is not valid.", [](Args &a) -> Value {
+		ensure(SDL_INIT_SENSOR, "Sensor.non_portable_type_for_id", a.line, a.col);
 		long long r = (long long)::SDL_GetSensorNonPortableTypeForID((SDL_SensorID)a.i(0));
 		return Value::Int(r);
 	});
-	m.fn("OpenSensor", {{"instance_id", "int"}}, "Sensor | None", "Open a sensor for use. instance_id: the sensor instance ID. Returns an SDL_Sensor object or NULL on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_SENSOR, "OpenSensor", a.line, a.col);
+	bindAs(m, "SDL_OpenSensor", {{"instance_id", "int"}}, "Sensor | None", "Open a sensor for use. instance_id: the sensor instance ID. Returns an SDL_Sensor object or NULL on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_SENSOR, "SDL.Sensor", a.line, a.col);
 		auto *r = ::SDL_OpenSensor((SDL_SensorID)a.i(0));
-		if (!r) { fail("OpenSensor", a.line, a.col); }
+		if (!r) { fail("SDL.Sensor", a.line, a.col); }
 		return own(K_Sensor, r);
 	});
-	m.fn("GetSensorFromID", {{"instance_id", "int"}}, "Sensor | None", "Return the SDL_Sensor associated with an instance ID. instance_id: the sensor instance ID. Returns an SDL_Sensor object or NULL on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_SENSOR, "GetSensorFromID", a.line, a.col);
+	bindAs(m, "SDL_GetSensorFromID", {{"instance_id", "int"}}, "Sensor | None", "Return the SDL_Sensor associated with an instance ID. instance_id: the sensor instance ID. Returns an SDL_Sensor object or NULL on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_SENSOR, "Sensor.from_id", a.line, a.col);
 		auto *r = ::SDL_GetSensorFromID((SDL_SensorID)a.i(0));
-		if (!r) { fail("GetSensorFromID", a.line, a.col); }
+		if (!r) { fail("Sensor.from_id", a.line, a.col); }
 		return borrow(K_Sensor, r);
 	});
-	m.fn("GetSensorProperties", {{"sensor", "Sensor | None"}}, "Properties | None", "Get the properties associated with a sensor. sensor: the SDL_Sensor object. Returns a valid property ID on success or 0 on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_SENSOR, "GetSensorProperties", a.line, a.col);
+	bindAs(m, "SDL_GetSensorProperties", {{"sensor", "Sensor | None"}}, "Properties | None", "Get the properties associated with a sensor. sensor: the SDL_Sensor object. Returns a valid property ID on success or 0 on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_SENSOR, "Sensor.properties", a.line, a.col);
 		auto *p0 = (SDL_Sensor *)ptrOrNull(a.v(0), K_Sensor, a.line, a.col);
 		auto r = ::SDL_GetSensorProperties(p0);
-		if (!r) { fail("GetSensorProperties", a.line, a.col); }
+		if (!r) { fail("Sensor.properties", a.line, a.col); }
 		return borrow(K_Properties, (void *)(uintptr_t)r, handleOf(a.v(0), K_Sensor, a.line, a.col));
 	});
-	m.fn("GetSensorName", {{"sensor", "Sensor | None"}}, "str | None", "Get the implementation dependent name of a sensor. sensor: the SDL_Sensor object. Returns the sensor name or NULL on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_SENSOR, "GetSensorName", a.line, a.col);
+	bindAs(m, "SDL_GetSensorName", {{"sensor", "Sensor | None"}}, "str | None", "Get the implementation dependent name of a sensor. sensor: the SDL_Sensor object. Returns the sensor name or NULL on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_SENSOR, "Sensor.name", a.line, a.col);
 		auto *p0 = (SDL_Sensor *)ptrOrNull(a.v(0), K_Sensor, a.line, a.col);
 		const char *r  = ::SDL_GetSensorName(p0);
-		if (!r) fail("GetSensorName", a.line, a.col);
+		if (!r) fail("Sensor.name", a.line, a.col);
 		Value out = str(r);
 		return out;
 	});
-	m.fn("GetSensorType", {{"sensor", "Sensor | None"}}, "int", "Get the type of a sensor. sensor: the SDL_Sensor object to inspect. Returns the SDL_SensorType type, or `SDL_SENSOR_INVALID` if `sensor` is NULL.", [](Args &a) -> Value {
-		ensure(SDL_INIT_SENSOR, "GetSensorType", a.line, a.col);
+	bindAs(m, "SDL_GetSensorType", {{"sensor", "Sensor | None"}}, "int", "Get the type of a sensor. sensor: the SDL_Sensor object to inspect. Returns the SDL_SensorType type, or `SDL_SENSOR_INVALID` if `sensor` is NULL.", [](Args &a) -> Value {
+		ensure(SDL_INIT_SENSOR, "Sensor.type", a.line, a.col);
 		auto *p0 = (SDL_Sensor *)ptrOrNull(a.v(0), K_Sensor, a.line, a.col);
 		long long r = (long long)::SDL_GetSensorType(p0);
 		return Value::Int(r);
 	});
-	m.fn("GetSensorNonPortableType", {{"sensor", "Sensor | None"}}, "int", "Get the platform dependent type of a sensor. sensor: the SDL_Sensor object to inspect. Returns the sensor platform dependent type, or -1 if `sensor` is NULL.", [](Args &a) -> Value {
-		ensure(SDL_INIT_SENSOR, "GetSensorNonPortableType", a.line, a.col);
+	bindAs(m, "SDL_GetSensorNonPortableType", {{"sensor", "Sensor | None"}}, "int", "Get the platform dependent type of a sensor. sensor: the SDL_Sensor object to inspect. Returns the sensor platform dependent type, or -1 if `sensor` is NULL.", [](Args &a) -> Value {
+		ensure(SDL_INIT_SENSOR, "Sensor.non_portable_type", a.line, a.col);
 		auto *p0 = (SDL_Sensor *)ptrOrNull(a.v(0), K_Sensor, a.line, a.col);
 		long long r = (long long)::SDL_GetSensorNonPortableType(p0);
 		return Value::Int(r);
 	});
-	m.fn("GetSensorID", {{"sensor", "Sensor | None"}}, "int", "Get the instance ID of a sensor. sensor: the SDL_Sensor object to inspect. Returns the sensor instance ID, or 0 on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_SENSOR, "GetSensorID", a.line, a.col);
+	bindAs(m, "SDL_GetSensorID", {{"sensor", "Sensor | None"}}, "int", "Get the instance ID of a sensor. sensor: the SDL_Sensor object to inspect. Returns the sensor instance ID, or 0 on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_SENSOR, "Sensor.id", a.line, a.col);
 		auto *p0 = (SDL_Sensor *)ptrOrNull(a.v(0), K_Sensor, a.line, a.col);
 		long long r = (long long)::SDL_GetSensorID(p0);
 		return Value::Int(r);
 	});
-	m.fn("GetSensorData", {{"sensor", "Sensor | None"}, {"data", "any"}, {"num_values", "int"}}, "None", "Get the current state of an opened sensor. sensor: the SDL_Sensor object to query. data: a pointer filled with the current sensor state. num_values: the number of values to write to data. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_SENSOR, "GetSensorData", a.line, a.col);
+	bindAs(m, "SDL_GetSensorData", {{"sensor", "Sensor | None"}, {"data", "any"}, {"num_values", "int"}}, "None", "Get the current state of an opened sensor. sensor: the SDL_Sensor object to query. data: a pointer filled with the current sensor state. num_values: the number of values to write to data. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_SENSOR, "Sensor.data", a.line, a.col);
 		auto *p0 = (SDL_Sensor *)ptrOrNull(a.v(0), K_Sensor, a.line, a.col);
 		float p1 = a.has(1) ? (float)num(deref(a.v(1)), "data", "", a.line, a.col) : 0;
-		if (!::SDL_GetSensorData(p0, &p1, (int)a.i(2))) fail("GetSensorData", a.line, a.col);
+		if (!::SDL_GetSensorData(p0, &p1, (int)a.i(2))) fail("Sensor.data", a.line, a.col);
 		if (1 < a.size()) writeBack(a.v(1), Value::Float(p1));
 		return Value::None();
 	});
-	m.fn("UpdateSensors", {}, "None", "Update the current state of the open sensors.", [](Args &a) -> Value {
-		ensure(SDL_INIT_SENSOR, "UpdateSensors", a.line, a.col);
+	bindAs(m, "SDL_UpdateSensors", {}, "None", "Update the current state of the open sensors.", [](Args &a) -> Value {
+		ensure(SDL_INIT_SENSOR, "Sensor.update", a.line, a.col);
 		::SDL_UpdateSensors();
 		return Value::None();
 	});
-	m.fn("OpenTitleStorage", {{"override", "str | None"}, {"props", "Properties | int"}}, "Storage | None", "Opens up a read-only container for the application's filesystem. override: a path to override the backend's default title root. props: a property list that may contain backend-specific information. Returns a title storage container on success or NULL on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+	bindAs(m, "SDL_OpenTitleStorage", {{"override", "str | None"}, {"props", "Properties | int"}}, "Storage | None", "Opens up a read-only container for the application's filesystem. override: a path to override the backend's default title root. props: a property list that may contain backend-specific information. Returns a title storage container on success or NULL on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
 		std::string s0 = a.has(0) ? a.s(0) : std::string();
 		auto *r = ::SDL_OpenTitleStorage((a.has(0) ? s0.c_str() : nullptr), (SDL_PropertiesID)idOf(a.v(1), K_Properties, a.line, a.col));
-		if (!r) { fail("OpenTitleStorage", a.line, a.col); }
+		if (!r) { fail("Storage.title", a.line, a.col); }
 		return own(K_Storage, r);
 	});
-	m.fn("OpenUserStorage", {{"org", "str | None"}, {"app", "str | None"}, {"props", "Properties | int"}}, "Storage | None", "Opens up a container for a user's unique read/write filesystem. org: the name of your organization. app: the name of your application. props: a property list that may contain backend-specific information. Returns a user storage container on success or NULL on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+	bindAs(m, "SDL_OpenUserStorage", {{"org", "str | None"}, {"app", "str | None"}, {"props", "Properties | int"}}, "Storage | None", "Opens up a container for a user's unique read/write filesystem. org: the name of your organization. app: the name of your application. props: a property list that may contain backend-specific information. Returns a user storage container on success or NULL on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
 		std::string s0 = a.has(0) ? a.s(0) : std::string();
 		std::string s1 = a.has(1) ? a.s(1) : std::string();
 		auto *r = ::SDL_OpenUserStorage((a.has(0) ? s0.c_str() : nullptr), (a.has(1) ? s1.c_str() : nullptr), (SDL_PropertiesID)idOf(a.v(2), K_Properties, a.line, a.col));
-		if (!r) { fail("OpenUserStorage", a.line, a.col); }
+		if (!r) { fail("Storage.user", a.line, a.col); }
 		return own(K_Storage, r);
 	});
-	m.fn("OpenFileStorage", {{"path", "str | None"}}, "Storage | None", "Opens up a container for local filesystem storage. path: the base path prepended to all storage paths, or NULL for no base path. Returns a filesystem storage container on success or NULL on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+	bindAs(m, "SDL_OpenFileStorage", {{"path", "str | None"}}, "Storage | None", "Opens up a container for local filesystem storage. path: the base path prepended to all storage paths, or NULL for no base path. Returns a filesystem storage container on success or NULL on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
 		std::string s0 = a.has(0) ? a.s(0) : std::string();
 		auto *r = ::SDL_OpenFileStorage((a.has(0) ? s0.c_str() : nullptr));
-		if (!r) { fail("OpenFileStorage", a.line, a.col); }
+		if (!r) { fail("Storage.file", a.line, a.col); }
 		return own(K_Storage, r);
 	});
-	m.fn("StorageReady", {{"storage", "Storage | None"}}, "bool", "Checks if the storage container is ready to use. storage: a storage container to query. Returns true if the container is ready, false otherwise.", [](Args &a) -> Value {
+	bindAs(m, "SDL_StorageReady", {{"storage", "Storage | None"}}, "bool", "Checks if the storage container is ready to use. storage: a storage container to query. Returns true if the container is ready, false otherwise.", [](Args &a) -> Value {
 		auto *p0 = (SDL_Storage *)ptrOrNull(a.v(0), K_Storage, a.line, a.col);
 		bool r = ::SDL_StorageReady(p0);
 		return Value::Bool(r);
 	});
-	m.fn("GetStorageFileSize", {{"storage", "Storage | None"}, {"path", "str | None"}, {"length?", "any"}}, "bool", "Query the size of a file within a storage container. storage: a storage container to query. path: the relative path of the file to query. length: a pointer to be filled with the file's length. Returns true if the file could be queried or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+	bindAs(m, "SDL_GetStorageFileSize", {{"storage", "Storage | None"}, {"path", "str | None"}, {"length?", "any"}}, "bool", "Query the size of a file within a storage container. storage: a storage container to query. path: the relative path of the file to query. length: a pointer to be filled with the file's length. Returns true if the file could be queried or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
 		auto *p0 = (SDL_Storage *)ptrOrNull(a.v(0), K_Storage, a.line, a.col);
 		std::string s1 = a.has(1) ? a.s(1) : std::string();
 		Uint64 p2 = a.has(2) ? (Uint64)num(deref(a.v(2)), "length", "", a.line, a.col) : (Uint64)0;
@@ -1353,79 +1353,79 @@ void registerGenerated2(Module &m) {
 		if (2 < a.size()) writeBack(a.v(2), Value::Int((long long)p2));
 		return Value::Bool(r);
 	});
-	m.fn("WriteStorageFile", {{"storage", "Storage | None"}, {"path", "str | None"}, {"source", "list | str | None"}}, "bool", "Synchronously write a file from client memory into a storage container. storage: a storage container to write to. path: the relative path of the file to write. source: a client-provided buffer to write from. length: the length of the source buffer. Returns true if the file was written or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+	bindAs(m, "SDL_WriteStorageFile", {{"storage", "Storage | None"}, {"path", "str | None"}, {"source", "list | str | None"}}, "bool", "Synchronously write a file from client memory into a storage container. storage: a storage container to write to. path: the relative path of the file to write. source: a client-provided buffer to write from. length: the length of the source buffer. Returns true if the file was written or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
 		auto *p0 = (SDL_Storage *)ptrOrNull(a.v(0), K_Storage, a.line, a.col);
 		std::string s1 = a.has(1) ? a.s(1) : std::string();
 		std::string p2 = a.has(2) ? bytesArg(a.v(2), "source", a.line, a.col) : std::string();
 		bool r = ::SDL_WriteStorageFile(p0, (a.has(1) ? s1.c_str() : nullptr), (p2.empty() ? nullptr : (const void *)p2.data()), (Uint64)p2.size());
 		return Value::Bool(r);
 	});
-	m.fn("CreateStorageDirectory", {{"storage", "Storage | None"}, {"path", "str | None"}}, "None", "Create a directory in a writable storage container. storage: a storage container. path: the path of the directory to create. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+	bindAs(m, "SDL_CreateStorageDirectory", {{"storage", "Storage | None"}, {"path", "str | None"}}, "None", "Create a directory in a writable storage container. storage: a storage container. path: the path of the directory to create. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
 		auto *p0 = (SDL_Storage *)ptrOrNull(a.v(0), K_Storage, a.line, a.col);
 		std::string s1 = a.has(1) ? a.s(1) : std::string();
-		if (!::SDL_CreateStorageDirectory(p0, (a.has(1) ? s1.c_str() : nullptr))) fail("CreateStorageDirectory", a.line, a.col);
+		if (!::SDL_CreateStorageDirectory(p0, (a.has(1) ? s1.c_str() : nullptr))) fail("Storage.create_directory", a.line, a.col);
 		return Value::None();
 	});
-	m.fn("RemoveStoragePath", {{"storage", "Storage | None"}, {"path", "str | None"}}, "None", "Remove a file or an empty directory in a writable storage container. storage: a storage container. path: the path to remove from the filesystem. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+	bindAs(m, "SDL_RemoveStoragePath", {{"storage", "Storage | None"}, {"path", "str | None"}}, "None", "Remove a file or an empty directory in a writable storage container. storage: a storage container. path: the path to remove from the filesystem. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
 		auto *p0 = (SDL_Storage *)ptrOrNull(a.v(0), K_Storage, a.line, a.col);
 		std::string s1 = a.has(1) ? a.s(1) : std::string();
-		if (!::SDL_RemoveStoragePath(p0, (a.has(1) ? s1.c_str() : nullptr))) fail("RemoveStoragePath", a.line, a.col);
+		if (!::SDL_RemoveStoragePath(p0, (a.has(1) ? s1.c_str() : nullptr))) fail("Storage.remove_path", a.line, a.col);
 		return Value::None();
 	});
-	m.fn("RenameStoragePath", {{"storage", "Storage | None"}, {"oldpath", "str | None"}, {"newpath", "str | None"}}, "None", "Rename a file or directory in a writable storage container. storage: a storage container. oldpath: the old path. newpath: the new path. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		auto *p0 = (SDL_Storage *)ptrOrNull(a.v(0), K_Storage, a.line, a.col);
-		std::string s1 = a.has(1) ? a.s(1) : std::string();
-		std::string s2 = a.has(2) ? a.s(2) : std::string();
-		if (!::SDL_RenameStoragePath(p0, (a.has(1) ? s1.c_str() : nullptr), (a.has(2) ? s2.c_str() : nullptr))) fail("RenameStoragePath", a.line, a.col);
-		return Value::None();
-	});
-	m.fn("CopyStorageFile", {{"storage", "Storage | None"}, {"oldpath", "str | None"}, {"newpath", "str | None"}}, "None", "Copy a file in a writable storage container. storage: a storage container. oldpath: the old path. newpath: the new path. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+	bindAs(m, "SDL_RenameStoragePath", {{"storage", "Storage | None"}, {"oldpath", "str | None"}, {"newpath", "str | None"}}, "None", "Rename a file or directory in a writable storage container. storage: a storage container. oldpath: the old path. newpath: the new path. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
 		auto *p0 = (SDL_Storage *)ptrOrNull(a.v(0), K_Storage, a.line, a.col);
 		std::string s1 = a.has(1) ? a.s(1) : std::string();
 		std::string s2 = a.has(2) ? a.s(2) : std::string();
-		if (!::SDL_CopyStorageFile(p0, (a.has(1) ? s1.c_str() : nullptr), (a.has(2) ? s2.c_str() : nullptr))) fail("CopyStorageFile", a.line, a.col);
+		if (!::SDL_RenameStoragePath(p0, (a.has(1) ? s1.c_str() : nullptr), (a.has(2) ? s2.c_str() : nullptr))) fail("Storage.rename_path", a.line, a.col);
 		return Value::None();
 	});
-	m.fn("GetStoragePathInfo", {{"storage", "Storage | None"}, {"path", "str | None"}, {"info?", "any"}}, "None", "Get information about a filesystem path in a storage container. storage: a storage container. path: the path to query. info: a pointer filled in with information about the path, or NULL to check for the existence of a file. Returns true on success or false if the file doesn't exist, or another failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+	bindAs(m, "SDL_CopyStorageFile", {{"storage", "Storage | None"}, {"oldpath", "str | None"}, {"newpath", "str | None"}}, "None", "Copy a file in a writable storage container. storage: a storage container. oldpath: the old path. newpath: the new path. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		auto *p0 = (SDL_Storage *)ptrOrNull(a.v(0), K_Storage, a.line, a.col);
+		std::string s1 = a.has(1) ? a.s(1) : std::string();
+		std::string s2 = a.has(2) ? a.s(2) : std::string();
+		if (!::SDL_CopyStorageFile(p0, (a.has(1) ? s1.c_str() : nullptr), (a.has(2) ? s2.c_str() : nullptr))) fail("Storage.copy_file", a.line, a.col);
+		return Value::None();
+	});
+	bindAs(m, "SDL_GetStoragePathInfo", {{"storage", "Storage | None"}, {"path", "str | None"}, {"info?", "any"}}, "None", "Get information about a filesystem path in a storage container. storage: a storage container. path: the path to query. info: a pointer filled in with information about the path, or NULL to check for the existence of a file. Returns true on success or false if the file doesn't exist, or another failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
 		auto *p0 = (SDL_Storage *)ptrOrNull(a.v(0), K_Storage, a.line, a.col);
 		std::string s1 = a.has(1) ? a.s(1) : std::string();
 		SDL_PathInfo p2; memset(&p2, 0, sizeof p2); if (a.has(2) && isA(deref(a.v(2)), PathInfo_cls)) p2 = PathInfo_in(deref(a.v(2)), "info", a.line, a.col);
-		if (!::SDL_GetStoragePathInfo(p0, (a.has(1) ? s1.c_str() : nullptr), &p2)) fail("GetStoragePathInfo", a.line, a.col);
+		if (!::SDL_GetStoragePathInfo(p0, (a.has(1) ? s1.c_str() : nullptr), &p2)) fail("Storage.path_info", a.line, a.col);
 		if (2 < a.size()) { if (a.v(2).type == ValueType::REFERENCE) writeBack(a.v(2), PathInfo_out(p2)); else if (isA(a.v(2), PathInfo_cls)) PathInfo_back(a.v(2), p2); }
 		return Value::None();
 	});
-	m.fn("GetStorageSpaceRemaining", {{"storage", "Storage | None"}}, "int", "Queries the remaining space in a storage container. storage: a storage container to query. Returns the amount of remaining space, in bytes.", [](Args &a) -> Value {
+	bindAs(m, "SDL_GetStorageSpaceRemaining", {{"storage", "Storage | None"}}, "int", "Queries the remaining space in a storage container. storage: a storage container to query. Returns the amount of remaining space, in bytes.", [](Args &a) -> Value {
 		auto *p0 = (SDL_Storage *)ptrOrNull(a.v(0), K_Storage, a.line, a.col);
 		long long r = (long long)::SDL_GetStorageSpaceRemaining(p0);
 		return Value::Int(r);
 	});
-	m.fn("GlobStorageDirectory", {{"storage", "Storage | None"}, {"path", "str | None"}, {"pattern", "str | None"}, {"flags", "int"}}, "list", "Enumerate a directory tree, filtered by pattern, and return a list. storage: a storage container. path: the path of the directory to enumerate, or NULL for the root. pattern: the pattern that files in the directory must match. Can be NULL. flags: `SDL_GLOB_*` bitflags that affect this search. count: on return, will be set to the number of items in the returned array. Can be NULL. Returns an array of strings on success or NULL on failure; call SDL_GetError() for more information. The caller should pass the returned pointer to SDL_free when done with it. This is a single allocation that should be freed with SDL_free() when it is no longer needed.", [](Args &a) -> Value {
+	bindAs(m, "SDL_GlobStorageDirectory", {{"storage", "Storage | None"}, {"path", "str | None"}, {"pattern", "str | None"}, {"flags", "int"}}, "list", "Enumerate a directory tree, filtered by pattern, and return a list. storage: a storage container. path: the path of the directory to enumerate, or NULL for the root. pattern: the pattern that files in the directory must match. Can be NULL. flags: `SDL_GLOB_*` bitflags that affect this search. count: on return, will be set to the number of items in the returned array. Can be NULL. Returns an array of strings on success or NULL on failure; call SDL_GetError() for more information. The caller should pass the returned pointer to SDL_free when done with it. This is a single allocation that should be freed with SDL_free() when it is no longer needed.", [](Args &a) -> Value {
 		auto *p0 = (SDL_Storage *)ptrOrNull(a.v(0), K_Storage, a.line, a.col);
 		std::string s1 = a.has(1) ? a.s(1) : std::string();
 		std::string s2 = a.has(2) ? a.s(2) : std::string();
 		int n4 = 0;
 		auto *r = ::SDL_GlobStorageDirectory(p0, (a.has(1) ? s1.c_str() : nullptr), (a.has(2) ? s2.c_str() : nullptr), (SDL_GlobFlags)a.i(3), &n4);
-		if (!r) fail("GlobStorageDirectory", a.line, a.col);
+		if (!r) fail("Storage.glob_directory", a.line, a.col);
 		std::vector<Value> out;
 		for (int k = 0; k < n4; k++) out.push_back(str(r[k]));
 		SDL_free((void *)r);
 		return Value::List(out);
 	});
-	m.fn("CreateSurface", {{"width", "int"}, {"height", "int"}, {"format", "int"}}, "Surface | None", "Allocate a new surface with a specific pixel format. width: the width of the surface. height: the height of the surface. format: the SDL_PixelFormat for the new surface's pixel format. Returns the new SDL_Surface structure that is created or NULL on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+	bindAs(m, "SDL_CreateSurface", {{"width", "int"}, {"height", "int"}, {"format", "int"}}, "Surface | None", "Allocate a new surface with a specific pixel format. width: the width of the surface. height: the height of the surface. format: the SDL_PixelFormat for the new surface's pixel format. Returns the new SDL_Surface structure that is created or NULL on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
 		auto *r = ::SDL_CreateSurface((int)a.i(0), (int)a.i(1), (SDL_PixelFormat)a.i(2));
-		if (!r) { fail("CreateSurface", a.line, a.col); }
+		if (!r) { fail("SDL.Surface", a.line, a.col); }
 		return own(K_Surface, r);
 	});
-	m.fn("GetSurfaceProperties", {{"surface", "Surface | None"}}, "Properties | None", "Get the properties associated with a surface. surface: the SDL_Surface structure to query. Returns a valid property ID on success or 0 on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+	bindAs(m, "SDL_GetSurfaceProperties", {{"surface", "Surface | None"}}, "Properties | None", "Get the properties associated with a surface. surface: the SDL_Surface structure to query. Returns a valid property ID on success or 0 on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
 		auto *p0 = (SDL_Surface *)ptrOrNull(a.v(0), K_Surface, a.line, a.col);
 		auto r = ::SDL_GetSurfaceProperties(p0);
-		if (!r) { fail("GetSurfaceProperties", a.line, a.col); }
+		if (!r) { fail("Surface.properties", a.line, a.col); }
 		if (a.has(0)) refreshSurface(a.v(0));
 		return borrow(K_Properties, (void *)(uintptr_t)r, handleOf(a.v(0), K_Surface, a.line, a.col));
 	});
-	m.fn("SetSurfaceColorspace", {{"surface", "Surface | None"}, {"colorspace", "int"}}, "None", "Set the colorspace used by a surface. surface: the SDL_Surface structure to update. colorspace: an SDL_Colorspace value describing the surface colorspace. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+	bindAs(m, "SDL_SetSurfaceColorspace", {{"surface", "Surface | None"}, {"colorspace", "int"}}, "None", "Set the colorspace used by a surface. surface: the SDL_Surface structure to update. colorspace: an SDL_Colorspace value describing the surface colorspace. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
 		auto *p0 = (SDL_Surface *)ptrOrNull(a.v(0), K_Surface, a.line, a.col);
-		if (!::SDL_SetSurfaceColorspace(p0, (SDL_Colorspace)a.i(1))) fail("SetSurfaceColorspace", a.line, a.col);
+		if (!::SDL_SetSurfaceColorspace(p0, (SDL_Colorspace)a.i(1))) fail("Surface.set_colorspace", a.line, a.col);
 		if (a.has(0)) refreshSurface(a.v(0));
 		return Value::None();
 	});

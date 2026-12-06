@@ -184,32 +184,32 @@ static const void *SDLCALL clipDataCb(void *, const char *mime, size_t *size) {
 extern Class *GamepadBinding_cls;
 
 void registerUi(Module &m) {
-	m.fn("ShowOpenFileDialog", {{"callback", "function"}, {"window", "Window | None"}, {"filters", "list | None"}, {"default_location", "str | None"}, {"allow_many", "bool"}}, "None", std::string("Display a dialog that lets the user select a file. filters: a list of [name, pattern] (\"PNG images\", \"png;jpg\").") + DIALOG_DOC, [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "ShowOpenFileDialog", L);
+	bindAs(m, "SDL_ShowOpenFileDialog", {{"callback", "function"}, {"window", "Window | None"}, {"filters", "list | None"}, {"default_location", "str | None"}, {"allow_many", "bool"}}, "None", std::string("Display a dialog that lets the user select a file. filters: a list of [name, pattern] (\"PNG images\", \"png;jpg\").") + DIALOG_DOC, [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "SDL.show_open_file_dialog", L);
 		Filters f(a.v(2), L);
 		std::string loc = a.has(3) ? a.s(3) : "";
 		SDL_ShowOpenFileDialog(dialogCb, (void *)keepFn(a.v(0)), (SDL_Window *)ptrOrNull(a.v(1), K_Window, L), f.f.data(), (int)f.f.size(), a.has(3) ? loc.c_str() : nullptr, a.b(4));
 		return Value::None();
 	});
-	m.fn("ShowSaveFileDialog", {{"callback", "function"}, {"window", "Window | None"}, {"filters", "list | None"}, {"default_location", "str | None"}}, "None", std::string("Display a dialog that lets the user choose a new or existing file.") + DIALOG_DOC, [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "ShowSaveFileDialog", L);
+	bindAs(m, "SDL_ShowSaveFileDialog", {{"callback", "function"}, {"window", "Window | None"}, {"filters", "list | None"}, {"default_location", "str | None"}}, "None", std::string("Display a dialog that lets the user choose a new or existing file.") + DIALOG_DOC, [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "SDL.show_save_file_dialog", L);
 		Filters f(a.v(2), L);
 		std::string loc = a.has(3) ? a.s(3) : "";
 		SDL_ShowSaveFileDialog(dialogCb, (void *)keepFn(a.v(0)), (SDL_Window *)ptrOrNull(a.v(1), K_Window, L), f.f.data(), (int)f.f.size(), a.has(3) ? loc.c_str() : nullptr);
 		return Value::None();
 	});
-	m.fn("ShowOpenFolderDialog", {{"callback", "function"}, {"window", "Window | None"}, {"default_location", "str | None"}, {"allow_many", "bool"}}, "None", std::string("Display a dialog that lets the user select a folder.") + DIALOG_DOC, [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "ShowOpenFolderDialog", L);
+	bindAs(m, "SDL_ShowOpenFolderDialog", {{"callback", "function"}, {"window", "Window | None"}, {"default_location", "str | None"}, {"allow_many", "bool"}}, "None", std::string("Display a dialog that lets the user select a folder.") + DIALOG_DOC, [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "SDL.show_open_folder_dialog", L);
 		std::string loc = a.has(2) ? a.s(2) : "";
 		SDL_ShowOpenFolderDialog(dialogCb, (void *)keepFn(a.v(0)), (SDL_Window *)ptrOrNull(a.v(1), K_Window, L), a.has(2) ? loc.c_str() : nullptr, a.b(3));
 		return Value::None();
 	});
-	m.fn("ShowFileDialogWithProperties", {{"type", "int"}, {"callback", "function"}, {"props", "Properties | int"}}, "None", std::string("Create and launch a file dialog with the specified properties (PROP_FILE_DIALOG_*; filters through the properties are not available: use the other dialog functions).") + DIALOG_DOC, [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "ShowFileDialogWithProperties", L);
+	bindAs(m, "SDL_ShowFileDialogWithProperties", {{"type", "int"}, {"callback", "function"}, {"props", "Properties | int"}}, "None", std::string("Create and launch a file dialog with the specified properties (PROP_FILE_DIALOG_*; filters through the properties are not available: use the other dialog functions).") + DIALOG_DOC, [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "SDL.show_file_dialog_with_properties", L);
 		SDL_ShowFileDialogWithProperties((SDL_FileDialogType)a.i(0), dialogCb, (void *)keepFn(a.v(1)), idOf(a.v(2), K_Properties, L));
 		return Value::None();
 	});
-	m.fn("ShowMessageBox", {{"messageboxdata", "dict"}, {"buttonid?", "any"}}, "int", "Create a modal message box: {\"flags\", \"window\", \"title\", \"message\", \"buttons\": [{\"flags\", \"buttonID\", \"text\"}], \"colorScheme\": [5 Colors] (optional)}. Returns the id of the button pressed (also written to @buttonid), -1 when the box was closed.", [](Args &a) -> Value {
+	bindAs(m, "SDL_ShowMessageBox", {{"messageboxdata", "dict"}, {"buttonid?", "any"}}, "int", "Create a modal message box: {\"flags\", \"window\", \"title\", \"message\", \"buttons\": [{\"flags\", \"buttonID\", \"text\"}], \"colorScheme\": [5 Colors] (optional)}. Returns the id of the button pressed (also written to @buttonid), -1 when the box was closed.", [](Args &a) -> Value {
 		Fields d{a.v(0), "messageboxdata", L};
 		std::string title = d.s("title"), msg = d.s("message");
 		std::vector<std::string> texts;
@@ -231,7 +231,7 @@ void registerUi(Module &m) {
 		if (cs.type != ValueType::NONE) {
 			const auto &e = listOf(cs, "colorScheme", L);
 			if (e.size() != SDL_MESSAGEBOX_COLOR_COUNT)
-				throw ValueError("ShowMessageBox: colorScheme holds 5 colors (background, text, button border, button background, button selected)", L);
+				throw ValueError("SDL.show_message_box: colorScheme holds 5 colors (background, text, button border, button background, button selected)", L);
 			for (int k = 0; k < SDL_MESSAGEBOX_COLOR_COUNT; k++) {
 				SDL_Color col = Color_in(e[k], "colorScheme", L);
 				scheme.colors[k] = {col.r, col.g, col.b};
@@ -240,12 +240,12 @@ void registerUi(Module &m) {
 		SDL_MessageBoxData data{(SDL_MessageBoxFlags)d.i("flags"), (SDL_Window *)ptrOrNull(d.get("window"), K_Window, L), title.c_str(), msg.c_str(), (int)buttons.size(), buttons.data(), cs.type == ValueType::NONE ? nullptr : &scheme};
 		int id = -1;
 		if (!SDL_ShowMessageBox(&data, &id))
-			fail("ShowMessageBox", L);
+			fail("SDL.show_message_box", L);
 		if (1 < a.size())
 			writeBack(a.v(1), Value::Int(id));
 		return Value::Int(id);
 	});
-	m.fn("SetTrayEntryCallback", {{"entry", "TrayEntry"}, {"callback", "function | None"}}, "None", "Set a callback to be invoked when the entry is selected: callback(entry).", [](Args &a) -> Value {
+	bindAs(m, "SDL_SetTrayEntryCallback", {{"entry", "TrayEntry"}, {"callback", "function | None"}}, "None", "Set a callback to be invoked when the entry is selected: callback(entry).", [](Args &a) -> Value {
 		auto *e = (SDL_TrayEntry *)ptrOf(a.v(0), K_TrayEntry, L);
 		auto it = trayFns.find(e);
 		if (it != trayFns.end()) {
@@ -258,50 +258,50 @@ void registerUi(Module &m) {
 		SDL_SetTrayEntryCallback(e, id ? trayCb : nullptr, (void *)id);
 		return Value::None();
 	});
-	m.fn("EnumerateDirectory", {{"path", "str"}, {"callback", "function"}}, "None", "Enumerate a directory through a callback function: callback(dirname, fname) returns ENUM_CONTINUE (or None), ENUM_SUCCESS to stop, or ENUM_FAILURE.", [](Args &a) -> Value {
+	bindAs(m, "SDL_EnumerateDirectory", {{"path", "str"}, {"callback", "function"}}, "None", "Enumerate a directory through a callback function: callback(dirname, fname) returns ENUM_CONTINUE (or None), ENUM_SUCCESS to stop, or ENUM_FAILURE.", [](Args &a) -> Value {
 		intptr_t id = keepFn(a.v(1));
 		bool ok = SDL_EnumerateDirectory(a.s(0).c_str(), enumDirCb, (void *)id);
 		dropFn(id);
 		if (!ok)
-			fail("EnumerateDirectory", L);
+			fail("SDL.enumerate_directory", L);
 		return Value::None();
 	});
-	m.fn("EnumerateStorageDirectory", {{"storage", "Storage"}, {"path", "str | None"}, {"callback", "function"}}, "None", "Enumerate a directory in a storage container through a callback function, as EnumerateDirectory.", [](Args &a) -> Value {
+	bindAs(m, "SDL_EnumerateStorageDirectory", {{"storage", "Storage"}, {"path", "str | None"}, {"callback", "function"}}, "None", "Enumerate a directory in a storage container through a callback function, as EnumerateDirectory.", [](Args &a) -> Value {
 		intptr_t id = keepFn(a.v(2));
 		std::string p = a.has(1) ? a.s(1) : "";
 		bool ok = SDL_EnumerateStorageDirectory((SDL_Storage *)ptrOf(a.v(0), K_Storage, L), a.has(1) ? p.c_str() : nullptr, enumDirCb, (void *)id);
 		dropFn(id);
 		if (!ok)
-			fail("EnumerateStorageDirectory", L);
+			fail("Storage.enumerate_directory", L);
 		return Value::None();
 	});
-	m.fn("EnumerateProperties", {{"props", "Properties | int"}, {"callback", "function"}}, "None", "Enumerate the properties contained in a group of properties: callback(props, name).", [](Args &a) -> Value {
+	bindAs(m, "SDL_EnumerateProperties", {{"props", "Properties | int"}, {"callback", "function"}}, "None", "Enumerate the properties contained in a group of properties: callback(props, name).", [](Args &a) -> Value {
 		intptr_t id = keepFn(a.v(1));
 		bool ok = SDL_EnumerateProperties(idOf(a.v(0), K_Properties, L), [](void *ud, SDL_PropertiesID p, const char *name) { call(fnOf((intptr_t)ud), {Value::Int(p), str(name)}); }, (void *)id);
 		dropFn(id);
 		if (!ok)
-			fail("EnumerateProperties", L);
+			fail("Properties.enumerate", L);
 		return Value::None();
 	});
-	m.fn("HapticEffectSupported", {{"haptic", "Haptic"}, {"effect", "dict"}}, "bool", std::string("Check to see if an effect is supported by a haptic device.") + EFFECT_DOC, [](Args &a) -> Value {
+	bindAs(m, "SDL_HapticEffectSupported", {{"haptic", "Haptic"}, {"effect", "dict"}}, "bool", std::string("Check to see if an effect is supported by a haptic device.") + EFFECT_DOC, [](Args &a) -> Value {
 		Effect e = effectOf(a.v(1), L);
 		return Value::Bool(SDL_HapticEffectSupported((SDL_Haptic *)ptrOf(a.v(0), K_Haptic, L), &e.e));
 	});
-	m.fn("CreateHapticEffect", {{"haptic", "Haptic"}, {"effect", "dict"}}, "int", std::string("Create a new haptic effect on a specified device; returns its id.") + EFFECT_DOC, [](Args &a) -> Value {
+	bindAs(m, "SDL_CreateHapticEffect", {{"haptic", "Haptic"}, {"effect", "dict"}}, "int", std::string("Create a new haptic effect on a specified device; returns its id.") + EFFECT_DOC, [](Args &a) -> Value {
 		Effect e = effectOf(a.v(1), L);
 		int id = SDL_CreateHapticEffect((SDL_Haptic *)ptrOf(a.v(0), K_Haptic, L), &e.e);
 		if (id < 0)
-			fail("CreateHapticEffect", L);
+			fail("Haptic.create_effect", L);
 		return Value::Int(id);
 	});
-	m.fn("UpdateHapticEffect", {{"haptic", "Haptic"}, {"effect", "int"}, {"data", "dict"}}, "None", std::string("Update the properties of an effect (the type cannot change).") + EFFECT_DOC, [](Args &a) -> Value {
+	bindAs(m, "SDL_UpdateHapticEffect", {{"haptic", "Haptic"}, {"effect", "int"}, {"data", "dict"}}, "None", std::string("Update the properties of an effect (the type cannot change).") + EFFECT_DOC, [](Args &a) -> Value {
 		Effect e = effectOf(a.v(2), L);
 		if (!SDL_UpdateHapticEffect((SDL_Haptic *)ptrOf(a.v(0), K_Haptic, L), (SDL_HapticEffectID)a.i(1), &e.e))
-			fail("UpdateHapticEffect", L);
+			fail("Haptic.update_effect", L);
 		return Value::None();
 	});
-	m.fn("AttachVirtualJoystick", {{"desc", "dict"}}, "int", "Attach a new virtual joystick: {\"type\" (JOYSTICK_TYPE_*), \"vendor_id\", \"product_id\", \"naxes\", \"nbuttons\", \"nballs\", \"nhats\", \"button_mask\", \"axis_mask\", \"name\", \"touchpads\": [nfingers...], \"sensors\": [[type, rate]...]}. Returns the joystick id; drive it with SetJoystickVirtualAxis and the like, and remove it with DetachVirtualJoystick.", [](Args &a) -> Value {
-		ensure(SDL_INIT_JOYSTICK, "AttachVirtualJoystick", L);
+	bindAs(m, "SDL_AttachVirtualJoystick", {{"desc", "dict"}}, "int", "Attach a new virtual joystick: {\"type\" (JOYSTICK_TYPE_*), \"vendor_id\", \"product_id\", \"naxes\", \"nbuttons\", \"nballs\", \"nhats\", \"button_mask\", \"axis_mask\", \"name\", \"touchpads\": [nfingers...], \"sensors\": [[type, rate]...]}. Returns the joystick id; drive it with SetJoystickVirtualAxis and the like, and remove it with DetachVirtualJoystick.", [](Args &a) -> Value {
+		ensure(SDL_INIT_JOYSTICK, "Joystick.attach_virtual", L);
 		Fields d{a.v(0), "desc", L};
 		SDL_VirtualJoystickDesc desc;
 		SDL_INIT_INTERFACE(&desc);
@@ -326,60 +326,60 @@ void registerUi(Module &m) {
 			for (const auto &e : listOf(sv, "sensors", L)) {
 				const auto &p = listOf(e, "sensor", L);
 				if (p.size() != 2)
-					throw ValueError("AttachVirtualJoystick: a sensor is [type, rate]", L);
+					throw ValueError("Joystick.attach_virtual: a sensor is [type, rate]", L);
 				sens.push_back({(SDL_SensorType)num(p[0], "sensor", "type", L), (float)num(p[1], "sensor", "rate", L)});
 			}
 		desc.ntouchpads = (Uint16)pads.size(), desc.touchpads = pads.empty() ? nullptr : pads.data();
 		desc.nsensors = (Uint16)sens.size(), desc.sensors = sens.empty() ? nullptr : sens.data();
 		SDL_JoystickID id = SDL_AttachVirtualJoystick(&desc);
 		if (!id)
-			fail("AttachVirtualJoystick", L);
+			fail("Joystick.attach_virtual", L);
 		return Value::Int(id);
 	});
-	m.fn("CreateProcess", {{"args", "list[str]"}, {"pipe_stdio", "bool"}}, "Process", "Create a new process: args[0] is the program. With pipe_stdio, read its output with ReadProcess or GetProcessOutput.", [](Args &a) -> Value {
+	bindAs(m, "SDL_CreateProcess", {{"args", "list[str]"}, {"pipe_stdio", "bool"}}, "Process", "Create a new process: args[0] is the program. With pipe_stdio, read its output with ReadProcess or GetProcessOutput.", [](Args &a) -> Value {
 		std::vector<std::string> s;
 		for (const auto &e : listOf(a.v(0), "args", L)) {
 			if (e.type != ValueType::STRING)
-				throw TypeError("CreateProcess: args is a list of str", L);
+				throw TypeError("SDL.Process: args is a list of str", L);
 			s.push_back(e.asString());
 		}
 		if (s.empty())
-			throw ValueError("CreateProcess: give at least the program", L);
+			throw ValueError("SDL.Process: give at least the program", L);
 		std::vector<const char *> p;
 		for (auto &x : s)
 			p.push_back(x.c_str());
 		p.push_back(nullptr);
 		SDL_Process *pr = SDL_CreateProcess(p.data(), a.b(1));
 		if (!pr)
-			fail("CreateProcess", L);
+			fail("SDL.Process", L);
 		return own(K_Process, pr);
 	});
-	m.fn("CreateAnimatedCursor", {{"frames", "list"}, {"hot_x", "int"}, {"hot_y", "int"}}, "Cursor", "Create an animated color cursor: frames is a list of [surface, duration in ms].", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "CreateAnimatedCursor", L);
+	bindAs(m, "SDL_CreateAnimatedCursor", {{"frames", "list"}, {"hot_x", "int"}, {"hot_y", "int"}}, "Cursor", "Create an animated color cursor: frames is a list of [surface, duration in ms].", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "Cursor.animated", L);
 		std::vector<SDL_CursorFrameInfo> fr;
 		for (const auto &e : listOf(a.v(0), "frames", L)) {
 			const auto &p = listOf(e, "frame", L);
 			if (p.size() != 2)
-				throw ValueError("CreateAnimatedCursor: a frame is [surface, duration]", L);
+				throw ValueError("Cursor.animated: a frame is [surface, duration]", L);
 			fr.push_back({(SDL_Surface *)ptrOf(p[0], K_Surface, L), (Uint32)num(p[1], "frame", "duration", L)});
 		}
 		SDL_Cursor *c = SDL_CreateAnimatedCursor(fr.data(), (int)fr.size(), (int)a.i(1), (int)a.i(2));
 		if (!c)
-			fail("CreateAnimatedCursor", L);
+			fail("Cursor.animated", L);
 		return own(K_Cursor, c);
 	});
-	m.fn("SetClipboardData", {{"data", "dict | None"}}, "None", "Offer clipboard data: a dict from mime type to bytes or str (the data is kept until the clipboard changes). None clears the clipboard.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "SetClipboardData", L);
+	bindAs(m, "SDL_SetClipboardData", {{"data", "dict | None"}}, "None", "Offer clipboard data: a dict from mime type to bytes or str (the data is kept until the clipboard changes). None clears the clipboard.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "Clipboard.set_data", L);
 		if (!a.has(0)) {
 			if (!SDL_ClearClipboardData())
-				fail("SetClipboardData", L);
+				fail("Clipboard.set_data", L);
 			clipData.clear();
 			return Value::None();
 		}
 		std::map<std::string, std::string> fresh;
 		for (const auto &e : static_cast<DictObject *>(a.v(0).ref.get())->items) {
 			if (e.first.type != ValueType::STRING)
-				throw TypeError("SetClipboardData: keys are mime types (str)", L);
+				throw TypeError("Clipboard.set_data: keys are mime types (str)", L);
 			fresh[e.first.asString()] = bytesArg(e.second, "clipboard data", L);
 		}
 		clipData = fresh;
@@ -387,16 +387,16 @@ void registerUi(Module &m) {
 		for (auto &kv : clipData)
 			mimes.push_back(kv.first.c_str());
 		if (!SDL_SetClipboardData(clipDataCb, nullptr, nullptr, mimes.data(), mimes.size()))
-			fail("SetClipboardData", L);
+			fail("Clipboard.set_data", L);
 		return Value::None();
 	});
 	Class &GB = m.cls("GamepadBinding", "One binding of a gamepad mapping: input_type (GAMEPAD_BINDTYPE_*) with input_button, input_axis, input_axis_min, input_axis_max, input_hat, input_hat_mask; output_type with output_button, output_axis, output_axis_min, output_axis_max.");
 	GamepadBinding_cls = &GB;
-	m.fn("GetGamepadBindings", {{"gamepad", "Gamepad"}}, "list[GamepadBinding]", "Get the SDL joystick layer bindings for a gamepad.", [](Args &a) -> Value {
+	bindAs(m, "SDL_GetGamepadBindings", {{"gamepad", "Gamepad"}}, "list[GamepadBinding]", "Get the SDL joystick layer bindings for a gamepad.", [](Args &a) -> Value {
 		int n = 0;
 		SDL_GamepadBinding **b = SDL_GetGamepadBindings((SDL_Gamepad *)ptrOf(a.v(0), K_Gamepad, L), &n);
 		if (!b)
-			fail("GetGamepadBindings", L);
+			fail("Gamepad.bindings", L);
 		std::vector<Value> out;
 		for (int k = 0; k < n; k++) {
 			Value r = newObject(GamepadBinding_cls);

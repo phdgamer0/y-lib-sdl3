@@ -1,87 +1,86 @@
 import SDL
 
 define function dropMotion(e): {
-    return e.type !== SDL.EVENT_MOUSE_MOTION
+    return e.type !== SDL.EventType.MOUSE_MOTION
 }
 define function watcher(e): {
-    if e.type === SDL.EVENT_USER: { println("watch saw user event", e.user.code) }
+    if e.type === SDL.EventType.USER: { println("watch saw user event", e.user.code) }
 }
 define function onHint(name, old, new): {
     println("hint", name, old, new)
 }
 define function onLog(category, priority, message): {
-    println("log", category, priority === SDL.LOG_PRIORITY_WARN, message)
+    println("log", category, priority === SDL.LogPriority.WARN, message)
 }
 define function eachFile(_dirname, fname): {
     if fname === "input.ymm": { println("found", fname) }
-    return SDL.ENUM_CONTINUE
+    return SDL.EnumerationResult.CONTINUE
 }
 define function eachProp(_props, name): {
     println("property", name)
 }
 
 define function main(): {
-    SDL.SetHintWithPriority(SDL.HINT_VIDEO_DRIVER, "offscreen", SDL.HINT_OVERRIDE)
+    SDL.Hint.set_with_priority(SDL.Hint.VIDEO_DRIVER, "offscreen", SDL.HintPriority.OVERRIDE)
 
     ~ a virtual joystick seen as a gamepad
-    let id = SDL.AttachVirtualJoystick({"type": SDL.JOYSTICK_TYPE_GAMEPAD, "naxes": SDL.GAMEPAD_AXIS_COUNT, "nbuttons": SDL.GAMEPAD_BUTTON_COUNT, "name": "y-- pad"})
-    println(SDL.IsJoystickVirtual(id), SDL.GetJoystickNameForID(id), SDL.IsGamepad(id))
-    let pad = SDL.OpenGamepad(id)
-    let joy = SDL.GetGamepadJoystick(pad)
-    SDL.SetJoystickVirtualAxis(joy, SDL.GAMEPAD_AXIS_LEFTX, 16000)
-    SDL.SetJoystickVirtualButton(joy, SDL.GAMEPAD_BUTTON_SOUTH, true)
-    SDL.UpdateGamepads()
-    println(SDL.GetGamepadAxis(pad, SDL.GAMEPAD_AXIS_LEFTX), SDL.GetGamepadButton(pad, SDL.GAMEPAD_BUTTON_SOUTH), SDL.GetGamepadName(pad))
-    println(length(SDL.GetGamepadBindings(pad)) > 0, length(SDL.GetJoysticks()) >= 1, SDL.GetGamepadID(pad) === id)
+    let id = SDL.Joystick.attach_virtual({"type": SDL.JoystickType.GAMEPAD, "naxes": SDL.GamepadAxis.COUNT, "nbuttons": SDL.GamepadButton.COUNT, "name": "y-- pad"})
+    println(SDL.Joystick.is_virtual(id), SDL.Joystick.name_for_id(id), SDL.Gamepad.is_gamepad(id))
+    let pad = SDL.Gamepad(id)
+    let joy = pad.joystick()
+    joy.set_virtual_axis(SDL.GamepadAxis.LEFTX, 16000)
+    joy.set_virtual_button(SDL.GamepadButton.SOUTH, true)
+    SDL.Gamepad.update()
+    println(pad.axis(SDL.GamepadAxis.LEFTX), pad.button(SDL.GamepadButton.SOUTH), pad.name())
+    println(length(pad.bindings()) > 0, length(SDL.Joystick.all()) >= 1, pad.id() === id)
     pad = None
     joy = None
-    SDL.DetachVirtualJoystick(id)
-    println(SDL.IsJoystickVirtual(id))
+    SDL.Joystick.detach_virtual(id)
+    println(SDL.Joystick.is_virtual(id))
 
     ~ event filter and watch
-    SDL.SetEventFilter(dropMotion)
-    SDL.AddEventWatch(watcher)
+    SDL.set_event_filter(dropMotion)
+    SDL.add_event_watch(watcher)
     let motion = SDL.Event()
-    motion.type = SDL.EVENT_MOUSE_MOTION
+    motion.type = SDL.EventType.MOUSE_MOTION
     motion.motion = SDL.MouseMotionEvent()
-    println(SDL.PushEvent(motion))
+    println(motion.push())
     let ue = SDL.Event()
-    ue.type = SDL.EVENT_USER + 1
+    ue.type = SDL.EventType.USER
     ue.user = SDL.UserEvent()
     ue.user.code = 3
-    ue.type = SDL.EVENT_USER
-    println(SDL.PushEvent(ue), SDL.GetEventFilter() !== None)
+    println(ue.push(), SDL.get_event_filter() !== None)
     let n = 0
     let e = None
-    while SDL.PollEvent(@e) do: { n += 1 }
+    while SDL.poll_event(@e) do: { n += 1 }
     println("events polled", n > 0)
-    SDL.RemoveEventWatch(watcher)
-    SDL.SetEventFilter(None)
-    println(length(SDL.PeepEvents([ue, ue], 0, SDL.ADDEVENT, 0, 0)), length(SDL.PeepEvents(None, 10, SDL.GETEVENT, SDL.EVENT_USER, SDL.EVENT_USER)))
+    SDL.remove_event_watch(watcher)
+    SDL.set_event_filter(None)
+    println(length(SDL.peep_events([ue, ue], 0, SDL.EventAction.ADDEVENT, 0, 0)), length(SDL.peep_events(None, 10, SDL.EventAction.GETEVENT, SDL.EventType.USER, SDL.EventType.USER)))
 
     ~ hints and logs through y-- functions
-    SDL.AddHintCallback("Y_TEST_HINT", onHint)
-    SDL.SetHint("Y_TEST_HINT", "on")
-    SDL.RemoveHintCallback("Y_TEST_HINT", onHint)
-    SDL.SetHint("Y_TEST_HINT", "off")
-    SDL.SetLogOutputFunction(onLog)
-    SDL.LogWarn(SDL.LOG_CATEGORY_APPLICATION, "careful")
-    SDL.SetLogOutputFunction(None)
-    println(SDL.GetLogOutputFunction() === None)
+    SDL.Hint.add_callback("Y_TEST_HINT", onHint)
+    SDL.Hint.set("Y_TEST_HINT", "on")
+    SDL.Hint.remove_callback("Y_TEST_HINT", onHint)
+    SDL.Hint.set("Y_TEST_HINT", "off")
+    SDL.Log.set_output_function(onLog)
+    SDL.Log.warn(SDL.LogCategory.APPLICATION, "careful")
+    SDL.Log.set_output_function(None)
+    println(SDL.Log.output_function() === None)
 
     ~ enumerations and storage
-    SDL.EnumerateDirectory(".", eachFile)
-    let props = SDL.CreateProperties()
-    SDL.SetNumberProperty(props, "only", 1)
-    SDL.EnumerateProperties(props, eachProp)
-    let names = SDL.GlobDirectory("shaders", "*.spv", 0)
+    SDL.enumerate_directory(".", eachFile)
+    let props = SDL.Properties()
+    props.set_number("only", 1)
+    props.enumerate(eachProp)
+    let names = SDL.glob_directory("shaders", "*.spv", 0)
     names.sort()
     println(names)
-    let st = SDL.OpenFileStorage(".")
-    while not SDL.StorageReady(st) do: { SDL.Delay(1) }
+    let st = SDL.Storage.file(".")
+    while not st.ready() do: { SDL.delay(1) }
     let size = 0
-    SDL.GetStorageFileSize(st, "input.ymm", @size)
-    println(size > 100, length(SDL.ReadStorageFile(st, "input.ymm")) === size)
-    println(length(SDL.GetKeyboardState()) > 100, SDL.GetModState() === 0)
-    try: { SDL.OpenGamepad(123456) } catch Error as e2 do: { println(e2.message !== "") }
+    st.file_size("input.ymm", @size)
+    println(size > 100, length(st.read_file("input.ymm")) === size)
+    println(length(SDL.Keyboard.state()) > 100, SDL.Keyboard.mod_state() === 0)
+    try: { SDL.Gamepad(123456) } catch Error as e2 do: { println(e2.message !== "") }
 }

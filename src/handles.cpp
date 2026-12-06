@@ -162,7 +162,7 @@ HandleP handleOf(const Value &v, int kind, int l, int c) {
 	auto r = *static_cast<std::shared_ptr<Res> *>(kindClass[kind]->handleOf(v, l, c));
 	auto h = std::static_pointer_cast<Handle>(r);
 	if (!h->p)
-		throw ValueError(std::string("SDL: this ") + kindName[kind] + " was given to SDL and is closed", l, c);
+		throw ValueError(std::string("SDL: this ") + kindName[kind] + " is closed (ended, submitted, or handed to SDL)", l, c);
 	return h;
 }
 void *ptrOf(const Value &v, int kind, int l, int c) { return handleOf(v, kind, l, c)->p; }

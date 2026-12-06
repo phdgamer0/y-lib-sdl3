@@ -94,6 +94,19 @@ struct Keep {
 // a field of a dict or of an object (GPU structs are given as either)
 Value field(const Value &v, const char *name, const char *what, int l, int c);
 
+// where each C function lives in the y-- API (generated from gen/objects.py into src_gen/map.cpp)
+struct MapEntry {
+	const char *kind;  // "method", "static", "ctor", "module"
+	const char *owner; // class name
+	const char *name;  // y-- name
+	int self;          // method: the C parameter that is the object (-1: none)
+	int display;       // 1: the result is a display id (or a list of them): given as Display objects
+};
+const std::unordered_map<std::string, MapEntry> &apiMap();
+void bindAs(Module &m, const std::string &cname, std::vector<Param> params, const std::string &ret, const std::string &doc, Impl impl);
+void addClass(Class *c);
+Class *classNamed(const std::string &name);
+void registerObjects(Module &m); // Keyboard, Mouse, Touch, Pen, Clipboard, Hint, Log, Display, Timer helpers
 void registerHandles(Module &m);
 void registerGpu(Module &m);
 void registerGpuStructs(Module &m);

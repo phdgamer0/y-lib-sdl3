@@ -4,390 +4,390 @@
 
 namespace ysdl {
 void registerGenerated0(Module &m) {
-	m.fn("AsyncIOFromFile", {{"file", "str | None"}, {"mode", "str | None"}}, "AsyncIO | None", "Use this function to create a new SDL_AsyncIO object for reading from and/or writing to a named file. file: a UTF-8 string representing the filename to open. mode: an ASCII string representing the mode to be used for opening the file. Returns a pointer to the SDL_AsyncIO structure that is created or NULL on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+	bindAs(m, "SDL_AsyncIOFromFile", {{"file", "str | None"}, {"mode", "str | None"}}, "AsyncIO | None", "Use this function to create a new SDL_AsyncIO object for reading from and/or writing to a named file. file: a UTF-8 string representing the filename to open. mode: an ASCII string representing the mode to be used for opening the file. Returns a pointer to the SDL_AsyncIO structure that is created or NULL on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
 		std::string s0 = a.has(0) ? a.s(0) : std::string();
 		std::string s1 = a.has(1) ? a.s(1) : std::string();
 		auto *r = ::SDL_AsyncIOFromFile((a.has(0) ? s0.c_str() : nullptr), (a.has(1) ? s1.c_str() : nullptr));
-		if (!r) { fail("AsyncIOFromFile", a.line, a.col); }
+		if (!r) { fail("SDL.AsyncIO", a.line, a.col); }
 		return own(K_AsyncIO, r);
 	});
-	m.fn("GetAsyncIOSize", {{"asyncio", "AsyncIO | None"}}, "int", "Use this function to get the size of the data stream in an SDL_AsyncIO. asyncio: the SDL_AsyncIO to get the size of the data stream from. Returns the size of the data stream in the SDL_IOStream on success or a negative error code on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+	bindAs(m, "SDL_GetAsyncIOSize", {{"asyncio", "AsyncIO | None"}}, "int", "Use this function to get the size of the data stream in an SDL_AsyncIO. asyncio: the SDL_AsyncIO to get the size of the data stream from. Returns the size of the data stream in the SDL_IOStream on success or a negative error code on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
 		auto *p0 = (SDL_AsyncIO *)ptrOrNull(a.v(0), K_AsyncIO, a.line, a.col);
 		long long r = (long long)::SDL_GetAsyncIOSize(p0);
-		if (r < 0) fail("GetAsyncIOSize", a.line, a.col);
+		if (r < 0) fail("AsyncIO.size", a.line, a.col);
 		return Value::Int(r);
 	});
-	m.fn("CreateAsyncIOQueue", {}, "AsyncIOQueue | None", "Create a task queue for tracking multiple I/O operations. Returns a new task queue object or NULL if there was an error; call SDL_GetError() for more information.", [](Args &a) -> Value {
+	bindAs(m, "SDL_CreateAsyncIOQueue", {}, "AsyncIOQueue | None", "Create a task queue for tracking multiple I/O operations. Returns a new task queue object or NULL if there was an error; call SDL_GetError() for more information.", [](Args &a) -> Value {
 		auto *r = ::SDL_CreateAsyncIOQueue();
-		if (!r) { fail("CreateAsyncIOQueue", a.line, a.col); }
+		if (!r) { fail("SDL.AsyncIOQueue", a.line, a.col); }
 		return own(K_AsyncIOQueue, r);
 	});
-	m.fn("SignalAsyncIOQueue", {{"queue", "AsyncIOQueue | None"}}, "None", "Wake up any threads that are blocking in SDL_WaitAsyncIOResult(). queue: the async I/O task queue to signal.", [](Args &a) -> Value {
+	bindAs(m, "SDL_SignalAsyncIOQueue", {{"queue", "AsyncIOQueue | None"}}, "None", "Wake up any threads that are blocking in SDL_WaitAsyncIOResult(). queue: the async I/O task queue to signal.", [](Args &a) -> Value {
 		auto *p0 = (SDL_AsyncIOQueue *)ptrOrNull(a.v(0), K_AsyncIOQueue, a.line, a.col);
 		::SDL_SignalAsyncIOQueue(p0);
 		return Value::None();
 	});
-	m.fn("GetNumAudioDrivers", {}, "int", "Use this function to get the number of built-in audio drivers. Returns the number of built-in audio drivers.", [](Args &a) -> Value {
-		ensure(SDL_INIT_AUDIO, "GetNumAudioDrivers", a.line, a.col);
+	bindAs(m, "SDL_GetNumAudioDrivers", {}, "int", "Use this function to get the number of built-in audio drivers. Returns the number of built-in audio drivers.", [](Args &a) -> Value {
+		ensure(SDL_INIT_AUDIO, "AudioDevice.num_drivers", a.line, a.col);
 		long long r = (long long)::SDL_GetNumAudioDrivers();
 		return Value::Int(r);
 	});
-	m.fn("GetAudioDriver", {{"index", "int"}}, "str | None", "Use this function to get the name of a built in audio driver. index: the index of the audio driver; the value ranges from 0 to SDL_GetNumAudioDrivers() - 1. Returns the name of the audio driver at the requested index, or NULL if an invalid index was specified.", [](Args &a) -> Value {
-		ensure(SDL_INIT_AUDIO, "GetAudioDriver", a.line, a.col);
+	bindAs(m, "SDL_GetAudioDriver", {{"index", "int"}}, "str | None", "Use this function to get the name of a built in audio driver. index: the index of the audio driver; the value ranges from 0 to SDL_GetNumAudioDrivers() - 1. Returns the name of the audio driver at the requested index, or NULL if an invalid index was specified.", [](Args &a) -> Value {
+		ensure(SDL_INIT_AUDIO, "AudioDevice.driver", a.line, a.col);
 		const char *r  = ::SDL_GetAudioDriver((int)a.i(0));
 		Value out = str(r);
 		return out;
 	});
-	m.fn("GetCurrentAudioDriver", {}, "str | None", "Get the name of the current audio driver. Returns the name of the current audio driver or NULL if no driver has been initialized.", [](Args &a) -> Value {
-		ensure(SDL_INIT_AUDIO, "GetCurrentAudioDriver", a.line, a.col);
+	bindAs(m, "SDL_GetCurrentAudioDriver", {}, "str | None", "Get the name of the current audio driver. Returns the name of the current audio driver or NULL if no driver has been initialized.", [](Args &a) -> Value {
+		ensure(SDL_INIT_AUDIO, "AudioDevice.current_driver", a.line, a.col);
 		const char *r  = ::SDL_GetCurrentAudioDriver();
 		Value out = str(r);
 		return out;
 	});
-	m.fn("GetAudioPlaybackDevices", {}, "list", "Get a list of currently-connected audio playback devices. count: a pointer filled in with the number of devices returned, may be NULL. Returns a 0 terminated array of device instance IDs or NULL on error; call SDL_GetError() for more information. This should be freed with SDL_free() when it is no longer needed.", [](Args &a) -> Value {
-		ensure(SDL_INIT_AUDIO, "GetAudioPlaybackDevices", a.line, a.col);
+	bindAs(m, "SDL_GetAudioPlaybackDevices", {}, "list", "Get a list of currently-connected audio playback devices. count: a pointer filled in with the number of devices returned, may be NULL. Returns a 0 terminated array of device instance IDs or NULL on error; call SDL_GetError() for more information. This should be freed with SDL_free() when it is no longer needed.", [](Args &a) -> Value {
+		ensure(SDL_INIT_AUDIO, "AudioDevice.playback_devices", a.line, a.col);
 		int n0 = 0;
 		auto *r = ::SDL_GetAudioPlaybackDevices(&n0);
-		if (!r) fail("GetAudioPlaybackDevices", a.line, a.col);
+		if (!r) fail("AudioDevice.playback_devices", a.line, a.col);
 		std::vector<Value> out;
 		for (int k = 0; k < n0; k++) out.push_back(Value::Int((long long)r[k]));
 		SDL_free((void *)r);
 		return Value::List(out);
 	});
-	m.fn("GetAudioRecordingDevices", {}, "list", "Get a list of currently-connected audio recording devices. count: a pointer filled in with the number of devices returned, may be NULL. Returns a 0 terminated array of device instance IDs, or NULL on failure; call SDL_GetError() for more information. This should be freed with SDL_free() when it is no longer needed.", [](Args &a) -> Value {
-		ensure(SDL_INIT_AUDIO, "GetAudioRecordingDevices", a.line, a.col);
+	bindAs(m, "SDL_GetAudioRecordingDevices", {}, "list", "Get a list of currently-connected audio recording devices. count: a pointer filled in with the number of devices returned, may be NULL. Returns a 0 terminated array of device instance IDs, or NULL on failure; call SDL_GetError() for more information. This should be freed with SDL_free() when it is no longer needed.", [](Args &a) -> Value {
+		ensure(SDL_INIT_AUDIO, "AudioDevice.recording_devices", a.line, a.col);
 		int n0 = 0;
 		auto *r = ::SDL_GetAudioRecordingDevices(&n0);
-		if (!r) fail("GetAudioRecordingDevices", a.line, a.col);
+		if (!r) fail("AudioDevice.recording_devices", a.line, a.col);
 		std::vector<Value> out;
 		for (int k = 0; k < n0; k++) out.push_back(Value::Int((long long)r[k]));
 		SDL_free((void *)r);
 		return Value::List(out);
 	});
-	m.fn("GetAudioDeviceName", {{"devid", "AudioDevice | int"}}, "str | None", "Get the human-readable name of a specific audio device. devid: the instance ID of the device to query. Returns the name of the audio device, or NULL on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_AUDIO, "GetAudioDeviceName", a.line, a.col);
+	bindAs(m, "SDL_GetAudioDeviceName", {{"devid", "AudioDevice | int"}}, "str | None", "Get the human-readable name of a specific audio device. devid: the instance ID of the device to query. Returns the name of the audio device, or NULL on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_AUDIO, "AudioDevice.name", a.line, a.col);
 		const char *r  = ::SDL_GetAudioDeviceName((SDL_AudioDeviceID)idOf(a.v(0), K_AudioDevice, a.line, a.col));
-		if (!r) fail("GetAudioDeviceName", a.line, a.col);
+		if (!r) fail("AudioDevice.name", a.line, a.col);
 		Value out = str(r);
 		return out;
 	});
-	m.fn("GetAudioDeviceFormat", {{"devid", "AudioDevice | int"}, {"spec?", "any"}, {"sample_frames?", "any"}}, "None", "Get the current audio format of a specific audio device. devid: the instance ID of the device to query. spec: on return, will be filled with device details. sample_frames: pointer to store device buffer size, in sample frames. Can be NULL. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_AUDIO, "GetAudioDeviceFormat", a.line, a.col);
+	bindAs(m, "SDL_GetAudioDeviceFormat", {{"devid", "AudioDevice | int"}, {"spec?", "any"}, {"sample_frames?", "any"}}, "None", "Get the current audio format of a specific audio device. devid: the instance ID of the device to query. spec: on return, will be filled with device details. sample_frames: pointer to store device buffer size, in sample frames. Can be NULL. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_AUDIO, "AudioDevice.format", a.line, a.col);
 		SDL_AudioSpec p1; memset(&p1, 0, sizeof p1); if (a.has(1) && isA(deref(a.v(1)), AudioSpec_cls)) p1 = AudioSpec_in(deref(a.v(1)), "spec", a.line, a.col);
 		int p2 = a.has(2) ? (int)num(deref(a.v(2)), "sample_frames", "", a.line, a.col) : (int)0;
-		if (!::SDL_GetAudioDeviceFormat((SDL_AudioDeviceID)idOf(a.v(0), K_AudioDevice, a.line, a.col), &p1, &p2)) fail("GetAudioDeviceFormat", a.line, a.col);
+		if (!::SDL_GetAudioDeviceFormat((SDL_AudioDeviceID)idOf(a.v(0), K_AudioDevice, a.line, a.col), &p1, &p2)) fail("AudioDevice.format", a.line, a.col);
 		if (1 < a.size()) { if (a.v(1).type == ValueType::REFERENCE) writeBack(a.v(1), AudioSpec_out(p1)); else if (isA(a.v(1), AudioSpec_cls)) AudioSpec_back(a.v(1), p1); }
 		if (2 < a.size()) writeBack(a.v(2), Value::Int((long long)p2));
 		return Value::None();
 	});
-	m.fn("GetAudioDeviceChannelMap", {{"devid", "AudioDevice | int"}}, "list", "Get the current channel map of an audio device. devid: the instance ID of the device to query. count: On output, set to number of channels in the map. Can be NULL. Returns an array of the current channel mapping, with as many elements as the current output spec's channels, or NULL if default. This should be freed with SDL_free() when it is no longer needed.", [](Args &a) -> Value {
-		ensure(SDL_INIT_AUDIO, "GetAudioDeviceChannelMap", a.line, a.col);
+	bindAs(m, "SDL_GetAudioDeviceChannelMap", {{"devid", "AudioDevice | int"}}, "list", "Get the current channel map of an audio device. devid: the instance ID of the device to query. count: On output, set to number of channels in the map. Can be NULL. Returns an array of the current channel mapping, with as many elements as the current output spec's channels, or NULL if default. This should be freed with SDL_free() when it is no longer needed.", [](Args &a) -> Value {
+		ensure(SDL_INIT_AUDIO, "AudioDevice.channel_map", a.line, a.col);
 		int n1 = 0;
 		auto *r = ::SDL_GetAudioDeviceChannelMap((SDL_AudioDeviceID)idOf(a.v(0), K_AudioDevice, a.line, a.col), &n1);
-		if (!r) fail("GetAudioDeviceChannelMap", a.line, a.col);
+		if (!r) fail("AudioDevice.channel_map", a.line, a.col);
 		std::vector<Value> out;
 		for (int k = 0; k < n1; k++) out.push_back(Value::Int((long long)r[k]));
 		SDL_free((void *)r);
 		return Value::List(out);
 	});
-	m.fn("OpenAudioDevice", {{"devid", "AudioDevice | int"}, {"spec", "AudioSpec | list | None"}}, "AudioDevice | None", "Open a specific audio device. devid: the device instance id to open, or SDL_AUDIO_DEVICE_DEFAULT_PLAYBACK or SDL_AUDIO_DEVICE_DEFAULT_RECORDING for the most reasonable default device. spec: the requested device configuration. Can be NULL to use reasonable defaults. Returns the device ID on success or 0 on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_AUDIO, "OpenAudioDevice", a.line, a.col);
+	bindAs(m, "SDL_OpenAudioDevice", {{"devid", "AudioDevice | int"}, {"spec", "AudioSpec | vector | list | None"}}, "AudioDevice | None", "Open a specific audio device. devid: the device instance id to open, or SDL_AUDIO_DEVICE_DEFAULT_PLAYBACK or SDL_AUDIO_DEVICE_DEFAULT_RECORDING for the most reasonable default device. spec: the requested device configuration. Can be NULL to use reasonable defaults. Returns the device ID on success or 0 on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_AUDIO, "SDL.AudioDevice", a.line, a.col);
 		SDL_AudioSpec p1; if (a.has(1)) p1 = AudioSpec_in(a.v(1), "spec", a.line, a.col);
 		auto r = ::SDL_OpenAudioDevice((SDL_AudioDeviceID)idOf(a.v(0), K_AudioDevice, a.line, a.col), (a.has(1) ? &p1 : nullptr));
-		if (!r) { fail("OpenAudioDevice", a.line, a.col); }
+		if (!r) { fail("SDL.AudioDevice", a.line, a.col); }
 		return own(K_AudioDevice, (void *)(uintptr_t)r);
 	});
-	m.fn("IsAudioDevicePhysical", {{"devid", "AudioDevice | int"}}, "bool", "Determine if an audio device is physical (instead of logical). devid: the device ID to query. Returns true if devid is a physical device, false if it is logical.", [](Args &a) -> Value {
-		ensure(SDL_INIT_AUDIO, "IsAudioDevicePhysical", a.line, a.col);
+	bindAs(m, "SDL_IsAudioDevicePhysical", {{"devid", "AudioDevice | int"}}, "bool", "Determine if an audio device is physical (instead of logical). devid: the device ID to query. Returns true if devid is a physical device, false if it is logical.", [](Args &a) -> Value {
+		ensure(SDL_INIT_AUDIO, "AudioDevice.is_physical", a.line, a.col);
 		bool r = ::SDL_IsAudioDevicePhysical((SDL_AudioDeviceID)idOf(a.v(0), K_AudioDevice, a.line, a.col));
 		return Value::Bool(r);
 	});
-	m.fn("IsAudioDevicePlayback", {{"devid", "AudioDevice | int"}}, "bool", "Determine if an audio device is a playback device (instead of recording). devid: the device ID to query. Returns true if devid is a playback device, false if it is recording.", [](Args &a) -> Value {
-		ensure(SDL_INIT_AUDIO, "IsAudioDevicePlayback", a.line, a.col);
+	bindAs(m, "SDL_IsAudioDevicePlayback", {{"devid", "AudioDevice | int"}}, "bool", "Determine if an audio device is a playback device (instead of recording). devid: the device ID to query. Returns true if devid is a playback device, false if it is recording.", [](Args &a) -> Value {
+		ensure(SDL_INIT_AUDIO, "AudioDevice.is_playback", a.line, a.col);
 		bool r = ::SDL_IsAudioDevicePlayback((SDL_AudioDeviceID)idOf(a.v(0), K_AudioDevice, a.line, a.col));
 		return Value::Bool(r);
 	});
-	m.fn("PauseAudioDevice", {{"devid", "AudioDevice | int"}}, "None", "Use this function to pause audio playback on a specified device. devid: a device opened by SDL_OpenAudioDevice(). Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_AUDIO, "PauseAudioDevice", a.line, a.col);
-		if (!::SDL_PauseAudioDevice((SDL_AudioDeviceID)idOf(a.v(0), K_AudioDevice, a.line, a.col))) fail("PauseAudioDevice", a.line, a.col);
+	bindAs(m, "SDL_PauseAudioDevice", {{"devid", "AudioDevice | int"}}, "None", "Use this function to pause audio playback on a specified device. devid: a device opened by SDL_OpenAudioDevice(). Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_AUDIO, "AudioDevice.pause", a.line, a.col);
+		if (!::SDL_PauseAudioDevice((SDL_AudioDeviceID)idOf(a.v(0), K_AudioDevice, a.line, a.col))) fail("AudioDevice.pause", a.line, a.col);
 		return Value::None();
 	});
-	m.fn("ResumeAudioDevice", {{"devid", "AudioDevice | int"}}, "None", "Use this function to unpause audio playback on a specified device. devid: a device opened by SDL_OpenAudioDevice(). Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_AUDIO, "ResumeAudioDevice", a.line, a.col);
-		if (!::SDL_ResumeAudioDevice((SDL_AudioDeviceID)idOf(a.v(0), K_AudioDevice, a.line, a.col))) fail("ResumeAudioDevice", a.line, a.col);
+	bindAs(m, "SDL_ResumeAudioDevice", {{"devid", "AudioDevice | int"}}, "None", "Use this function to unpause audio playback on a specified device. devid: a device opened by SDL_OpenAudioDevice(). Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_AUDIO, "AudioDevice.resume", a.line, a.col);
+		if (!::SDL_ResumeAudioDevice((SDL_AudioDeviceID)idOf(a.v(0), K_AudioDevice, a.line, a.col))) fail("AudioDevice.resume", a.line, a.col);
 		return Value::None();
 	});
-	m.fn("AudioDevicePaused", {{"devid", "AudioDevice | int"}}, "bool", "Use this function to query if an audio device is paused. devid: a device opened by SDL_OpenAudioDevice(). Returns true if device is valid and paused, false otherwise.", [](Args &a) -> Value {
-		ensure(SDL_INIT_AUDIO, "AudioDevicePaused", a.line, a.col);
+	bindAs(m, "SDL_AudioDevicePaused", {{"devid", "AudioDevice | int"}}, "bool", "Use this function to query if an audio device is paused. devid: a device opened by SDL_OpenAudioDevice(). Returns true if device is valid and paused, false otherwise.", [](Args &a) -> Value {
+		ensure(SDL_INIT_AUDIO, "AudioDevice.paused", a.line, a.col);
 		bool r = ::SDL_AudioDevicePaused((SDL_AudioDeviceID)idOf(a.v(0), K_AudioDevice, a.line, a.col));
 		return Value::Bool(r);
 	});
-	m.fn("GetAudioDeviceGain", {{"devid", "AudioDevice | int"}}, "float", "Get the gain of an audio device. devid: the audio device to query. Returns the gain of the device or -1.0f on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_AUDIO, "GetAudioDeviceGain", a.line, a.col);
+	bindAs(m, "SDL_GetAudioDeviceGain", {{"devid", "AudioDevice | int"}}, "float", "Get the gain of an audio device. devid: the audio device to query. Returns the gain of the device or -1.0f on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_AUDIO, "AudioDevice.gain", a.line, a.col);
 		double r = ::SDL_GetAudioDeviceGain((SDL_AudioDeviceID)idOf(a.v(0), K_AudioDevice, a.line, a.col));
 		return Value::Float(r);
 	});
-	m.fn("SetAudioDeviceGain", {{"devid", "AudioDevice | int"}, {"gain", "float"}}, "None", "Change the gain of an audio device. devid: the audio device on which to change gain. gain: the gain. 1.0f is no change, 0.0f is silence. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_AUDIO, "SetAudioDeviceGain", a.line, a.col);
-		if (!::SDL_SetAudioDeviceGain((SDL_AudioDeviceID)idOf(a.v(0), K_AudioDevice, a.line, a.col), (float)a.f(1))) fail("SetAudioDeviceGain", a.line, a.col);
+	bindAs(m, "SDL_SetAudioDeviceGain", {{"devid", "AudioDevice | int"}, {"gain", "float"}}, "None", "Change the gain of an audio device. devid: the audio device on which to change gain. gain: the gain. 1.0f is no change, 0.0f is silence. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_AUDIO, "AudioDevice.set_gain", a.line, a.col);
+		if (!::SDL_SetAudioDeviceGain((SDL_AudioDeviceID)idOf(a.v(0), K_AudioDevice, a.line, a.col), (float)a.f(1))) fail("AudioDevice.set_gain", a.line, a.col);
 		return Value::None();
 	});
-	m.fn("GetAudioStreamDevice", {{"stream", "AudioStream | None"}}, "AudioDevice | None", "Query an audio stream for its currently-bound device. stream: the audio stream to query. Returns the bound audio device, or 0 if not bound or invalid.", [](Args &a) -> Value {
-		ensure(SDL_INIT_AUDIO, "GetAudioStreamDevice", a.line, a.col);
+	bindAs(m, "SDL_GetAudioStreamDevice", {{"stream", "AudioStream | None"}}, "AudioDevice | None", "Query an audio stream for its currently-bound device. stream: the audio stream to query. Returns the bound audio device, or 0 if not bound or invalid.", [](Args &a) -> Value {
+		ensure(SDL_INIT_AUDIO, "AudioStream.device", a.line, a.col);
 		auto *p0 = (SDL_AudioStream *)ptrOrNull(a.v(0), K_AudioStream, a.line, a.col);
 		auto r = ::SDL_GetAudioStreamDevice(p0);
 		if (!r) { return Value::None(); }
 		return borrow(K_AudioDevice, (void *)(uintptr_t)r, handleOf(a.v(0), K_AudioStream, a.line, a.col));
 	});
-	m.fn("CreateAudioStream", {{"src_spec", "AudioSpec | list | None"}, {"dst_spec", "AudioSpec | list | None"}}, "AudioStream | None", "Create a new audio stream. src_spec: the format details of the input audio. May be NULL. dst_spec: the format details of the output audio. May be NULL. Returns a new audio stream on success or NULL on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_AUDIO, "CreateAudioStream", a.line, a.col);
+	bindAs(m, "SDL_CreateAudioStream", {{"src_spec", "AudioSpec | vector | list | None"}, {"dst_spec", "AudioSpec | vector | list | None"}}, "AudioStream | None", "Create a new audio stream. src_spec: the format details of the input audio. May be NULL. dst_spec: the format details of the output audio. May be NULL. Returns a new audio stream on success or NULL on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_AUDIO, "SDL.AudioStream", a.line, a.col);
 		SDL_AudioSpec p0; if (a.has(0)) p0 = AudioSpec_in(a.v(0), "src_spec", a.line, a.col);
 		SDL_AudioSpec p1; if (a.has(1)) p1 = AudioSpec_in(a.v(1), "dst_spec", a.line, a.col);
 		auto *r = ::SDL_CreateAudioStream((a.has(0) ? &p0 : nullptr), (a.has(1) ? &p1 : nullptr));
-		if (!r) { fail("CreateAudioStream", a.line, a.col); }
+		if (!r) { fail("SDL.AudioStream", a.line, a.col); }
 		return own(K_AudioStream, r);
 	});
-	m.fn("GetAudioStreamProperties", {{"stream", "AudioStream | None"}}, "Properties | None", "Get the properties associated with an audio stream. stream: the SDL_AudioStream to query. Returns a valid property ID on success or 0 on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_AUDIO, "GetAudioStreamProperties", a.line, a.col);
+	bindAs(m, "SDL_GetAudioStreamProperties", {{"stream", "AudioStream | None"}}, "Properties | None", "Get the properties associated with an audio stream. stream: the SDL_AudioStream to query. Returns a valid property ID on success or 0 on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_AUDIO, "AudioStream.properties", a.line, a.col);
 		auto *p0 = (SDL_AudioStream *)ptrOrNull(a.v(0), K_AudioStream, a.line, a.col);
 		auto r = ::SDL_GetAudioStreamProperties(p0);
-		if (!r) { fail("GetAudioStreamProperties", a.line, a.col); }
+		if (!r) { fail("AudioStream.properties", a.line, a.col); }
 		return borrow(K_Properties, (void *)(uintptr_t)r, handleOf(a.v(0), K_AudioStream, a.line, a.col));
 	});
-	m.fn("GetAudioStreamFormat", {{"stream", "AudioStream | None"}, {"src_spec?", "any"}, {"dst_spec?", "any"}}, "None", "Query the current format of an audio stream. stream: the SDL_AudioStream to query. src_spec: where to store the input audio format; ignored if NULL. dst_spec: where to store the output audio format; ignored if NULL. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_AUDIO, "GetAudioStreamFormat", a.line, a.col);
+	bindAs(m, "SDL_GetAudioStreamFormat", {{"stream", "AudioStream | None"}, {"src_spec?", "any"}, {"dst_spec?", "any"}}, "None", "Query the current format of an audio stream. stream: the SDL_AudioStream to query. src_spec: where to store the input audio format; ignored if NULL. dst_spec: where to store the output audio format; ignored if NULL. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_AUDIO, "AudioStream.format", a.line, a.col);
 		auto *p0 = (SDL_AudioStream *)ptrOrNull(a.v(0), K_AudioStream, a.line, a.col);
 		SDL_AudioSpec p1; memset(&p1, 0, sizeof p1); if (a.has(1) && isA(deref(a.v(1)), AudioSpec_cls)) p1 = AudioSpec_in(deref(a.v(1)), "src_spec", a.line, a.col);
 		SDL_AudioSpec p2; memset(&p2, 0, sizeof p2); if (a.has(2) && isA(deref(a.v(2)), AudioSpec_cls)) p2 = AudioSpec_in(deref(a.v(2)), "dst_spec", a.line, a.col);
-		if (!::SDL_GetAudioStreamFormat(p0, &p1, &p2)) fail("GetAudioStreamFormat", a.line, a.col);
+		if (!::SDL_GetAudioStreamFormat(p0, &p1, &p2)) fail("AudioStream.format", a.line, a.col);
 		if (1 < a.size()) { if (a.v(1).type == ValueType::REFERENCE) writeBack(a.v(1), AudioSpec_out(p1)); else if (isA(a.v(1), AudioSpec_cls)) AudioSpec_back(a.v(1), p1); }
 		if (2 < a.size()) { if (a.v(2).type == ValueType::REFERENCE) writeBack(a.v(2), AudioSpec_out(p2)); else if (isA(a.v(2), AudioSpec_cls)) AudioSpec_back(a.v(2), p2); }
 		return Value::None();
 	});
-	m.fn("SetAudioStreamFormat", {{"stream", "AudioStream | None"}, {"src_spec", "AudioSpec | list | None"}, {"dst_spec", "AudioSpec | list | None"}}, "None", "Change the input and output formats of an audio stream. stream: the stream the format is being changed. src_spec: the new format of the audio input; if NULL, it is not changed. dst_spec: the new format of the audio output; if NULL, it is not changed. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_AUDIO, "SetAudioStreamFormat", a.line, a.col);
+	bindAs(m, "SDL_SetAudioStreamFormat", {{"stream", "AudioStream | None"}, {"src_spec", "AudioSpec | vector | list | None"}, {"dst_spec", "AudioSpec | vector | list | None"}}, "None", "Change the input and output formats of an audio stream. stream: the stream the format is being changed. src_spec: the new format of the audio input; if NULL, it is not changed. dst_spec: the new format of the audio output; if NULL, it is not changed. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_AUDIO, "AudioStream.set_format", a.line, a.col);
 		auto *p0 = (SDL_AudioStream *)ptrOrNull(a.v(0), K_AudioStream, a.line, a.col);
 		SDL_AudioSpec p1; if (a.has(1)) p1 = AudioSpec_in(a.v(1), "src_spec", a.line, a.col);
 		SDL_AudioSpec p2; if (a.has(2)) p2 = AudioSpec_in(a.v(2), "dst_spec", a.line, a.col);
-		if (!::SDL_SetAudioStreamFormat(p0, (a.has(1) ? &p1 : nullptr), (a.has(2) ? &p2 : nullptr))) fail("SetAudioStreamFormat", a.line, a.col);
+		if (!::SDL_SetAudioStreamFormat(p0, (a.has(1) ? &p1 : nullptr), (a.has(2) ? &p2 : nullptr))) fail("AudioStream.set_format", a.line, a.col);
 		return Value::None();
 	});
-	m.fn("GetAudioStreamFrequencyRatio", {{"stream", "AudioStream | None"}}, "float", "Get the frequency ratio of an audio stream. stream: the SDL_AudioStream to query. Returns the frequency ratio of the stream or 0.0 on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_AUDIO, "GetAudioStreamFrequencyRatio", a.line, a.col);
+	bindAs(m, "SDL_GetAudioStreamFrequencyRatio", {{"stream", "AudioStream | None"}}, "float", "Get the frequency ratio of an audio stream. stream: the SDL_AudioStream to query. Returns the frequency ratio of the stream or 0.0 on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_AUDIO, "AudioStream.frequency_ratio", a.line, a.col);
 		auto *p0 = (SDL_AudioStream *)ptrOrNull(a.v(0), K_AudioStream, a.line, a.col);
 		double r = ::SDL_GetAudioStreamFrequencyRatio(p0);
 		return Value::Float(r);
 	});
-	m.fn("SetAudioStreamFrequencyRatio", {{"stream", "AudioStream | None"}, {"ratio", "float"}}, "None", "Change the frequency ratio of an audio stream. stream: the stream on which the frequency ratio is being changed. ratio: the frequency ratio. 1.0 is normal speed. Must be between 0.01 and 100. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_AUDIO, "SetAudioStreamFrequencyRatio", a.line, a.col);
+	bindAs(m, "SDL_SetAudioStreamFrequencyRatio", {{"stream", "AudioStream | None"}, {"ratio", "float"}}, "None", "Change the frequency ratio of an audio stream. stream: the stream on which the frequency ratio is being changed. ratio: the frequency ratio. 1.0 is normal speed. Must be between 0.01 and 100. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_AUDIO, "AudioStream.set_frequency_ratio", a.line, a.col);
 		auto *p0 = (SDL_AudioStream *)ptrOrNull(a.v(0), K_AudioStream, a.line, a.col);
-		if (!::SDL_SetAudioStreamFrequencyRatio(p0, (float)a.f(1))) fail("SetAudioStreamFrequencyRatio", a.line, a.col);
+		if (!::SDL_SetAudioStreamFrequencyRatio(p0, (float)a.f(1))) fail("AudioStream.set_frequency_ratio", a.line, a.col);
 		return Value::None();
 	});
-	m.fn("GetAudioStreamGain", {{"stream", "AudioStream | None"}}, "float", "Get the gain of an audio stream. stream: the SDL_AudioStream to query. Returns the gain of the stream or -1.0f on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_AUDIO, "GetAudioStreamGain", a.line, a.col);
+	bindAs(m, "SDL_GetAudioStreamGain", {{"stream", "AudioStream | None"}}, "float", "Get the gain of an audio stream. stream: the SDL_AudioStream to query. Returns the gain of the stream or -1.0f on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_AUDIO, "AudioStream.gain", a.line, a.col);
 		auto *p0 = (SDL_AudioStream *)ptrOrNull(a.v(0), K_AudioStream, a.line, a.col);
 		double r = ::SDL_GetAudioStreamGain(p0);
 		return Value::Float(r);
 	});
-	m.fn("SetAudioStreamGain", {{"stream", "AudioStream | None"}, {"gain", "float"}}, "None", "Change the gain of an audio stream. stream: the stream on which the gain is being changed. gain: the gain. 1.0f is no change, 0.0f is silence. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_AUDIO, "SetAudioStreamGain", a.line, a.col);
+	bindAs(m, "SDL_SetAudioStreamGain", {{"stream", "AudioStream | None"}, {"gain", "float"}}, "None", "Change the gain of an audio stream. stream: the stream on which the gain is being changed. gain: the gain. 1.0f is no change, 0.0f is silence. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_AUDIO, "AudioStream.set_gain", a.line, a.col);
 		auto *p0 = (SDL_AudioStream *)ptrOrNull(a.v(0), K_AudioStream, a.line, a.col);
-		if (!::SDL_SetAudioStreamGain(p0, (float)a.f(1))) fail("SetAudioStreamGain", a.line, a.col);
+		if (!::SDL_SetAudioStreamGain(p0, (float)a.f(1))) fail("AudioStream.set_gain", a.line, a.col);
 		return Value::None();
 	});
-	m.fn("GetAudioStreamInputChannelMap", {{"stream", "AudioStream | None"}}, "list", "Get the current input channel map of an audio stream. stream: the SDL_AudioStream to query. count: On output, set to number of channels in the map. Can be NULL. Returns an array of the current channel mapping, with as many elements as the current output spec's channels, or NULL if default. This should be freed with SDL_free() when it is no longer needed.", [](Args &a) -> Value {
-		ensure(SDL_INIT_AUDIO, "GetAudioStreamInputChannelMap", a.line, a.col);
+	bindAs(m, "SDL_GetAudioStreamInputChannelMap", {{"stream", "AudioStream | None"}}, "list", "Get the current input channel map of an audio stream. stream: the SDL_AudioStream to query. count: On output, set to number of channels in the map. Can be NULL. Returns an array of the current channel mapping, with as many elements as the current output spec's channels, or NULL if default. This should be freed with SDL_free() when it is no longer needed.", [](Args &a) -> Value {
+		ensure(SDL_INIT_AUDIO, "AudioStream.input_channel_map", a.line, a.col);
 		auto *p0 = (SDL_AudioStream *)ptrOrNull(a.v(0), K_AudioStream, a.line, a.col);
 		int n1 = 0;
 		auto *r = ::SDL_GetAudioStreamInputChannelMap(p0, &n1);
-		if (!r) fail("GetAudioStreamInputChannelMap", a.line, a.col);
+		if (!r) fail("AudioStream.input_channel_map", a.line, a.col);
 		std::vector<Value> out;
 		for (int k = 0; k < n1; k++) out.push_back(Value::Int((long long)r[k]));
 		SDL_free((void *)r);
 		return Value::List(out);
 	});
-	m.fn("GetAudioStreamOutputChannelMap", {{"stream", "AudioStream | None"}}, "list", "Get the current output channel map of an audio stream. stream: the SDL_AudioStream to query. count: On output, set to number of channels in the map. Can be NULL. Returns an array of the current channel mapping, with as many elements as the current output spec's channels, or NULL if default. This should be freed with SDL_free() when it is no longer needed.", [](Args &a) -> Value {
-		ensure(SDL_INIT_AUDIO, "GetAudioStreamOutputChannelMap", a.line, a.col);
+	bindAs(m, "SDL_GetAudioStreamOutputChannelMap", {{"stream", "AudioStream | None"}}, "list", "Get the current output channel map of an audio stream. stream: the SDL_AudioStream to query. count: On output, set to number of channels in the map. Can be NULL. Returns an array of the current channel mapping, with as many elements as the current output spec's channels, or NULL if default. This should be freed with SDL_free() when it is no longer needed.", [](Args &a) -> Value {
+		ensure(SDL_INIT_AUDIO, "AudioStream.output_channel_map", a.line, a.col);
 		auto *p0 = (SDL_AudioStream *)ptrOrNull(a.v(0), K_AudioStream, a.line, a.col);
 		int n1 = 0;
 		auto *r = ::SDL_GetAudioStreamOutputChannelMap(p0, &n1);
-		if (!r) fail("GetAudioStreamOutputChannelMap", a.line, a.col);
+		if (!r) fail("AudioStream.output_channel_map", a.line, a.col);
 		std::vector<Value> out;
 		for (int k = 0; k < n1; k++) out.push_back(Value::Int((long long)r[k]));
 		SDL_free((void *)r);
 		return Value::List(out);
 	});
-	m.fn("SetAudioStreamInputChannelMap", {{"stream", "AudioStream | None"}, {"chmap", "list[int] | None"}}, "None", "Set the current input channel map of an audio stream. stream: the SDL_AudioStream to change. chmap: the new channel map, NULL to reset to default. count: The number of channels in the map. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_AUDIO, "SetAudioStreamInputChannelMap", a.line, a.col);
+	bindAs(m, "SDL_SetAudioStreamInputChannelMap", {{"stream", "AudioStream | None"}, {"chmap", "list[int] | None"}}, "None", "Set the current input channel map of an audio stream. stream: the SDL_AudioStream to change. chmap: the new channel map, NULL to reset to default. count: The number of channels in the map. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_AUDIO, "AudioStream.set_input_channel_map", a.line, a.col);
 		auto *p0 = (SDL_AudioStream *)ptrOrNull(a.v(0), K_AudioStream, a.line, a.col);
 		std::vector<int> p1; if (a.has(1)) for (int x : intsOf(a.v(1), "chmap", a.line, a.col)) p1.push_back((int)x);
-		if (!::SDL_SetAudioStreamInputChannelMap(p0, (p1.empty() ? nullptr : (const int *)p1.data()), (int)p1.size())) fail("SetAudioStreamInputChannelMap", a.line, a.col);
+		if (!::SDL_SetAudioStreamInputChannelMap(p0, (p1.empty() ? nullptr : (const int *)p1.data()), (int)p1.size())) fail("AudioStream.set_input_channel_map", a.line, a.col);
 		return Value::None();
 	});
-	m.fn("SetAudioStreamOutputChannelMap", {{"stream", "AudioStream | None"}, {"chmap", "list[int] | None"}}, "None", "Set the current output channel map of an audio stream. stream: the SDL_AudioStream to change. chmap: the new channel map, NULL to reset to default. count: The number of channels in the map. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_AUDIO, "SetAudioStreamOutputChannelMap", a.line, a.col);
+	bindAs(m, "SDL_SetAudioStreamOutputChannelMap", {{"stream", "AudioStream | None"}, {"chmap", "list[int] | None"}}, "None", "Set the current output channel map of an audio stream. stream: the SDL_AudioStream to change. chmap: the new channel map, NULL to reset to default. count: The number of channels in the map. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_AUDIO, "AudioStream.set_output_channel_map", a.line, a.col);
 		auto *p0 = (SDL_AudioStream *)ptrOrNull(a.v(0), K_AudioStream, a.line, a.col);
 		std::vector<int> p1; if (a.has(1)) for (int x : intsOf(a.v(1), "chmap", a.line, a.col)) p1.push_back((int)x);
-		if (!::SDL_SetAudioStreamOutputChannelMap(p0, (p1.empty() ? nullptr : (const int *)p1.data()), (int)p1.size())) fail("SetAudioStreamOutputChannelMap", a.line, a.col);
+		if (!::SDL_SetAudioStreamOutputChannelMap(p0, (p1.empty() ? nullptr : (const int *)p1.data()), (int)p1.size())) fail("AudioStream.set_output_channel_map", a.line, a.col);
 		return Value::None();
 	});
-	m.fn("GetAudioStreamAvailable", {{"stream", "AudioStream | None"}}, "int", "Get the number of converted/resampled bytes available. stream: the audio stream to query. Returns the number of converted/resampled bytes available or -1 on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_AUDIO, "GetAudioStreamAvailable", a.line, a.col);
+	bindAs(m, "SDL_GetAudioStreamAvailable", {{"stream", "AudioStream | None"}}, "int", "Get the number of converted/resampled bytes available. stream: the audio stream to query. Returns the number of converted/resampled bytes available or -1 on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_AUDIO, "AudioStream.available", a.line, a.col);
 		auto *p0 = (SDL_AudioStream *)ptrOrNull(a.v(0), K_AudioStream, a.line, a.col);
 		long long r = (long long)::SDL_GetAudioStreamAvailable(p0);
-		if (r < 0) fail("GetAudioStreamAvailable", a.line, a.col);
+		if (r < 0) fail("AudioStream.available", a.line, a.col);
 		return Value::Int(r);
 	});
-	m.fn("GetAudioStreamQueued", {{"stream", "AudioStream | None"}}, "int", "Get the number of bytes currently queued. stream: the audio stream to query. Returns the number of bytes queued or -1 on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_AUDIO, "GetAudioStreamQueued", a.line, a.col);
+	bindAs(m, "SDL_GetAudioStreamQueued", {{"stream", "AudioStream | None"}}, "int", "Get the number of bytes currently queued. stream: the audio stream to query. Returns the number of bytes queued or -1 on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_AUDIO, "AudioStream.queued", a.line, a.col);
 		auto *p0 = (SDL_AudioStream *)ptrOrNull(a.v(0), K_AudioStream, a.line, a.col);
 		long long r = (long long)::SDL_GetAudioStreamQueued(p0);
-		if (r < 0) fail("GetAudioStreamQueued", a.line, a.col);
+		if (r < 0) fail("AudioStream.queued", a.line, a.col);
 		return Value::Int(r);
 	});
-	m.fn("FlushAudioStream", {{"stream", "AudioStream | None"}}, "None", "Tell the stream that you're done sending data, and anything being buffered should be converted/resampled and made available immediately. stream: the audio stream to flush. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_AUDIO, "FlushAudioStream", a.line, a.col);
+	bindAs(m, "SDL_FlushAudioStream", {{"stream", "AudioStream | None"}}, "None", "Tell the stream that you're done sending data, and anything being buffered should be converted/resampled and made available immediately. stream: the audio stream to flush. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_AUDIO, "AudioStream.flush", a.line, a.col);
 		auto *p0 = (SDL_AudioStream *)ptrOrNull(a.v(0), K_AudioStream, a.line, a.col);
-		if (!::SDL_FlushAudioStream(p0)) fail("FlushAudioStream", a.line, a.col);
+		if (!::SDL_FlushAudioStream(p0)) fail("AudioStream.flush", a.line, a.col);
 		return Value::None();
 	});
-	m.fn("ClearAudioStream", {{"stream", "AudioStream | None"}}, "None", "Clear any pending data in the stream. stream: the audio stream to clear. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_AUDIO, "ClearAudioStream", a.line, a.col);
+	bindAs(m, "SDL_ClearAudioStream", {{"stream", "AudioStream | None"}}, "None", "Clear any pending data in the stream. stream: the audio stream to clear. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_AUDIO, "AudioStream.clear", a.line, a.col);
 		auto *p0 = (SDL_AudioStream *)ptrOrNull(a.v(0), K_AudioStream, a.line, a.col);
-		if (!::SDL_ClearAudioStream(p0)) fail("ClearAudioStream", a.line, a.col);
+		if (!::SDL_ClearAudioStream(p0)) fail("AudioStream.clear", a.line, a.col);
 		return Value::None();
 	});
-	m.fn("PauseAudioStreamDevice", {{"stream", "AudioStream | None"}}, "None", "Use this function to pause audio playback on the audio device associated with an audio stream. stream: the audio stream associated with the audio device to pause. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_AUDIO, "PauseAudioStreamDevice", a.line, a.col);
+	bindAs(m, "SDL_PauseAudioStreamDevice", {{"stream", "AudioStream | None"}}, "None", "Use this function to pause audio playback on the audio device associated with an audio stream. stream: the audio stream associated with the audio device to pause. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_AUDIO, "AudioStream.pause_device", a.line, a.col);
 		auto *p0 = (SDL_AudioStream *)ptrOrNull(a.v(0), K_AudioStream, a.line, a.col);
-		if (!::SDL_PauseAudioStreamDevice(p0)) fail("PauseAudioStreamDevice", a.line, a.col);
+		if (!::SDL_PauseAudioStreamDevice(p0)) fail("AudioStream.pause_device", a.line, a.col);
 		return Value::None();
 	});
-	m.fn("ResumeAudioStreamDevice", {{"stream", "AudioStream | None"}}, "None", "Use this function to unpause audio playback on the audio device associated with an audio stream. stream: the audio stream associated with the audio device to resume. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_AUDIO, "ResumeAudioStreamDevice", a.line, a.col);
+	bindAs(m, "SDL_ResumeAudioStreamDevice", {{"stream", "AudioStream | None"}}, "None", "Use this function to unpause audio playback on the audio device associated with an audio stream. stream: the audio stream associated with the audio device to resume. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_AUDIO, "AudioStream.resume_device", a.line, a.col);
 		auto *p0 = (SDL_AudioStream *)ptrOrNull(a.v(0), K_AudioStream, a.line, a.col);
-		if (!::SDL_ResumeAudioStreamDevice(p0)) fail("ResumeAudioStreamDevice", a.line, a.col);
+		if (!::SDL_ResumeAudioStreamDevice(p0)) fail("AudioStream.resume_device", a.line, a.col);
 		return Value::None();
 	});
-	m.fn("AudioStreamDevicePaused", {{"stream", "AudioStream | None"}}, "bool", "Use this function to query if an audio device associated with a stream is paused. stream: the audio stream associated with the audio device to query. Returns true if device is valid and paused, false otherwise.", [](Args &a) -> Value {
-		ensure(SDL_INIT_AUDIO, "AudioStreamDevicePaused", a.line, a.col);
+	bindAs(m, "SDL_AudioStreamDevicePaused", {{"stream", "AudioStream | None"}}, "bool", "Use this function to query if an audio device associated with a stream is paused. stream: the audio stream associated with the audio device to query. Returns true if device is valid and paused, false otherwise.", [](Args &a) -> Value {
+		ensure(SDL_INIT_AUDIO, "AudioStream.device_paused", a.line, a.col);
 		auto *p0 = (SDL_AudioStream *)ptrOrNull(a.v(0), K_AudioStream, a.line, a.col);
 		bool r = ::SDL_AudioStreamDevicePaused(p0);
 		return Value::Bool(r);
 	});
-	m.fn("LockAudioStream", {{"stream", "AudioStream | None"}}, "None", "Lock an audio stream for serialized access. stream: the audio stream to lock. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_AUDIO, "LockAudioStream", a.line, a.col);
+	bindAs(m, "SDL_LockAudioStream", {{"stream", "AudioStream | None"}}, "None", "Lock an audio stream for serialized access. stream: the audio stream to lock. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_AUDIO, "AudioStream.lock", a.line, a.col);
 		auto *p0 = (SDL_AudioStream *)ptrOrNull(a.v(0), K_AudioStream, a.line, a.col);
-		if (!::SDL_LockAudioStream(p0)) fail("LockAudioStream", a.line, a.col);
+		if (!::SDL_LockAudioStream(p0)) fail("AudioStream.lock", a.line, a.col);
 		return Value::None();
 	});
-	m.fn("UnlockAudioStream", {{"stream", "AudioStream | None"}}, "None", "Unlock an audio stream for serialized access. stream: the audio stream to unlock. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_AUDIO, "UnlockAudioStream", a.line, a.col);
+	bindAs(m, "SDL_UnlockAudioStream", {{"stream", "AudioStream | None"}}, "None", "Unlock an audio stream for serialized access. stream: the audio stream to unlock. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_AUDIO, "AudioStream.unlock", a.line, a.col);
 		auto *p0 = (SDL_AudioStream *)ptrOrNull(a.v(0), K_AudioStream, a.line, a.col);
-		if (!::SDL_UnlockAudioStream(p0)) fail("UnlockAudioStream", a.line, a.col);
+		if (!::SDL_UnlockAudioStream(p0)) fail("AudioStream.unlock", a.line, a.col);
 		return Value::None();
 	});
-	m.fn("GetAudioFormatName", {{"format", "int"}}, "str | None", "Get the human readable name of an audio format. format: the audio format to query. Returns the human readable name of the specified audio format or \"SDL_AUDIO_UNKNOWN\" if the format isn't recognized.", [](Args &a) -> Value {
-		ensure(SDL_INIT_AUDIO, "GetAudioFormatName", a.line, a.col);
+	bindAs(m, "SDL_GetAudioFormatName", {{"format", "int"}}, "str | None", "Get the human readable name of an audio format. format: the audio format to query. Returns the human readable name of the specified audio format or \"SDL_AUDIO_UNKNOWN\" if the format isn't recognized.", [](Args &a) -> Value {
+		ensure(SDL_INIT_AUDIO, "SDL.get_audio_format_name", a.line, a.col);
 		const char *r  = ::SDL_GetAudioFormatName((SDL_AudioFormat)a.i(0));
 		Value out = str(r);
 		return out;
 	});
-	m.fn("GetSilenceValueForFormat", {{"format", "int"}}, "int", "Get the appropriate memset value for silencing an audio format. format: the audio data format to query. Returns a byte value that can be passed to memset.", [](Args &a) -> Value {
-		ensure(SDL_INIT_AUDIO, "GetSilenceValueForFormat", a.line, a.col);
+	bindAs(m, "SDL_GetSilenceValueForFormat", {{"format", "int"}}, "int", "Get the appropriate memset value for silencing an audio format. format: the audio data format to query. Returns a byte value that can be passed to memset.", [](Args &a) -> Value {
+		ensure(SDL_INIT_AUDIO, "SDL.get_silence_value_for_format", a.line, a.col);
 		long long r = (long long)::SDL_GetSilenceValueForFormat((SDL_AudioFormat)a.i(0));
 		return Value::Int(r);
 	});
-	m.fn("ComposeCustomBlendMode", {{"srcColorFactor", "int"}, {"dstColorFactor", "int"}, {"colorOperation", "int"}, {"srcAlphaFactor", "int"}, {"dstAlphaFactor", "int"}, {"alphaOperation", "int"}}, "int", "Compose a custom blend mode for renderers. srcColorFactor: the SDL_BlendFactor applied to the red, green, and blue components of the source pixels. dstColorFactor: the SDL_BlendFactor applied to the red, green, and blue components of the destination pixels. colorOperation: the SDL_BlendOperation used to combine the red, green, and blue components of the source and destination pixels. srcAlphaFactor: the SDL_BlendFactor applied to the alpha component of the source pixels. dstAlphaFactor: the SDL_BlendFactor applied to the alpha component of the destination pixels. alphaOperation: the SDL_BlendOperation used to combine the alpha component of the source and destination pixels. Returns an SDL_BlendMode that represents the chosen factors and operations.", [](Args &a) -> Value {
+	bindAs(m, "SDL_ComposeCustomBlendMode", {{"srcColorFactor", "int"}, {"dstColorFactor", "int"}, {"colorOperation", "int"}, {"srcAlphaFactor", "int"}, {"dstAlphaFactor", "int"}, {"alphaOperation", "int"}}, "int", "Compose a custom blend mode for renderers. srcColorFactor: the SDL_BlendFactor applied to the red, green, and blue components of the source pixels. dstColorFactor: the SDL_BlendFactor applied to the red, green, and blue components of the destination pixels. colorOperation: the SDL_BlendOperation used to combine the red, green, and blue components of the source and destination pixels. srcAlphaFactor: the SDL_BlendFactor applied to the alpha component of the source pixels. dstAlphaFactor: the SDL_BlendFactor applied to the alpha component of the destination pixels. alphaOperation: the SDL_BlendOperation used to combine the alpha component of the source and destination pixels. Returns an SDL_BlendMode that represents the chosen factors and operations.", [](Args &a) -> Value {
 		long long r = (long long)::SDL_ComposeCustomBlendMode((SDL_BlendFactor)a.i(0), (SDL_BlendFactor)a.i(1), (SDL_BlendOperation)a.i(2), (SDL_BlendFactor)a.i(3), (SDL_BlendFactor)a.i(4), (SDL_BlendOperation)a.i(5));
 		return Value::Int(r);
 	});
-	m.fn("GetNumCameraDrivers", {}, "int", "Use this function to get the number of built-in camera drivers. Returns the number of built-in camera drivers.", [](Args &a) -> Value {
-		ensure(SDL_INIT_CAMERA, "GetNumCameraDrivers", a.line, a.col);
+	bindAs(m, "SDL_GetNumCameraDrivers", {}, "int", "Use this function to get the number of built-in camera drivers. Returns the number of built-in camera drivers.", [](Args &a) -> Value {
+		ensure(SDL_INIT_CAMERA, "Camera.num_drivers", a.line, a.col);
 		long long r = (long long)::SDL_GetNumCameraDrivers();
 		return Value::Int(r);
 	});
-	m.fn("GetCameraDriver", {{"index", "int"}}, "str | None", "Use this function to get the name of a built in camera driver. index: the index of the camera driver; the value ranges from 0 to SDL_GetNumCameraDrivers() - 1. Returns the name of the camera driver at the requested index, or NULL if an invalid index was specified.", [](Args &a) -> Value {
-		ensure(SDL_INIT_CAMERA, "GetCameraDriver", a.line, a.col);
+	bindAs(m, "SDL_GetCameraDriver", {{"index", "int"}}, "str | None", "Use this function to get the name of a built in camera driver. index: the index of the camera driver; the value ranges from 0 to SDL_GetNumCameraDrivers() - 1. Returns the name of the camera driver at the requested index, or NULL if an invalid index was specified.", [](Args &a) -> Value {
+		ensure(SDL_INIT_CAMERA, "Camera.driver", a.line, a.col);
 		const char *r  = ::SDL_GetCameraDriver((int)a.i(0));
 		Value out = str(r);
 		return out;
 	});
-	m.fn("GetCurrentCameraDriver", {}, "str | None", "Get the name of the current camera driver. Returns the name of the current camera driver or NULL if no driver has been initialized.", [](Args &a) -> Value {
-		ensure(SDL_INIT_CAMERA, "GetCurrentCameraDriver", a.line, a.col);
+	bindAs(m, "SDL_GetCurrentCameraDriver", {}, "str | None", "Get the name of the current camera driver. Returns the name of the current camera driver or NULL if no driver has been initialized.", [](Args &a) -> Value {
+		ensure(SDL_INIT_CAMERA, "Camera.current_driver", a.line, a.col);
 		const char *r  = ::SDL_GetCurrentCameraDriver();
 		Value out = str(r);
 		return out;
 	});
-	m.fn("GetCameras", {}, "list", "Get a list of currently connected camera devices. count: a pointer filled in with the number of cameras returned, may be NULL. Returns a 0 terminated array of camera instance IDs or NULL on failure; call SDL_GetError() for more information. This should be freed with SDL_free() when it is no longer needed.", [](Args &a) -> Value {
-		ensure(SDL_INIT_CAMERA, "GetCameras", a.line, a.col);
+	bindAs(m, "SDL_GetCameras", {}, "list", "Get a list of currently connected camera devices. count: a pointer filled in with the number of cameras returned, may be NULL. Returns a 0 terminated array of camera instance IDs or NULL on failure; call SDL_GetError() for more information. This should be freed with SDL_free() when it is no longer needed.", [](Args &a) -> Value {
+		ensure(SDL_INIT_CAMERA, "Camera.all", a.line, a.col);
 		int n0 = 0;
 		auto *r = ::SDL_GetCameras(&n0);
-		if (!r) fail("GetCameras", a.line, a.col);
+		if (!r) fail("Camera.all", a.line, a.col);
 		std::vector<Value> out;
 		for (int k = 0; k < n0; k++) out.push_back(Value::Int((long long)r[k]));
 		SDL_free((void *)r);
 		return Value::List(out);
 	});
-	m.fn("GetCameraSupportedFormats", {{"instance_id", "int"}}, "list", "Get the list of native formats/sizes a camera supports. instance_id: the camera device instance ID. count: a pointer filled in with the number of elements in the list, may be NULL. Returns a NULL terminated array of pointers to SDL_CameraSpec or NULL on failure; call SDL_GetError() for more information. This is a single allocation that should be freed with SDL_free() when it is no longer needed.", [](Args &a) -> Value {
-		ensure(SDL_INIT_CAMERA, "GetCameraSupportedFormats", a.line, a.col);
+	bindAs(m, "SDL_GetCameraSupportedFormats", {{"instance_id", "int"}}, "list", "Get the list of native formats/sizes a camera supports. instance_id: the camera device instance ID. count: a pointer filled in with the number of elements in the list, may be NULL. Returns a NULL terminated array of pointers to SDL_CameraSpec or NULL on failure; call SDL_GetError() for more information. This is a single allocation that should be freed with SDL_free() when it is no longer needed.", [](Args &a) -> Value {
+		ensure(SDL_INIT_CAMERA, "Camera.supported_formats", a.line, a.col);
 		int n1 = 0;
 		auto *r = ::SDL_GetCameraSupportedFormats((SDL_CameraID)a.i(0), &n1);
-		if (!r) fail("GetCameraSupportedFormats", a.line, a.col);
+		if (!r) fail("Camera.supported_formats", a.line, a.col);
 		std::vector<Value> out;
 		for (int k = 0; k < n1; k++) out.push_back(CameraSpec_out(*r[k]));
 		SDL_free((void *)r);
 		return Value::List(out);
 	});
-	m.fn("GetCameraName", {{"instance_id", "int"}}, "str | None", "Get the human-readable device name for a camera. instance_id: the camera device instance ID. Returns a human-readable device name or NULL on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_CAMERA, "GetCameraName", a.line, a.col);
+	bindAs(m, "SDL_GetCameraName", {{"instance_id", "int"}}, "str | None", "Get the human-readable device name for a camera. instance_id: the camera device instance ID. Returns a human-readable device name or NULL on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_CAMERA, "Camera.name", a.line, a.col);
 		const char *r  = ::SDL_GetCameraName((SDL_CameraID)a.i(0));
-		if (!r) fail("GetCameraName", a.line, a.col);
+		if (!r) fail("Camera.name", a.line, a.col);
 		Value out = str(r);
 		return out;
 	});
-	m.fn("GetCameraPosition", {{"instance_id", "int"}}, "int", "Get the position of the camera in relation to the system. instance_id: the camera device instance ID. Returns the position of the camera on the system hardware.", [](Args &a) -> Value {
-		ensure(SDL_INIT_CAMERA, "GetCameraPosition", a.line, a.col);
+	bindAs(m, "SDL_GetCameraPosition", {{"instance_id", "int"}}, "int", "Get the position of the camera in relation to the system. instance_id: the camera device instance ID. Returns the position of the camera on the system hardware.", [](Args &a) -> Value {
+		ensure(SDL_INIT_CAMERA, "Camera.position", a.line, a.col);
 		long long r = (long long)::SDL_GetCameraPosition((SDL_CameraID)a.i(0));
 		return Value::Int(r);
 	});
-	m.fn("OpenCamera", {{"instance_id", "int"}, {"spec", "CameraSpec | list | None"}}, "Camera | None", "Open a video recording device (a \"camera\"). instance_id: the camera device instance ID. spec: the desired format for data the device will provide. Can be NULL. Returns an SDL_Camera object or NULL on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_CAMERA, "OpenCamera", a.line, a.col);
+	bindAs(m, "SDL_OpenCamera", {{"instance_id", "int"}, {"spec", "CameraSpec | vector | list | None"}}, "Camera | None", "Open a video recording device (a \"camera\"). instance_id: the camera device instance ID. spec: the desired format for data the device will provide. Can be NULL. Returns an SDL_Camera object or NULL on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_CAMERA, "SDL.Camera", a.line, a.col);
 		SDL_CameraSpec p1; if (a.has(1)) p1 = CameraSpec_in(a.v(1), "spec", a.line, a.col);
 		auto *r = ::SDL_OpenCamera((SDL_CameraID)a.i(0), (a.has(1) ? &p1 : nullptr));
-		if (!r) { fail("OpenCamera", a.line, a.col); }
+		if (!r) { fail("SDL.Camera", a.line, a.col); }
 		return own(K_Camera, r);
 	});
-	m.fn("GetCameraPermissionState", {{"camera", "Camera | None"}}, "int", "Query if camera access has been approved by the user. camera: the opened camera device to query. Returns an SDL_CameraPermissionState value indicating if access is granted, or `SDL_CAMERA_PERMISSION_STATE_PENDING` if the decision is still pending.", [](Args &a) -> Value {
-		ensure(SDL_INIT_CAMERA, "GetCameraPermissionState", a.line, a.col);
+	bindAs(m, "SDL_GetCameraPermissionState", {{"camera", "Camera | None"}}, "int", "Query if camera access has been approved by the user. camera: the opened camera device to query. Returns an SDL_CameraPermissionState value indicating if access is granted, or `SDL_CAMERA_PERMISSION_STATE_PENDING` if the decision is still pending.", [](Args &a) -> Value {
+		ensure(SDL_INIT_CAMERA, "Camera.permission_state", a.line, a.col);
 		auto *p0 = (SDL_Camera *)ptrOrNull(a.v(0), K_Camera, a.line, a.col);
 		long long r = (long long)::SDL_GetCameraPermissionState(p0);
 		return Value::Int(r);
 	});
-	m.fn("GetCameraID", {{"camera", "Camera | None"}}, "int", "Get the instance ID of an opened camera. camera: an SDL_Camera to query. Returns the instance ID of the specified camera on success or 0 on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_CAMERA, "GetCameraID", a.line, a.col);
+	bindAs(m, "SDL_GetCameraID", {{"camera", "Camera | None"}}, "int", "Get the instance ID of an opened camera. camera: an SDL_Camera to query. Returns the instance ID of the specified camera on success or 0 on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_CAMERA, "Camera.id", a.line, a.col);
 		auto *p0 = (SDL_Camera *)ptrOrNull(a.v(0), K_Camera, a.line, a.col);
 		long long r = (long long)::SDL_GetCameraID(p0);
 		return Value::Int(r);
 	});
-	m.fn("GetCameraProperties", {{"camera", "Camera | None"}}, "Properties | None", "Get the properties associated with an opened camera. camera: the SDL_Camera obtained from SDL_OpenCamera(). Returns a valid property ID on success or 0 on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_CAMERA, "GetCameraProperties", a.line, a.col);
+	bindAs(m, "SDL_GetCameraProperties", {{"camera", "Camera | None"}}, "Properties | None", "Get the properties associated with an opened camera. camera: the SDL_Camera obtained from SDL_OpenCamera(). Returns a valid property ID on success or 0 on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_CAMERA, "Camera.properties", a.line, a.col);
 		auto *p0 = (SDL_Camera *)ptrOrNull(a.v(0), K_Camera, a.line, a.col);
 		auto r = ::SDL_GetCameraProperties(p0);
-		if (!r) { fail("GetCameraProperties", a.line, a.col); }
+		if (!r) { fail("Camera.properties", a.line, a.col); }
 		return borrow(K_Properties, (void *)(uintptr_t)r, handleOf(a.v(0), K_Camera, a.line, a.col));
 	});
-	m.fn("GetCameraFormat", {{"camera", "Camera | None"}, {"spec?", "any"}}, "None", "Get the spec that a camera is using when generating images. camera: opened camera device. spec: the SDL_CameraSpec to be initialized by this function. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_CAMERA, "GetCameraFormat", a.line, a.col);
+	bindAs(m, "SDL_GetCameraFormat", {{"camera", "Camera | None"}, {"spec?", "any"}}, "None", "Get the spec that a camera is using when generating images. camera: opened camera device. spec: the SDL_CameraSpec to be initialized by this function. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_CAMERA, "Camera.format", a.line, a.col);
 		auto *p0 = (SDL_Camera *)ptrOrNull(a.v(0), K_Camera, a.line, a.col);
 		SDL_CameraSpec p1; memset(&p1, 0, sizeof p1); if (a.has(1) && isA(deref(a.v(1)), CameraSpec_cls)) p1 = CameraSpec_in(deref(a.v(1)), "spec", a.line, a.col);
-		if (!::SDL_GetCameraFormat(p0, &p1)) fail("GetCameraFormat", a.line, a.col);
+		if (!::SDL_GetCameraFormat(p0, &p1)) fail("Camera.format", a.line, a.col);
 		if (1 < a.size()) { if (a.v(1).type == ValueType::REFERENCE) writeBack(a.v(1), CameraSpec_out(p1)); else if (isA(a.v(1), CameraSpec_cls)) CameraSpec_back(a.v(1), p1); }
 		return Value::None();
 	});
-	m.fn("AcquireCameraFrame", {{"camera", "Camera | None"}, {"timestampNS?", "any"}}, "Surface | None", "Acquire a frame. camera: opened camera device. timestampNS: a pointer filled in with the frame's timestamp, or 0 on error. Can be NULL. Returns a new frame of video on success, NULL if none is currently available.", [](Args &a) -> Value {
-		ensure(SDL_INIT_CAMERA, "AcquireCameraFrame", a.line, a.col);
+	bindAs(m, "SDL_AcquireCameraFrame", {{"camera", "Camera | None"}, {"timestampNS?", "any"}}, "Surface | None", "Acquire a frame. camera: opened camera device. timestampNS: a pointer filled in with the frame's timestamp, or 0 on error. Can be NULL. Returns a new frame of video on success, NULL if none is currently available.", [](Args &a) -> Value {
+		ensure(SDL_INIT_CAMERA, "Camera.acquire_frame", a.line, a.col);
 		auto *p0 = (SDL_Camera *)ptrOrNull(a.v(0), K_Camera, a.line, a.col);
 		Uint64 p1 = a.has(1) ? (Uint64)num(deref(a.v(1)), "timestampNS", "", a.line, a.col) : (Uint64)0;
 		auto *r = ::SDL_AcquireCameraFrame(p0, &p1);
@@ -395,191 +395,191 @@ void registerGenerated0(Module &m) {
 		if (1 < a.size()) writeBack(a.v(1), Value::Int((long long)p1));
 		return borrow(K_Surface, r, handleOf(a.v(0), K_Camera, a.line, a.col));
 	});
-	m.fn("ReleaseCameraFrame", {{"camera", "Camera | None"}, {"frame", "Surface | None"}}, "None", "Release a frame of video acquired from a camera. camera: opened camera device. frame: the video frame surface to release.", [](Args &a) -> Value {
-		ensure(SDL_INIT_CAMERA, "ReleaseCameraFrame", a.line, a.col);
+	bindAs(m, "SDL_ReleaseCameraFrame", {{"camera", "Camera | None"}, {"frame", "Surface | None"}}, "None", "Release a frame of video acquired from a camera. camera: opened camera device. frame: the video frame surface to release.", [](Args &a) -> Value {
+		ensure(SDL_INIT_CAMERA, "Camera.release_frame", a.line, a.col);
 		auto *p0 = (SDL_Camera *)ptrOrNull(a.v(0), K_Camera, a.line, a.col);
 		auto *p1 = (SDL_Surface *)ptrOrNull(a.v(1), K_Surface, a.line, a.col);
 		::SDL_ReleaseCameraFrame(p0, p1);
 		if (a.has(1)) refreshSurface(a.v(1));
 		return Value::None();
 	});
-	m.fn("SetClipboardText", {{"text", "str | None"}}, "None", "Put UTF-8 text into the clipboard. text: the text to store in the clipboard. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "SetClipboardText", a.line, a.col);
+	bindAs(m, "SDL_SetClipboardText", {{"text", "str | None"}}, "None", "Put UTF-8 text into the clipboard. text: the text to store in the clipboard. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "Clipboard.set_text", a.line, a.col);
 		std::string s0 = a.has(0) ? a.s(0) : std::string();
-		if (!::SDL_SetClipboardText((a.has(0) ? s0.c_str() : nullptr))) fail("SetClipboardText", a.line, a.col);
+		if (!::SDL_SetClipboardText((a.has(0) ? s0.c_str() : nullptr))) fail("Clipboard.set_text", a.line, a.col);
 		return Value::None();
 	});
-	m.fn("GetClipboardText", {}, "str | None", "Get UTF-8 text from the clipboard. Returns the clipboard text on success or an empty string on failure; call SDL_GetError() for more information. This should be freed with SDL_free() when it is no longer needed.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "GetClipboardText", a.line, a.col);
+	bindAs(m, "SDL_GetClipboardText", {}, "str | None", "Get UTF-8 text from the clipboard. Returns the clipboard text on success or an empty string on failure; call SDL_GetError() for more information. This should be freed with SDL_free() when it is no longer needed.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "Clipboard.text", a.line, a.col);
 		char *r  = ::SDL_GetClipboardText();
 		Value out = str(r);
 		SDL_free((void *)r);
 		return out;
 	});
-	m.fn("HasClipboardText", {}, "bool", "Query whether the clipboard exists and contains a non-empty text string. Returns true if the clipboard has text, or false if it does not.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "HasClipboardText", a.line, a.col);
+	bindAs(m, "SDL_HasClipboardText", {}, "bool", "Query whether the clipboard exists and contains a non-empty text string. Returns true if the clipboard has text, or false if it does not.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "Clipboard.has_text", a.line, a.col);
 		bool r = ::SDL_HasClipboardText();
 		return Value::Bool(r);
 	});
-	m.fn("SetPrimarySelectionText", {{"text", "str | None"}}, "None", "Put UTF-8 text into the primary selection. text: the text to store in the primary selection. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "SetPrimarySelectionText", a.line, a.col);
+	bindAs(m, "SDL_SetPrimarySelectionText", {{"text", "str | None"}}, "None", "Put UTF-8 text into the primary selection. text: the text to store in the primary selection. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "Clipboard.set_primary_selection_text", a.line, a.col);
 		std::string s0 = a.has(0) ? a.s(0) : std::string();
-		if (!::SDL_SetPrimarySelectionText((a.has(0) ? s0.c_str() : nullptr))) fail("SetPrimarySelectionText", a.line, a.col);
+		if (!::SDL_SetPrimarySelectionText((a.has(0) ? s0.c_str() : nullptr))) fail("Clipboard.set_primary_selection_text", a.line, a.col);
 		return Value::None();
 	});
-	m.fn("GetPrimarySelectionText", {}, "str | None", "Get UTF-8 text from the primary selection. Returns the primary selection text on success or an empty string on failure; call SDL_GetError() for more information. This should be freed with SDL_free() when it is no longer needed.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "GetPrimarySelectionText", a.line, a.col);
+	bindAs(m, "SDL_GetPrimarySelectionText", {}, "str | None", "Get UTF-8 text from the primary selection. Returns the primary selection text on success or an empty string on failure; call SDL_GetError() for more information. This should be freed with SDL_free() when it is no longer needed.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "Clipboard.primary_selection_text", a.line, a.col);
 		char *r  = ::SDL_GetPrimarySelectionText();
 		Value out = str(r);
 		SDL_free((void *)r);
 		return out;
 	});
-	m.fn("HasPrimarySelectionText", {}, "bool", "Query whether the primary selection exists and contains a non-empty text string. Returns true if the primary selection has text, or false if it does not.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "HasPrimarySelectionText", a.line, a.col);
+	bindAs(m, "SDL_HasPrimarySelectionText", {}, "bool", "Query whether the primary selection exists and contains a non-empty text string. Returns true if the primary selection has text, or false if it does not.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "Clipboard.has_primary_selection_text", a.line, a.col);
 		bool r = ::SDL_HasPrimarySelectionText();
 		return Value::Bool(r);
 	});
-	m.fn("ClearClipboardData", {}, "None", "Clear the clipboard data. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "ClearClipboardData", a.line, a.col);
-		if (!::SDL_ClearClipboardData()) fail("ClearClipboardData", a.line, a.col);
+	bindAs(m, "SDL_ClearClipboardData", {}, "None", "Clear the clipboard data. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "Clipboard.clear", a.line, a.col);
+		if (!::SDL_ClearClipboardData()) fail("Clipboard.clear", a.line, a.col);
 		return Value::None();
 	});
-	m.fn("HasClipboardData", {{"mime_type", "str | None"}}, "bool", "Query whether there is data in the clipboard for the provided mime type. mime_type: the mime type to check for data. Returns true if data exists in the clipboard for the provided mime type, false if it does not.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "HasClipboardData", a.line, a.col);
+	bindAs(m, "SDL_HasClipboardData", {{"mime_type", "str | None"}}, "bool", "Query whether there is data in the clipboard for the provided mime type. mime_type: the mime type to check for data. Returns true if data exists in the clipboard for the provided mime type, false if it does not.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "Clipboard.has_data", a.line, a.col);
 		std::string s0 = a.has(0) ? a.s(0) : std::string();
 		bool r = ::SDL_HasClipboardData((a.has(0) ? s0.c_str() : nullptr));
 		return Value::Bool(r);
 	});
-	m.fn("GetNumLogicalCPUCores", {}, "int", "Get the number of logical CPU cores available. Returns the total number of logical CPU cores. On CPUs that include technologies such as hyperthreading, the number of logical cores may be more than the number of physical cores.", [](Args &a) -> Value {
+	bindAs(m, "SDL_GetNumLogicalCPUCores", {}, "int", "Get the number of logical CPU cores available. Returns the total number of logical CPU cores. On CPUs that include technologies such as hyperthreading, the number of logical cores may be more than the number of physical cores.", [](Args &a) -> Value {
 		long long r = (long long)::SDL_GetNumLogicalCPUCores();
 		return Value::Int(r);
 	});
-	m.fn("GetCPUCacheLineSize", {}, "int", "Determine the L1 cache line size of the CPU. Returns the L1 cache line size of the CPU, in bytes.", [](Args &a) -> Value {
+	bindAs(m, "SDL_GetCPUCacheLineSize", {}, "int", "Determine the L1 cache line size of the CPU. Returns the L1 cache line size of the CPU, in bytes.", [](Args &a) -> Value {
 		long long r = (long long)::SDL_GetCPUCacheLineSize();
 		return Value::Int(r);
 	});
-	m.fn("HasAltiVec", {}, "bool", "Determine whether the CPU has AltiVec features. Returns true if the CPU has AltiVec features or false if not.", [](Args &a) -> Value {
+	bindAs(m, "SDL_HasAltiVec", {}, "bool", "Determine whether the CPU has AltiVec features. Returns true if the CPU has AltiVec features or false if not.", [](Args &a) -> Value {
 		bool r = ::SDL_HasAltiVec();
 		return Value::Bool(r);
 	});
-	m.fn("HasMMX", {}, "bool", "Determine whether the CPU has MMX features. Returns true if the CPU has MMX features or false if not.", [](Args &a) -> Value {
+	bindAs(m, "SDL_HasMMX", {}, "bool", "Determine whether the CPU has MMX features. Returns true if the CPU has MMX features or false if not.", [](Args &a) -> Value {
 		bool r = ::SDL_HasMMX();
 		return Value::Bool(r);
 	});
-	m.fn("HasSSE", {}, "bool", "Determine whether the CPU has SSE features. Returns true if the CPU has SSE features or false if not.", [](Args &a) -> Value {
+	bindAs(m, "SDL_HasSSE", {}, "bool", "Determine whether the CPU has SSE features. Returns true if the CPU has SSE features or false if not.", [](Args &a) -> Value {
 		bool r = ::SDL_HasSSE();
 		return Value::Bool(r);
 	});
-	m.fn("HasSSE2", {}, "bool", "Determine whether the CPU has SSE2 features. Returns true if the CPU has SSE2 features or false if not.", [](Args &a) -> Value {
+	bindAs(m, "SDL_HasSSE2", {}, "bool", "Determine whether the CPU has SSE2 features. Returns true if the CPU has SSE2 features or false if not.", [](Args &a) -> Value {
 		bool r = ::SDL_HasSSE2();
 		return Value::Bool(r);
 	});
-	m.fn("HasSSE3", {}, "bool", "Determine whether the CPU has SSE3 features. Returns true if the CPU has SSE3 features or false if not.", [](Args &a) -> Value {
+	bindAs(m, "SDL_HasSSE3", {}, "bool", "Determine whether the CPU has SSE3 features. Returns true if the CPU has SSE3 features or false if not.", [](Args &a) -> Value {
 		bool r = ::SDL_HasSSE3();
 		return Value::Bool(r);
 	});
-	m.fn("HasSSE41", {}, "bool", "Determine whether the CPU has SSE4.1 features. Returns true if the CPU has SSE4.1 features or false if not.", [](Args &a) -> Value {
+	bindAs(m, "SDL_HasSSE41", {}, "bool", "Determine whether the CPU has SSE4.1 features. Returns true if the CPU has SSE4.1 features or false if not.", [](Args &a) -> Value {
 		bool r = ::SDL_HasSSE41();
 		return Value::Bool(r);
 	});
-	m.fn("HasSSE42", {}, "bool", "Determine whether the CPU has SSE4.2 features. Returns true if the CPU has SSE4.2 features or false if not.", [](Args &a) -> Value {
+	bindAs(m, "SDL_HasSSE42", {}, "bool", "Determine whether the CPU has SSE4.2 features. Returns true if the CPU has SSE4.2 features or false if not.", [](Args &a) -> Value {
 		bool r = ::SDL_HasSSE42();
 		return Value::Bool(r);
 	});
-	m.fn("HasAVX", {}, "bool", "Determine whether the CPU has AVX features. Returns true if the CPU has AVX features or false if not.", [](Args &a) -> Value {
+	bindAs(m, "SDL_HasAVX", {}, "bool", "Determine whether the CPU has AVX features. Returns true if the CPU has AVX features or false if not.", [](Args &a) -> Value {
 		bool r = ::SDL_HasAVX();
 		return Value::Bool(r);
 	});
-	m.fn("HasAVX2", {}, "bool", "Determine whether the CPU has AVX2 features. Returns true if the CPU has AVX2 features or false if not.", [](Args &a) -> Value {
+	bindAs(m, "SDL_HasAVX2", {}, "bool", "Determine whether the CPU has AVX2 features. Returns true if the CPU has AVX2 features or false if not.", [](Args &a) -> Value {
 		bool r = ::SDL_HasAVX2();
 		return Value::Bool(r);
 	});
-	m.fn("HasAVX512F", {}, "bool", "Determine whether the CPU has AVX-512F (foundation) features. Returns true if the CPU has AVX-512F features or false if not.", [](Args &a) -> Value {
+	bindAs(m, "SDL_HasAVX512F", {}, "bool", "Determine whether the CPU has AVX-512F (foundation) features. Returns true if the CPU has AVX-512F features or false if not.", [](Args &a) -> Value {
 		bool r = ::SDL_HasAVX512F();
 		return Value::Bool(r);
 	});
-	m.fn("HasARMSIMD", {}, "bool", "Determine whether the CPU has ARM SIMD (ARMv6) features. Returns true if the CPU has ARM SIMD features or false if not.", [](Args &a) -> Value {
+	bindAs(m, "SDL_HasARMSIMD", {}, "bool", "Determine whether the CPU has ARM SIMD (ARMv6) features. Returns true if the CPU has ARM SIMD features or false if not.", [](Args &a) -> Value {
 		bool r = ::SDL_HasARMSIMD();
 		return Value::Bool(r);
 	});
-	m.fn("HasNEON", {}, "bool", "Determine whether the CPU has NEON (ARM SIMD) features. Returns true if the CPU has ARM NEON features or false if not.", [](Args &a) -> Value {
+	bindAs(m, "SDL_HasNEON", {}, "bool", "Determine whether the CPU has NEON (ARM SIMD) features. Returns true if the CPU has ARM NEON features or false if not.", [](Args &a) -> Value {
 		bool r = ::SDL_HasNEON();
 		return Value::Bool(r);
 	});
-	m.fn("HasLSX", {}, "bool", "Determine whether the CPU has LSX (LOONGARCH SIMD) features. Returns true if the CPU has LOONGARCH LSX features or false if not.", [](Args &a) -> Value {
+	bindAs(m, "SDL_HasLSX", {}, "bool", "Determine whether the CPU has LSX (LOONGARCH SIMD) features. Returns true if the CPU has LOONGARCH LSX features or false if not.", [](Args &a) -> Value {
 		bool r = ::SDL_HasLSX();
 		return Value::Bool(r);
 	});
-	m.fn("HasLASX", {}, "bool", "Determine whether the CPU has LASX (LOONGARCH SIMD) features. Returns true if the CPU has LOONGARCH LASX features or false if not.", [](Args &a) -> Value {
+	bindAs(m, "SDL_HasLASX", {}, "bool", "Determine whether the CPU has LASX (LOONGARCH SIMD) features. Returns true if the CPU has LOONGARCH LASX features or false if not.", [](Args &a) -> Value {
 		bool r = ::SDL_HasLASX();
 		return Value::Bool(r);
 	});
-	m.fn("GetSystemRAM", {}, "int", "Get the amount of RAM configured in the system. Returns the amount of RAM configured in the system in MiB.", [](Args &a) -> Value {
+	bindAs(m, "SDL_GetSystemRAM", {}, "int", "Get the amount of RAM configured in the system. Returns the amount of RAM configured in the system in MiB.", [](Args &a) -> Value {
 		long long r = (long long)::SDL_GetSystemRAM();
 		return Value::Int(r);
 	});
-	m.fn("GetSIMDAlignment", {}, "int", "Report the alignment this system needs for SIMD allocations. Returns the alignment in bytes needed for available, known SIMD instructions.", [](Args &a) -> Value {
+	bindAs(m, "SDL_GetSIMDAlignment", {}, "int", "Report the alignment this system needs for SIMD allocations. Returns the alignment in bytes needed for available, known SIMD instructions.", [](Args &a) -> Value {
 		long long r = (long long)::SDL_GetSIMDAlignment();
 		return Value::Int(r);
 	});
-	m.fn("GetSystemPageSize", {}, "int", "Report the size of a page of memory. Returns the size of a single page of memory, in bytes, or 0 if SDL can't determine this information.", [](Args &a) -> Value {
+	bindAs(m, "SDL_GetSystemPageSize", {}, "int", "Report the size of a page of memory. Returns the size of a single page of memory, in bytes, or 0 if SDL can't determine this information.", [](Args &a) -> Value {
 		long long r = (long long)::SDL_GetSystemPageSize();
 		return Value::Int(r);
 	});
-	m.fn("OutOfMemory", {}, "bool", "Set an error indicating that memory allocation failed. Returns false.", [](Args &a) -> Value {
+	bindAs(m, "SDL_OutOfMemory", {}, "bool", "Set an error indicating that memory allocation failed. Returns false.", [](Args &a) -> Value {
 		bool r = ::SDL_OutOfMemory();
 		return Value::Bool(r);
 	});
-	m.fn("GetError", {}, "str | None", "Retrieve a message about the last error that occurred on the current thread. Returns a message with information about the specific error that occurred, or an empty string if there hasn't been an error message set since the last call to SDL_ClearError().", [](Args &a) -> Value {
+	bindAs(m, "SDL_GetError", {}, "str | None", "Retrieve a message about the last error that occurred on the current thread. Returns a message with information about the specific error that occurred, or an empty string if there hasn't been an error message set since the last call to SDL_ClearError().", [](Args &a) -> Value {
 		const char *r  = ::SDL_GetError();
 		Value out = str(r);
 		return out;
 	});
-	m.fn("ClearError", {}, "bool", "Clear any previous error message for this thread. Returns true.", [](Args &a) -> Value {
+	bindAs(m, "SDL_ClearError", {}, "bool", "Clear any previous error message for this thread. Returns true.", [](Args &a) -> Value {
 		bool r = ::SDL_ClearError();
 		return Value::Bool(r);
 	});
-	m.fn("HasEvent", {{"type", "int"}}, "bool", "Check for the existence of a certain event type in the event queue. type: the type of event to be queried; see SDL_EventType for details. Returns true if events matching `type` are present, or false if events matching `type` are not present.", [](Args &a) -> Value {
-		ensure(SDL_INIT_EVENTS, "HasEvent", a.line, a.col);
+	bindAs(m, "SDL_HasEvent", {{"type", "int"}}, "bool", "Check for the existence of a certain event type in the event queue. type: the type of event to be queried; see SDL_EventType for details. Returns true if events matching `type` are present, or false if events matching `type` are not present.", [](Args &a) -> Value {
+		ensure(SDL_INIT_EVENTS, "SDL.has_event", a.line, a.col);
 		bool r = ::SDL_HasEvent((Uint32)a.i(0));
 		return Value::Bool(r);
 	});
-	m.fn("HasEvents", {{"minType", "int"}, {"maxType", "int"}}, "bool", "Check for the existence of certain event types in the event queue. minType: the low end of event type to be queried, inclusive; see SDL_EventType for details. maxType: the high end of event type to be queried, inclusive; see SDL_EventType for details. Returns true if events with type >= `minType` and <= `maxType` are present, or false if not.", [](Args &a) -> Value {
-		ensure(SDL_INIT_EVENTS, "HasEvents", a.line, a.col);
+	bindAs(m, "SDL_HasEvents", {{"minType", "int"}, {"maxType", "int"}}, "bool", "Check for the existence of certain event types in the event queue. minType: the low end of event type to be queried, inclusive; see SDL_EventType for details. maxType: the high end of event type to be queried, inclusive; see SDL_EventType for details. Returns true if events with type >= `minType` and <= `maxType` are present, or false if not.", [](Args &a) -> Value {
+		ensure(SDL_INIT_EVENTS, "SDL.has_events", a.line, a.col);
 		bool r = ::SDL_HasEvents((Uint32)a.i(0), (Uint32)a.i(1));
 		return Value::Bool(r);
 	});
-	m.fn("FlushEvent", {{"type", "int"}}, "None", "Clear events of a specific type from the event queue. type: the type of event to be cleared; see SDL_EventType for details.", [](Args &a) -> Value {
-		ensure(SDL_INIT_EVENTS, "FlushEvent", a.line, a.col);
+	bindAs(m, "SDL_FlushEvent", {{"type", "int"}}, "None", "Clear events of a specific type from the event queue. type: the type of event to be cleared; see SDL_EventType for details.", [](Args &a) -> Value {
+		ensure(SDL_INIT_EVENTS, "SDL.flush_event", a.line, a.col);
 		::SDL_FlushEvent((Uint32)a.i(0));
 		return Value::None();
 	});
-	m.fn("FlushEvents", {{"minType", "int"}, {"maxType", "int"}}, "None", "Clear events of a range of types from the event queue. minType: the low end of event type to be cleared, inclusive; see SDL_EventType for details. maxType: the high end of event type to be cleared, inclusive; see SDL_EventType for details.", [](Args &a) -> Value {
-		ensure(SDL_INIT_EVENTS, "FlushEvents", a.line, a.col);
+	bindAs(m, "SDL_FlushEvents", {{"minType", "int"}, {"maxType", "int"}}, "None", "Clear events of a range of types from the event queue. minType: the low end of event type to be cleared, inclusive; see SDL_EventType for details. maxType: the high end of event type to be cleared, inclusive; see SDL_EventType for details.", [](Args &a) -> Value {
+		ensure(SDL_INIT_EVENTS, "SDL.flush_events", a.line, a.col);
 		::SDL_FlushEvents((Uint32)a.i(0), (Uint32)a.i(1));
 		return Value::None();
 	});
-	m.fn("SetEventEnabled", {{"type", "int"}, {"enabled", "bool"}}, "None", "Set the state of processing events by type. type: the type of event; see SDL_EventType for details. enabled: whether to process the event or not.", [](Args &a) -> Value {
-		ensure(SDL_INIT_EVENTS, "SetEventEnabled", a.line, a.col);
+	bindAs(m, "SDL_SetEventEnabled", {{"type", "int"}, {"enabled", "bool"}}, "None", "Set the state of processing events by type. type: the type of event; see SDL_EventType for details. enabled: whether to process the event or not.", [](Args &a) -> Value {
+		ensure(SDL_INIT_EVENTS, "SDL.set_event_enabled", a.line, a.col);
 		::SDL_SetEventEnabled((Uint32)a.i(0), a.b(1));
 		return Value::None();
 	});
-	m.fn("EventEnabled", {{"type", "int"}}, "bool", "Query the state of processing events by type. type: the type of event; see SDL_EventType for details. Returns true if the event is being processed, false otherwise.", [](Args &a) -> Value {
-		ensure(SDL_INIT_EVENTS, "EventEnabled", a.line, a.col);
+	bindAs(m, "SDL_EventEnabled", {{"type", "int"}}, "bool", "Query the state of processing events by type. type: the type of event; see SDL_EventType for details. Returns true if the event is being processed, false otherwise.", [](Args &a) -> Value {
+		ensure(SDL_INIT_EVENTS, "SDL.event_enabled", a.line, a.col);
 		bool r = ::SDL_EventEnabled((Uint32)a.i(0));
 		return Value::Bool(r);
 	});
-	m.fn("RegisterEvents", {{"numevents", "int"}}, "int", "Allocate a set of user-defined events, and return the beginning event number for that set of events. numevents: the number of events to be allocated. Returns the beginning event number, or 0 if numevents is invalid or if there are not enough user-defined events left.", [](Args &a) -> Value {
-		ensure(SDL_INIT_EVENTS, "RegisterEvents", a.line, a.col);
+	bindAs(m, "SDL_RegisterEvents", {{"numevents", "int"}}, "int", "Allocate a set of user-defined events, and return the beginning event number for that set of events. numevents: the number of events to be allocated. Returns the beginning event number, or 0 if numevents is invalid or if there are not enough user-defined events left.", [](Args &a) -> Value {
+		ensure(SDL_INIT_EVENTS, "SDL.register_events", a.line, a.col);
 		long long r = (long long)::SDL_RegisterEvents((int)a.i(0));
 		return Value::Int(r);
 	});
-	m.fn("GetBasePath", {}, "str | None", "Get the directory where the application was run from. Returns an absolute path in UTF-8 encoding to the application data directory. NULL will be returned on error or when the platform doesn't implement this functionality, call SDL_GetError() for more information.", [](Args &a) -> Value {
+	bindAs(m, "SDL_GetBasePath", {}, "str | None", "Get the directory where the application was run from. Returns an absolute path in UTF-8 encoding to the application data directory. NULL will be returned on error or when the platform doesn't implement this functionality, call SDL_GetError() for more information.", [](Args &a) -> Value {
 		const char *r  = ::SDL_GetBasePath();
 		Value out = str(r);
 		return out;
 	});
-	m.fn("GetPrefPath", {{"org", "str | None"}, {"app", "str | None"}}, "str | None", "Get the user-and-app-specific path where files can be written. org: the name of your organization. app: the name of your application. Returns a UTF-8 string of the user directory in platform-dependent notation. NULL if there's a problem (creating directory failed, etc.). This should be freed with SDL_free() when it is no longer needed.", [](Args &a) -> Value {
+	bindAs(m, "SDL_GetPrefPath", {{"org", "str | None"}, {"app", "str | None"}}, "str | None", "Get the user-and-app-specific path where files can be written. org: the name of your organization. app: the name of your application. Returns a UTF-8 string of the user directory in platform-dependent notation. NULL if there's a problem (creating directory failed, etc.). This should be freed with SDL_free() when it is no longer needed.", [](Args &a) -> Value {
 		std::string s0 = a.has(0) ? a.s(0) : std::string();
 		std::string s1 = a.has(1) ? a.s(1) : std::string();
 		char *r  = ::SDL_GetPrefPath((a.has(0) ? s0.c_str() : nullptr), (a.has(1) ? s1.c_str() : nullptr));
@@ -587,685 +587,685 @@ void registerGenerated0(Module &m) {
 		SDL_free((void *)r);
 		return out;
 	});
-	m.fn("GetUserFolder", {{"folder", "int"}}, "str | None", "Finds the most suitable user folder for a specific purpose. folder: the type of folder to find. Returns either a null-terminated C string containing the full path to the folder, or NULL if an error happened.", [](Args &a) -> Value {
+	bindAs(m, "SDL_GetUserFolder", {{"folder", "int"}}, "str | None", "Finds the most suitable user folder for a specific purpose. folder: the type of folder to find. Returns either a null-terminated C string containing the full path to the folder, or NULL if an error happened.", [](Args &a) -> Value {
 		const char *r  = ::SDL_GetUserFolder((SDL_Folder)a.i(0));
-		if (!r) fail("GetUserFolder", a.line, a.col);
+		if (!r) fail("SDL.get_user_folder", a.line, a.col);
 		Value out = str(r);
 		return out;
 	});
-	m.fn("CreateDirectory", {{"path", "str | None"}}, "None", "Create a directory, and any missing parent directories. path: the path of the directory to create. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+	bindAs(m, "SDL_CreateDirectory", {{"path", "str | None"}}, "None", "Create a directory, and any missing parent directories. path: the path of the directory to create. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
 		std::string s0 = a.has(0) ? a.s(0) : std::string();
-		if (!::SDL_CreateDirectory((a.has(0) ? s0.c_str() : nullptr))) fail("CreateDirectory", a.line, a.col);
+		if (!::SDL_CreateDirectory((a.has(0) ? s0.c_str() : nullptr))) fail("SDL.create_directory", a.line, a.col);
 		return Value::None();
 	});
-	m.fn("RemovePath", {{"path", "str | None"}}, "None", "Remove a file or an empty directory. path: the path to remove from the filesystem. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+	bindAs(m, "SDL_RemovePath", {{"path", "str | None"}}, "None", "Remove a file or an empty directory. path: the path to remove from the filesystem. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
 		std::string s0 = a.has(0) ? a.s(0) : std::string();
-		if (!::SDL_RemovePath((a.has(0) ? s0.c_str() : nullptr))) fail("RemovePath", a.line, a.col);
+		if (!::SDL_RemovePath((a.has(0) ? s0.c_str() : nullptr))) fail("SDL.remove_path", a.line, a.col);
 		return Value::None();
 	});
-	m.fn("RenamePath", {{"oldpath", "str | None"}, {"newpath", "str | None"}}, "None", "Rename a file or directory. oldpath: the old path. newpath: the new path. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		std::string s0 = a.has(0) ? a.s(0) : std::string();
-		std::string s1 = a.has(1) ? a.s(1) : std::string();
-		if (!::SDL_RenamePath((a.has(0) ? s0.c_str() : nullptr), (a.has(1) ? s1.c_str() : nullptr))) fail("RenamePath", a.line, a.col);
-		return Value::None();
-	});
-	m.fn("CopyFile", {{"oldpath", "str | None"}, {"newpath", "str | None"}}, "None", "Copy a file. oldpath: the old path. newpath: the new path. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+	bindAs(m, "SDL_RenamePath", {{"oldpath", "str | None"}, {"newpath", "str | None"}}, "None", "Rename a file or directory. oldpath: the old path. newpath: the new path. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
 		std::string s0 = a.has(0) ? a.s(0) : std::string();
 		std::string s1 = a.has(1) ? a.s(1) : std::string();
-		if (!::SDL_CopyFile((a.has(0) ? s0.c_str() : nullptr), (a.has(1) ? s1.c_str() : nullptr))) fail("CopyFile", a.line, a.col);
+		if (!::SDL_RenamePath((a.has(0) ? s0.c_str() : nullptr), (a.has(1) ? s1.c_str() : nullptr))) fail("SDL.rename_path", a.line, a.col);
 		return Value::None();
 	});
-	m.fn("GetPathInfo", {{"path", "str | None"}, {"info?", "any"}}, "None", "Get information about a filesystem path. path: the path to query. info: a pointer filled in with information about the path, or NULL to check for the existence of a file. Returns true on success or false if the file doesn't exist, or another failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+	bindAs(m, "SDL_CopyFile", {{"oldpath", "str | None"}, {"newpath", "str | None"}}, "None", "Copy a file. oldpath: the old path. newpath: the new path. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		std::string s0 = a.has(0) ? a.s(0) : std::string();
+		std::string s1 = a.has(1) ? a.s(1) : std::string();
+		if (!::SDL_CopyFile((a.has(0) ? s0.c_str() : nullptr), (a.has(1) ? s1.c_str() : nullptr))) fail("SDL.copy_file", a.line, a.col);
+		return Value::None();
+	});
+	bindAs(m, "SDL_GetPathInfo", {{"path", "str | None"}, {"info?", "any"}}, "None", "Get information about a filesystem path. path: the path to query. info: a pointer filled in with information about the path, or NULL to check for the existence of a file. Returns true on success or false if the file doesn't exist, or another failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
 		std::string s0 = a.has(0) ? a.s(0) : std::string();
 		SDL_PathInfo p1; memset(&p1, 0, sizeof p1); if (a.has(1) && isA(deref(a.v(1)), PathInfo_cls)) p1 = PathInfo_in(deref(a.v(1)), "info", a.line, a.col);
-		if (!::SDL_GetPathInfo((a.has(0) ? s0.c_str() : nullptr), &p1)) fail("GetPathInfo", a.line, a.col);
+		if (!::SDL_GetPathInfo((a.has(0) ? s0.c_str() : nullptr), &p1)) fail("SDL.get_path_info", a.line, a.col);
 		if (1 < a.size()) { if (a.v(1).type == ValueType::REFERENCE) writeBack(a.v(1), PathInfo_out(p1)); else if (isA(a.v(1), PathInfo_cls)) PathInfo_back(a.v(1), p1); }
 		return Value::None();
 	});
-	m.fn("GlobDirectory", {{"path", "str | None"}, {"pattern", "str | None"}, {"flags", "int"}}, "list", "Enumerate a directory tree, filtered by pattern, and return a list. path: the path of the directory to enumerate. pattern: the pattern that files in the directory must match. Can be NULL. flags: `SDL_GLOB_*` bitflags that affect this search. count: on return, will be set to the number of items in the returned array. Can be NULL. Returns an array of strings on success or NULL on failure; call SDL_GetError() for more information. This is a single allocation that should be freed with SDL_free() when it is no longer needed.", [](Args &a) -> Value {
+	bindAs(m, "SDL_GlobDirectory", {{"path", "str | None"}, {"pattern", "str | None"}, {"flags", "int"}}, "list", "Enumerate a directory tree, filtered by pattern, and return a list. path: the path of the directory to enumerate. pattern: the pattern that files in the directory must match. Can be NULL. flags: `SDL_GLOB_*` bitflags that affect this search. count: on return, will be set to the number of items in the returned array. Can be NULL. Returns an array of strings on success or NULL on failure; call SDL_GetError() for more information. This is a single allocation that should be freed with SDL_free() when it is no longer needed.", [](Args &a) -> Value {
 		std::string s0 = a.has(0) ? a.s(0) : std::string();
 		std::string s1 = a.has(1) ? a.s(1) : std::string();
 		int n3 = 0;
 		auto *r = ::SDL_GlobDirectory((a.has(0) ? s0.c_str() : nullptr), (a.has(1) ? s1.c_str() : nullptr), (SDL_GlobFlags)a.i(2), &n3);
-		if (!r) fail("GlobDirectory", a.line, a.col);
+		if (!r) fail("SDL.glob_directory", a.line, a.col);
 		std::vector<Value> out;
 		for (int k = 0; k < n3; k++) out.push_back(str(r[k]));
 		SDL_free((void *)r);
 		return Value::List(out);
 	});
-	m.fn("GetCurrentDirectory", {}, "str | None", "Get what the system believes is the \"current working directory.\" Returns a UTF-8 string of the current working directory in platform-dependent notation. NULL if there's a problem. This should be freed with SDL_free() when it is no longer needed.", [](Args &a) -> Value {
+	bindAs(m, "SDL_GetCurrentDirectory", {}, "str | None", "Get what the system believes is the \"current working directory.\" Returns a UTF-8 string of the current working directory in platform-dependent notation. NULL if there's a problem. This should be freed with SDL_free() when it is no longer needed.", [](Args &a) -> Value {
 		char *r  = ::SDL_GetCurrentDirectory();
 		Value out = str(r);
 		SDL_free((void *)r);
 		return out;
 	});
-	m.fn("AddGamepadMapping", {{"mapping", "str | None"}}, "int", "Add support for gamepads that SDL is unaware of or change the binding of an existing gamepad. mapping: the mapping string. Returns 1 if a new mapping is added, 0 if an existing mapping is updated, -1 on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_GAMEPAD, "AddGamepadMapping", a.line, a.col);
+	bindAs(m, "SDL_AddGamepadMapping", {{"mapping", "str | None"}}, "int", "Add support for gamepads that SDL is unaware of or change the binding of an existing gamepad. mapping: the mapping string. Returns 1 if a new mapping is added, 0 if an existing mapping is updated, -1 on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_GAMEPAD, "Gamepad.add_mapping", a.line, a.col);
 		std::string s0 = a.has(0) ? a.s(0) : std::string();
 		long long r = (long long)::SDL_AddGamepadMapping((a.has(0) ? s0.c_str() : nullptr));
-		if (r < 0) fail("AddGamepadMapping", a.line, a.col);
+		if (r < 0) fail("Gamepad.add_mapping", a.line, a.col);
 		return Value::Int(r);
 	});
-	m.fn("AddGamepadMappingsFromIO", {{"src", "IOStream | None"}, {"closeio", "bool"}}, "int", "Load a set of gamepad mappings from an SDL_IOStream. src: the data stream for the mappings to be added. closeio: if true, calls SDL_CloseIO() on `src` before returning, even in the case of an error. Returns the number of mappings added or -1 on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_GAMEPAD, "AddGamepadMappingsFromIO", a.line, a.col);
+	bindAs(m, "SDL_AddGamepadMappingsFromIO", {{"src", "IOStream | None"}, {"closeio", "bool"}}, "int", "Load a set of gamepad mappings from an SDL_IOStream. src: the data stream for the mappings to be added. closeio: if true, calls SDL_CloseIO() on `src` before returning, even in the case of an error. Returns the number of mappings added or -1 on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_GAMEPAD, "IOStream.add_gamepad_mappings_from", a.line, a.col);
 		auto *p0 = (SDL_IOStream *)ptrOrNull(a.v(0), K_IOStream, a.line, a.col);
 		long long r = (long long)::SDL_AddGamepadMappingsFromIO(p0, a.b(1));
-		if (r < 0) fail("AddGamepadMappingsFromIO", a.line, a.col);
+		if (r < 0) fail("IOStream.add_gamepad_mappings_from", a.line, a.col);
 		if (a.b(1)) for (size_t k = 0; k < a.size(); k++) if (isA(a.v(k), kindClass[K_IOStream])) released(a.v(k), K_IOStream, a.line, a.col);
 		return Value::Int(r);
 	});
-	m.fn("AddGamepadMappingsFromFile", {{"file", "str | None"}}, "int", "Load a set of gamepad mappings from a file. file: the mappings file to load. Returns the number of mappings added or -1 on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_GAMEPAD, "AddGamepadMappingsFromFile", a.line, a.col);
+	bindAs(m, "SDL_AddGamepadMappingsFromFile", {{"file", "str | None"}}, "int", "Load a set of gamepad mappings from a file. file: the mappings file to load. Returns the number of mappings added or -1 on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_GAMEPAD, "Gamepad.add_mappings_from_file", a.line, a.col);
 		std::string s0 = a.has(0) ? a.s(0) : std::string();
 		long long r = (long long)::SDL_AddGamepadMappingsFromFile((a.has(0) ? s0.c_str() : nullptr));
-		if (r < 0) fail("AddGamepadMappingsFromFile", a.line, a.col);
+		if (r < 0) fail("Gamepad.add_mappings_from_file", a.line, a.col);
 		return Value::Int(r);
 	});
-	m.fn("ReloadGamepadMappings", {}, "None", "Reinitialize the SDL mapping database to its initial state. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_GAMEPAD, "ReloadGamepadMappings", a.line, a.col);
-		if (!::SDL_ReloadGamepadMappings()) fail("ReloadGamepadMappings", a.line, a.col);
+	bindAs(m, "SDL_ReloadGamepadMappings", {}, "None", "Reinitialize the SDL mapping database to its initial state. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_GAMEPAD, "Gamepad.reload_mappings", a.line, a.col);
+		if (!::SDL_ReloadGamepadMappings()) fail("Gamepad.reload_mappings", a.line, a.col);
 		return Value::None();
 	});
-	m.fn("GetGamepadMappings", {}, "list", "Get the current gamepad mappings. count: a pointer filled in with the number of mappings returned, can be NULL. Returns an array of the mapping strings, NULL-terminated, or NULL on failure; call SDL_GetError() for more information. This is a single allocation that should be freed with SDL_free() when it is no longer needed.", [](Args &a) -> Value {
-		ensure(SDL_INIT_GAMEPAD, "GetGamepadMappings", a.line, a.col);
+	bindAs(m, "SDL_GetGamepadMappings", {}, "list", "Get the current gamepad mappings. count: a pointer filled in with the number of mappings returned, can be NULL. Returns an array of the mapping strings, NULL-terminated, or NULL on failure; call SDL_GetError() for more information. This is a single allocation that should be freed with SDL_free() when it is no longer needed.", [](Args &a) -> Value {
+		ensure(SDL_INIT_GAMEPAD, "Gamepad.mappings", a.line, a.col);
 		int n0 = 0;
 		auto *r = ::SDL_GetGamepadMappings(&n0);
-		if (!r) fail("GetGamepadMappings", a.line, a.col);
+		if (!r) fail("Gamepad.mappings", a.line, a.col);
 		std::vector<Value> out;
 		for (int k = 0; k < n0; k++) out.push_back(str(r[k]));
 		SDL_free((void *)r);
 		return Value::List(out);
 	});
-	m.fn("GetGamepadMappingForGUID", {{"guid", "GUID | list"}}, "str | None", "Get the gamepad mapping string for a given GUID. guid: a structure containing the GUID for which a mapping is desired. Returns a mapping string or NULL on failure; call SDL_GetError() for more information. This should be freed with SDL_free() when it is no longer needed.", [](Args &a) -> Value {
-		ensure(SDL_INIT_GAMEPAD, "GetGamepadMappingForGUID", a.line, a.col);
+	bindAs(m, "SDL_GetGamepadMappingForGUID", {{"guid", "GUID | vector | list"}}, "str | None", "Get the gamepad mapping string for a given GUID. guid: a structure containing the GUID for which a mapping is desired. Returns a mapping string or NULL on failure; call SDL_GetError() for more information. This should be freed with SDL_free() when it is no longer needed.", [](Args &a) -> Value {
+		ensure(SDL_INIT_GAMEPAD, "Gamepad.mapping_for_guid", a.line, a.col);
 		SDL_GUID p0 = GUID_in(a.v(0), "guid", a.line, a.col);
 		char *r  = ::SDL_GetGamepadMappingForGUID(p0);
-		if (!r) fail("GetGamepadMappingForGUID", a.line, a.col);
+		if (!r) fail("Gamepad.mapping_for_guid", a.line, a.col);
 		Value out = str(r);
 		SDL_free((void *)r);
 		return out;
 	});
-	m.fn("GetGamepadMapping", {{"gamepad", "Gamepad | None"}}, "str | None", "Get the current mapping of a gamepad. gamepad: the gamepad you want to get the current mapping for. Returns a string that has the gamepad's mapping or NULL if no mapping is available; call SDL_GetError() for more information. This should be freed with SDL_free() when it is no longer needed.", [](Args &a) -> Value {
-		ensure(SDL_INIT_GAMEPAD, "GetGamepadMapping", a.line, a.col);
+	bindAs(m, "SDL_GetGamepadMapping", {{"gamepad", "Gamepad | None"}}, "str | None", "Get the current mapping of a gamepad. gamepad: the gamepad you want to get the current mapping for. Returns a string that has the gamepad's mapping or NULL if no mapping is available; call SDL_GetError() for more information. This should be freed with SDL_free() when it is no longer needed.", [](Args &a) -> Value {
+		ensure(SDL_INIT_GAMEPAD, "Gamepad.mapping", a.line, a.col);
 		auto *p0 = (SDL_Gamepad *)ptrOrNull(a.v(0), K_Gamepad, a.line, a.col);
 		char *r  = ::SDL_GetGamepadMapping(p0);
 		Value out = str(r);
 		SDL_free((void *)r);
 		return out;
 	});
-	m.fn("SetGamepadMapping", {{"instance_id", "int"}, {"mapping", "str | None"}}, "None", "Set the current mapping of a joystick or gamepad. instance_id: the joystick instance ID. mapping: the mapping to use for this device, or NULL to clear the mapping. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_GAMEPAD, "SetGamepadMapping", a.line, a.col);
+	bindAs(m, "SDL_SetGamepadMapping", {{"instance_id", "int"}, {"mapping", "str | None"}}, "None", "Set the current mapping of a joystick or gamepad. instance_id: the joystick instance ID. mapping: the mapping to use for this device, or NULL to clear the mapping. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_GAMEPAD, "Gamepad.set_mapping", a.line, a.col);
 		std::string s1 = a.has(1) ? a.s(1) : std::string();
-		if (!::SDL_SetGamepadMapping((SDL_JoystickID)a.i(0), (a.has(1) ? s1.c_str() : nullptr))) fail("SetGamepadMapping", a.line, a.col);
+		if (!::SDL_SetGamepadMapping((SDL_JoystickID)a.i(0), (a.has(1) ? s1.c_str() : nullptr))) fail("Gamepad.set_mapping", a.line, a.col);
 		return Value::None();
 	});
-	m.fn("HasGamepad", {}, "bool", "Return whether a gamepad is currently connected. Returns true if a gamepad is connected, false otherwise.", [](Args &a) -> Value {
-		ensure(SDL_INIT_GAMEPAD, "HasGamepad", a.line, a.col);
+	bindAs(m, "SDL_HasGamepad", {}, "bool", "Return whether a gamepad is currently connected. Returns true if a gamepad is connected, false otherwise.", [](Args &a) -> Value {
+		ensure(SDL_INIT_GAMEPAD, "Gamepad.has", a.line, a.col);
 		bool r = ::SDL_HasGamepad();
 		return Value::Bool(r);
 	});
-	m.fn("GetGamepads", {}, "list", "Get a list of currently connected gamepads. count: a pointer filled in with the number of gamepads returned, may be NULL. Returns a 0 terminated array of joystick instance IDs or NULL on failure; call SDL_GetError() for more information. This should be freed with SDL_free() when it is no longer needed.", [](Args &a) -> Value {
-		ensure(SDL_INIT_GAMEPAD, "GetGamepads", a.line, a.col);
+	bindAs(m, "SDL_GetGamepads", {}, "list", "Get a list of currently connected gamepads. count: a pointer filled in with the number of gamepads returned, may be NULL. Returns a 0 terminated array of joystick instance IDs or NULL on failure; call SDL_GetError() for more information. This should be freed with SDL_free() when it is no longer needed.", [](Args &a) -> Value {
+		ensure(SDL_INIT_GAMEPAD, "Gamepad.all", a.line, a.col);
 		int n0 = 0;
 		auto *r = ::SDL_GetGamepads(&n0);
-		if (!r) fail("GetGamepads", a.line, a.col);
+		if (!r) fail("Gamepad.all", a.line, a.col);
 		std::vector<Value> out;
 		for (int k = 0; k < n0; k++) out.push_back(Value::Int((long long)r[k]));
 		SDL_free((void *)r);
 		return Value::List(out);
 	});
-	m.fn("IsGamepad", {{"instance_id", "int"}}, "bool", "Check if the given joystick is supported by the gamepad interface. instance_id: the joystick instance ID. Returns true if the given joystick is supported by the gamepad interface, false if it isn't or it's an invalid index.", [](Args &a) -> Value {
-		ensure(SDL_INIT_GAMEPAD, "IsGamepad", a.line, a.col);
+	bindAs(m, "SDL_IsGamepad", {{"instance_id", "int"}}, "bool", "Check if the given joystick is supported by the gamepad interface. instance_id: the joystick instance ID. Returns true if the given joystick is supported by the gamepad interface, false if it isn't or it's an invalid index.", [](Args &a) -> Value {
+		ensure(SDL_INIT_GAMEPAD, "Gamepad.is_gamepad", a.line, a.col);
 		bool r = ::SDL_IsGamepad((SDL_JoystickID)a.i(0));
 		return Value::Bool(r);
 	});
-	m.fn("GetGamepadNameForID", {{"instance_id", "int"}}, "str | None", "Get the implementation dependent name of a gamepad. instance_id: the joystick instance ID. Returns the name of the selected gamepad. If no name can be found, this function returns NULL; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_GAMEPAD, "GetGamepadNameForID", a.line, a.col);
+	bindAs(m, "SDL_GetGamepadNameForID", {{"instance_id", "int"}}, "str | None", "Get the implementation dependent name of a gamepad. instance_id: the joystick instance ID. Returns the name of the selected gamepad. If no name can be found, this function returns NULL; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_GAMEPAD, "Gamepad.name_for_id", a.line, a.col);
 		const char *r  = ::SDL_GetGamepadNameForID((SDL_JoystickID)a.i(0));
 		Value out = str(r);
 		return out;
 	});
-	m.fn("GetGamepadPathForID", {{"instance_id", "int"}}, "str | None", "Get the implementation dependent path of a gamepad. instance_id: the joystick instance ID. Returns the path of the selected gamepad. If no path can be found, this function returns NULL; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_GAMEPAD, "GetGamepadPathForID", a.line, a.col);
+	bindAs(m, "SDL_GetGamepadPathForID", {{"instance_id", "int"}}, "str | None", "Get the implementation dependent path of a gamepad. instance_id: the joystick instance ID. Returns the path of the selected gamepad. If no path can be found, this function returns NULL; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_GAMEPAD, "Gamepad.path_for_id", a.line, a.col);
 		const char *r  = ::SDL_GetGamepadPathForID((SDL_JoystickID)a.i(0));
 		Value out = str(r);
 		return out;
 	});
-	m.fn("GetGamepadPlayerIndexForID", {{"instance_id", "int"}}, "int", "Get the player index of a gamepad. instance_id: the joystick instance ID. Returns the player index of a gamepad, or -1 if it's not available.", [](Args &a) -> Value {
-		ensure(SDL_INIT_GAMEPAD, "GetGamepadPlayerIndexForID", a.line, a.col);
+	bindAs(m, "SDL_GetGamepadPlayerIndexForID", {{"instance_id", "int"}}, "int", "Get the player index of a gamepad. instance_id: the joystick instance ID. Returns the player index of a gamepad, or -1 if it's not available.", [](Args &a) -> Value {
+		ensure(SDL_INIT_GAMEPAD, "Gamepad.player_index_for_id", a.line, a.col);
 		long long r = (long long)::SDL_GetGamepadPlayerIndexForID((SDL_JoystickID)a.i(0));
 		return Value::Int(r);
 	});
-	m.fn("GetGamepadGUIDForID", {{"instance_id", "int"}}, "GUID", "Get the implementation-dependent GUID of a gamepad. instance_id: the joystick instance ID. Returns the GUID of the selected gamepad. If called on an invalid index, this function returns a zero GUID.", [](Args &a) -> Value {
-		ensure(SDL_INIT_GAMEPAD, "GetGamepadGUIDForID", a.line, a.col);
+	bindAs(m, "SDL_GetGamepadGUIDForID", {{"instance_id", "int"}}, "GUID", "Get the implementation-dependent GUID of a gamepad. instance_id: the joystick instance ID. Returns the GUID of the selected gamepad. If called on an invalid index, this function returns a zero GUID.", [](Args &a) -> Value {
+		ensure(SDL_INIT_GAMEPAD, "Gamepad.guid_for_id", a.line, a.col);
 		SDL_GUID r = ::SDL_GetGamepadGUIDForID((SDL_JoystickID)a.i(0));
 		return GUID_out(r);
 	});
-	m.fn("GetGamepadVendorForID", {{"instance_id", "int"}}, "int", "Get the USB vendor ID of a gamepad, if available. instance_id: the joystick instance ID. Returns the USB vendor ID of the selected gamepad. If called on an invalid index, this function returns zero.", [](Args &a) -> Value {
-		ensure(SDL_INIT_GAMEPAD, "GetGamepadVendorForID", a.line, a.col);
+	bindAs(m, "SDL_GetGamepadVendorForID", {{"instance_id", "int"}}, "int", "Get the USB vendor ID of a gamepad, if available. instance_id: the joystick instance ID. Returns the USB vendor ID of the selected gamepad. If called on an invalid index, this function returns zero.", [](Args &a) -> Value {
+		ensure(SDL_INIT_GAMEPAD, "Gamepad.vendor_for_id", a.line, a.col);
 		long long r = (long long)::SDL_GetGamepadVendorForID((SDL_JoystickID)a.i(0));
 		return Value::Int(r);
 	});
-	m.fn("GetGamepadProductForID", {{"instance_id", "int"}}, "int", "Get the USB product ID of a gamepad, if available. instance_id: the joystick instance ID. Returns the USB product ID of the selected gamepad. If called on an invalid index, this function returns zero.", [](Args &a) -> Value {
-		ensure(SDL_INIT_GAMEPAD, "GetGamepadProductForID", a.line, a.col);
+	bindAs(m, "SDL_GetGamepadProductForID", {{"instance_id", "int"}}, "int", "Get the USB product ID of a gamepad, if available. instance_id: the joystick instance ID. Returns the USB product ID of the selected gamepad. If called on an invalid index, this function returns zero.", [](Args &a) -> Value {
+		ensure(SDL_INIT_GAMEPAD, "Gamepad.product_for_id", a.line, a.col);
 		long long r = (long long)::SDL_GetGamepadProductForID((SDL_JoystickID)a.i(0));
 		return Value::Int(r);
 	});
-	m.fn("GetGamepadProductVersionForID", {{"instance_id", "int"}}, "int", "Get the product version of a gamepad, if available. instance_id: the joystick instance ID. Returns the product version of the selected gamepad. If called on an invalid index, this function returns zero.", [](Args &a) -> Value {
-		ensure(SDL_INIT_GAMEPAD, "GetGamepadProductVersionForID", a.line, a.col);
+	bindAs(m, "SDL_GetGamepadProductVersionForID", {{"instance_id", "int"}}, "int", "Get the product version of a gamepad, if available. instance_id: the joystick instance ID. Returns the product version of the selected gamepad. If called on an invalid index, this function returns zero.", [](Args &a) -> Value {
+		ensure(SDL_INIT_GAMEPAD, "Gamepad.product_version_for_id", a.line, a.col);
 		long long r = (long long)::SDL_GetGamepadProductVersionForID((SDL_JoystickID)a.i(0));
 		return Value::Int(r);
 	});
-	m.fn("GetGamepadTypeForID", {{"instance_id", "int"}}, "int", "Get the type of a gamepad. instance_id: the joystick instance ID. Returns the gamepad type.", [](Args &a) -> Value {
-		ensure(SDL_INIT_GAMEPAD, "GetGamepadTypeForID", a.line, a.col);
+	bindAs(m, "SDL_GetGamepadTypeForID", {{"instance_id", "int"}}, "int", "Get the type of a gamepad. instance_id: the joystick instance ID. Returns the gamepad type.", [](Args &a) -> Value {
+		ensure(SDL_INIT_GAMEPAD, "Gamepad.type_for_id", a.line, a.col);
 		long long r = (long long)::SDL_GetGamepadTypeForID((SDL_JoystickID)a.i(0));
 		return Value::Int(r);
 	});
-	m.fn("GetRealGamepadTypeForID", {{"instance_id", "int"}}, "int", "Get the type of a gamepad, ignoring any mapping override. instance_id: the joystick instance ID. Returns the gamepad type.", [](Args &a) -> Value {
-		ensure(SDL_INIT_GAMEPAD, "GetRealGamepadTypeForID", a.line, a.col);
+	bindAs(m, "SDL_GetRealGamepadTypeForID", {{"instance_id", "int"}}, "int", "Get the type of a gamepad, ignoring any mapping override. instance_id: the joystick instance ID. Returns the gamepad type.", [](Args &a) -> Value {
+		ensure(SDL_INIT_GAMEPAD, "Gamepad.real_type_for_id", a.line, a.col);
 		long long r = (long long)::SDL_GetRealGamepadTypeForID((SDL_JoystickID)a.i(0));
 		return Value::Int(r);
 	});
-	m.fn("GetGamepadMappingForID", {{"instance_id", "int"}}, "str | None", "Get the mapping of a gamepad. instance_id: the joystick instance ID. Returns the mapping string. Returns NULL if no mapping is available. This should be freed with SDL_free() when it is no longer needed.", [](Args &a) -> Value {
-		ensure(SDL_INIT_GAMEPAD, "GetGamepadMappingForID", a.line, a.col);
+	bindAs(m, "SDL_GetGamepadMappingForID", {{"instance_id", "int"}}, "str | None", "Get the mapping of a gamepad. instance_id: the joystick instance ID. Returns the mapping string. Returns NULL if no mapping is available. This should be freed with SDL_free() when it is no longer needed.", [](Args &a) -> Value {
+		ensure(SDL_INIT_GAMEPAD, "Gamepad.mapping_for_id", a.line, a.col);
 		char *r  = ::SDL_GetGamepadMappingForID((SDL_JoystickID)a.i(0));
 		Value out = str(r);
 		SDL_free((void *)r);
 		return out;
 	});
-	m.fn("OpenGamepad", {{"instance_id", "int"}}, "Gamepad | None", "Open a gamepad for use. instance_id: the joystick instance ID. Returns a gamepad identifier or NULL if an error occurred; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_GAMEPAD, "OpenGamepad", a.line, a.col);
+	bindAs(m, "SDL_OpenGamepad", {{"instance_id", "int"}}, "Gamepad | None", "Open a gamepad for use. instance_id: the joystick instance ID. Returns a gamepad identifier or NULL if an error occurred; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_GAMEPAD, "SDL.Gamepad", a.line, a.col);
 		auto *r = ::SDL_OpenGamepad((SDL_JoystickID)a.i(0));
-		if (!r) { fail("OpenGamepad", a.line, a.col); }
+		if (!r) { fail("SDL.Gamepad", a.line, a.col); }
 		return own(K_Gamepad, r);
 	});
-	m.fn("GetGamepadFromID", {{"instance_id", "int"}}, "Gamepad | None", "Get the SDL_Gamepad associated with a joystick instance ID, if it has been opened. instance_id: the joystick instance ID of the gamepad. Returns an SDL_Gamepad on success or NULL on failure or if it hasn't been opened yet; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_GAMEPAD, "GetGamepadFromID", a.line, a.col);
+	bindAs(m, "SDL_GetGamepadFromID", {{"instance_id", "int"}}, "Gamepad | None", "Get the SDL_Gamepad associated with a joystick instance ID, if it has been opened. instance_id: the joystick instance ID of the gamepad. Returns an SDL_Gamepad on success or NULL on failure or if it hasn't been opened yet; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_GAMEPAD, "Gamepad.from_id", a.line, a.col);
 		auto *r = ::SDL_GetGamepadFromID((SDL_JoystickID)a.i(0));
-		if (!r) { fail("GetGamepadFromID", a.line, a.col); }
+		if (!r) { fail("Gamepad.from_id", a.line, a.col); }
 		return borrow(K_Gamepad, r);
 	});
-	m.fn("GetGamepadFromPlayerIndex", {{"player_index", "int"}}, "Gamepad | None", "Get the SDL_Gamepad associated with a player index. player_index: the player index, which different from the instance ID. Returns the SDL_Gamepad associated with a player index.", [](Args &a) -> Value {
-		ensure(SDL_INIT_GAMEPAD, "GetGamepadFromPlayerIndex", a.line, a.col);
+	bindAs(m, "SDL_GetGamepadFromPlayerIndex", {{"player_index", "int"}}, "Gamepad | None", "Get the SDL_Gamepad associated with a player index. player_index: the player index, which different from the instance ID. Returns the SDL_Gamepad associated with a player index.", [](Args &a) -> Value {
+		ensure(SDL_INIT_GAMEPAD, "Gamepad.from_player_index", a.line, a.col);
 		auto *r = ::SDL_GetGamepadFromPlayerIndex((int)a.i(0));
 		if (!r) { return Value::None(); }
 		return borrow(K_Gamepad, r);
 	});
-	m.fn("GetGamepadProperties", {{"gamepad", "Gamepad | None"}}, "Properties | None", "Get the properties associated with an opened gamepad. gamepad: a gamepad identifier previously returned by SDL_OpenGamepad(). Returns a valid property ID on success or 0 on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_GAMEPAD, "GetGamepadProperties", a.line, a.col);
+	bindAs(m, "SDL_GetGamepadProperties", {{"gamepad", "Gamepad | None"}}, "Properties | None", "Get the properties associated with an opened gamepad. gamepad: a gamepad identifier previously returned by SDL_OpenGamepad(). Returns a valid property ID on success or 0 on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_GAMEPAD, "Gamepad.properties", a.line, a.col);
 		auto *p0 = (SDL_Gamepad *)ptrOrNull(a.v(0), K_Gamepad, a.line, a.col);
 		auto r = ::SDL_GetGamepadProperties(p0);
-		if (!r) { fail("GetGamepadProperties", a.line, a.col); }
+		if (!r) { fail("Gamepad.properties", a.line, a.col); }
 		return borrow(K_Properties, (void *)(uintptr_t)r, handleOf(a.v(0), K_Gamepad, a.line, a.col));
 	});
-	m.fn("GetGamepadID", {{"gamepad", "Gamepad | None"}}, "int", "Get the instance ID of an opened gamepad. gamepad: a gamepad identifier previously returned by SDL_OpenGamepad(). Returns the instance ID of the specified gamepad on success or 0 on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_GAMEPAD, "GetGamepadID", a.line, a.col);
+	bindAs(m, "SDL_GetGamepadID", {{"gamepad", "Gamepad | None"}}, "int", "Get the instance ID of an opened gamepad. gamepad: a gamepad identifier previously returned by SDL_OpenGamepad(). Returns the instance ID of the specified gamepad on success or 0 on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_GAMEPAD, "Gamepad.id", a.line, a.col);
 		auto *p0 = (SDL_Gamepad *)ptrOrNull(a.v(0), K_Gamepad, a.line, a.col);
 		long long r = (long long)::SDL_GetGamepadID(p0);
 		return Value::Int(r);
 	});
-	m.fn("GetGamepadName", {{"gamepad", "Gamepad | None"}}, "str | None", "Get the implementation-dependent name for an opened gamepad. gamepad: a gamepad identifier previously returned by SDL_OpenGamepad(). Returns the implementation dependent name for the gamepad, or NULL if there is no name or the identifier passed is invalid.", [](Args &a) -> Value {
-		ensure(SDL_INIT_GAMEPAD, "GetGamepadName", a.line, a.col);
+	bindAs(m, "SDL_GetGamepadName", {{"gamepad", "Gamepad | None"}}, "str | None", "Get the implementation-dependent name for an opened gamepad. gamepad: a gamepad identifier previously returned by SDL_OpenGamepad(). Returns the implementation dependent name for the gamepad, or NULL if there is no name or the identifier passed is invalid.", [](Args &a) -> Value {
+		ensure(SDL_INIT_GAMEPAD, "Gamepad.name", a.line, a.col);
 		auto *p0 = (SDL_Gamepad *)ptrOrNull(a.v(0), K_Gamepad, a.line, a.col);
 		const char *r  = ::SDL_GetGamepadName(p0);
 		Value out = str(r);
 		return out;
 	});
-	m.fn("GetGamepadPath", {{"gamepad", "Gamepad | None"}}, "str | None", "Get the implementation-dependent path for an opened gamepad. gamepad: a gamepad identifier previously returned by SDL_OpenGamepad(). Returns the implementation dependent path for the gamepad, or NULL if there is no path or the identifier passed is invalid.", [](Args &a) -> Value {
-		ensure(SDL_INIT_GAMEPAD, "GetGamepadPath", a.line, a.col);
+	bindAs(m, "SDL_GetGamepadPath", {{"gamepad", "Gamepad | None"}}, "str | None", "Get the implementation-dependent path for an opened gamepad. gamepad: a gamepad identifier previously returned by SDL_OpenGamepad(). Returns the implementation dependent path for the gamepad, or NULL if there is no path or the identifier passed is invalid.", [](Args &a) -> Value {
+		ensure(SDL_INIT_GAMEPAD, "Gamepad.path", a.line, a.col);
 		auto *p0 = (SDL_Gamepad *)ptrOrNull(a.v(0), K_Gamepad, a.line, a.col);
 		const char *r  = ::SDL_GetGamepadPath(p0);
 		Value out = str(r);
 		return out;
 	});
-	m.fn("GetGamepadType", {{"gamepad", "Gamepad | None"}}, "int", "Get the type of an opened gamepad. gamepad: the gamepad object to query. Returns the gamepad type, or SDL_GAMEPAD_TYPE_UNKNOWN if it's not available.", [](Args &a) -> Value {
-		ensure(SDL_INIT_GAMEPAD, "GetGamepadType", a.line, a.col);
+	bindAs(m, "SDL_GetGamepadType", {{"gamepad", "Gamepad | None"}}, "int", "Get the type of an opened gamepad. gamepad: the gamepad object to query. Returns the gamepad type, or SDL_GAMEPAD_TYPE_UNKNOWN if it's not available.", [](Args &a) -> Value {
+		ensure(SDL_INIT_GAMEPAD, "Gamepad.type", a.line, a.col);
 		auto *p0 = (SDL_Gamepad *)ptrOrNull(a.v(0), K_Gamepad, a.line, a.col);
 		long long r = (long long)::SDL_GetGamepadType(p0);
 		return Value::Int(r);
 	});
-	m.fn("GetRealGamepadType", {{"gamepad", "Gamepad | None"}}, "int", "Get the type of an opened gamepad, ignoring any mapping override. gamepad: the gamepad object to query. Returns the gamepad type, or SDL_GAMEPAD_TYPE_UNKNOWN if it's not available.", [](Args &a) -> Value {
-		ensure(SDL_INIT_GAMEPAD, "GetRealGamepadType", a.line, a.col);
+	bindAs(m, "SDL_GetRealGamepadType", {{"gamepad", "Gamepad | None"}}, "int", "Get the type of an opened gamepad, ignoring any mapping override. gamepad: the gamepad object to query. Returns the gamepad type, or SDL_GAMEPAD_TYPE_UNKNOWN if it's not available.", [](Args &a) -> Value {
+		ensure(SDL_INIT_GAMEPAD, "Gamepad.real_type", a.line, a.col);
 		auto *p0 = (SDL_Gamepad *)ptrOrNull(a.v(0), K_Gamepad, a.line, a.col);
 		long long r = (long long)::SDL_GetRealGamepadType(p0);
 		return Value::Int(r);
 	});
-	m.fn("GetGamepadPlayerIndex", {{"gamepad", "Gamepad | None"}}, "int", "Get the player index of an opened gamepad. gamepad: the gamepad object to query. Returns the player index for gamepad, or -1 if it's not available.", [](Args &a) -> Value {
-		ensure(SDL_INIT_GAMEPAD, "GetGamepadPlayerIndex", a.line, a.col);
+	bindAs(m, "SDL_GetGamepadPlayerIndex", {{"gamepad", "Gamepad | None"}}, "int", "Get the player index of an opened gamepad. gamepad: the gamepad object to query. Returns the player index for gamepad, or -1 if it's not available.", [](Args &a) -> Value {
+		ensure(SDL_INIT_GAMEPAD, "Gamepad.player_index", a.line, a.col);
 		auto *p0 = (SDL_Gamepad *)ptrOrNull(a.v(0), K_Gamepad, a.line, a.col);
 		long long r = (long long)::SDL_GetGamepadPlayerIndex(p0);
 		return Value::Int(r);
 	});
-	m.fn("SetGamepadPlayerIndex", {{"gamepad", "Gamepad | None"}, {"player_index", "int"}}, "None", "Set the player index of an opened gamepad. gamepad: the gamepad object to adjust. player_index: player index to assign to this gamepad, or -1 to clear the player index and turn off player LEDs. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_GAMEPAD, "SetGamepadPlayerIndex", a.line, a.col);
+	bindAs(m, "SDL_SetGamepadPlayerIndex", {{"gamepad", "Gamepad | None"}, {"player_index", "int"}}, "None", "Set the player index of an opened gamepad. gamepad: the gamepad object to adjust. player_index: player index to assign to this gamepad, or -1 to clear the player index and turn off player LEDs. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_GAMEPAD, "Gamepad.set_player_index", a.line, a.col);
 		auto *p0 = (SDL_Gamepad *)ptrOrNull(a.v(0), K_Gamepad, a.line, a.col);
-		if (!::SDL_SetGamepadPlayerIndex(p0, (int)a.i(1))) fail("SetGamepadPlayerIndex", a.line, a.col);
+		if (!::SDL_SetGamepadPlayerIndex(p0, (int)a.i(1))) fail("Gamepad.set_player_index", a.line, a.col);
 		return Value::None();
 	});
-	m.fn("GetGamepadVendor", {{"gamepad", "Gamepad | None"}}, "int", "Get the USB vendor ID of an opened gamepad, if available. gamepad: the gamepad object to query. Returns the USB vendor ID, or zero if unavailable.", [](Args &a) -> Value {
-		ensure(SDL_INIT_GAMEPAD, "GetGamepadVendor", a.line, a.col);
+	bindAs(m, "SDL_GetGamepadVendor", {{"gamepad", "Gamepad | None"}}, "int", "Get the USB vendor ID of an opened gamepad, if available. gamepad: the gamepad object to query. Returns the USB vendor ID, or zero if unavailable.", [](Args &a) -> Value {
+		ensure(SDL_INIT_GAMEPAD, "Gamepad.vendor", a.line, a.col);
 		auto *p0 = (SDL_Gamepad *)ptrOrNull(a.v(0), K_Gamepad, a.line, a.col);
 		long long r = (long long)::SDL_GetGamepadVendor(p0);
 		return Value::Int(r);
 	});
-	m.fn("GetGamepadProduct", {{"gamepad", "Gamepad | None"}}, "int", "Get the USB product ID of an opened gamepad, if available. gamepad: the gamepad object to query. Returns the USB product ID, or zero if unavailable.", [](Args &a) -> Value {
-		ensure(SDL_INIT_GAMEPAD, "GetGamepadProduct", a.line, a.col);
+	bindAs(m, "SDL_GetGamepadProduct", {{"gamepad", "Gamepad | None"}}, "int", "Get the USB product ID of an opened gamepad, if available. gamepad: the gamepad object to query. Returns the USB product ID, or zero if unavailable.", [](Args &a) -> Value {
+		ensure(SDL_INIT_GAMEPAD, "Gamepad.product", a.line, a.col);
 		auto *p0 = (SDL_Gamepad *)ptrOrNull(a.v(0), K_Gamepad, a.line, a.col);
 		long long r = (long long)::SDL_GetGamepadProduct(p0);
 		return Value::Int(r);
 	});
-	m.fn("GetGamepadProductVersion", {{"gamepad", "Gamepad | None"}}, "int", "Get the product version of an opened gamepad, if available. gamepad: the gamepad object to query. Returns the USB product version, or zero if unavailable.", [](Args &a) -> Value {
-		ensure(SDL_INIT_GAMEPAD, "GetGamepadProductVersion", a.line, a.col);
+	bindAs(m, "SDL_GetGamepadProductVersion", {{"gamepad", "Gamepad | None"}}, "int", "Get the product version of an opened gamepad, if available. gamepad: the gamepad object to query. Returns the USB product version, or zero if unavailable.", [](Args &a) -> Value {
+		ensure(SDL_INIT_GAMEPAD, "Gamepad.product_version", a.line, a.col);
 		auto *p0 = (SDL_Gamepad *)ptrOrNull(a.v(0), K_Gamepad, a.line, a.col);
 		long long r = (long long)::SDL_GetGamepadProductVersion(p0);
 		return Value::Int(r);
 	});
-	m.fn("GetGamepadFirmwareVersion", {{"gamepad", "Gamepad | None"}}, "int", "Get the firmware version of an opened gamepad, if available. gamepad: the gamepad object to query. Returns the gamepad firmware version, or zero if unavailable.", [](Args &a) -> Value {
-		ensure(SDL_INIT_GAMEPAD, "GetGamepadFirmwareVersion", a.line, a.col);
+	bindAs(m, "SDL_GetGamepadFirmwareVersion", {{"gamepad", "Gamepad | None"}}, "int", "Get the firmware version of an opened gamepad, if available. gamepad: the gamepad object to query. Returns the gamepad firmware version, or zero if unavailable.", [](Args &a) -> Value {
+		ensure(SDL_INIT_GAMEPAD, "Gamepad.firmware_version", a.line, a.col);
 		auto *p0 = (SDL_Gamepad *)ptrOrNull(a.v(0), K_Gamepad, a.line, a.col);
 		long long r = (long long)::SDL_GetGamepadFirmwareVersion(p0);
 		return Value::Int(r);
 	});
-	m.fn("GetGamepadSerial", {{"gamepad", "Gamepad | None"}}, "str | None", "Get the serial number of an opened gamepad, if available. gamepad: the gamepad object to query. Returns the serial number, or NULL if unavailable.", [](Args &a) -> Value {
-		ensure(SDL_INIT_GAMEPAD, "GetGamepadSerial", a.line, a.col);
+	bindAs(m, "SDL_GetGamepadSerial", {{"gamepad", "Gamepad | None"}}, "str | None", "Get the serial number of an opened gamepad, if available. gamepad: the gamepad object to query. Returns the serial number, or NULL if unavailable.", [](Args &a) -> Value {
+		ensure(SDL_INIT_GAMEPAD, "Gamepad.serial", a.line, a.col);
 		auto *p0 = (SDL_Gamepad *)ptrOrNull(a.v(0), K_Gamepad, a.line, a.col);
 		const char *r  = ::SDL_GetGamepadSerial(p0);
 		Value out = str(r);
 		return out;
 	});
-	m.fn("GetGamepadSteamHandle", {{"gamepad", "Gamepad | None"}}, "int", "Get the Steam Input handle of an opened gamepad, if available. gamepad: the gamepad object to query. Returns the gamepad handle, or 0 if unavailable.", [](Args &a) -> Value {
-		ensure(SDL_INIT_GAMEPAD, "GetGamepadSteamHandle", a.line, a.col);
+	bindAs(m, "SDL_GetGamepadSteamHandle", {{"gamepad", "Gamepad | None"}}, "int", "Get the Steam Input handle of an opened gamepad, if available. gamepad: the gamepad object to query. Returns the gamepad handle, or 0 if unavailable.", [](Args &a) -> Value {
+		ensure(SDL_INIT_GAMEPAD, "Gamepad.steam_handle", a.line, a.col);
 		auto *p0 = (SDL_Gamepad *)ptrOrNull(a.v(0), K_Gamepad, a.line, a.col);
 		long long r = (long long)::SDL_GetGamepadSteamHandle(p0);
 		return Value::Int(r);
 	});
-	m.fn("GetGamepadConnectionState", {{"gamepad", "Gamepad | None"}}, "int", "Get the connection state of a gamepad. gamepad: the gamepad object to query. Returns the connection state on success or `SDL_JOYSTICK_CONNECTION_INVALID` on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_GAMEPAD, "GetGamepadConnectionState", a.line, a.col);
+	bindAs(m, "SDL_GetGamepadConnectionState", {{"gamepad", "Gamepad | None"}}, "int", "Get the connection state of a gamepad. gamepad: the gamepad object to query. Returns the connection state on success or `SDL_JOYSTICK_CONNECTION_INVALID` on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_GAMEPAD, "Gamepad.connection_state", a.line, a.col);
 		auto *p0 = (SDL_Gamepad *)ptrOrNull(a.v(0), K_Gamepad, a.line, a.col);
 		long long r = (long long)::SDL_GetGamepadConnectionState(p0);
 		return Value::Int(r);
 	});
-	m.fn("GetGamepadPowerInfo", {{"gamepad", "Gamepad | None"}, {"percent?", "any"}}, "int", "Get the battery state of a gamepad. gamepad: the gamepad object to query. percent: a pointer filled in with the percentage of battery life left, between 0 and 100, or NULL to ignore. This will be filled in with -1 we can't determine a value or there is no battery. Returns the current battery state.", [](Args &a) -> Value {
-		ensure(SDL_INIT_GAMEPAD, "GetGamepadPowerInfo", a.line, a.col);
+	bindAs(m, "SDL_GetGamepadPowerInfo", {{"gamepad", "Gamepad | None"}, {"percent?", "any"}}, "int", "Get the battery state of a gamepad. gamepad: the gamepad object to query. percent: a pointer filled in with the percentage of battery life left, between 0 and 100, or NULL to ignore. This will be filled in with -1 we can't determine a value or there is no battery. Returns the current battery state.", [](Args &a) -> Value {
+		ensure(SDL_INIT_GAMEPAD, "Gamepad.power_info", a.line, a.col);
 		auto *p0 = (SDL_Gamepad *)ptrOrNull(a.v(0), K_Gamepad, a.line, a.col);
 		int p1 = a.has(1) ? (int)num(deref(a.v(1)), "percent", "", a.line, a.col) : (int)0;
 		long long r = (long long)::SDL_GetGamepadPowerInfo(p0, &p1);
 		if (1 < a.size()) writeBack(a.v(1), Value::Int((long long)p1));
 		return Value::Int(r);
 	});
-	m.fn("GamepadConnected", {{"gamepad", "Gamepad | None"}}, "bool", "Check if a gamepad has been opened and is currently connected. gamepad: a gamepad identifier previously returned by SDL_OpenGamepad(). Returns true if the gamepad has been opened and is currently connected, or false if not.", [](Args &a) -> Value {
-		ensure(SDL_INIT_GAMEPAD, "GamepadConnected", a.line, a.col);
+	bindAs(m, "SDL_GamepadConnected", {{"gamepad", "Gamepad | None"}}, "bool", "Check if a gamepad has been opened and is currently connected. gamepad: a gamepad identifier previously returned by SDL_OpenGamepad(). Returns true if the gamepad has been opened and is currently connected, or false if not.", [](Args &a) -> Value {
+		ensure(SDL_INIT_GAMEPAD, "Gamepad.connected", a.line, a.col);
 		auto *p0 = (SDL_Gamepad *)ptrOrNull(a.v(0), K_Gamepad, a.line, a.col);
 		bool r = ::SDL_GamepadConnected(p0);
 		return Value::Bool(r);
 	});
-	m.fn("GetGamepadJoystick", {{"gamepad", "Gamepad | None"}}, "Joystick | None", "Get the underlying joystick from a gamepad. gamepad: the gamepad object that you want to get a joystick from. Returns an SDL_Joystick object, or NULL on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_GAMEPAD, "GetGamepadJoystick", a.line, a.col);
+	bindAs(m, "SDL_GetGamepadJoystick", {{"gamepad", "Gamepad | None"}}, "Joystick | None", "Get the underlying joystick from a gamepad. gamepad: the gamepad object that you want to get a joystick from. Returns an SDL_Joystick object, or NULL on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_GAMEPAD, "Gamepad.joystick", a.line, a.col);
 		auto *p0 = (SDL_Gamepad *)ptrOrNull(a.v(0), K_Gamepad, a.line, a.col);
 		auto *r = ::SDL_GetGamepadJoystick(p0);
-		if (!r) { fail("GetGamepadJoystick", a.line, a.col); }
+		if (!r) { fail("Gamepad.joystick", a.line, a.col); }
 		return borrow(K_Joystick, r, handleOf(a.v(0), K_Gamepad, a.line, a.col));
 	});
-	m.fn("SetGamepadEventsEnabled", {{"enabled", "bool"}}, "None", "Set the state of gamepad event processing. enabled: whether to process gamepad events or not.", [](Args &a) -> Value {
-		ensure(SDL_INIT_GAMEPAD, "SetGamepadEventsEnabled", a.line, a.col);
+	bindAs(m, "SDL_SetGamepadEventsEnabled", {{"enabled", "bool"}}, "None", "Set the state of gamepad event processing. enabled: whether to process gamepad events or not.", [](Args &a) -> Value {
+		ensure(SDL_INIT_GAMEPAD, "Gamepad.set_events_enabled", a.line, a.col);
 		::SDL_SetGamepadEventsEnabled(a.b(0));
 		return Value::None();
 	});
-	m.fn("GamepadEventsEnabled", {}, "bool", "Query the state of gamepad event processing. Returns true if gamepad events are being processed, false otherwise.", [](Args &a) -> Value {
-		ensure(SDL_INIT_GAMEPAD, "GamepadEventsEnabled", a.line, a.col);
+	bindAs(m, "SDL_GamepadEventsEnabled", {}, "bool", "Query the state of gamepad event processing. Returns true if gamepad events are being processed, false otherwise.", [](Args &a) -> Value {
+		ensure(SDL_INIT_GAMEPAD, "Gamepad.events_enabled", a.line, a.col);
 		bool r = ::SDL_GamepadEventsEnabled();
 		return Value::Bool(r);
 	});
-	m.fn("UpdateGamepads", {}, "None", "Manually pump gamepad updates if not using the loop.", [](Args &a) -> Value {
-		ensure(SDL_INIT_GAMEPAD, "UpdateGamepads", a.line, a.col);
+	bindAs(m, "SDL_UpdateGamepads", {}, "None", "Manually pump gamepad updates if not using the loop.", [](Args &a) -> Value {
+		ensure(SDL_INIT_GAMEPAD, "Gamepad.update", a.line, a.col);
 		::SDL_UpdateGamepads();
 		return Value::None();
 	});
-	m.fn("GetGamepadTypeFromString", {{"str", "str | None"}}, "int", "Convert a string into SDL_GamepadType enum. str: string representing a SDL_GamepadType type. Returns the SDL_GamepadType enum corresponding to the input string, or `SDL_GAMEPAD_TYPE_UNKNOWN` if no match was found.", [](Args &a) -> Value {
-		ensure(SDL_INIT_GAMEPAD, "GetGamepadTypeFromString", a.line, a.col);
+	bindAs(m, "SDL_GetGamepadTypeFromString", {{"str", "str | None"}}, "int", "Convert a string into SDL_GamepadType enum. str: string representing a SDL_GamepadType type. Returns the SDL_GamepadType enum corresponding to the input string, or `SDL_GAMEPAD_TYPE_UNKNOWN` if no match was found.", [](Args &a) -> Value {
+		ensure(SDL_INIT_GAMEPAD, "Gamepad.type_from_string", a.line, a.col);
 		std::string s0 = a.has(0) ? a.s(0) : std::string();
 		long long r = (long long)::SDL_GetGamepadTypeFromString((a.has(0) ? s0.c_str() : nullptr));
 		return Value::Int(r);
 	});
-	m.fn("GetGamepadStringForType", {{"type", "int"}}, "str | None", "Convert from an SDL_GamepadType enum to a string. type: an enum value for a given SDL_GamepadType. Returns a string for the given type, or NULL if an invalid type is specified. The string returned is of the format used by SDL_Gamepad mapping strings.", [](Args &a) -> Value {
-		ensure(SDL_INIT_GAMEPAD, "GetGamepadStringForType", a.line, a.col);
+	bindAs(m, "SDL_GetGamepadStringForType", {{"type", "int"}}, "str | None", "Convert from an SDL_GamepadType enum to a string. type: an enum value for a given SDL_GamepadType. Returns a string for the given type, or NULL if an invalid type is specified. The string returned is of the format used by SDL_Gamepad mapping strings.", [](Args &a) -> Value {
+		ensure(SDL_INIT_GAMEPAD, "Gamepad.string_for_type", a.line, a.col);
 		const char *r  = ::SDL_GetGamepadStringForType((SDL_GamepadType)a.i(0));
 		Value out = str(r);
 		return out;
 	});
-	m.fn("GetGamepadAxisFromString", {{"str", "str | None"}}, "int", "Convert a string into SDL_GamepadAxis enum. str: string representing a SDL_Gamepad axis. Returns the SDL_GamepadAxis enum corresponding to the input string, or `SDL_GAMEPAD_AXIS_INVALID` if no match was found.", [](Args &a) -> Value {
-		ensure(SDL_INIT_GAMEPAD, "GetGamepadAxisFromString", a.line, a.col);
+	bindAs(m, "SDL_GetGamepadAxisFromString", {{"str", "str | None"}}, "int", "Convert a string into SDL_GamepadAxis enum. str: string representing a SDL_Gamepad axis. Returns the SDL_GamepadAxis enum corresponding to the input string, or `SDL_GAMEPAD_AXIS_INVALID` if no match was found.", [](Args &a) -> Value {
+		ensure(SDL_INIT_GAMEPAD, "Gamepad.axis_from_string", a.line, a.col);
 		std::string s0 = a.has(0) ? a.s(0) : std::string();
 		long long r = (long long)::SDL_GetGamepadAxisFromString((a.has(0) ? s0.c_str() : nullptr));
 		return Value::Int(r);
 	});
-	m.fn("GetGamepadStringForAxis", {{"axis", "int"}}, "str | None", "Convert from an SDL_GamepadAxis enum to a string. axis: an enum value for a given SDL_GamepadAxis. Returns a string for the given axis, or NULL if an invalid axis is specified. The string returned is of the format used by SDL_Gamepad mapping strings.", [](Args &a) -> Value {
-		ensure(SDL_INIT_GAMEPAD, "GetGamepadStringForAxis", a.line, a.col);
+	bindAs(m, "SDL_GetGamepadStringForAxis", {{"axis", "int"}}, "str | None", "Convert from an SDL_GamepadAxis enum to a string. axis: an enum value for a given SDL_GamepadAxis. Returns a string for the given axis, or NULL if an invalid axis is specified. The string returned is of the format used by SDL_Gamepad mapping strings.", [](Args &a) -> Value {
+		ensure(SDL_INIT_GAMEPAD, "Gamepad.string_for_axis", a.line, a.col);
 		const char *r  = ::SDL_GetGamepadStringForAxis((SDL_GamepadAxis)a.i(0));
 		Value out = str(r);
 		return out;
 	});
-	m.fn("GamepadHasAxis", {{"gamepad", "Gamepad | None"}, {"axis", "int"}}, "bool", "Query whether a gamepad has a given axis. gamepad: a gamepad. axis: an axis enum value (an SDL_GamepadAxis value). Returns true if the gamepad has this axis, false otherwise.", [](Args &a) -> Value {
-		ensure(SDL_INIT_GAMEPAD, "GamepadHasAxis", a.line, a.col);
+	bindAs(m, "SDL_GamepadHasAxis", {{"gamepad", "Gamepad | None"}, {"axis", "int"}}, "bool", "Query whether a gamepad has a given axis. gamepad: a gamepad. axis: an axis enum value (an SDL_GamepadAxis value). Returns true if the gamepad has this axis, false otherwise.", [](Args &a) -> Value {
+		ensure(SDL_INIT_GAMEPAD, "Gamepad.has_axis", a.line, a.col);
 		auto *p0 = (SDL_Gamepad *)ptrOrNull(a.v(0), K_Gamepad, a.line, a.col);
 		bool r = ::SDL_GamepadHasAxis(p0, (SDL_GamepadAxis)a.i(1));
 		return Value::Bool(r);
 	});
-	m.fn("GetGamepadAxis", {{"gamepad", "Gamepad | None"}, {"axis", "int"}}, "int", "Get the current state of an axis control on a gamepad. gamepad: a gamepad. axis: an axis index (one of the SDL_GamepadAxis values). Returns axis state.", [](Args &a) -> Value {
-		ensure(SDL_INIT_GAMEPAD, "GetGamepadAxis", a.line, a.col);
+	bindAs(m, "SDL_GetGamepadAxis", {{"gamepad", "Gamepad | None"}, {"axis", "int"}}, "int", "Get the current state of an axis control on a gamepad. gamepad: a gamepad. axis: an axis index (one of the SDL_GamepadAxis values). Returns axis state.", [](Args &a) -> Value {
+		ensure(SDL_INIT_GAMEPAD, "Gamepad.axis", a.line, a.col);
 		auto *p0 = (SDL_Gamepad *)ptrOrNull(a.v(0), K_Gamepad, a.line, a.col);
 		long long r = (long long)::SDL_GetGamepadAxis(p0, (SDL_GamepadAxis)a.i(1));
 		return Value::Int(r);
 	});
-	m.fn("GetGamepadButtonFromString", {{"str", "str | None"}}, "int", "Convert a string into an SDL_GamepadButton enum. str: string representing a SDL_Gamepad button. Returns the SDL_GamepadButton enum corresponding to the input string, or `SDL_GAMEPAD_BUTTON_INVALID` if no match was found.", [](Args &a) -> Value {
-		ensure(SDL_INIT_GAMEPAD, "GetGamepadButtonFromString", a.line, a.col);
+	bindAs(m, "SDL_GetGamepadButtonFromString", {{"str", "str | None"}}, "int", "Convert a string into an SDL_GamepadButton enum. str: string representing a SDL_Gamepad button. Returns the SDL_GamepadButton enum corresponding to the input string, or `SDL_GAMEPAD_BUTTON_INVALID` if no match was found.", [](Args &a) -> Value {
+		ensure(SDL_INIT_GAMEPAD, "Gamepad.button_from_string", a.line, a.col);
 		std::string s0 = a.has(0) ? a.s(0) : std::string();
 		long long r = (long long)::SDL_GetGamepadButtonFromString((a.has(0) ? s0.c_str() : nullptr));
 		return Value::Int(r);
 	});
-	m.fn("GetGamepadStringForButton", {{"button", "int"}}, "str | None", "Convert from an SDL_GamepadButton enum to a string. button: an enum value for a given SDL_GamepadButton. Returns a string for the given button, or NULL if an invalid button is specified. The string returned is of the format used by SDL_Gamepad mapping strings.", [](Args &a) -> Value {
-		ensure(SDL_INIT_GAMEPAD, "GetGamepadStringForButton", a.line, a.col);
+	bindAs(m, "SDL_GetGamepadStringForButton", {{"button", "int"}}, "str | None", "Convert from an SDL_GamepadButton enum to a string. button: an enum value for a given SDL_GamepadButton. Returns a string for the given button, or NULL if an invalid button is specified. The string returned is of the format used by SDL_Gamepad mapping strings.", [](Args &a) -> Value {
+		ensure(SDL_INIT_GAMEPAD, "Gamepad.string_for_button", a.line, a.col);
 		const char *r  = ::SDL_GetGamepadStringForButton((SDL_GamepadButton)a.i(0));
 		Value out = str(r);
 		return out;
 	});
-	m.fn("GamepadHasButton", {{"gamepad", "Gamepad | None"}, {"button", "int"}}, "bool", "Query whether a gamepad has a given button. gamepad: a gamepad. button: a button enum value (an SDL_GamepadButton value). Returns true if the gamepad has this button, false otherwise.", [](Args &a) -> Value {
-		ensure(SDL_INIT_GAMEPAD, "GamepadHasButton", a.line, a.col);
+	bindAs(m, "SDL_GamepadHasButton", {{"gamepad", "Gamepad | None"}, {"button", "int"}}, "bool", "Query whether a gamepad has a given button. gamepad: a gamepad. button: a button enum value (an SDL_GamepadButton value). Returns true if the gamepad has this button, false otherwise.", [](Args &a) -> Value {
+		ensure(SDL_INIT_GAMEPAD, "Gamepad.has_button", a.line, a.col);
 		auto *p0 = (SDL_Gamepad *)ptrOrNull(a.v(0), K_Gamepad, a.line, a.col);
 		bool r = ::SDL_GamepadHasButton(p0, (SDL_GamepadButton)a.i(1));
 		return Value::Bool(r);
 	});
-	m.fn("GetGamepadButton", {{"gamepad", "Gamepad | None"}, {"button", "int"}}, "bool", "Get the current state of a button on a gamepad. gamepad: a gamepad. button: a button index (one of the SDL_GamepadButton values). Returns true if the button is pressed, false otherwise.", [](Args &a) -> Value {
-		ensure(SDL_INIT_GAMEPAD, "GetGamepadButton", a.line, a.col);
+	bindAs(m, "SDL_GetGamepadButton", {{"gamepad", "Gamepad | None"}, {"button", "int"}}, "bool", "Get the current state of a button on a gamepad. gamepad: a gamepad. button: a button index (one of the SDL_GamepadButton values). Returns true if the button is pressed, false otherwise.", [](Args &a) -> Value {
+		ensure(SDL_INIT_GAMEPAD, "Gamepad.button", a.line, a.col);
 		auto *p0 = (SDL_Gamepad *)ptrOrNull(a.v(0), K_Gamepad, a.line, a.col);
 		bool r = ::SDL_GetGamepadButton(p0, (SDL_GamepadButton)a.i(1));
 		return Value::Bool(r);
 	});
-	m.fn("GetGamepadButtonLabelForType", {{"type", "int"}, {"button", "int"}}, "int", "Get the label of a button on a gamepad. type: the type of gamepad to check. button: a button index (one of the SDL_GamepadButton values). Returns the SDL_GamepadButtonLabel enum corresponding to the button label.", [](Args &a) -> Value {
-		ensure(SDL_INIT_GAMEPAD, "GetGamepadButtonLabelForType", a.line, a.col);
+	bindAs(m, "SDL_GetGamepadButtonLabelForType", {{"type", "int"}, {"button", "int"}}, "int", "Get the label of a button on a gamepad. type: the type of gamepad to check. button: a button index (one of the SDL_GamepadButton values). Returns the SDL_GamepadButtonLabel enum corresponding to the button label.", [](Args &a) -> Value {
+		ensure(SDL_INIT_GAMEPAD, "Gamepad.button_label_for_type", a.line, a.col);
 		long long r = (long long)::SDL_GetGamepadButtonLabelForType((SDL_GamepadType)a.i(0), (SDL_GamepadButton)a.i(1));
 		return Value::Int(r);
 	});
-	m.fn("GetGamepadButtonLabel", {{"gamepad", "Gamepad | None"}, {"button", "int"}}, "int", "Get the label of a button on a gamepad. gamepad: a gamepad. button: a button index (one of the SDL_GamepadButton values). Returns the SDL_GamepadButtonLabel enum corresponding to the button label.", [](Args &a) -> Value {
-		ensure(SDL_INIT_GAMEPAD, "GetGamepadButtonLabel", a.line, a.col);
+	bindAs(m, "SDL_GetGamepadButtonLabel", {{"gamepad", "Gamepad | None"}, {"button", "int"}}, "int", "Get the label of a button on a gamepad. gamepad: a gamepad. button: a button index (one of the SDL_GamepadButton values). Returns the SDL_GamepadButtonLabel enum corresponding to the button label.", [](Args &a) -> Value {
+		ensure(SDL_INIT_GAMEPAD, "Gamepad.button_label", a.line, a.col);
 		auto *p0 = (SDL_Gamepad *)ptrOrNull(a.v(0), K_Gamepad, a.line, a.col);
 		long long r = (long long)::SDL_GetGamepadButtonLabel(p0, (SDL_GamepadButton)a.i(1));
 		return Value::Int(r);
 	});
-	m.fn("GetNumGamepadTouchpads", {{"gamepad", "Gamepad | None"}}, "int", "Get the number of touchpads on a gamepad. gamepad: a gamepad. Returns number of touchpads.", [](Args &a) -> Value {
-		ensure(SDL_INIT_GAMEPAD, "GetNumGamepadTouchpads", a.line, a.col);
+	bindAs(m, "SDL_GetNumGamepadTouchpads", {{"gamepad", "Gamepad | None"}}, "int", "Get the number of touchpads on a gamepad. gamepad: a gamepad. Returns number of touchpads.", [](Args &a) -> Value {
+		ensure(SDL_INIT_GAMEPAD, "Gamepad.num_touchpads", a.line, a.col);
 		auto *p0 = (SDL_Gamepad *)ptrOrNull(a.v(0), K_Gamepad, a.line, a.col);
 		long long r = (long long)::SDL_GetNumGamepadTouchpads(p0);
 		return Value::Int(r);
 	});
-	m.fn("GetNumGamepadTouchpadFingers", {{"gamepad", "Gamepad | None"}, {"touchpad", "int"}}, "int", "Get the number of supported simultaneous fingers on a touchpad on a game gamepad. gamepad: a gamepad. touchpad: a touchpad. Returns number of supported simultaneous fingers.", [](Args &a) -> Value {
-		ensure(SDL_INIT_GAMEPAD, "GetNumGamepadTouchpadFingers", a.line, a.col);
+	bindAs(m, "SDL_GetNumGamepadTouchpadFingers", {{"gamepad", "Gamepad | None"}, {"touchpad", "int"}}, "int", "Get the number of supported simultaneous fingers on a touchpad on a game gamepad. gamepad: a gamepad. touchpad: a touchpad. Returns number of supported simultaneous fingers.", [](Args &a) -> Value {
+		ensure(SDL_INIT_GAMEPAD, "Gamepad.num_touchpad_fingers", a.line, a.col);
 		auto *p0 = (SDL_Gamepad *)ptrOrNull(a.v(0), K_Gamepad, a.line, a.col);
 		long long r = (long long)::SDL_GetNumGamepadTouchpadFingers(p0, (int)a.i(1));
 		return Value::Int(r);
 	});
-	m.fn("GetGamepadTouchpadFinger", {{"gamepad", "Gamepad | None"}, {"touchpad", "int"}, {"finger", "int"}, {"down?", "any"}, {"x?", "any"}, {"y?", "any"}, {"pressure?", "any"}}, "None", "Get the current state of a finger on a touchpad on a gamepad. gamepad: a gamepad. touchpad: a touchpad. finger: a finger. down: a pointer filled with true if the finger is down, false otherwise, may be NULL. x: a pointer filled with the x position, normalized 0 to 1, with the origin in the upper left, may be NULL. y: a pointer filled with the y position, normalized 0 to 1, with the origin in the upper left, may be NULL. pressure: a pointer filled with pressure value, may be NULL. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_GAMEPAD, "GetGamepadTouchpadFinger", a.line, a.col);
+	bindAs(m, "SDL_GetGamepadTouchpadFinger", {{"gamepad", "Gamepad | None"}, {"touchpad", "int"}, {"finger", "int"}, {"down?", "any"}, {"x?", "any"}, {"y?", "any"}, {"pressure?", "any"}}, "None", "Get the current state of a finger on a touchpad on a gamepad. gamepad: a gamepad. touchpad: a touchpad. finger: a finger. down: a pointer filled with true if the finger is down, false otherwise, may be NULL. x: a pointer filled with the x position, normalized 0 to 1, with the origin in the upper left, may be NULL. y: a pointer filled with the y position, normalized 0 to 1, with the origin in the upper left, may be NULL. pressure: a pointer filled with pressure value, may be NULL. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_GAMEPAD, "Gamepad.touchpad_finger", a.line, a.col);
 		auto *p0 = (SDL_Gamepad *)ptrOrNull(a.v(0), K_Gamepad, a.line, a.col);
 		bool p3 = a.has(3) && truth(deref(a.v(3)), "down", "", a.line, a.col);
 		float p4 = a.has(4) ? (float)num(deref(a.v(4)), "x", "", a.line, a.col) : 0;
 		float p5 = a.has(5) ? (float)num(deref(a.v(5)), "y", "", a.line, a.col) : 0;
 		float p6 = a.has(6) ? (float)num(deref(a.v(6)), "pressure", "", a.line, a.col) : 0;
-		if (!::SDL_GetGamepadTouchpadFinger(p0, (int)a.i(1), (int)a.i(2), &p3, &p4, &p5, &p6)) fail("GetGamepadTouchpadFinger", a.line, a.col);
+		if (!::SDL_GetGamepadTouchpadFinger(p0, (int)a.i(1), (int)a.i(2), &p3, &p4, &p5, &p6)) fail("Gamepad.touchpad_finger", a.line, a.col);
 		if (3 < a.size()) writeBack(a.v(3), Value::Bool(p3));
 		if (4 < a.size()) writeBack(a.v(4), Value::Float(p4));
 		if (5 < a.size()) writeBack(a.v(5), Value::Float(p5));
 		if (6 < a.size()) writeBack(a.v(6), Value::Float(p6));
 		return Value::None();
 	});
-	m.fn("GamepadHasSensor", {{"gamepad", "Gamepad | None"}, {"type", "int"}}, "bool", "Return whether a gamepad has a particular sensor. gamepad: the gamepad to query. type: the type of sensor to query. Returns true if the sensor exists, false otherwise.", [](Args &a) -> Value {
-		ensure(SDL_INIT_GAMEPAD, "GamepadHasSensor", a.line, a.col);
+	bindAs(m, "SDL_GamepadHasSensor", {{"gamepad", "Gamepad | None"}, {"type", "int"}}, "bool", "Return whether a gamepad has a particular sensor. gamepad: the gamepad to query. type: the type of sensor to query. Returns true if the sensor exists, false otherwise.", [](Args &a) -> Value {
+		ensure(SDL_INIT_GAMEPAD, "Gamepad.has_sensor", a.line, a.col);
 		auto *p0 = (SDL_Gamepad *)ptrOrNull(a.v(0), K_Gamepad, a.line, a.col);
 		bool r = ::SDL_GamepadHasSensor(p0, (SDL_SensorType)a.i(1));
 		return Value::Bool(r);
 	});
-	m.fn("SetGamepadSensorEnabled", {{"gamepad", "Gamepad | None"}, {"type", "int"}, {"enabled", "bool"}}, "None", "Set whether data reporting for a gamepad sensor is enabled. gamepad: the gamepad to update. type: the type of sensor to enable/disable. enabled: whether data reporting should be enabled. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_GAMEPAD, "SetGamepadSensorEnabled", a.line, a.col);
+	bindAs(m, "SDL_SetGamepadSensorEnabled", {{"gamepad", "Gamepad | None"}, {"type", "int"}, {"enabled", "bool"}}, "None", "Set whether data reporting for a gamepad sensor is enabled. gamepad: the gamepad to update. type: the type of sensor to enable/disable. enabled: whether data reporting should be enabled. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_GAMEPAD, "Gamepad.set_sensor_enabled", a.line, a.col);
 		auto *p0 = (SDL_Gamepad *)ptrOrNull(a.v(0), K_Gamepad, a.line, a.col);
-		if (!::SDL_SetGamepadSensorEnabled(p0, (SDL_SensorType)a.i(1), a.b(2))) fail("SetGamepadSensorEnabled", a.line, a.col);
+		if (!::SDL_SetGamepadSensorEnabled(p0, (SDL_SensorType)a.i(1), a.b(2))) fail("Gamepad.set_sensor_enabled", a.line, a.col);
 		return Value::None();
 	});
-	m.fn("GamepadSensorEnabled", {{"gamepad", "Gamepad | None"}, {"type", "int"}}, "bool", "Query whether sensor data reporting is enabled for a gamepad. gamepad: the gamepad to query. type: the type of sensor to query. Returns true if the sensor is enabled, false otherwise.", [](Args &a) -> Value {
-		ensure(SDL_INIT_GAMEPAD, "GamepadSensorEnabled", a.line, a.col);
+	bindAs(m, "SDL_GamepadSensorEnabled", {{"gamepad", "Gamepad | None"}, {"type", "int"}}, "bool", "Query whether sensor data reporting is enabled for a gamepad. gamepad: the gamepad to query. type: the type of sensor to query. Returns true if the sensor is enabled, false otherwise.", [](Args &a) -> Value {
+		ensure(SDL_INIT_GAMEPAD, "Gamepad.sensor_enabled", a.line, a.col);
 		auto *p0 = (SDL_Gamepad *)ptrOrNull(a.v(0), K_Gamepad, a.line, a.col);
 		bool r = ::SDL_GamepadSensorEnabled(p0, (SDL_SensorType)a.i(1));
 		return Value::Bool(r);
 	});
-	m.fn("GetGamepadSensorDataRate", {{"gamepad", "Gamepad | None"}, {"type", "int"}}, "float", "Get the data rate (number of events per second) of a gamepad sensor. gamepad: the gamepad to query. type: the type of sensor to query. Returns the data rate, or 0.0f if the data rate is not available.", [](Args &a) -> Value {
-		ensure(SDL_INIT_GAMEPAD, "GetGamepadSensorDataRate", a.line, a.col);
+	bindAs(m, "SDL_GetGamepadSensorDataRate", {{"gamepad", "Gamepad | None"}, {"type", "int"}}, "float", "Get the data rate (number of events per second) of a gamepad sensor. gamepad: the gamepad to query. type: the type of sensor to query. Returns the data rate, or 0.0f if the data rate is not available.", [](Args &a) -> Value {
+		ensure(SDL_INIT_GAMEPAD, "Gamepad.sensor_data_rate", a.line, a.col);
 		auto *p0 = (SDL_Gamepad *)ptrOrNull(a.v(0), K_Gamepad, a.line, a.col);
 		double r = ::SDL_GetGamepadSensorDataRate(p0, (SDL_SensorType)a.i(1));
 		return Value::Float(r);
 	});
-	m.fn("GetGamepadSensorData", {{"gamepad", "Gamepad | None"}, {"type", "int"}, {"data", "any"}, {"num_values", "int"}}, "None", "Get the current state of a gamepad sensor. gamepad: the gamepad to query. type: the type of sensor to query. data: a pointer filled with the current sensor state. num_values: the number of values to write to data. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_GAMEPAD, "GetGamepadSensorData", a.line, a.col);
+	bindAs(m, "SDL_GetGamepadSensorData", {{"gamepad", "Gamepad | None"}, {"type", "int"}, {"data", "any"}, {"num_values", "int"}}, "None", "Get the current state of a gamepad sensor. gamepad: the gamepad to query. type: the type of sensor to query. data: a pointer filled with the current sensor state. num_values: the number of values to write to data. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_GAMEPAD, "Gamepad.sensor_data", a.line, a.col);
 		auto *p0 = (SDL_Gamepad *)ptrOrNull(a.v(0), K_Gamepad, a.line, a.col);
 		float p2 = a.has(2) ? (float)num(deref(a.v(2)), "data", "", a.line, a.col) : 0;
-		if (!::SDL_GetGamepadSensorData(p0, (SDL_SensorType)a.i(1), &p2, (int)a.i(3))) fail("GetGamepadSensorData", a.line, a.col);
+		if (!::SDL_GetGamepadSensorData(p0, (SDL_SensorType)a.i(1), &p2, (int)a.i(3))) fail("Gamepad.sensor_data", a.line, a.col);
 		if (2 < a.size()) writeBack(a.v(2), Value::Float(p2));
 		return Value::None();
 	});
-	m.fn("RumbleGamepad", {{"gamepad", "Gamepad | None"}, {"low_frequency_rumble", "int"}, {"high_frequency_rumble", "int"}, {"duration_ms", "int"}}, "None", "Start a rumble effect on a gamepad. gamepad: the gamepad to vibrate. low_frequency_rumble: the intensity of the low frequency (left) rumble motor, from 0 to 0xFFFF. high_frequency_rumble: the intensity of the high frequency (right) rumble motor, from 0 to 0xFFFF. duration_ms: the duration of the rumble effect, in milliseconds. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_GAMEPAD, "RumbleGamepad", a.line, a.col);
+	bindAs(m, "SDL_RumbleGamepad", {{"gamepad", "Gamepad | None"}, {"low_frequency_rumble", "int"}, {"high_frequency_rumble", "int"}, {"duration_ms", "int"}}, "None", "Start a rumble effect on a gamepad. gamepad: the gamepad to vibrate. low_frequency_rumble: the intensity of the low frequency (left) rumble motor, from 0 to 0xFFFF. high_frequency_rumble: the intensity of the high frequency (right) rumble motor, from 0 to 0xFFFF. duration_ms: the duration of the rumble effect, in milliseconds. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_GAMEPAD, "Gamepad.rumble", a.line, a.col);
 		auto *p0 = (SDL_Gamepad *)ptrOrNull(a.v(0), K_Gamepad, a.line, a.col);
-		if (!::SDL_RumbleGamepad(p0, (Uint16)a.i(1), (Uint16)a.i(2), (Uint32)a.i(3))) fail("RumbleGamepad", a.line, a.col);
+		if (!::SDL_RumbleGamepad(p0, (Uint16)a.i(1), (Uint16)a.i(2), (Uint32)a.i(3))) fail("Gamepad.rumble", a.line, a.col);
 		return Value::None();
 	});
-	m.fn("RumbleGamepadTriggers", {{"gamepad", "Gamepad | None"}, {"left_rumble", "int"}, {"right_rumble", "int"}, {"duration_ms", "int"}}, "None", "Start a rumble effect in the gamepad's triggers. gamepad: the gamepad to vibrate. left_rumble: the intensity of the left trigger rumble motor, from 0 to 0xFFFF. right_rumble: the intensity of the right trigger rumble motor, from 0 to 0xFFFF. duration_ms: the duration of the rumble effect, in milliseconds. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_GAMEPAD, "RumbleGamepadTriggers", a.line, a.col);
+	bindAs(m, "SDL_RumbleGamepadTriggers", {{"gamepad", "Gamepad | None"}, {"left_rumble", "int"}, {"right_rumble", "int"}, {"duration_ms", "int"}}, "None", "Start a rumble effect in the gamepad's triggers. gamepad: the gamepad to vibrate. left_rumble: the intensity of the left trigger rumble motor, from 0 to 0xFFFF. right_rumble: the intensity of the right trigger rumble motor, from 0 to 0xFFFF. duration_ms: the duration of the rumble effect, in milliseconds. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_GAMEPAD, "Gamepad.rumble_triggers", a.line, a.col);
 		auto *p0 = (SDL_Gamepad *)ptrOrNull(a.v(0), K_Gamepad, a.line, a.col);
-		if (!::SDL_RumbleGamepadTriggers(p0, (Uint16)a.i(1), (Uint16)a.i(2), (Uint32)a.i(3))) fail("RumbleGamepadTriggers", a.line, a.col);
+		if (!::SDL_RumbleGamepadTriggers(p0, (Uint16)a.i(1), (Uint16)a.i(2), (Uint32)a.i(3))) fail("Gamepad.rumble_triggers", a.line, a.col);
 		return Value::None();
 	});
-	m.fn("SetGamepadLED", {{"gamepad", "Gamepad | None"}, {"red", "int"}, {"green", "int"}, {"blue", "int"}}, "None", "Update a gamepad's LED color. gamepad: the gamepad to update. red: the intensity of the red LED. green: the intensity of the green LED. blue: the intensity of the blue LED. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_GAMEPAD, "SetGamepadLED", a.line, a.col);
+	bindAs(m, "SDL_SetGamepadLED", {{"gamepad", "Gamepad | None"}, {"red", "int"}, {"green", "int"}, {"blue", "int"}}, "None", "Update a gamepad's LED color. gamepad: the gamepad to update. red: the intensity of the red LED. green: the intensity of the green LED. blue: the intensity of the blue LED. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_GAMEPAD, "Gamepad.set_led", a.line, a.col);
 		auto *p0 = (SDL_Gamepad *)ptrOrNull(a.v(0), K_Gamepad, a.line, a.col);
-		if (!::SDL_SetGamepadLED(p0, (Uint8)a.i(1), (Uint8)a.i(2), (Uint8)a.i(3))) fail("SetGamepadLED", a.line, a.col);
+		if (!::SDL_SetGamepadLED(p0, (Uint8)a.i(1), (Uint8)a.i(2), (Uint8)a.i(3))) fail("Gamepad.set_led", a.line, a.col);
 		return Value::None();
 	});
-	m.fn("SendGamepadEffect", {{"gamepad", "Gamepad | None"}, {"data", "list | str | None"}}, "None", "Send a gamepad specific effect packet. gamepad: the gamepad to affect. data: the data to send to the gamepad. size: the size of the data to send to the gamepad. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_GAMEPAD, "SendGamepadEffect", a.line, a.col);
+	bindAs(m, "SDL_SendGamepadEffect", {{"gamepad", "Gamepad | None"}, {"data", "list | str | None"}}, "None", "Send a gamepad specific effect packet. gamepad: the gamepad to affect. data: the data to send to the gamepad. size: the size of the data to send to the gamepad. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_GAMEPAD, "Gamepad.send_effect", a.line, a.col);
 		auto *p0 = (SDL_Gamepad *)ptrOrNull(a.v(0), K_Gamepad, a.line, a.col);
 		std::string p1 = a.has(1) ? bytesArg(a.v(1), "data", a.line, a.col) : std::string();
-		if (!::SDL_SendGamepadEffect(p0, (p1.empty() ? nullptr : (const void *)p1.data()), (int)p1.size())) fail("SendGamepadEffect", a.line, a.col);
+		if (!::SDL_SendGamepadEffect(p0, (p1.empty() ? nullptr : (const void *)p1.data()), (int)p1.size())) fail("Gamepad.send_effect", a.line, a.col);
 		return Value::None();
 	});
-	m.fn("GetGamepadAppleSFSymbolsNameForButton", {{"gamepad", "Gamepad | None"}, {"button", "int"}}, "str | None", "Return the sfSymbolsName for a given button on a gamepad on Apple platforms. gamepad: the gamepad to query. button: a button on the gamepad. Returns the sfSymbolsName or NULL if the name can't be found.", [](Args &a) -> Value {
-		ensure(SDL_INIT_GAMEPAD, "GetGamepadAppleSFSymbolsNameForButton", a.line, a.col);
+	bindAs(m, "SDL_GetGamepadAppleSFSymbolsNameForButton", {{"gamepad", "Gamepad | None"}, {"button", "int"}}, "str | None", "Return the sfSymbolsName for a given button on a gamepad on Apple platforms. gamepad: the gamepad to query. button: a button on the gamepad. Returns the sfSymbolsName or NULL if the name can't be found.", [](Args &a) -> Value {
+		ensure(SDL_INIT_GAMEPAD, "Gamepad.apple_sf_symbols_name_for_button", a.line, a.col);
 		auto *p0 = (SDL_Gamepad *)ptrOrNull(a.v(0), K_Gamepad, a.line, a.col);
 		const char *r  = ::SDL_GetGamepadAppleSFSymbolsNameForButton(p0, (SDL_GamepadButton)a.i(1));
 		Value out = str(r);
 		return out;
 	});
-	m.fn("GetGamepadAppleSFSymbolsNameForAxis", {{"gamepad", "Gamepad | None"}, {"axis", "int"}}, "str | None", "Return the sfSymbolsName for a given axis on a gamepad on Apple platforms. gamepad: the gamepad to query. axis: an axis on the gamepad. Returns the sfSymbolsName or NULL if the name can't be found.", [](Args &a) -> Value {
-		ensure(SDL_INIT_GAMEPAD, "GetGamepadAppleSFSymbolsNameForAxis", a.line, a.col);
+	bindAs(m, "SDL_GetGamepadAppleSFSymbolsNameForAxis", {{"gamepad", "Gamepad | None"}, {"axis", "int"}}, "str | None", "Return the sfSymbolsName for a given axis on a gamepad on Apple platforms. gamepad: the gamepad to query. axis: an axis on the gamepad. Returns the sfSymbolsName or NULL if the name can't be found.", [](Args &a) -> Value {
+		ensure(SDL_INIT_GAMEPAD, "Gamepad.apple_sf_symbols_name_for_axis", a.line, a.col);
 		auto *p0 = (SDL_Gamepad *)ptrOrNull(a.v(0), K_Gamepad, a.line, a.col);
 		const char *r  = ::SDL_GetGamepadAppleSFSymbolsNameForAxis(p0, (SDL_GamepadAxis)a.i(1));
 		Value out = str(r);
 		return out;
 	});
-	m.fn("GPUSupportsShaderFormats", {{"format_flags", "int"}, {"name", "str | None"}}, "bool", "Checks for GPU runtime support. format_flags: a bitflag indicating which shader formats the app is able to provide. name: the preferred GPU driver, or NULL to let SDL pick the optimal driver. Returns true if supported, false otherwise.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "GPUSupportsShaderFormats", a.line, a.col);
+	bindAs(m, "SDL_GPUSupportsShaderFormats", {{"format_flags", "int"}, {"name", "str | None"}}, "bool", "Checks for GPU runtime support. format_flags: a bitflag indicating which shader formats the app is able to provide. name: the preferred GPU driver, or NULL to let SDL pick the optimal driver. Returns true if supported, false otherwise.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "GPUDevice.supports_shader_formats", a.line, a.col);
 		std::string s1 = a.has(1) ? a.s(1) : std::string();
 		bool r = ::SDL_GPUSupportsShaderFormats((SDL_GPUShaderFormat)a.i(0), (a.has(1) ? s1.c_str() : nullptr));
 		return Value::Bool(r);
 	});
-	m.fn("GPUSupportsProperties", {{"props", "Properties | int"}}, "bool", "Checks for GPU runtime support. props: the properties to use. Returns true if supported, false otherwise.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "GPUSupportsProperties", a.line, a.col);
+	bindAs(m, "SDL_GPUSupportsProperties", {{"props", "Properties | int"}}, "bool", "Checks for GPU runtime support. props: the properties to use. Returns true if supported, false otherwise.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "GPUDevice.supports_properties", a.line, a.col);
 		bool r = ::SDL_GPUSupportsProperties((SDL_PropertiesID)idOf(a.v(0), K_Properties, a.line, a.col));
 		return Value::Bool(r);
 	});
-	m.fn("CreateGPUDevice", {{"format_flags", "int"}, {"debug_mode", "bool"}, {"name", "str | None"}}, "GPUDevice | None", "Creates a GPU context. format_flags: a bitflag indicating which shader formats the app is able to provide. debug_mode: enable debug mode properties and validations. name: the preferred GPU driver, or NULL to let SDL pick the optimal driver. Returns a GPU context on success or NULL on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "CreateGPUDevice", a.line, a.col);
+	bindAs(m, "SDL_CreateGPUDevice", {{"format_flags", "int"}, {"debug_mode", "bool"}, {"name", "str | None"}}, "GPUDevice | None", "Creates a GPU context. format_flags: a bitflag indicating which shader formats the app is able to provide. debug_mode: enable debug mode properties and validations. name: the preferred GPU driver, or NULL to let SDL pick the optimal driver. Returns a GPU context on success or NULL on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "SDL.GPUDevice", a.line, a.col);
 		std::string s2 = a.has(2) ? a.s(2) : std::string();
 		auto *r = ::SDL_CreateGPUDevice((SDL_GPUShaderFormat)a.i(0), a.b(1), (a.has(2) ? s2.c_str() : nullptr));
-		if (!r) { fail("CreateGPUDevice", a.line, a.col); }
+		if (!r) { fail("SDL.GPUDevice", a.line, a.col); }
 		return own(K_GPUDevice, r);
 	});
-	m.fn("CreateGPUDeviceWithProperties", {{"props", "Properties | int"}}, "GPUDevice | None", "Creates a GPU context. props: the properties to use. Returns a GPU context on success or NULL on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "CreateGPUDeviceWithProperties", a.line, a.col);
+	bindAs(m, "SDL_CreateGPUDeviceWithProperties", {{"props", "Properties | int"}}, "GPUDevice | None", "Creates a GPU context. props: the properties to use. Returns a GPU context on success or NULL on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "GPUDevice.with_properties", a.line, a.col);
 		auto *r = ::SDL_CreateGPUDeviceWithProperties((SDL_PropertiesID)idOf(a.v(0), K_Properties, a.line, a.col));
-		if (!r) { fail("CreateGPUDeviceWithProperties", a.line, a.col); }
+		if (!r) { fail("GPUDevice.with_properties", a.line, a.col); }
 		return own(K_GPUDevice, r);
 	});
-	m.fn("GetNumGPUDrivers", {}, "int", "Get the number of GPU drivers compiled into SDL. Returns the number of built in GPU drivers.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "GetNumGPUDrivers", a.line, a.col);
+	bindAs(m, "SDL_GetNumGPUDrivers", {}, "int", "Get the number of GPU drivers compiled into SDL. Returns the number of built in GPU drivers.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "GPUDevice.num_drivers", a.line, a.col);
 		long long r = (long long)::SDL_GetNumGPUDrivers();
 		return Value::Int(r);
 	});
-	m.fn("GetGPUDriver", {{"index", "int"}}, "str | None", "Get the name of a built in GPU driver. index: the index of a GPU driver. Returns the name of the GPU driver with the given **index**.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "GetGPUDriver", a.line, a.col);
+	bindAs(m, "SDL_GetGPUDriver", {{"index", "int"}}, "str | None", "Get the name of a built in GPU driver. index: the index of a GPU driver. Returns the name of the GPU driver with the given **index**.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "GPUDevice.driver", a.line, a.col);
 		const char *r  = ::SDL_GetGPUDriver((int)a.i(0));
 		Value out = str(r);
 		return out;
 	});
-	m.fn("GetGPUDeviceDriver", {{"device", "GPUDevice | None"}}, "str | None", "Returns the name of the backend used to create this GPU context. device: a GPU context to query. Returns the name of the device's driver, or NULL on error.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "GetGPUDeviceDriver", a.line, a.col);
+	bindAs(m, "SDL_GetGPUDeviceDriver", {{"device", "GPUDevice | None"}}, "str | None", "Returns the name of the backend used to create this GPU context. device: a GPU context to query. Returns the name of the device's driver, or NULL on error.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "GPUDevice.driver", a.line, a.col);
 		auto *p0 = (SDL_GPUDevice *)ptrOrNull(a.v(0), K_GPUDevice, a.line, a.col);
 		const char *r  = ::SDL_GetGPUDeviceDriver(p0);
-		if (!r) fail("GetGPUDeviceDriver", a.line, a.col);
+		if (!r) fail("GPUDevice.driver", a.line, a.col);
 		Value out = str(r);
 		return out;
 	});
-	m.fn("GetGPUShaderFormats", {{"device", "GPUDevice | None"}}, "int", "Returns the supported shader formats for this GPU context. device: a GPU context to query. Returns a bitflag indicating which shader formats the driver is able to consume.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "GetGPUShaderFormats", a.line, a.col);
+	bindAs(m, "SDL_GetGPUShaderFormats", {{"device", "GPUDevice | None"}}, "int", "Returns the supported shader formats for this GPU context. device: a GPU context to query. Returns a bitflag indicating which shader formats the driver is able to consume.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "GPUDevice.shader_formats", a.line, a.col);
 		auto *p0 = (SDL_GPUDevice *)ptrOrNull(a.v(0), K_GPUDevice, a.line, a.col);
 		long long r = (long long)::SDL_GetGPUShaderFormats(p0);
 		return Value::Int(r);
 	});
-	m.fn("GetGPUDeviceProperties", {{"device", "GPUDevice | None"}}, "Properties | None", "Get the properties associated with a GPU device. device: a GPU context to query. Returns a valid property ID on success or 0 on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "GetGPUDeviceProperties", a.line, a.col);
+	bindAs(m, "SDL_GetGPUDeviceProperties", {{"device", "GPUDevice | None"}}, "Properties | None", "Get the properties associated with a GPU device. device: a GPU context to query. Returns a valid property ID on success or 0 on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "GPUDevice.properties", a.line, a.col);
 		auto *p0 = (SDL_GPUDevice *)ptrOrNull(a.v(0), K_GPUDevice, a.line, a.col);
 		auto r = ::SDL_GetGPUDeviceProperties(p0);
-		if (!r) { fail("GetGPUDeviceProperties", a.line, a.col); }
+		if (!r) { fail("GPUDevice.properties", a.line, a.col); }
 		return borrow(K_Properties, (void *)(uintptr_t)r, handleOf(a.v(0), K_GPUDevice, a.line, a.col));
 	});
-	m.fn("CreateGPUComputePipeline", {{"device", "GPUDevice | None"}, {"createinfo", "dict | GPUComputePipelineCreateInfo | None"}}, "GPUComputePipeline | None", "Creates a pipeline object to be used in a compute workflow. device: a GPU Context. createinfo: a struct describing the state of the compute pipeline to create. Returns a compute pipeline object on success, or NULL on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+	bindAs(m, "SDL_CreateGPUComputePipeline", {{"device", "GPUDevice | None"}, {"createinfo", "dict | GPUComputePipelineCreateInfo | None"}}, "GPUComputePipeline | None", "Creates a pipeline object to be used in a compute workflow. device: a GPU Context. createinfo: a struct describing the state of the compute pipeline to create. Returns a compute pipeline object on success, or NULL on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
 		Keep keep;
-		ensure(SDL_INIT_VIDEO, "CreateGPUComputePipeline", a.line, a.col);
+		ensure(SDL_INIT_VIDEO, "GPUDevice.create_compute_pipeline", a.line, a.col);
 		auto *p0 = (SDL_GPUDevice *)ptrOrNull(a.v(0), K_GPUDevice, a.line, a.col);
 		SDL_GPUComputePipelineCreateInfo p1; if (a.has(1)) p1 = GPUComputePipelineCreateInfo_from(a.v(1), keep, "createinfo", a.line, a.col);
 		auto *r = ::SDL_CreateGPUComputePipeline(p0, (a.has(1) ? &p1 : nullptr));
-		if (!r) { fail("CreateGPUComputePipeline", a.line, a.col); }
+		if (!r) { fail("GPUDevice.create_compute_pipeline", a.line, a.col); }
 		return own(K_GPUComputePipeline, r, {handleOf(a.v(0), K_GPUDevice, a.line, a.col)}, handleOf(a.v(0), K_GPUDevice, a.line, a.col)->p);
 	});
-	m.fn("CreateGPUGraphicsPipeline", {{"device", "GPUDevice | None"}, {"createinfo", "dict | GPUGraphicsPipelineCreateInfo | None"}}, "GPUGraphicsPipeline | None", "Creates a pipeline object to be used in a graphics workflow. device: a GPU Context. createinfo: a struct describing the state of the graphics pipeline to create. Returns a graphics pipeline object on success, or NULL on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+	bindAs(m, "SDL_CreateGPUGraphicsPipeline", {{"device", "GPUDevice | None"}, {"createinfo", "dict | GPUGraphicsPipelineCreateInfo | None"}}, "GPUGraphicsPipeline | None", "Creates a pipeline object to be used in a graphics workflow. device: a GPU Context. createinfo: a struct describing the state of the graphics pipeline to create. Returns a graphics pipeline object on success, or NULL on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
 		Keep keep;
-		ensure(SDL_INIT_VIDEO, "CreateGPUGraphicsPipeline", a.line, a.col);
+		ensure(SDL_INIT_VIDEO, "GPUDevice.create_graphics_pipeline", a.line, a.col);
 		auto *p0 = (SDL_GPUDevice *)ptrOrNull(a.v(0), K_GPUDevice, a.line, a.col);
 		SDL_GPUGraphicsPipelineCreateInfo p1; if (a.has(1)) p1 = GPUGraphicsPipelineCreateInfo_from(a.v(1), keep, "createinfo", a.line, a.col);
 		auto *r = ::SDL_CreateGPUGraphicsPipeline(p0, (a.has(1) ? &p1 : nullptr));
-		if (!r) { fail("CreateGPUGraphicsPipeline", a.line, a.col); }
+		if (!r) { fail("GPUDevice.create_graphics_pipeline", a.line, a.col); }
 		return own(K_GPUGraphicsPipeline, r, {handleOf(a.v(0), K_GPUDevice, a.line, a.col)}, handleOf(a.v(0), K_GPUDevice, a.line, a.col)->p);
 	});
-	m.fn("CreateGPUSampler", {{"device", "GPUDevice | None"}, {"createinfo", "dict | GPUSamplerCreateInfo | None"}}, "GPUSampler | None", "Creates a sampler object to be used when binding textures in a graphics workflow. device: a GPU Context. createinfo: a struct describing the state of the sampler to create. Returns a sampler object on success, or NULL on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+	bindAs(m, "SDL_CreateGPUSampler", {{"device", "GPUDevice | None"}, {"createinfo", "dict | GPUSamplerCreateInfo | None"}}, "GPUSampler | None", "Creates a sampler object to be used when binding textures in a graphics workflow. device: a GPU Context. createinfo: a struct describing the state of the sampler to create. Returns a sampler object on success, or NULL on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
 		Keep keep;
-		ensure(SDL_INIT_VIDEO, "CreateGPUSampler", a.line, a.col);
+		ensure(SDL_INIT_VIDEO, "GPUDevice.create_sampler", a.line, a.col);
 		auto *p0 = (SDL_GPUDevice *)ptrOrNull(a.v(0), K_GPUDevice, a.line, a.col);
 		SDL_GPUSamplerCreateInfo p1; if (a.has(1)) p1 = GPUSamplerCreateInfo_from(a.v(1), keep, "createinfo", a.line, a.col);
 		auto *r = ::SDL_CreateGPUSampler(p0, (a.has(1) ? &p1 : nullptr));
-		if (!r) { fail("CreateGPUSampler", a.line, a.col); }
+		if (!r) { fail("GPUDevice.create_sampler", a.line, a.col); }
 		return own(K_GPUSampler, r, {handleOf(a.v(0), K_GPUDevice, a.line, a.col)}, handleOf(a.v(0), K_GPUDevice, a.line, a.col)->p);
 	});
-	m.fn("CreateGPUShader", {{"device", "GPUDevice | None"}, {"createinfo", "dict | GPUShaderCreateInfo | None"}}, "GPUShader | None", "Creates a shader to be used when creating a graphics pipeline. device: a GPU Context. createinfo: a struct describing the state of the shader to create. Returns a shader object on success, or NULL on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+	bindAs(m, "SDL_CreateGPUShader", {{"device", "GPUDevice | None"}, {"createinfo", "dict | GPUShaderCreateInfo | None"}}, "GPUShader | None", "Creates a shader to be used when creating a graphics pipeline. device: a GPU Context. createinfo: a struct describing the state of the shader to create. Returns a shader object on success, or NULL on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
 		Keep keep;
-		ensure(SDL_INIT_VIDEO, "CreateGPUShader", a.line, a.col);
+		ensure(SDL_INIT_VIDEO, "GPUDevice.create_shader", a.line, a.col);
 		auto *p0 = (SDL_GPUDevice *)ptrOrNull(a.v(0), K_GPUDevice, a.line, a.col);
 		SDL_GPUShaderCreateInfo p1; if (a.has(1)) p1 = GPUShaderCreateInfo_from(a.v(1), keep, "createinfo", a.line, a.col);
 		auto *r = ::SDL_CreateGPUShader(p0, (a.has(1) ? &p1 : nullptr));
-		if (!r) { fail("CreateGPUShader", a.line, a.col); }
+		if (!r) { fail("GPUDevice.create_shader", a.line, a.col); }
 		return own(K_GPUShader, r, {handleOf(a.v(0), K_GPUDevice, a.line, a.col)}, handleOf(a.v(0), K_GPUDevice, a.line, a.col)->p);
 	});
-	m.fn("CreateGPUTexture", {{"device", "GPUDevice | None"}, {"createinfo", "dict | GPUTextureCreateInfo | None"}}, "GPUTexture | None", "Creates a texture object to be used in graphics or compute workflows. device: a GPU Context. createinfo: a struct describing the state of the texture to create. Returns a texture object on success, or NULL on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+	bindAs(m, "SDL_CreateGPUTexture", {{"device", "GPUDevice | None"}, {"createinfo", "dict | GPUTextureCreateInfo | None"}}, "GPUTexture | None", "Creates a texture object to be used in graphics or compute workflows. device: a GPU Context. createinfo: a struct describing the state of the texture to create. Returns a texture object on success, or NULL on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
 		Keep keep;
-		ensure(SDL_INIT_VIDEO, "CreateGPUTexture", a.line, a.col);
+		ensure(SDL_INIT_VIDEO, "GPUDevice.create_texture", a.line, a.col);
 		auto *p0 = (SDL_GPUDevice *)ptrOrNull(a.v(0), K_GPUDevice, a.line, a.col);
 		SDL_GPUTextureCreateInfo p1; if (a.has(1)) p1 = GPUTextureCreateInfo_from(a.v(1), keep, "createinfo", a.line, a.col);
 		auto *r = ::SDL_CreateGPUTexture(p0, (a.has(1) ? &p1 : nullptr));
-		if (!r) { fail("CreateGPUTexture", a.line, a.col); }
+		if (!r) { fail("GPUDevice.create_texture", a.line, a.col); }
 		return own(K_GPUTexture, r, {handleOf(a.v(0), K_GPUDevice, a.line, a.col)}, handleOf(a.v(0), K_GPUDevice, a.line, a.col)->p);
 	});
-	m.fn("CreateGPUBuffer", {{"device", "GPUDevice | None"}, {"createinfo", "dict | GPUBufferCreateInfo | None"}}, "GPUBuffer | None", "Creates a buffer object to be used in graphics or compute workflows. device: a GPU Context. createinfo: a struct describing the state of the buffer to create. Returns a buffer object on success, or NULL on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+	bindAs(m, "SDL_CreateGPUBuffer", {{"device", "GPUDevice | None"}, {"createinfo", "dict | GPUBufferCreateInfo | None"}}, "GPUBuffer | None", "Creates a buffer object to be used in graphics or compute workflows. device: a GPU Context. createinfo: a struct describing the state of the buffer to create. Returns a buffer object on success, or NULL on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
 		Keep keep;
-		ensure(SDL_INIT_VIDEO, "CreateGPUBuffer", a.line, a.col);
+		ensure(SDL_INIT_VIDEO, "GPUDevice.create_buffer", a.line, a.col);
 		auto *p0 = (SDL_GPUDevice *)ptrOrNull(a.v(0), K_GPUDevice, a.line, a.col);
 		SDL_GPUBufferCreateInfo p1; if (a.has(1)) p1 = GPUBufferCreateInfo_from(a.v(1), keep, "createinfo", a.line, a.col);
 		auto *r = ::SDL_CreateGPUBuffer(p0, (a.has(1) ? &p1 : nullptr));
-		if (!r) { fail("CreateGPUBuffer", a.line, a.col); }
+		if (!r) { fail("GPUDevice.create_buffer", a.line, a.col); }
 		return own(K_GPUBuffer, r, {handleOf(a.v(0), K_GPUDevice, a.line, a.col)}, handleOf(a.v(0), K_GPUDevice, a.line, a.col)->p);
 	});
-	m.fn("SetGPUBufferName", {{"device", "GPUDevice | None"}, {"buffer", "GPUBuffer | None"}, {"text", "str | None"}}, "None", "Sets an arbitrary string constant to label a buffer. device: a GPU Context. buffer: a buffer to attach the name to. text: a UTF-8 string constant to mark as the name of the buffer.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "SetGPUBufferName", a.line, a.col);
+	bindAs(m, "SDL_SetGPUBufferName", {{"device", "GPUDevice | None"}, {"buffer", "GPUBuffer | None"}, {"text", "str | None"}}, "None", "Sets an arbitrary string constant to label a buffer. device: a GPU Context. buffer: a buffer to attach the name to. text: a UTF-8 string constant to mark as the name of the buffer.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "GPUDevice.set_buffer_name", a.line, a.col);
 		auto *p0 = (SDL_GPUDevice *)ptrOrNull(a.v(0), K_GPUDevice, a.line, a.col);
 		auto *p1 = (SDL_GPUBuffer *)ptrOrNull(a.v(1), K_GPUBuffer, a.line, a.col);
 		std::string s2 = a.has(2) ? a.s(2) : std::string();
 		::SDL_SetGPUBufferName(p0, p1, (a.has(2) ? s2.c_str() : nullptr));
 		return Value::None();
 	});
-	m.fn("SetGPUTextureName", {{"device", "GPUDevice | None"}, {"texture", "GPUTexture | None"}, {"text", "str | None"}}, "None", "Sets an arbitrary string constant to label a texture. device: a GPU Context. texture: a texture to attach the name to. text: a UTF-8 string constant to mark as the name of the texture.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "SetGPUTextureName", a.line, a.col);
+	bindAs(m, "SDL_SetGPUTextureName", {{"device", "GPUDevice | None"}, {"texture", "GPUTexture | None"}, {"text", "str | None"}}, "None", "Sets an arbitrary string constant to label a texture. device: a GPU Context. texture: a texture to attach the name to. text: a UTF-8 string constant to mark as the name of the texture.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "GPUDevice.set_texture_name", a.line, a.col);
 		auto *p0 = (SDL_GPUDevice *)ptrOrNull(a.v(0), K_GPUDevice, a.line, a.col);
 		auto *p1 = (SDL_GPUTexture *)ptrOrNull(a.v(1), K_GPUTexture, a.line, a.col);
 		std::string s2 = a.has(2) ? a.s(2) : std::string();
 		::SDL_SetGPUTextureName(p0, p1, (a.has(2) ? s2.c_str() : nullptr));
 		return Value::None();
 	});
-	m.fn("InsertGPUDebugLabel", {{"command_buffer", "GPUCommandBuffer | None"}, {"text", "str | None"}}, "None", "Inserts an arbitrary string label into the command buffer callstream. command_buffer: a command buffer. text: a UTF-8 string constant to insert as the label.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "InsertGPUDebugLabel", a.line, a.col);
+	bindAs(m, "SDL_InsertGPUDebugLabel", {{"command_buffer", "GPUCommandBuffer | None"}, {"text", "str | None"}}, "None", "Inserts an arbitrary string label into the command buffer callstream. command_buffer: a command buffer. text: a UTF-8 string constant to insert as the label.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "GPUCommandBuffer.insert_debug_label", a.line, a.col);
 		auto *p0 = (SDL_GPUCommandBuffer *)ptrOrNull(a.v(0), K_GPUCommandBuffer, a.line, a.col);
 		std::string s1 = a.has(1) ? a.s(1) : std::string();
 		::SDL_InsertGPUDebugLabel(p0, (a.has(1) ? s1.c_str() : nullptr));
 		return Value::None();
 	});
-	m.fn("PushGPUDebugGroup", {{"command_buffer", "GPUCommandBuffer | None"}, {"name", "str | None"}}, "None", "Begins a debug group with an arbitrary name. command_buffer: a command buffer. name: a UTF-8 string constant that names the group.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "PushGPUDebugGroup", a.line, a.col);
+	bindAs(m, "SDL_PushGPUDebugGroup", {{"command_buffer", "GPUCommandBuffer | None"}, {"name", "str | None"}}, "None", "Begins a debug group with an arbitrary name. command_buffer: a command buffer. name: a UTF-8 string constant that names the group.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "GPUCommandBuffer.push_debug_group", a.line, a.col);
 		auto *p0 = (SDL_GPUCommandBuffer *)ptrOrNull(a.v(0), K_GPUCommandBuffer, a.line, a.col);
 		std::string s1 = a.has(1) ? a.s(1) : std::string();
 		::SDL_PushGPUDebugGroup(p0, (a.has(1) ? s1.c_str() : nullptr));
 		return Value::None();
 	});
-	m.fn("PopGPUDebugGroup", {{"command_buffer", "GPUCommandBuffer | None"}}, "None", "Ends the most-recently pushed debug group. command_buffer: a command buffer.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "PopGPUDebugGroup", a.line, a.col);
+	bindAs(m, "SDL_PopGPUDebugGroup", {{"command_buffer", "GPUCommandBuffer | None"}}, "None", "Ends the most-recently pushed debug group. command_buffer: a command buffer.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "GPUCommandBuffer.pop_debug_group", a.line, a.col);
 		auto *p0 = (SDL_GPUCommandBuffer *)ptrOrNull(a.v(0), K_GPUCommandBuffer, a.line, a.col);
 		::SDL_PopGPUDebugGroup(p0);
 		return Value::None();
 	});
-	m.fn("AcquireGPUCommandBuffer", {{"device", "GPUDevice | None"}}, "GPUCommandBuffer | None", "Acquire a command buffer. device: a GPU context. Returns a command buffer, or NULL on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "AcquireGPUCommandBuffer", a.line, a.col);
+	bindAs(m, "SDL_AcquireGPUCommandBuffer", {{"device", "GPUDevice | None"}}, "GPUCommandBuffer | None", "Acquire a command buffer. device: a GPU context. Returns a command buffer, or NULL on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "GPUDevice.acquire_command_buffer", a.line, a.col);
 		auto *p0 = (SDL_GPUDevice *)ptrOrNull(a.v(0), K_GPUDevice, a.line, a.col);
 		auto *r = ::SDL_AcquireGPUCommandBuffer(p0);
-		if (!r) { fail("AcquireGPUCommandBuffer", a.line, a.col); }
+		if (!r) { fail("GPUDevice.acquire_command_buffer", a.line, a.col); }
 		return borrow(K_GPUCommandBuffer, r, handleOf(a.v(0), K_GPUDevice, a.line, a.col));
 	});
-	m.fn("PushGPUVertexUniformData", {{"command_buffer", "GPUCommandBuffer | None"}, {"slot_index", "int"}, {"data", "list | str | None"}}, "None", "Pushes data to a vertex uniform slot on the command buffer. command_buffer: a command buffer. slot_index: the vertex uniform slot to push data to. data: client data to write. length: the length of the data to write.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "PushGPUVertexUniformData", a.line, a.col);
+	bindAs(m, "SDL_PushGPUVertexUniformData", {{"command_buffer", "GPUCommandBuffer | None"}, {"slot_index", "int"}, {"data", "list | str | None"}}, "None", "Pushes data to a vertex uniform slot on the command buffer. command_buffer: a command buffer. slot_index: the vertex uniform slot to push data to. data: client data to write. length: the length of the data to write.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "GPUCommandBuffer.push_vertex_uniform_data", a.line, a.col);
 		auto *p0 = (SDL_GPUCommandBuffer *)ptrOrNull(a.v(0), K_GPUCommandBuffer, a.line, a.col);
 		std::string p2 = a.has(2) ? bytesArg(a.v(2), "data", a.line, a.col) : std::string();
 		::SDL_PushGPUVertexUniformData(p0, (Uint32)a.i(1), (p2.empty() ? nullptr : (const void *)p2.data()), (Uint32)p2.size());
 		return Value::None();
 	});
-	m.fn("PushGPUFragmentUniformData", {{"command_buffer", "GPUCommandBuffer | None"}, {"slot_index", "int"}, {"data", "list | str | None"}}, "None", "Pushes data to a fragment uniform slot on the command buffer. command_buffer: a command buffer. slot_index: the fragment uniform slot to push data to. data: client data to write. length: the length of the data to write.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "PushGPUFragmentUniformData", a.line, a.col);
+	bindAs(m, "SDL_PushGPUFragmentUniformData", {{"command_buffer", "GPUCommandBuffer | None"}, {"slot_index", "int"}, {"data", "list | str | None"}}, "None", "Pushes data to a fragment uniform slot on the command buffer. command_buffer: a command buffer. slot_index: the fragment uniform slot to push data to. data: client data to write. length: the length of the data to write.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "GPUCommandBuffer.push_fragment_uniform_data", a.line, a.col);
 		auto *p0 = (SDL_GPUCommandBuffer *)ptrOrNull(a.v(0), K_GPUCommandBuffer, a.line, a.col);
 		std::string p2 = a.has(2) ? bytesArg(a.v(2), "data", a.line, a.col) : std::string();
 		::SDL_PushGPUFragmentUniformData(p0, (Uint32)a.i(1), (p2.empty() ? nullptr : (const void *)p2.data()), (Uint32)p2.size());
 		return Value::None();
 	});
-	m.fn("PushGPUComputeUniformData", {{"command_buffer", "GPUCommandBuffer | None"}, {"slot_index", "int"}, {"data", "list | str | None"}}, "None", "Pushes data to a uniform slot on the command buffer. command_buffer: a command buffer. slot_index: the uniform slot to push data to. data: client data to write. length: the length of the data to write.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "PushGPUComputeUniformData", a.line, a.col);
+	bindAs(m, "SDL_PushGPUComputeUniformData", {{"command_buffer", "GPUCommandBuffer | None"}, {"slot_index", "int"}, {"data", "list | str | None"}}, "None", "Pushes data to a uniform slot on the command buffer. command_buffer: a command buffer. slot_index: the uniform slot to push data to. data: client data to write. length: the length of the data to write.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "GPUCommandBuffer.push_compute_uniform_data", a.line, a.col);
 		auto *p0 = (SDL_GPUCommandBuffer *)ptrOrNull(a.v(0), K_GPUCommandBuffer, a.line, a.col);
 		std::string p2 = a.has(2) ? bytesArg(a.v(2), "data", a.line, a.col) : std::string();
 		::SDL_PushGPUComputeUniformData(p0, (Uint32)a.i(1), (p2.empty() ? nullptr : (const void *)p2.data()), (Uint32)p2.size());
 		return Value::None();
 	});
-	m.fn("BeginGPURenderPass", {{"command_buffer", "GPUCommandBuffer | None"}, {"color_target_infos", "list"}, {"depth_stencil_target_info", "dict | GPUDepthStencilTargetInfo | None"}}, "GPURenderPass | None", "Begins a render pass on a command buffer. command_buffer: a command buffer. color_target_infos: an array of texture subresources with corresponding clear values and load/store ops. num_color_targets: the number of color targets in the color_target_infos array. depth_stencil_target_info: a texture subresource with corresponding clear value and load/store ops, may be NULL. Returns a render pass handle.", [](Args &a) -> Value {
+	bindAs(m, "SDL_BeginGPURenderPass", {{"command_buffer", "GPUCommandBuffer | None"}, {"color_target_infos", "list"}, {"depth_stencil_target_info", "dict | GPUDepthStencilTargetInfo | None"}}, "GPURenderPass | None", "Begins a render pass on a command buffer. command_buffer: a command buffer. color_target_infos: an array of texture subresources with corresponding clear values and load/store ops. num_color_targets: the number of color targets in the color_target_infos array. depth_stencil_target_info: a texture subresource with corresponding clear value and load/store ops, may be NULL. Returns a render pass handle.", [](Args &a) -> Value {
 		Keep keep;
-		ensure(SDL_INIT_VIDEO, "BeginGPURenderPass", a.line, a.col);
+		ensure(SDL_INIT_VIDEO, "GPUCommandBuffer.begin_render_pass", a.line, a.col);
 		auto *p0 = (SDL_GPUCommandBuffer *)ptrOrNull(a.v(0), K_GPUCommandBuffer, a.line, a.col);
 		std::vector<SDL_GPUColorTargetInfo> p1; for (const auto &e : listOf(a.v(1), "color_target_infos", a.line, a.col)) p1.push_back(GPUColorTargetInfo_from(e, keep, "color_target_infos", a.line, a.col));
 		SDL_GPUDepthStencilTargetInfo p3; if (a.has(2)) p3 = GPUDepthStencilTargetInfo_from(a.v(2), keep, "depth_stencil_target_info", a.line, a.col);
@@ -1273,16 +1273,16 @@ void registerGenerated0(Module &m) {
 		if (!r) { return Value::None(); }
 		return borrow(K_GPURenderPass, r, handleOf(a.v(0), K_GPUCommandBuffer, a.line, a.col));
 	});
-	m.fn("BindGPUGraphicsPipeline", {{"render_pass", "GPURenderPass | None"}, {"graphics_pipeline", "GPUGraphicsPipeline | None"}}, "None", "Binds a graphics pipeline on a render pass to be used in rendering. render_pass: a render pass handle. graphics_pipeline: the graphics pipeline to bind.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "BindGPUGraphicsPipeline", a.line, a.col);
+	bindAs(m, "SDL_BindGPUGraphicsPipeline", {{"render_pass", "GPURenderPass | None"}, {"graphics_pipeline", "GPUGraphicsPipeline | None"}}, "None", "Binds a graphics pipeline on a render pass to be used in rendering. render_pass: a render pass handle. graphics_pipeline: the graphics pipeline to bind.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "GPURenderPass.bind_graphics_pipeline", a.line, a.col);
 		auto *p0 = (SDL_GPURenderPass *)ptrOrNull(a.v(0), K_GPURenderPass, a.line, a.col);
 		auto *p1 = (SDL_GPUGraphicsPipeline *)ptrOrNull(a.v(1), K_GPUGraphicsPipeline, a.line, a.col);
 		::SDL_BindGPUGraphicsPipeline(p0, p1);
 		return Value::None();
 	});
-	m.fn("SetGPUViewport", {{"render_pass", "GPURenderPass | None"}, {"viewport", "dict | GPUViewport | None"}}, "None", "Sets the current viewport state on a command buffer. render_pass: a render pass handle. viewport: the viewport to set.", [](Args &a) -> Value {
+	bindAs(m, "SDL_SetGPUViewport", {{"render_pass", "GPURenderPass | None"}, {"viewport", "dict | GPUViewport | None"}}, "None", "Sets the current viewport state on a command buffer. render_pass: a render pass handle. viewport: the viewport to set.", [](Args &a) -> Value {
 		Keep keep;
-		ensure(SDL_INIT_VIDEO, "SetGPUViewport", a.line, a.col);
+		ensure(SDL_INIT_VIDEO, "GPURenderPass.set_viewport", a.line, a.col);
 		auto *p0 = (SDL_GPURenderPass *)ptrOrNull(a.v(0), K_GPURenderPass, a.line, a.col);
 		SDL_GPUViewport p1; if (a.has(1)) p1 = GPUViewport_from(a.v(1), keep, "viewport", a.line, a.col);
 		::SDL_SetGPUViewport(p0, (a.has(1) ? &p1 : nullptr));

@@ -4,135 +4,134 @@ define function onTimer(_id, interval): {
     println("timer", interval)
     return 0
 }
-
 ~ WaitAsyncIOResult may wake without a result (SDL documents it): wait until one comes
 define function waitResult(q): {
     let out = None
     let tries = 0
     while out === None and tries < 50 do: {
-        out = SDL.WaitAsyncIOResult(q, 100)
+        out = q.wait_result(100)
         tries += 1
     }
     return out
 }
 
 define function main(): {
-    SDL.SetHintWithPriority(SDL.HINT_VIDEO_DRIVER, "offscreen", SDL.HINT_OVERRIDE)
-    SDL.SetHintWithPriority(SDL.HINT_AUDIO_DRIVER, "dummy", SDL.HINT_OVERRIDE)
-    println(SDL.GetVersion() >= 3004000, SDL.GetPlatform(), SDL.GetHint(SDL.HINT_AUDIO_DRIVER))
+    SDL.Hint.set_with_priority(SDL.Hint.VIDEO_DRIVER, "offscreen", SDL.HintPriority.OVERRIDE)
+    SDL.Hint.set_with_priority(SDL.Hint.AUDIO_DRIVER, "dummy", SDL.HintPriority.OVERRIDE)
+    println(SDL.get_version() >= 3004000, SDL.get_platform(), SDL.Hint.get(SDL.Hint.AUDIO_DRIVER))
+    println(SDL.EventType.QUIT, SDL.EventType.name(SDL.EventType.KEY_DOWN), SDL.Scancode.SPACE, SDL.Keycode.A, SDL.PixelFormat.RGBA32 !== 0)
 
     ~ properties
-    let props = SDL.CreateProperties()
-    SDL.SetNumberProperty(props, "n", 42)
-    SDL.SetStringProperty(props, "s", "hello")
-    SDL.SetBooleanProperty(props, "b", true)
-    SDL.SetFloatProperty(props, "f", 1.5)
-    println(SDL.GetNumberProperty(props, "n", 0), SDL.GetStringProperty(props, "s", None), SDL.GetBooleanProperty(props, "b", false), SDL.GetFloatProperty(props, "f", 0.0), SDL.HasProperty(props, "x"))
-    println(SDL.GetPropertyType(props, "s") === SDL.PROPERTY_TYPE_STRING)
+    let props = SDL.Properties()
+    props.set_number("n", 42)
+    props.set_string("s", "hello")
+    props.set_boolean("b", true)
+    props.set_float("f", 1.5)
+    println(props.get_number("n", 0), props.get_string("s", None), props.get_boolean("b", false), props.get_float("f", 0.0), props.has("x"))
+    println(props.get_type("s") === SDL.PropertyType.STRING)
 
     ~ surfaces
-    let s = SDL.CreateSurface(8, 4, SDL.PIXELFORMAT_RGBA32)
-    println(s.w, s.h, s.pitch, SDL.GetPixelFormatName(s.format))
-    SDL.FillSurfaceRect(s, None, SDL.MapSurfaceRGBA(s, 10, 20, 30, 255))
-    SDL.FillSurfaceRect(s, [2, 1, 2, 2], SDL.MapSurfaceRGBA(s, 255, 0, 0, 255))
+    let s = SDL.Surface(8, 4, SDL.PixelFormat.RGBA32)
+    println(s.w, s.h, s.pitch, SDL.get_pixel_format_name(s.format))
+    s.fill_rect(None, s.map_rgba(10, 20, 30, 255))
+    s.fill_rect([2, 1, 2, 2], s.map_rgba(255, 0, 0, 255))
     let r = 0
     let g = 0
     let b = 0
     let al = 0
-    SDL.ReadSurfacePixel(s, 2, 1, @r, @g, @b, @al)
-    println(r, g, b, al, length(SDL.GetSurfacePixels(s)), SDL.GetSurfacePixels(s)[0:4])
-    let big = SDL.ScaleSurface(s, 16, 8, SDL.SCALEMODE_NEAREST)
+    s.read_pixel(2, 1, @r, @g, @b, @al)
+    println(r, g, b, al, length(s.pixels()), s.pixels()[0:4])
+    let big = s.scale(16, 8, SDL.ScaleMode.NEAREST)
     println(big.w, big.h)
-    SDL.SaveBMP(s, "sdl_test_tmp.bmp")
-    let back = SDL.LoadBMP("sdl_test_tmp.bmp")
-    SDL.ReadSurfacePixel(back, 3, 2, @r, @g, @b, @al)
+    s.save_bmp("sdl_test_tmp.bmp")
+    let back = SDL.Surface.load_bmp("sdl_test_tmp.bmp")
+    back.read_pixel(3, 2, @r, @g, @b, @al)
     println(back.w, r, g, b)
 
     ~ files and streams
-    let io = SDL.IOFromFile("sdl_test_tmp.txt", "w")
-    println(SDL.WriteIO(io, "hello stream"), SDL.IOprintf(io, "!"))
+    let io = SDL.IOStream("sdl_test_tmp.txt", "w")
+    println(io.write("hello stream"), io.printf("!"))
     io.close()
-    println(SDL.LoadFile("sdl_test_tmp.txt"), SDL.GetPathInfo("sdl_test_tmp.txt", None) === None)
+    println(SDL.load_file("sdl_test_tmp.txt"))
     let info = SDL.PathInfo()
-    SDL.GetPathInfo("sdl_test_tmp.txt", info)
-    println(info.size, info.type === SDL.PATHTYPE_FILE)
-    let mem = SDL.IOFromMem("abcdef")
-    SDL.SeekIO(mem, 2, SDL.IO_SEEK_SET)
-    println(SDL.ReadIO(mem, 3), SDL.TellIO(mem), SDL.GetIOSize(mem))
-    let rd = SDL.IOFromFile("sdl_test_tmp.txt", "r")
-    let whole = SDL.LoadFile_IO(rd, true)
-    println(length(whole))
-    try: { SDL.ReadIO(rd, 1) } catch Error as e do: { println(e.message) }
+    SDL.get_path_info("sdl_test_tmp.txt", info)
+    println(info.size, info.type === SDL.PathType.FILE)
+    let mem = SDL.IOStream.from_mem("abcdef")
+    mem.seek(2, SDL.IOWhence.SET)
+    println(mem.read(3), mem.tell(), mem.size())
+    let rd = SDL.IOStream("sdl_test_tmp.txt", "r")
+    println(length(rd.load_all(true)))
+    try: { rd.read(1) } catch Error as e do: { println(e.message) }
 
     ~ events and timers
     let ev = SDL.Event()
-    ev.type = SDL.EVENT_USER
+    ev.type = SDL.EventType.USER
     let u = SDL.UserEvent()
     u.code = 7
     ev.user = u
-    println(SDL.PushEvent(ev))
+    println(ev.push())
     let got = None
-    while SDL.PollEvent(@got) do: {
-        if got.type === SDL.EVENT_USER: { println("user event", got.user.code) }
+    while SDL.poll_event(@got) do: {
+        if got.type === SDL.EventType.USER: { println("user event", got.user.code) }
     }
-    let _t = SDL.AddTimer(10, onTimer)
-    SDL.Delay(40)
-    SDL.PumpEvents()
+    let _t = SDL.Timer(10, onTimer)
+    SDL.delay(40)
+    SDL.pump_events()
     _t = None
-    println(SDL.GetKeyFromName("A") === SDL.K_A, SDL.GetScancodeName(SDL.SCANCODE_SPACE))
+    println(SDL.Keyboard.key_from_name("A") === SDL.Keycode.A, SDL.Keyboard.scancode_name(SDL.Scancode.SPACE))
 
-    ~ video and rendering on the offscreen driver
-    let win = SDL.CreateWindow("test", 32, 24, 0)
-    let ren = SDL.CreateRenderer(win, None)
-    SDL.SetRenderDrawColor(ren, 0, 128, 255, 255)
-    SDL.RenderClear(ren)
-    SDL.SetRenderDrawColor(ren, 255, 255, 0, 255)
-    SDL.RenderFillRect(ren, [4, 4, 8, 8])
-    SDL.RenderGeometry(ren, None, [SDL.Vertex([20, 2], [1, 0, 0, 1], [0, 0]), SDL.Vertex([30, 2], [1, 0, 0, 1], [0, 0]), SDL.Vertex([25, 12], [1, 0, 0, 1], [0, 0])], None)
-    let shot = SDL.RenderReadPixels(ren, None)
-    SDL.ReadSurfacePixel(shot, 6, 6, @r, @g, @b, @al)
+    ~ a window and its renderer on the offscreen driver
+    let win = SDL.Window("test", 32, 24, 0)
+    let ren = win.create_renderer(None)
+    ren.set_draw_color(0, 128, 255, 255)
+    ren.clear()
+    ren.set_draw_color(255, 255, 0, 255)
+    ren.fill_rect([4, 4, 8, 8])
+    ren.draw_geometry(None, [SDL.Vertex([20, 2], [1, 0, 0, 1], [0, 0]), SDL.Vertex(<30, 2>, [1, 0, 0, 1], [0, 0]), SDL.Vertex([25, 12], [1, 0, 0, 1], [0, 0])], None)
+    let shot = ren.read_pixels(None)
+    shot.read_pixel(6, 6, @r, @g, @b, @al)
     println(r, g, b)
-    SDL.ReadSurfacePixel(shot, 25, 5, @r, @g, @b, @al)
+    shot.read_pixel(25, 5, @r, @g, @b, @al)
     println(r, g, b)
-    SDL.ReadSurfacePixel(shot, 1, 20, @r, @g, @b, @al)
+    shot.read_pixel(1, 20, @r, @g, @b, @al)
     println(r, g, b)
-    let tex = SDL.CreateTexture(ren, SDL.PIXELFORMAT_RGBA32, SDL.TEXTUREACCESS_STREAMING, 4, 4)
+    let tex = ren.create_texture(SDL.PixelFormat.RGBA32, SDL.TextureAccess.STREAMING, 4, 4)
     println(tex.w, tex.h)
-    SDL.UpdateTexture(tex, None, [255, 0, 255, 255] * 16, 16)
+    tex.update(None, [255, 0, 255, 255] * 16, 16)
     let tw = 0.0
     let th = 0.0
-    SDL.GetTextureSize(tex, @tw, @th)
-    println(tw, th, SDL.GetRenderer(win) !== None)
+    tex.size(@tw, @th)
+    println(tw, th, win.renderer() !== None, SDL.Display.primary() === win.display())
     win = None
-    println(SDL.GetWindowTitle(SDL.GetRenderWindow(ren)))
+    println(ren.window().title())
 
     ~ audio on the dummy driver: a stream converts floats to s16
-    let stream = SDL.CreateAudioStream([SDL.AUDIO_F32, 1, 8000], [SDL.AUDIO_S16, 1, 8000])
-    SDL.PutAudioStreamData(stream, [0.0, 0.5, -0.5, 1.0])
-    SDL.FlushAudioStream(stream)
-    println(SDL.GetAudioStreamAvailable(stream), SDL.GetAudioStreamData(stream, 8))
-    let dev = SDL.OpenAudioDevice(SDL.AUDIO_DEVICE_DEFAULT_PLAYBACK, None)
-    SDL.BindAudioStream(dev, stream)
-    println(SDL.GetAudioStreamDevice(stream) !== None, SDL.GetCurrentAudioDriver())
+    let stream = SDL.AudioStream([SDL.AudioFormat.F32, 1, 8000], [SDL.AudioFormat.S16, 1, 8000])
+    stream.put_data([0.0, 0.5, -0.5, 1.0])
+    stream.flush()
+    println(stream.available(), stream.data(8))
+    let dev = SDL.AudioDevice(SDL.AudioDeviceDefault.PLAYBACK, None)
+    dev.bind(stream)
+    println(stream.device() !== None, SDL.AudioDevice.current_driver())
     dev = None
-    println(SDL.AudioDevicePaused(SDL.GetAudioStreamDevice(stream)) === false)
-    println(SDL.ConvertAudioSamples([SDL.AUDIO_S16, 1, 8000], [0, 64], [SDL.AUDIO_U8, 1, 8000]))
+    println(stream.device().paused() === false)
+    println(SDL.convert_audio_samples([SDL.AudioFormat.S16, 1, 8000], [0, 64], [SDL.AudioFormat.U8, 1, 8000]))
 
     ~ a process and asynchronous reads
-    let p = SDL.CreateProcess(["echo", "from a process"], true)
+    let p = SDL.Process(["echo", "from a process"], true)
     let code = -1
-    println(SDL.ReadProcess(p, @code), code)
-    let q = SDL.CreateAsyncIOQueue()
-    SDL.LoadFileAsync("sdl_test_tmp.txt", q, "tag")
+    println(p.read(@code), code)
+    let q = SDL.AsyncIOQueue()
+    q.load_file("sdl_test_tmp.txt", "tag")
     let out = waitResult(q)
-    println(out.result === SDL.ASYNCIO_COMPLETE, out.userdata, length(out.buffer))
-    let aio = SDL.AsyncIOFromFile("sdl_test_tmp.txt", "r")
-    SDL.ReadAsyncIO(aio, 6, 6, q, 99)
+    println(out.result === SDL.AsyncIOResult.COMPLETE, out.userdata, length(out.buffer))
+    let aio = SDL.AsyncIO("sdl_test_tmp.txt", "r")
+    aio.read(6, 6, q, 99)
     out = waitResult(q)
     println(out.buffer, out.userdata)
 
     ~ errors
-    try: { SDL.LoadBMP("missing.bmp") } catch Error as e do: { println(e.message !== "") }
-    try: { SDL.CreateProcess([], false) } catch Error as e do: { println(e.message) }
-    try: { SDL.GetSurfacePixels(None) } catch Error as e do: { println(e.message) }
+    try: { SDL.Surface.load_bmp("missing.bmp") } catch Error as e do: { println(e.message !== "") }
+    try: { SDL.Process([], false) } catch Error as e do: { println(e.message) }
+    try: { SDL.Surface.from_pixels(2, 2, SDL.PixelFormat.RGBA32, [1, 2], 8) } catch Error as e do: { println(e.message) }
 }
