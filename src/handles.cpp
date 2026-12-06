@@ -6,7 +6,9 @@ namespace ysdl {
 Class *kindClass[K_COUNT];
 const char *kindName[K_COUNT] = {"Window", "Renderer", "Texture", "Surface", "IOStream", "Gamepad", "Joystick", "Haptic", "Sensor", "Camera",
                                  "AudioStream", "Cursor", "Palette", "Storage", "Process", "Tray", "TrayMenu", "TrayEntry", "HidDevice", "AsyncIO",
-                                 "AsyncIOQueue", "AudioDevice", "Properties", "Timer", "GLContext"};
+                                 "AsyncIOQueue", "AudioDevice", "Properties", "Timer", "GLContext",
+                                 "GPUDevice", "GPUBuffer", "GPUTransferBuffer", "GPUTexture", "GPUSampler", "GPUShader", "GPUComputePipeline", "GPUGraphicsPipeline",
+                                 "GPUFence", "GPUCommandBuffer", "GPURenderPass", "GPUComputePass", "GPUCopyPass", "GPURenderState"};
 static const char *kindDoc[K_COUNT] = {
 	"A window (SDL_CreateWindow). Destroyed when the last reference and every renderer of it are gone.",
 	"A 2D rendering context for a window or surface. Keeps its window alive; its textures keep it alive.",
@@ -33,10 +35,36 @@ static const char *kindDoc[K_COUNT] = {
 	"A group of properties created with CreateProperties (destroyed with the object), or one SDL owns (a window's).",
 	"A timer (AddTimer); removed when the object goes.",
 	"An OpenGL context of a window.",
+	"A GPU device (CreateGPUDevice). Its resources keep it alive; windows it claimed are released from it when it goes.",
+	"A GPU buffer (vertices, indices, storage, indirect commands).",
+	"A buffer to move data between the CPU and the GPU: WriteGPUTransferBuffer, ReadGPUTransferBuffer.",
+	"A GPU texture. A swapchain texture belongs to its window and is never released by the program.",
+	"A GPU sampler.",
+	"A GPU shader.",
+	"A GPU compute pipeline.",
+	"A GPU graphics pipeline.",
+	"A fence to wait for submitted GPU work.",
+	"A GPU command buffer: valid until SubmitGPUCommandBuffer or CancelGPUCommandBuffer.",
+	"A GPU render pass: valid until EndGPURenderPass.",
+	"A GPU compute pass: valid until EndGPUComputePass.",
+	"A GPU copy pass: valid until EndGPUCopyPass.",
+	"A custom GPU render state for a 2D renderer.",
 };
 
-static void destroyKind(int kind, void *p) {
+void releaseClaims(SDL_GPUDevice *dev); // gpu.cpp
+static void destroyKind(int kind, void *p, void *owner) {
+	auto *dev = (SDL_GPUDevice *)owner;
 	switch (kind) {
+	case K_GPUDevice: releaseClaims((SDL_GPUDevice *)p); SDL_DestroyGPUDevice((SDL_GPUDevice *)p); break;
+	case K_GPUBuffer: SDL_ReleaseGPUBuffer(dev, (SDL_GPUBuffer *)p); break;
+	case K_GPUTransferBuffer: SDL_ReleaseGPUTransferBuffer(dev, (SDL_GPUTransferBuffer *)p); break;
+	case K_GPUTexture: SDL_ReleaseGPUTexture(dev, (SDL_GPUTexture *)p); break;
+	case K_GPUSampler: SDL_ReleaseGPUSampler(dev, (SDL_GPUSampler *)p); break;
+	case K_GPUShader: SDL_ReleaseGPUShader(dev, (SDL_GPUShader *)p); break;
+	case K_GPUComputePipeline: SDL_ReleaseGPUComputePipeline(dev, (SDL_GPUComputePipeline *)p); break;
+	case K_GPUGraphicsPipeline: SDL_ReleaseGPUGraphicsPipeline(dev, (SDL_GPUGraphicsPipeline *)p); break;
+	case K_GPUFence: SDL_ReleaseGPUFence(dev, (SDL_GPUFence *)p); break;
+	case K_GPURenderState: SDL_DestroyGPURenderState((SDL_GPURenderState *)p); break;
 	case K_Window: SDL_DestroyWindow((SDL_Window *)p); break;
 	case K_Renderer: SDL_DestroyRenderer((SDL_Renderer *)p); break;
 	case K_Texture: SDL_DestroyTexture((SDL_Texture *)p); break;
@@ -85,7 +113,7 @@ Handle::~Handle() {
 		if (it != r.end() && it->second.expired())
 			r.erase(it);
 		if (owned)
-			destroyKind(kind, p);
+			destroyKind(kind, p, owner);
 	}
 }
 static Value wrap(int kind, HandleP h) {
@@ -100,11 +128,12 @@ static Value wrap(int kind, HandleP h) {
 	}
 	return v;
 }
-Value own(int kind, void *p, std::vector<std::shared_ptr<void>> deps) {
+Value own(int kind, void *p, std::vector<std::shared_ptr<void>> deps, void *owner) {
 	if (!p)
 		return Value::None();
 	auto h = std::make_shared<Handle>();
 	h->p = p;
+	h->owner = owner;
 	h->kind = kind;
 	h->owned = true;
 	h->deps = std::move(deps);

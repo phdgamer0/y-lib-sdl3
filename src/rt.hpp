@@ -53,19 +53,22 @@ struct Res {
 enum Kind {
 	K_Window, K_Renderer, K_Texture, K_Surface, K_IOStream, K_Gamepad, K_Joystick, K_Haptic, K_Sensor, K_Camera, K_AudioStream,
 	K_Cursor, K_Palette, K_Storage, K_Process, K_Tray, K_TrayMenu, K_TrayEntry, K_HidDevice, K_AsyncIO, K_AsyncIOQueue,
-	K_AudioDevice, K_Properties, K_Timer, K_GLContext, K_COUNT
+	K_AudioDevice, K_Properties, K_Timer, K_GLContext,
+	K_GPUDevice, K_GPUBuffer, K_GPUTransferBuffer, K_GPUTexture, K_GPUSampler, K_GPUShader, K_GPUComputePipeline, K_GPUGraphicsPipeline,
+	K_GPUFence, K_GPUCommandBuffer, K_GPURenderPass, K_GPUComputePass, K_GPUCopyPass, K_GPURenderState, K_COUNT
 };
 struct Handle : Res {
 	void *p = nullptr;
 	int kind = 0;
 	bool owned = false;
+	void *owner = nullptr; // the GPU device a GPU resource is released through
 	~Handle() override;
 };
 using HandleP = std::shared_ptr<Handle>;
 extern Class *kindClass[K_COUNT];
 extern const char *kindName[K_COUNT];
 // a new object owning p (registered so that SDL returning p again finds it); deps outlive it
-Value own(int kind, void *p, std::vector<std::shared_ptr<void>> deps = {});
+Value own(int kind, void *p, std::vector<std::shared_ptr<void>> deps = {}, void *owner = nullptr);
 // an object for a pointer SDL owns or that exists already: the existing one, or a view kept with parent
 Value borrow(int kind, void *p, std::shared_ptr<void> parent = nullptr);
 HandleP handleOf(const Value &v, int kind, int l, int c);
@@ -80,7 +83,20 @@ void released(const Value &v, int kind, int l, int c); // SDL took the handle (c
 void refreshSurface(const Value &inst);
 void hold(const std::string &slot, std::shared_ptr<void> p);
 
+// storage that must live during one call (arrays and strings a create-info struct points at)
+struct Keep {
+	std::vector<std::shared_ptr<void>> items;
+	template <class T> T *add(std::shared_ptr<T> p) {
+		items.push_back(p);
+		return p.get();
+	}
+};
+// a field of a dict or of an object (GPU structs are given as either)
+Value field(const Value &v, const char *name, const char *what, int l, int c);
+
 void registerHandles(Module &m);
+void registerGpu(Module &m);
+void registerGpuStructs(Module &m);
 void registerStructs(Module &m);
 void registerConstants(Module &m);
 void registerGenerated0(Module &m);
@@ -94,3 +110,4 @@ void registerUi(Module &m);
 } // namespace ysdl
 
 #include "../src_gen/structs.hpp"
+#include "../src_gen/gpu_structs.hpp"

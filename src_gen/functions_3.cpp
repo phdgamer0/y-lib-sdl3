@@ -4,6 +4,146 @@
 
 namespace ysdl {
 void registerGenerated3(Module &m) {
+	m.fn("GetSurfaceColorspace", {{"surface", "Surface | None"}}, "int", "Get the colorspace used by a surface. surface: the SDL_Surface structure to query. Returns the colorspace used by the surface, or SDL_COLORSPACE_UNKNOWN if the surface is NULL.", [](Args &a) -> Value {
+		auto *p0 = (SDL_Surface *)ptrOrNull(a.v(0), K_Surface, a.line, a.col);
+		long long r = (long long)::SDL_GetSurfaceColorspace(p0);
+		if (a.has(0)) refreshSurface(a.v(0));
+		return Value::Int(r);
+	});
+	m.fn("CreateSurfacePalette", {{"surface", "Surface | None"}}, "Palette | None", "Create a palette and associate it with a surface. surface: the SDL_Surface structure to update. Returns a new SDL_Palette structure on success or NULL on failure (e.g. if the surface didn't have an index format); call SDL_GetError() for more information.", [](Args &a) -> Value {
+		auto *p0 = (SDL_Surface *)ptrOrNull(a.v(0), K_Surface, a.line, a.col);
+		auto *r = ::SDL_CreateSurfacePalette(p0);
+		if (!r) { fail("CreateSurfacePalette", a.line, a.col); }
+		if (a.has(0)) refreshSurface(a.v(0));
+		return borrow(K_Palette, r, handleOf(a.v(0), K_Surface, a.line, a.col));
+	});
+	m.fn("SetSurfacePalette", {{"surface", "Surface | None"}, {"palette", "Palette | None"}}, "None", "Set the palette used by a surface. surface: the SDL_Surface structure to update. palette: the SDL_Palette structure to use. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		auto *p0 = (SDL_Surface *)ptrOrNull(a.v(0), K_Surface, a.line, a.col);
+		auto *p1 = (SDL_Palette *)ptrOrNull(a.v(1), K_Palette, a.line, a.col);
+		if (!::SDL_SetSurfacePalette(p0, p1)) fail("SetSurfacePalette", a.line, a.col);
+		if (a.has(0)) refreshSurface(a.v(0));
+		return Value::None();
+	});
+	m.fn("GetSurfacePalette", {{"surface", "Surface | None"}}, "Palette | None", "Get the palette used by a surface. surface: the SDL_Surface structure to query. Returns a pointer to the palette used by the surface, or NULL if there is no palette used.", [](Args &a) -> Value {
+		auto *p0 = (SDL_Surface *)ptrOrNull(a.v(0), K_Surface, a.line, a.col);
+		auto *r = ::SDL_GetSurfacePalette(p0);
+		if (!r) { return Value::None(); }
+		if (a.has(0)) refreshSurface(a.v(0));
+		return borrow(K_Palette, r, handleOf(a.v(0), K_Surface, a.line, a.col));
+	});
+	m.fn("AddSurfaceAlternateImage", {{"surface", "Surface | None"}, {"image", "Surface | None"}}, "None", "Add an alternate version of a surface. surface: the SDL_Surface structure to update. image: a pointer to an alternate SDL_Surface to associate with this surface. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		auto *p0 = (SDL_Surface *)ptrOrNull(a.v(0), K_Surface, a.line, a.col);
+		auto *p1 = (SDL_Surface *)ptrOrNull(a.v(1), K_Surface, a.line, a.col);
+		if (!::SDL_AddSurfaceAlternateImage(p0, p1)) fail("AddSurfaceAlternateImage", a.line, a.col);
+		if (a.has(0)) refreshSurface(a.v(0));
+		if (a.has(1)) refreshSurface(a.v(1));
+		return Value::None();
+	});
+	m.fn("SurfaceHasAlternateImages", {{"surface", "Surface | None"}}, "bool", "Return whether a surface has alternate versions available. surface: the SDL_Surface structure to query. Returns true if alternate versions are available or false otherwise.", [](Args &a) -> Value {
+		auto *p0 = (SDL_Surface *)ptrOrNull(a.v(0), K_Surface, a.line, a.col);
+		bool r = ::SDL_SurfaceHasAlternateImages(p0);
+		if (a.has(0)) refreshSurface(a.v(0));
+		return Value::Bool(r);
+	});
+	m.fn("RemoveSurfaceAlternateImages", {{"surface", "Surface | None"}}, "None", "Remove all alternate versions of a surface. surface: the SDL_Surface structure to update.", [](Args &a) -> Value {
+		auto *p0 = (SDL_Surface *)ptrOrNull(a.v(0), K_Surface, a.line, a.col);
+		::SDL_RemoveSurfaceAlternateImages(p0);
+		if (a.has(0)) refreshSurface(a.v(0));
+		return Value::None();
+	});
+	m.fn("LockSurface", {{"surface", "Surface | None"}}, "None", "Set up a surface for directly accessing the pixels. surface: the SDL_Surface structure to be locked. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		auto *p0 = (SDL_Surface *)ptrOrNull(a.v(0), K_Surface, a.line, a.col);
+		if (!::SDL_LockSurface(p0)) fail("LockSurface", a.line, a.col);
+		if (a.has(0)) refreshSurface(a.v(0));
+		return Value::None();
+	});
+	m.fn("UnlockSurface", {{"surface", "Surface | None"}}, "None", "Release a surface after directly accessing the pixels. surface: the SDL_Surface structure to be unlocked.", [](Args &a) -> Value {
+		auto *p0 = (SDL_Surface *)ptrOrNull(a.v(0), K_Surface, a.line, a.col);
+		::SDL_UnlockSurface(p0);
+		if (a.has(0)) refreshSurface(a.v(0));
+		return Value::None();
+	});
+	m.fn("LoadSurface_IO", {{"src", "IOStream | None"}, {"closeio", "bool"}}, "Surface | None", "Load a BMP or PNG image from a seekable SDL data stream. src: the data stream for the surface. closeio: if true, calls SDL_CloseIO() on `src` before returning, even in the case of an error. Returns a pointer to a new SDL_Surface structure or NULL on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		auto *p0 = (SDL_IOStream *)ptrOrNull(a.v(0), K_IOStream, a.line, a.col);
+		auto *r = ::SDL_LoadSurface_IO(p0, a.b(1));
+		if (!r) { fail("LoadSurface_IO", a.line, a.col); }
+		if (a.b(1)) for (size_t k = 0; k < a.size(); k++) if (isA(a.v(k), kindClass[K_IOStream])) released(a.v(k), K_IOStream, a.line, a.col);
+		return own(K_Surface, r, {handleOf(a.v(0), K_IOStream, a.line, a.col)});
+	});
+	m.fn("LoadSurface", {{"file", "str | None"}}, "Surface | None", "Load a BMP or PNG image from a file. file: the file to load. Returns a pointer to a new SDL_Surface structure or NULL on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		std::string s0 = a.has(0) ? a.s(0) : std::string();
+		auto *r = ::SDL_LoadSurface((a.has(0) ? s0.c_str() : nullptr));
+		if (!r) { fail("LoadSurface", a.line, a.col); }
+		return own(K_Surface, r);
+	});
+	m.fn("LoadBMP_IO", {{"src", "IOStream | None"}, {"closeio", "bool"}}, "Surface | None", "Load a BMP image from a seekable SDL data stream. src: the data stream for the surface. closeio: if true, calls SDL_CloseIO() on `src` before returning, even in the case of an error. Returns a pointer to a new SDL_Surface structure or NULL on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		auto *p0 = (SDL_IOStream *)ptrOrNull(a.v(0), K_IOStream, a.line, a.col);
+		auto *r = ::SDL_LoadBMP_IO(p0, a.b(1));
+		if (!r) { fail("LoadBMP_IO", a.line, a.col); }
+		if (a.b(1)) for (size_t k = 0; k < a.size(); k++) if (isA(a.v(k), kindClass[K_IOStream])) released(a.v(k), K_IOStream, a.line, a.col);
+		return own(K_Surface, r, {handleOf(a.v(0), K_IOStream, a.line, a.col)});
+	});
+	m.fn("LoadBMP", {{"file", "str | None"}}, "Surface | None", "Load a BMP image from a file. file: the BMP file to load. Returns a pointer to a new SDL_Surface structure or NULL on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		std::string s0 = a.has(0) ? a.s(0) : std::string();
+		auto *r = ::SDL_LoadBMP((a.has(0) ? s0.c_str() : nullptr));
+		if (!r) { fail("LoadBMP", a.line, a.col); }
+		return own(K_Surface, r);
+	});
+	m.fn("SaveBMP_IO", {{"surface", "Surface | None"}, {"dst", "IOStream | None"}, {"closeio", "bool"}}, "None", "Save a surface to a seekable SDL data stream in BMP format. surface: the SDL_Surface structure containing the image to be saved. dst: a data stream to save to. closeio: if true, calls SDL_CloseIO() on `dst` before returning, even in the case of an error. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		auto *p0 = (SDL_Surface *)ptrOrNull(a.v(0), K_Surface, a.line, a.col);
+		auto *p1 = (SDL_IOStream *)ptrOrNull(a.v(1), K_IOStream, a.line, a.col);
+		if (!::SDL_SaveBMP_IO(p0, p1, a.b(2))) fail("SaveBMP_IO", a.line, a.col);
+		if (a.has(0)) refreshSurface(a.v(0));
+		if (a.b(2)) for (size_t k = 0; k < a.size(); k++) if (isA(a.v(k), kindClass[K_IOStream])) released(a.v(k), K_IOStream, a.line, a.col);
+		return Value::None();
+	});
+	m.fn("SaveBMP", {{"surface", "Surface | None"}, {"file", "str | None"}}, "None", "Save a surface to a file in BMP format. surface: the SDL_Surface structure containing the image to be saved. file: a file to save to. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		auto *p0 = (SDL_Surface *)ptrOrNull(a.v(0), K_Surface, a.line, a.col);
+		std::string s1 = a.has(1) ? a.s(1) : std::string();
+		if (!::SDL_SaveBMP(p0, (a.has(1) ? s1.c_str() : nullptr))) fail("SaveBMP", a.line, a.col);
+		if (a.has(0)) refreshSurface(a.v(0));
+		return Value::None();
+	});
+	m.fn("LoadPNG_IO", {{"src", "IOStream | None"}, {"closeio", "bool"}}, "Surface | None", "Load a PNG image from a seekable SDL data stream. src: the data stream for the surface. closeio: if true, calls SDL_CloseIO() on `src` before returning, even in the case of an error. Returns a pointer to a new SDL_Surface structure or NULL on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		auto *p0 = (SDL_IOStream *)ptrOrNull(a.v(0), K_IOStream, a.line, a.col);
+		auto *r = ::SDL_LoadPNG_IO(p0, a.b(1));
+		if (!r) { fail("LoadPNG_IO", a.line, a.col); }
+		if (a.b(1)) for (size_t k = 0; k < a.size(); k++) if (isA(a.v(k), kindClass[K_IOStream])) released(a.v(k), K_IOStream, a.line, a.col);
+		return own(K_Surface, r, {handleOf(a.v(0), K_IOStream, a.line, a.col)});
+	});
+	m.fn("LoadPNG", {{"file", "str | None"}}, "Surface | None", "Load a PNG image from a file. file: the PNG file to load. Returns a pointer to a new SDL_Surface structure or NULL on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		std::string s0 = a.has(0) ? a.s(0) : std::string();
+		auto *r = ::SDL_LoadPNG((a.has(0) ? s0.c_str() : nullptr));
+		if (!r) { fail("LoadPNG", a.line, a.col); }
+		return own(K_Surface, r);
+	});
+	m.fn("SavePNG_IO", {{"surface", "Surface | None"}, {"dst", "IOStream | None"}, {"closeio", "bool"}}, "None", "Save a surface to a seekable SDL data stream in PNG format. surface: the SDL_Surface structure containing the image to be saved. dst: a data stream to save to. closeio: if true, calls SDL_CloseIO() on `dst` before returning, even in the case of an error. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		auto *p0 = (SDL_Surface *)ptrOrNull(a.v(0), K_Surface, a.line, a.col);
+		auto *p1 = (SDL_IOStream *)ptrOrNull(a.v(1), K_IOStream, a.line, a.col);
+		if (!::SDL_SavePNG_IO(p0, p1, a.b(2))) fail("SavePNG_IO", a.line, a.col);
+		if (a.has(0)) refreshSurface(a.v(0));
+		if (a.b(2)) for (size_t k = 0; k < a.size(); k++) if (isA(a.v(k), kindClass[K_IOStream])) released(a.v(k), K_IOStream, a.line, a.col);
+		return Value::None();
+	});
+	m.fn("SavePNG", {{"surface", "Surface | None"}, {"file", "str | None"}}, "None", "Save a surface to a file in PNG format. surface: the SDL_Surface structure containing the image to be saved. file: a file to save to. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		auto *p0 = (SDL_Surface *)ptrOrNull(a.v(0), K_Surface, a.line, a.col);
+		std::string s1 = a.has(1) ? a.s(1) : std::string();
+		if (!::SDL_SavePNG(p0, (a.has(1) ? s1.c_str() : nullptr))) fail("SavePNG", a.line, a.col);
+		if (a.has(0)) refreshSurface(a.v(0));
+		return Value::None();
+	});
+	m.fn("SetSurfaceRLE", {{"surface", "Surface | None"}, {"enabled", "bool"}}, "None", "Set the RLE acceleration hint for a surface. surface: the SDL_Surface structure to optimize. enabled: true to enable RLE acceleration, false to disable it. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		auto *p0 = (SDL_Surface *)ptrOrNull(a.v(0), K_Surface, a.line, a.col);
+		if (!::SDL_SetSurfaceRLE(p0, a.b(1))) fail("SetSurfaceRLE", a.line, a.col);
+		if (a.has(0)) refreshSurface(a.v(0));
+		return Value::None();
+	});
+	m.fn("SurfaceHasRLE", {{"surface", "Surface | None"}}, "bool", "Returns whether the surface is RLE enabled. surface: the SDL_Surface structure to query. Returns true if the surface is RLE enabled, false otherwise.", [](Args &a) -> Value {
+		auto *p0 = (SDL_Surface *)ptrOrNull(a.v(0), K_Surface, a.line, a.col);
+		bool r = ::SDL_SurfaceHasRLE(p0);
+		if (a.has(0)) refreshSurface(a.v(0));
+		return Value::Bool(r);
+	});
 	m.fn("SetSurfaceColorKey", {{"surface", "Surface | None"}, {"enabled", "bool"}, {"key", "int"}}, "None", "Set the color key (transparent pixel) in a surface. surface: the SDL_Surface structure to update. enabled: true to enable color key, false to disable color key. key: the transparent pixel. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
 		auto *p0 = (SDL_Surface *)ptrOrNull(a.v(0), K_Surface, a.line, a.col);
 		if (!::SDL_SetSurfaceColorKey(p0, a.b(1), (Uint32)a.i(2))) fail("SetSurfaceColorKey", a.line, a.col);

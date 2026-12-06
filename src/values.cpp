@@ -43,6 +43,17 @@ template <class T> static void numsIntoT(T *dst, int n, const Value &v, const ch
 void numsInto(float *dst, int n, const Value &v, const char *what, const char *field, int l, int c) { numsIntoT(dst, n, v, what, field, l, c); }
 void numsInto(int *dst, int n, const Value &v, const char *what, const char *field, int l, int c) { numsIntoT(dst, n, v, what, field, l, c); }
 
+Value field(const Value &v, const char *name, const char *what, int l, int c) {
+	if (v.type == ValueType::DICT) {
+		for (const auto &e : static_cast<DictObject *>(v.ref.get())->items)
+			if (e.first.type == ValueType::STRING && e.first.asString() == name)
+				return e.second;
+		return Value::None();
+	}
+	if (v.type == ValueType::INSTANCE)
+		return fieldOf(v, name);
+	throw TypeError(std::string(what) + " must be a dict or an object with its fields", l, c);
+}
 Value fieldOf(const Value &inst, const char *name) {
 	auto *o = static_cast<InstanceObject *>(inst.ref.get());
 	auto it = o->fields.find(name);
@@ -96,10 +107,25 @@ std::vector<int> intsOf(const Value &v, const char *what, int l, int c) {
 	}
 	return out;
 }
+// bytes: a str, a list of ints from 0 to 255, or a list with floats in it (every number stored as a 32-bit float)
 std::string bytesArg(const Value &v, const char *what, int l, int c) {
 	if (v.type == ValueType::STRING)
 		return v.asString();
-	return bytesOf(v, what, l, c);
+	const auto &e = listOf(v, what, l, c);
+	bool anyFloat = false;
+	for (const auto &x : e)
+		if (x.type == ValueType::FLOAT) {
+			anyFloat = true;
+			break;
+		}
+	if (!anyFloat)
+		return bytesOf(v, what, l, c);
+	std::string out(e.size() * 4, '\0');
+	for (size_t i = 0; i < e.size(); i++) {
+		float f = (float)num(e[i], what, "", l, c);
+		memcpy(&out[i * 4], &f, 4);
+	}
+	return out;
 }
 Value strings(char **p, int n) {
 	std::vector<Value> v;

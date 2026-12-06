@@ -1,0 +1,83 @@
+import SDL
+
+define function main(): {
+    SDL.SetHintWithPriority(SDL.HINT_VIDEO_DRIVER, "offscreen", SDL.HINT_OVERRIDE)
+    SDL.SetLogPriorities(SDL.LOG_PRIORITY_CRITICAL)
+    println(SDL.GPUSupportsShaderFormats(SDL.GPU_SHADERFORMAT_SPIRV, None))
+    let dev = SDL.CreateGPUDevice(SDL.GPU_SHADERFORMAT_SPIRV, false, None)
+    println(SDL.GetGPUDeviceDriver(dev), (SDL.GetGPUShaderFormats(dev) & SDL.GPU_SHADERFORMAT_SPIRV) !== 0)
+
+    ~ compute: scale 64 floats on the GPU
+    let values = []
+    for i in range(64) do: { values.append(i * 1.0) }
+    let buf = SDL.CreateGPUBuffer(dev, {"usage": SDL.GPU_BUFFERUSAGE_COMPUTE_STORAGE_READ | SDL.GPU_BUFFERUSAGE_COMPUTE_STORAGE_WRITE, "size": 256})
+    let up = SDL.CreateGPUTransferBuffer(dev, {"usage": SDL.GPU_TRANSFERBUFFERUSAGE_UPLOAD, "size": 256})
+    SDL.WriteGPUTransferBuffer(dev, up, values)
+    let down = SDL.CreateGPUTransferBuffer(dev, {"usage": SDL.GPU_TRANSFERBUFFERUSAGE_DOWNLOAD, "size": 256})
+    let pipe = SDL.CreateGPUComputePipeline(dev, {"code": SDL.LoadFile("shaders/scale.comp.spv"), "entrypoint": "main", "format": SDL.GPU_SHADERFORMAT_SPIRV,
+        "num_readwrite_storage_buffers": 1, "num_uniform_buffers": 1, "threadcount_x": 64, "threadcount_y": 1, "threadcount_z": 1})
+    let cmd = SDL.AcquireGPUCommandBuffer(dev)
+    let copy = SDL.BeginGPUCopyPass(cmd)
+    SDL.UploadToGPUBuffer(copy, {"transfer_buffer": up, "offset": 0}, {"buffer": buf, "offset": 0, "size": 256}, false)
+    SDL.EndGPUCopyPass(copy)
+    try: { SDL.EndGPUCopyPass(copy) } catch Error as e do: { println(e.message) }
+    SDL.PushGPUComputeUniformData(cmd, 0, [3.0, 0.0, 0.0, 0.0])
+    let pass = SDL.BeginGPUComputePass(cmd, [], [SDL.GPUStorageBufferReadWriteBinding(buf, false)])
+    SDL.BindGPUComputePipeline(pass, pipe)
+    SDL.DispatchGPUCompute(pass, 1, 1, 1)
+    SDL.EndGPUComputePass(pass)
+    copy = SDL.BeginGPUCopyPass(cmd)
+    SDL.DownloadFromGPUBuffer(copy, {"buffer": buf, "offset": 0, "size": 256}, {"transfer_buffer": down, "offset": 0})
+    SDL.EndGPUCopyPass(copy)
+    let fence = SDL.SubmitGPUCommandBufferAndAcquireFence(cmd)
+    SDL.WaitForGPUFences(dev, true, [fence])
+    println(SDL.QueryGPUFence(dev, fence))
+    let result = SDL.UnpackData(SDL.ReadGPUTransferBuffer(dev, down), "f32")
+    println(length(result), result[0:5], result[63])
+
+    ~ graphics: a triangle into an offscreen texture, read back
+    let fmt = SDL.GPU_TEXTUREFORMAT_R8G8B8A8_UNORM
+    let tex = SDL.CreateGPUTexture(dev, {"type": SDL.GPU_TEXTURETYPE_2D, "format": fmt, "usage": SDL.GPU_TEXTUREUSAGE_COLOR_TARGET, "width": 16, "height": 16, "layer_count_or_depth": 1, "num_levels": 1})
+    let vs = SDL.CreateGPUShader(dev, {"code": SDL.LoadFile("shaders/tri.vert.spv"), "format": SDL.GPU_SHADERFORMAT_SPIRV, "stage": SDL.GPU_SHADERSTAGE_VERTEX})
+    let fs = SDL.CreateGPUShader(dev, {"code": SDL.LoadFile("shaders/color.frag.spv"), "format": SDL.GPU_SHADERFORMAT_SPIRV, "stage": SDL.GPU_SHADERSTAGE_FRAGMENT, "num_uniform_buffers": 1})
+    let gp = SDL.CreateGPUGraphicsPipeline(dev, {"vertex_shader": vs, "fragment_shader": fs, "primitive_type": SDL.GPU_PRIMITIVETYPE_TRIANGLELIST,
+        "target_info": {"color_target_descriptions": [{"format": fmt}]}})
+    vs = None
+    fs = None
+    let pixels = SDL.CreateGPUTransferBuffer(dev, {"usage": SDL.GPU_TRANSFERBUFFERUSAGE_DOWNLOAD, "size": SDL.CalculateGPUTextureFormatSize(fmt, 16, 16, 1)})
+    cmd = SDL.AcquireGPUCommandBuffer(dev)
+    let target = SDL.GPUColorTargetInfo()
+    target.texture = tex
+    target.clear_color = [0.0, 0.0, 1.0, 1.0]
+    target.load_op = SDL.GPU_LOADOP_CLEAR
+    target.store_op = SDL.GPU_STOREOP_STORE
+    let rp = SDL.BeginGPURenderPass(cmd, [target], None)
+    SDL.BindGPUGraphicsPipeline(rp, gp)
+    SDL.SetGPUViewport(rp, {"x": 0.0, "y": 0.0, "w": 16.0, "h": 16.0, "min_depth": 0.0, "max_depth": 1.0})
+    SDL.PushGPUFragmentUniformData(cmd, 0, [1.0, 0.0, 0.0, 1.0])
+    SDL.DrawGPUPrimitives(rp, 3, 1, 0, 0)
+    SDL.EndGPURenderPass(rp)
+    copy = SDL.BeginGPUCopyPass(cmd)
+    SDL.DownloadFromGPUTexture(copy, {"texture": tex, "w": 16, "h": 16, "d": 1}, {"transfer_buffer": pixels, "offset": 0})
+    SDL.EndGPUCopyPass(copy)
+    SDL.SubmitGPUCommandBuffer(cmd)
+    try: { SDL.SubmitGPUCommandBuffer(cmd) } catch Error as e do: { println(e.message) }
+    SDL.WaitForGPUIdle(dev)
+    let px = SDL.ReadGPUTransferBuffer(dev, pixels)
+    println(length(px), px[0:4], px[(8 * 16 + 8) * 4:(8 * 16 + 8) * 4 + 4])
+    println(SDL.GPUTextureFormatTexelBlockSize(fmt), SDL.GetPixelFormatName(SDL.GetPixelFormatFromGPUTextureFormat(fmt)))
+    println(SDL.PackData([1, 2], ["u8", "u16"]), SDL.UnpackData([1, 2, 0], ["u8", "u16"]))
+
+    ~ the device goes after its last resource
+    dev = None
+    buf = None
+    up = None
+    down = None
+    pipe = None
+    fence = None
+    tex = None
+    gp = None
+    pixels = None
+    println("released")
+    try: { SDL.CreateGPUBuffer(SDL.CreateGPUDevice(SDL.GPU_SHADERFORMAT_SPIRV, false, None), {"usage": 0, "size": 0}) } catch Error as e do: { println(e.message !== "") }
+}

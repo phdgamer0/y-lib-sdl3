@@ -20,14 +20,16 @@ SKIP_HEADERS = {
     'SDL_atomic': 'threads: see SDL_mutex', 'SDL_thread': 'threads: see SDL_mutex',
     'SDL_main': 'application entry plumbing for C programs', 'SDL_vulkan': 'native Vulkan handles',
     'SDL_metal': 'native Metal handles', 'SDL_loadso': 'loading shared objects belongs to an FFI library',
-    'SDL_assert': 'C assertion machinery', 'SDL_gpu': 'the GPU API comes in the next part',
+    'SDL_assert': 'C assertion machinery',
 }
 SKIP = {}
 for n in ['Init', 'InitSubSystem', 'Quit', 'QuitSubSystem', 'SetMainReady']:
     SKIP['SDL_' + n] = 'subsystems start on first use and stop when the program ends'
 for n in ['DestroyWindow', 'DestroyRenderer', 'DestroyTexture', 'DestroySurface', 'CloseIO', 'CloseGamepad', 'CloseJoystick', 'CloseHaptic',
           'CloseSensor', 'CloseCamera', 'DestroyAudioStream', 'DestroyCursor', 'DestroyPalette', 'CloseStorage', 'DestroyProcess', 'DestroyTray',
-          'hid_close', 'DestroyAsyncIOQueue', 'CloseAudioDevice', 'DestroyProperties', 'RemoveTimer', 'GL_DestroyContext', 'RemoveTrayEntry']:
+          'hid_close', 'DestroyAsyncIOQueue', 'CloseAudioDevice', 'DestroyProperties', 'RemoveTimer', 'GL_DestroyContext', 'RemoveTrayEntry',
+          'DestroyGPUDevice', 'ReleaseGPUTexture', 'ReleaseGPUSampler', 'ReleaseGPUBuffer', 'ReleaseGPUTransferBuffer', 'ReleaseGPUComputePipeline',
+          'ReleaseGPUShader', 'ReleaseGPUGraphicsPipeline', 'ReleaseGPUFence', 'DestroyGPURenderState']:
     SKIP['SDL_' + n] = 'the object releases itself when it goes (or with close())'
 SKIP['SDL_RemoveTrayEntry'] = 'hand-written as RemoveTrayEntry is not a release: see special.cpp'
 del SKIP['SDL_RemoveTrayEntry']
@@ -53,11 +55,8 @@ for n, why in {'SDL_free': 'memory is managed by the objects',
                'SDL_GetIOProperties': None, 'SDL_ReportAssertion': 'assertions', 'SDL_GetMemoryFunctions': 'memory', 'SDL_SetMemoryFunctions': 'memory',
                'SDL_aligned_alloc': 'memory', 'SDL_aligned_free': 'memory', 'SDL_SetX11EventHook': 'native X11 events',
                'SDL_GetJoystickGUIDInfo': None, 'SDL_RunOnMainThread': 'the program runs on the main thread already',
-               'SDL_IsMainThread': None, 'SDL_ClaimWindowForGPUDevice': 'GPU part', 'SDL_ReleaseWindowFromGPUDevice': 'GPU part',
-               'SDL_CreateGPURenderer': 'GPU part', 'SDL_GetGPURendererDevice': 'GPU part', 'SDL_CreateGPURenderState': 'GPU part',
-               'SDL_SetGPURenderStateFragmentUniforms': 'GPU part', 'SDL_SetGPURenderState': 'GPU part', 'SDL_DestroyGPURenderState': 'GPU part',
-               'SDL_SetGPURenderStateSampler': 'GPU part', 'SDL_SetGPURenderStateStorageTextures': 'GPU part', 'SDL_SetGPURenderStateStorageBuffers': 'GPU part',
-               'SDL_GetRenderGPUDevice': 'GPU part',
+               'SDL_IsMainThread': None,
+               'SDL_GDKSuspendGPU': 'Xbox only', 'SDL_GDKResumeGPU': 'Xbox only',
                'SDL_SetAudioStreamGetCallback': 'runs on the audio thread, where y-- code never runs (put data with PutAudioStreamData)',
                'SDL_SetAudioStreamPutCallback': 'runs on the audio thread, where y-- code never runs (read data with GetAudioStreamData)',
                'SDL_SetAudioPostmixCallback': 'runs on the audio thread, where y-- code never runs',
@@ -101,7 +100,19 @@ HANDLES = {'SDL_Window': 'K_Window', 'SDL_Renderer': 'K_Renderer', 'SDL_Texture'
            'SDL_Sensor': 'K_Sensor', 'SDL_Camera': 'K_Camera', 'SDL_AudioStream': 'K_AudioStream', 'SDL_Cursor': 'K_Cursor',
            'SDL_Palette': 'K_Palette', 'SDL_Storage': 'K_Storage', 'SDL_Process': 'K_Process', 'SDL_Tray': 'K_Tray',
            'SDL_TrayMenu': 'K_TrayMenu', 'SDL_TrayEntry': 'K_TrayEntry', 'SDL_hid_device': 'K_HidDevice', 'SDL_AsyncIO': 'K_AsyncIO',
-           'SDL_AsyncIOQueue': 'K_AsyncIOQueue'}
+           'SDL_AsyncIOQueue': 'K_AsyncIOQueue', 'SDL_GPUDevice': 'K_GPUDevice', 'SDL_GPUBuffer': 'K_GPUBuffer',
+           'SDL_GPUTransferBuffer': 'K_GPUTransferBuffer', 'SDL_GPUTexture': 'K_GPUTexture', 'SDL_GPUSampler': 'K_GPUSampler',
+           'SDL_GPUShader': 'K_GPUShader', 'SDL_GPUComputePipeline': 'K_GPUComputePipeline', 'SDL_GPUGraphicsPipeline': 'K_GPUGraphicsPipeline',
+           'SDL_GPUFence': 'K_GPUFence', 'SDL_GPUCommandBuffer': 'K_GPUCommandBuffer', 'SDL_GPURenderPass': 'K_GPURenderPass',
+           'SDL_GPUComputePass': 'K_GPUComputePass', 'SDL_GPUCopyPass': 'K_GPUCopyPass', 'SDL_GPURenderState': 'K_GPURenderState'}
+GPU_STRUCTS = [s['name'] for s in API['structs'] if s['name'].startswith('SDL_GPU') and s['name'] != 'SDL_GPUVulkanOptions']
+# arrays inside GPU structs: pointer field -> its count field
+GPU_ARRAYS = {'vertex_buffer_descriptions': 'num_vertex_buffers', 'vertex_attributes': 'num_vertex_attributes',
+              'color_target_descriptions': 'num_color_targets', 'sampler_bindings': 'num_sampler_bindings',
+              'storage_textures': 'num_storage_textures', 'storage_buffers': 'num_storage_buffers'}
+# the object stops being usable after these calls
+ENDS = {'SDL_SubmitGPUCommandBuffer': (0, 'K_GPUCommandBuffer'), 'SDL_CancelGPUCommandBuffer': (0, 'K_GPUCommandBuffer'),
+        'SDL_EndGPURenderPass': (0, 'K_GPURenderPass'), 'SDL_EndGPUComputePass': (0, 'K_GPUComputePass'), 'SDL_EndGPUCopyPass': (0, 'K_GPUCopyPass')}
 IDS = {'SDL_AudioDeviceID': 'K_AudioDevice', 'SDL_PropertiesID': 'K_Properties', 'SDL_TimerID': 'K_Timer'}
 KIND_NAME = {v: k[4:] if k.startswith('SDL_') else k for k, v in list(HANDLES.items()) + list(IDS.items())}
 KIND_NAME['K_HidDevice'] = 'HidDevice'
@@ -279,6 +290,68 @@ def in_stmt(k, dst, src, field, what='what', l='l', c='c'):
     return f'{{ const auto &xs = listOf({src}, {what}, {l}, {c}); if (xs.size() != sizeof {dst} / sizeof {dst}[0]) throw ValueError(std::string({what}) + ".{field}: wrong number of elements", {l}, {c}); for (size_t i = 0; i < xs.size(); i++) {dst}[i] = (std::remove_reference<decltype({dst}[0])>::type)num(xs[i], {W}, {l}, {c}); }}'
 
 
+# ------------------------------------------------------------------------------------- GPU struct readers
+def gen_gpu_structs():
+    h = ['// generated by gen/generate.py: do not edit', '#pragma once', 'namespace ysdl {']
+    o = ['// generated by gen/generate.py: do not edit', '#include "../src/rt.hpp"', '#include <cstring>', '', 'namespace ysdl {']
+    for n in GPU_STRUCTS:
+        h.append(f'{n} {short(n)}_from(const Value &v, Keep &keep, const char *what, int l, int c);')
+    for n in GPU_STRUCTS:
+        st = STRUCTS[n]
+        names = {f['name'] for f in st['fields']}
+        o.append(f'{n} {short(n)}_from(const Value &v, Keep &keep, const char *what, int l, int c) {{')
+        o.append(f'\t{n} x;\n\tmemset(&x, 0, sizeof x);\n\t(void)keep;\n\tValue f;')
+        counts = {GPU_ARRAYS[k] for k in names if k in GPU_ARRAYS}
+        for fd in st['fields']:
+            t, fn = fd['type'], fd['name']
+            tt = t.replace('const ', '').strip()
+            if fn.startswith('padding') or fn in counts or fn == 'code_size':
+                continue
+            get = f'f = field(v, "{fn}", what, l, c);'
+            if fn in GPU_ARRAYS:
+                cnt = GPU_ARRAYS[fn]
+                if tt.endswith('* const *') or tt.endswith('**') or tt.endswith('* *'):
+                    base = tt.split('*')[0].strip()
+                    k = HANDLES[base]
+                    o.append(f'\t{get}\n\tif (f.type != ValueType::NONE) {{\n\t\tauto vec = std::make_shared<std::vector<{base} *>>();\n\t\tfor (const auto &e : listOf(f, "{fn}", l, c)) vec->push_back(({base} *)ptrOf(e, {k}, l, c));\n\t\tx.{fn} = keep.add(vec)->data();\n\t\tx.{cnt} = (decltype(x.{cnt}))vec->size();\n\t}}')
+                else:
+                    base = tt[:-2].strip()
+                    o.append(f'\t{get}\n\tif (f.type != ValueType::NONE) {{\n\t\tauto vec = std::make_shared<std::vector<{base}>>();\n\t\tfor (const auto &e : listOf(f, "{fn}", l, c)) vec->push_back({short(base)}_from(e, keep, "{fn}", l, c));\n\t\tx.{fn} = keep.add(vec)->data();\n\t\tx.{cnt} = (decltype(x.{cnt}))vec->size();\n\t}}')
+            elif fn == 'code':
+                o.append(f'\t{get}\n\tif (f.type != ValueType::NONE) {{\n\t\tauto b = keep.add(std::make_shared<std::string>(bytesArg(f, "code", l, c)));\n\t\tx.code = (const Uint8 *)b->data();\n\t\tx.code_size = b->size();\n\t}}')
+            elif tt == 'char *':
+                o.append(f'\t{get}\n\t{{\n\t\tauto t = keep.add(std::make_shared<std::string>(f.type == ValueType::STRING ? f.asString() : std::string("main")));\n\t\tx.{fn} = t->c_str();\n\t}}')
+            elif tt.endswith(' *') and tt[:-2] in HANDLES:
+                o.append(f'\t{get}\n\tx.{fn} = ({tt})ptrOrNull(f, {HANDLES[tt[:-2]]}, l, c);')
+            elif tt == 'SDL_PropertiesID':
+                o.append(f'\t{get}\n\tif (f.type != ValueType::NONE) x.{fn} = idOf(f, K_Properties, l, c);')
+            elif tt in ('float', 'double'):
+                o.append(f'\t{get}\n\tif (f.type != ValueType::NONE) x.{fn} = (float)num(f, what, "{fn}", l, c);')
+            elif tt == 'bool':
+                o.append(f'\t{get}\n\tif (f.type != ValueType::NONE) x.{fn} = truth(f, what, "{fn}", l, c);')
+            elif tt in GPU_STRUCTS:
+                o.append(f'\t{get}\n\tif (f.type != ValueType::NONE) x.{fn} = {short(tt)}_from(f, keep, "{fn}", l, c);')
+            elif tt in VALUES:
+                o.append(f'\t{get}\n\tif (f.type != ValueType::NONE) x.{fn} = {short(tt)}_in(f, "{fn}", l, c);')
+            elif is_int(tt):
+                o.append(f'\t{get}\n\tif (f.type != ValueType::NONE) x.{fn} = ({tt})num(f, what, "{fn}", l, c);')
+            else:
+                raise SystemExit(f'GPU field {n}.{fn}: {t}')
+        o.append('\treturn x;\n}')
+    o.append('void registerGpuStructs(Module &m) {')
+    for n in GPU_STRUCTS:
+        fs = [f['name'] for f in STRUCTS[n]['fields'] if not f['name'].startswith('padding') and f['name'] != 'code_size' and f['name'] not in {GPU_ARRAYS[k] for k in GPU_ARRAYS}]
+        params = ', '.join('{"%s?", "any"}' % f for f in fs)
+        o.append(f'\t{{\n\t\tClass &C = m.cls("{short(n)}", {json.dumps(n + ": fields " + ", ".join(fs) + ". A dict with these keys works wherever one is asked; arrays are lists, shader code is bytes.")});')
+        o.append(f'\t\tC.ctor({{{params}}}, "Every field is optional.", [](Args &a) -> void * {{')
+        o.append(f'\t\t\tstatic const char *names[] = {{{", ".join(json.dumps(f) for f in fs)}}};')
+        o.append(f'\t\t\tfor (size_t i = 0; i < {len(fs)}; i++) setField(a.all[0], names[i], a.has(i) ? a.v(i) : Value::None());')
+        o.append('\t\t\treturn nullptr;\n\t\t});\n\t}')
+    o.append('}\n} // namespace ysdl')
+    h.append('} // namespace ysdl')
+    return '\n'.join(h) + '\n', '\n'.join(o) + '\n'
+
+
 # --------------------------------------------------------------------------------------------- constants
 def const_name(n):
     if n.startswith('SDLK_'):
@@ -329,7 +402,7 @@ class Unhandled(Exception):
 
 SUBSYSTEM = {'SDL_video': 'SDL_INIT_VIDEO', 'SDL_render': 'SDL_INIT_VIDEO', 'SDL_keyboard': 'SDL_INIT_VIDEO', 'SDL_mouse': 'SDL_INIT_VIDEO',
              'SDL_touch': 'SDL_INIT_VIDEO', 'SDL_pen': 'SDL_INIT_VIDEO', 'SDL_clipboard': 'SDL_INIT_VIDEO', 'SDL_dialog': 'SDL_INIT_VIDEO',
-             'SDL_tray': 'SDL_INIT_VIDEO', 'SDL_events': 'SDL_INIT_EVENTS', 'SDL_audio': 'SDL_INIT_AUDIO', 'SDL_joystick': 'SDL_INIT_JOYSTICK',
+             'SDL_tray': 'SDL_INIT_VIDEO', 'SDL_gpu': 'SDL_INIT_VIDEO', 'SDL_events': 'SDL_INIT_EVENTS', 'SDL_audio': 'SDL_INIT_AUDIO', 'SDL_joystick': 'SDL_INIT_JOYSTICK',
              'SDL_gamepad': 'SDL_INIT_GAMEPAD', 'SDL_haptic': 'SDL_INIT_HAPTIC', 'SDL_sensor': 'SDL_INIT_SENSOR', 'SDL_camera': 'SDL_INIT_CAMERA'}
 OWN_PREFIX = ('Create', 'Open', 'Load', 'IOFrom', 'AsyncIOFrom', 'Duplicate', 'Scale', 'Rotate', 'Convert', 'RenderReadPixels', 'GL_CreateContext', 'hid_open')
 BORROW_ALWAYS = {'SDL_CreateSurfacePalette', 'SDL_CreateTrayMenu', 'SDL_CreateTraySubmenu', 'SDL_InsertTrayEntryAt'}
@@ -374,6 +447,30 @@ def bind(f):
             call.append(f'&n{i}')
             i += 1
             continue
+        harr = re.match(r'^(\w+) \* const \*$', t)
+        if harr and harr.group(1) in HANDLES and nxt and is_int(nxt['type']):
+            k = HANDLES[harr.group(1)]
+            ps.append((pn, f'list[{KIND_NAME[k]}]'))
+            pre.append(f'std::vector<{harr.group(1)} *> p{i}; for (const auto &e : listOf(a.v({ai}), "{pn}", {loc})) p{i}.push_back(({harr.group(1)} *)ptrOf(e, {k}, {loc}));')
+            call += [f'p{i}.data()', f'({nxt["type"]})p{i}.size()']
+            i += 2
+            ai += 1
+            continue
+        garr = re.match(r'^const (SDL_GPU\w+) \*$', t)
+        if garr and garr.group(1) in GPU_STRUCTS:
+            g = garr.group(1)
+            if nxt and is_int(nxt['type']) and re.search(r'(count|num_\w+)$', nxt['name']):
+                ps.append((pn, f'list'))
+                pre.append(f'std::vector<{g}> p{i}; for (const auto &e : listOf(a.v({ai}), "{pn}", {loc})) p{i}.push_back({short(g)}_from(e, keep, "{pn}", {loc}));')
+                call += [f'p{i}.data()', f'({nxt["type"]})p{i}.size()']
+                i += 2
+            else:
+                ps.append((pn, f'dict | {short(g)} | None'))
+                pre.append(f'{g} p{i}; if (a.has({ai})) p{i} = {short(g)}_from(a.v({ai}), keep, "{pn}", {loc});')
+                call.append(f'(a.has({ai}) ? &p{i} : nullptr)')
+                i += 1
+            ai += 1
+            continue
         arr = re.match(r'^const (\w[\w ]*?) \*$', t)
         if arr and nxt and is_int(nxt['type']) and re.search(r'(count|num_\w+|len|size|length)$', nxt['name'], re.I):
             et = arr.group(1)
@@ -382,7 +479,7 @@ def bind(f):
                 ps.append((pn, f'list[{short(et)}] | list | None'))
                 pre.append(f'std::vector<{et}> p{i}; if (a.has({ai})) for (const auto &e : listOf(a.v({ai}), "{pn}", {loc})) p{i}.push_back({short(et)}_in(e, "{pn}", {loc}));')
             elif et in ('void', 'Uint8', 'unsigned char'):
-                ps.append((pn, 'list[int] | str | None'))
+                ps.append((pn, 'list | str | None'))
                 pre.append(f'std::string p{i} = a.has({ai}) ? bytesArg(a.v({ai}), "{pn}", {loc}) : std::string();')
             elif et == 'float':
                 ps.append((pn, 'list[float] | None'))
@@ -538,7 +635,9 @@ def bind(f):
             dep = f'handleOf(a.v({first_handle[0]}), {first_handle[1]}, {loc})'
         elif first_handle and name in BORROW_ALWAYS:
             dep = f'handleOf(a.v({first_handle[0]}), {first_handle[1]}, {loc})'
-        if own:
+        if own and k.startswith('K_GPU') and k != 'K_GPUDevice' and first_handle and first_handle[1] == 'K_GPUDevice':
+            body.append(f'return own({k}, r, {{handleOf(a.v({first_handle[0]}), K_GPUDevice, {loc})}}, handleOf(a.v({first_handle[0]}), K_GPUDevice, {loc})->p);')
+        elif own:
             body.append(f'return own({k}, r{", {" + dep + "}" if dep else ""});')
         else:
             body.append(f'return borrow({k}, r{", " + dep if dep else ""});')
@@ -557,7 +656,10 @@ def bind(f):
         body = [f'auto *r = {c};', f'if (!r) {{ {"fail(" + chr(34) + short(name) + chr(34) + ", " + loc + ");" if "on failure" in r else "return Value::None();"} }}', *post, f'return {short(vt)}_out(*r);']
     else:
         raise Unhandled('return ' + rt)
-    head = []
+    if name in ENDS:
+        ix, kk = ENDS[name]
+        body.insert(len(body) - 1, f'released(a.v({ix}), {kk}, {loc});')
+    head = ['Keep keep;'] if 'keep' in ' '.join(pre) else []
     if f['header'] in SUBSYSTEM:
         head.append(f'ensure({SUBSYSTEM[f["header"]]}, "{short(name)}", {loc});')
     return ps, ret, head + pre + body
@@ -609,6 +711,9 @@ def main():
     open(os.path.join(OUT, 'structs.hpp'), 'w').write(h)
     open(os.path.join(OUT, 'structs.cpp'), 'w').write(c)
     open(os.path.join(OUT, 'constants.cpp'), 'w').write(gen_constants())
+    gh, gc = gen_gpu_structs()
+    open(os.path.join(OUT, 'gpu_structs.hpp'), 'w').write(gh)
+    open(os.path.join(OUT, 'gpu_structs.cpp'), 'w').write(gc)
     files, cover = gen_functions()
     for k, s in enumerate(files):
         open(os.path.join(OUT, f'functions_{k}.cpp'), 'w').write(s)

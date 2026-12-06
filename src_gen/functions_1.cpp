@@ -4,6 +4,414 @@
 
 namespace ysdl {
 void registerGenerated1(Module &m) {
+	m.fn("SetGPUScissor", {{"render_pass", "GPURenderPass | None"}, {"scissor", "Rect | list | None"}}, "None", "Sets the current scissor state on a command buffer. render_pass: a render pass handle. scissor: the scissor area to set.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "SetGPUScissor", a.line, a.col);
+		auto *p0 = (SDL_GPURenderPass *)ptrOrNull(a.v(0), K_GPURenderPass, a.line, a.col);
+		SDL_Rect p1; if (a.has(1)) p1 = Rect_in(a.v(1), "scissor", a.line, a.col);
+		::SDL_SetGPUScissor(p0, (a.has(1) ? &p1 : nullptr));
+		return Value::None();
+	});
+	m.fn("SetGPUBlendConstants", {{"render_pass", "GPURenderPass | None"}, {"blend_constants", "FColor | list"}}, "None", "Sets the current blend constants on a command buffer. render_pass: a render pass handle. blend_constants: the blend constant color.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "SetGPUBlendConstants", a.line, a.col);
+		auto *p0 = (SDL_GPURenderPass *)ptrOrNull(a.v(0), K_GPURenderPass, a.line, a.col);
+		SDL_FColor p1 = FColor_in(a.v(1), "blend_constants", a.line, a.col);
+		::SDL_SetGPUBlendConstants(p0, p1);
+		return Value::None();
+	});
+	m.fn("SetGPUStencilReference", {{"render_pass", "GPURenderPass | None"}, {"reference", "int"}}, "None", "Sets the current stencil reference value on a command buffer. render_pass: a render pass handle. reference: the stencil reference value to set.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "SetGPUStencilReference", a.line, a.col);
+		auto *p0 = (SDL_GPURenderPass *)ptrOrNull(a.v(0), K_GPURenderPass, a.line, a.col);
+		::SDL_SetGPUStencilReference(p0, (Uint8)a.i(1));
+		return Value::None();
+	});
+	m.fn("BindGPUVertexBuffers", {{"render_pass", "GPURenderPass | None"}, {"first_slot", "int"}, {"bindings", "list"}}, "None", "Binds vertex buffers on a command buffer for use with subsequent draw calls. render_pass: a render pass handle. first_slot: the vertex buffer slot to begin binding from. bindings: an array of SDL_GPUBufferBinding structs containing vertex buffers and offset values. num_bindings: the number of bindings in the bindings array.", [](Args &a) -> Value {
+		Keep keep;
+		ensure(SDL_INIT_VIDEO, "BindGPUVertexBuffers", a.line, a.col);
+		auto *p0 = (SDL_GPURenderPass *)ptrOrNull(a.v(0), K_GPURenderPass, a.line, a.col);
+		std::vector<SDL_GPUBufferBinding> p2; for (const auto &e : listOf(a.v(2), "bindings", a.line, a.col)) p2.push_back(GPUBufferBinding_from(e, keep, "bindings", a.line, a.col));
+		::SDL_BindGPUVertexBuffers(p0, (Uint32)a.i(1), p2.data(), (Uint32)p2.size());
+		return Value::None();
+	});
+	m.fn("BindGPUIndexBuffer", {{"render_pass", "GPURenderPass | None"}, {"binding", "dict | GPUBufferBinding | None"}, {"index_element_size", "int"}}, "None", "Binds an index buffer on a command buffer for use with subsequent draw calls. render_pass: a render pass handle. binding: a pointer to a struct containing an index buffer and offset. index_element_size: whether the index values in the buffer are 16- or 32-bit.", [](Args &a) -> Value {
+		Keep keep;
+		ensure(SDL_INIT_VIDEO, "BindGPUIndexBuffer", a.line, a.col);
+		auto *p0 = (SDL_GPURenderPass *)ptrOrNull(a.v(0), K_GPURenderPass, a.line, a.col);
+		SDL_GPUBufferBinding p1; if (a.has(1)) p1 = GPUBufferBinding_from(a.v(1), keep, "binding", a.line, a.col);
+		::SDL_BindGPUIndexBuffer(p0, (a.has(1) ? &p1 : nullptr), (SDL_GPUIndexElementSize)a.i(2));
+		return Value::None();
+	});
+	m.fn("BindGPUVertexSamplers", {{"render_pass", "GPURenderPass | None"}, {"first_slot", "int"}, {"texture_sampler_bindings", "list"}}, "None", "Binds texture-sampler pairs for use on the vertex shader. render_pass: a render pass handle. first_slot: the vertex sampler slot to begin binding from. texture_sampler_bindings: an array of texture-sampler binding structs. num_bindings: the number of texture-sampler pairs to bind from the array.", [](Args &a) -> Value {
+		Keep keep;
+		ensure(SDL_INIT_VIDEO, "BindGPUVertexSamplers", a.line, a.col);
+		auto *p0 = (SDL_GPURenderPass *)ptrOrNull(a.v(0), K_GPURenderPass, a.line, a.col);
+		std::vector<SDL_GPUTextureSamplerBinding> p2; for (const auto &e : listOf(a.v(2), "texture_sampler_bindings", a.line, a.col)) p2.push_back(GPUTextureSamplerBinding_from(e, keep, "texture_sampler_bindings", a.line, a.col));
+		::SDL_BindGPUVertexSamplers(p0, (Uint32)a.i(1), p2.data(), (Uint32)p2.size());
+		return Value::None();
+	});
+	m.fn("BindGPUVertexStorageTextures", {{"render_pass", "GPURenderPass | None"}, {"first_slot", "int"}, {"storage_textures", "list[GPUTexture]"}}, "None", "Binds storage textures for use on the vertex shader. render_pass: a render pass handle. first_slot: the vertex storage texture slot to begin binding from. storage_textures: an array of storage textures. num_bindings: the number of storage texture to bind from the array.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "BindGPUVertexStorageTextures", a.line, a.col);
+		auto *p0 = (SDL_GPURenderPass *)ptrOrNull(a.v(0), K_GPURenderPass, a.line, a.col);
+		std::vector<SDL_GPUTexture *> p2; for (const auto &e : listOf(a.v(2), "storage_textures", a.line, a.col)) p2.push_back((SDL_GPUTexture *)ptrOf(e, K_GPUTexture, a.line, a.col));
+		::SDL_BindGPUVertexStorageTextures(p0, (Uint32)a.i(1), p2.data(), (Uint32)p2.size());
+		return Value::None();
+	});
+	m.fn("BindGPUVertexStorageBuffers", {{"render_pass", "GPURenderPass | None"}, {"first_slot", "int"}, {"storage_buffers", "list[GPUBuffer]"}}, "None", "Binds storage buffers for use on the vertex shader. render_pass: a render pass handle. first_slot: the vertex storage buffer slot to begin binding from. storage_buffers: an array of buffers. num_bindings: the number of buffers to bind from the array.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "BindGPUVertexStorageBuffers", a.line, a.col);
+		auto *p0 = (SDL_GPURenderPass *)ptrOrNull(a.v(0), K_GPURenderPass, a.line, a.col);
+		std::vector<SDL_GPUBuffer *> p2; for (const auto &e : listOf(a.v(2), "storage_buffers", a.line, a.col)) p2.push_back((SDL_GPUBuffer *)ptrOf(e, K_GPUBuffer, a.line, a.col));
+		::SDL_BindGPUVertexStorageBuffers(p0, (Uint32)a.i(1), p2.data(), (Uint32)p2.size());
+		return Value::None();
+	});
+	m.fn("BindGPUFragmentSamplers", {{"render_pass", "GPURenderPass | None"}, {"first_slot", "int"}, {"texture_sampler_bindings", "list"}}, "None", "Binds texture-sampler pairs for use on the fragment shader. render_pass: a render pass handle. first_slot: the fragment sampler slot to begin binding from. texture_sampler_bindings: an array of texture-sampler binding structs. num_bindings: the number of texture-sampler pairs to bind from the array.", [](Args &a) -> Value {
+		Keep keep;
+		ensure(SDL_INIT_VIDEO, "BindGPUFragmentSamplers", a.line, a.col);
+		auto *p0 = (SDL_GPURenderPass *)ptrOrNull(a.v(0), K_GPURenderPass, a.line, a.col);
+		std::vector<SDL_GPUTextureSamplerBinding> p2; for (const auto &e : listOf(a.v(2), "texture_sampler_bindings", a.line, a.col)) p2.push_back(GPUTextureSamplerBinding_from(e, keep, "texture_sampler_bindings", a.line, a.col));
+		::SDL_BindGPUFragmentSamplers(p0, (Uint32)a.i(1), p2.data(), (Uint32)p2.size());
+		return Value::None();
+	});
+	m.fn("BindGPUFragmentStorageTextures", {{"render_pass", "GPURenderPass | None"}, {"first_slot", "int"}, {"storage_textures", "list[GPUTexture]"}}, "None", "Binds storage textures for use on the fragment shader. render_pass: a render pass handle. first_slot: the fragment storage texture slot to begin binding from. storage_textures: an array of storage textures. num_bindings: the number of storage textures to bind from the array.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "BindGPUFragmentStorageTextures", a.line, a.col);
+		auto *p0 = (SDL_GPURenderPass *)ptrOrNull(a.v(0), K_GPURenderPass, a.line, a.col);
+		std::vector<SDL_GPUTexture *> p2; for (const auto &e : listOf(a.v(2), "storage_textures", a.line, a.col)) p2.push_back((SDL_GPUTexture *)ptrOf(e, K_GPUTexture, a.line, a.col));
+		::SDL_BindGPUFragmentStorageTextures(p0, (Uint32)a.i(1), p2.data(), (Uint32)p2.size());
+		return Value::None();
+	});
+	m.fn("BindGPUFragmentStorageBuffers", {{"render_pass", "GPURenderPass | None"}, {"first_slot", "int"}, {"storage_buffers", "list[GPUBuffer]"}}, "None", "Binds storage buffers for use on the fragment shader. render_pass: a render pass handle. first_slot: the fragment storage buffer slot to begin binding from. storage_buffers: an array of storage buffers. num_bindings: the number of storage buffers to bind from the array.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "BindGPUFragmentStorageBuffers", a.line, a.col);
+		auto *p0 = (SDL_GPURenderPass *)ptrOrNull(a.v(0), K_GPURenderPass, a.line, a.col);
+		std::vector<SDL_GPUBuffer *> p2; for (const auto &e : listOf(a.v(2), "storage_buffers", a.line, a.col)) p2.push_back((SDL_GPUBuffer *)ptrOf(e, K_GPUBuffer, a.line, a.col));
+		::SDL_BindGPUFragmentStorageBuffers(p0, (Uint32)a.i(1), p2.data(), (Uint32)p2.size());
+		return Value::None();
+	});
+	m.fn("DrawGPUIndexedPrimitives", {{"render_pass", "GPURenderPass | None"}, {"num_indices", "int"}, {"num_instances", "int"}, {"first_index", "int"}, {"vertex_offset", "int"}, {"first_instance", "int"}}, "None", "Draws data using bound graphics state with an index buffer and instancing enabled. render_pass: a render pass handle. num_indices: the number of indices to draw per instance. num_instances: the number of instances to draw. first_index: the starting index within the index buffer. vertex_offset: value added to vertex index before indexing into the vertex buffer. first_instance: the ID of the first instance to draw.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "DrawGPUIndexedPrimitives", a.line, a.col);
+		auto *p0 = (SDL_GPURenderPass *)ptrOrNull(a.v(0), K_GPURenderPass, a.line, a.col);
+		::SDL_DrawGPUIndexedPrimitives(p0, (Uint32)a.i(1), (Uint32)a.i(2), (Uint32)a.i(3), (Sint32)a.i(4), (Uint32)a.i(5));
+		return Value::None();
+	});
+	m.fn("DrawGPUPrimitives", {{"render_pass", "GPURenderPass | None"}, {"num_vertices", "int"}, {"num_instances", "int"}, {"first_vertex", "int"}, {"first_instance", "int"}}, "None", "Draws data using bound graphics state. render_pass: a render pass handle. num_vertices: the number of vertices to draw. num_instances: the number of instances that will be drawn. first_vertex: the index of the first vertex to draw. first_instance: the ID of the first instance to draw.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "DrawGPUPrimitives", a.line, a.col);
+		auto *p0 = (SDL_GPURenderPass *)ptrOrNull(a.v(0), K_GPURenderPass, a.line, a.col);
+		::SDL_DrawGPUPrimitives(p0, (Uint32)a.i(1), (Uint32)a.i(2), (Uint32)a.i(3), (Uint32)a.i(4));
+		return Value::None();
+	});
+	m.fn("DrawGPUPrimitivesIndirect", {{"render_pass", "GPURenderPass | None"}, {"buffer", "GPUBuffer | None"}, {"offset", "int"}, {"draw_count", "int"}}, "None", "Draws data using bound graphics state and with draw parameters set from a buffer. render_pass: a render pass handle. buffer: a buffer containing draw parameters. offset: the offset to start reading from the draw buffer. draw_count: the number of draw parameter sets that should be read from the draw buffer.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "DrawGPUPrimitivesIndirect", a.line, a.col);
+		auto *p0 = (SDL_GPURenderPass *)ptrOrNull(a.v(0), K_GPURenderPass, a.line, a.col);
+		auto *p1 = (SDL_GPUBuffer *)ptrOrNull(a.v(1), K_GPUBuffer, a.line, a.col);
+		::SDL_DrawGPUPrimitivesIndirect(p0, p1, (Uint32)a.i(2), (Uint32)a.i(3));
+		return Value::None();
+	});
+	m.fn("DrawGPUIndexedPrimitivesIndirect", {{"render_pass", "GPURenderPass | None"}, {"buffer", "GPUBuffer | None"}, {"offset", "int"}, {"draw_count", "int"}}, "None", "Draws data using bound graphics state with an index buffer enabled and with draw parameters set from a buffer. render_pass: a render pass handle. buffer: a buffer containing draw parameters. offset: the offset to start reading from the draw buffer. draw_count: the number of draw parameter sets that should be read from the draw buffer.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "DrawGPUIndexedPrimitivesIndirect", a.line, a.col);
+		auto *p0 = (SDL_GPURenderPass *)ptrOrNull(a.v(0), K_GPURenderPass, a.line, a.col);
+		auto *p1 = (SDL_GPUBuffer *)ptrOrNull(a.v(1), K_GPUBuffer, a.line, a.col);
+		::SDL_DrawGPUIndexedPrimitivesIndirect(p0, p1, (Uint32)a.i(2), (Uint32)a.i(3));
+		return Value::None();
+	});
+	m.fn("EndGPURenderPass", {{"render_pass", "GPURenderPass | None"}}, "None", "Ends the given render pass. render_pass: a render pass handle.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "EndGPURenderPass", a.line, a.col);
+		auto *p0 = (SDL_GPURenderPass *)ptrOrNull(a.v(0), K_GPURenderPass, a.line, a.col);
+		::SDL_EndGPURenderPass(p0);
+		released(a.v(0), K_GPURenderPass, a.line, a.col);
+		return Value::None();
+	});
+	m.fn("BeginGPUComputePass", {{"command_buffer", "GPUCommandBuffer | None"}, {"storage_texture_bindings", "list"}, {"storage_buffer_bindings", "list"}}, "GPUComputePass | None", "Begins a compute pass on a command buffer. command_buffer: a command buffer. storage_texture_bindings: an array of writeable storage texture binding structs. num_storage_texture_bindings: the number of storage textures to bind from the array. storage_buffer_bindings: an array of writeable storage buffer binding structs. num_storage_buffer_bindings: the number of storage buffers to bind from the array. Returns a compute pass handle.", [](Args &a) -> Value {
+		Keep keep;
+		ensure(SDL_INIT_VIDEO, "BeginGPUComputePass", a.line, a.col);
+		auto *p0 = (SDL_GPUCommandBuffer *)ptrOrNull(a.v(0), K_GPUCommandBuffer, a.line, a.col);
+		std::vector<SDL_GPUStorageTextureReadWriteBinding> p1; for (const auto &e : listOf(a.v(1), "storage_texture_bindings", a.line, a.col)) p1.push_back(GPUStorageTextureReadWriteBinding_from(e, keep, "storage_texture_bindings", a.line, a.col));
+		std::vector<SDL_GPUStorageBufferReadWriteBinding> p3; for (const auto &e : listOf(a.v(2), "storage_buffer_bindings", a.line, a.col)) p3.push_back(GPUStorageBufferReadWriteBinding_from(e, keep, "storage_buffer_bindings", a.line, a.col));
+		auto *r = ::SDL_BeginGPUComputePass(p0, p1.data(), (Uint32)p1.size(), p3.data(), (Uint32)p3.size());
+		if (!r) { return Value::None(); }
+		return borrow(K_GPUComputePass, r, handleOf(a.v(0), K_GPUCommandBuffer, a.line, a.col));
+	});
+	m.fn("BindGPUComputePipeline", {{"compute_pass", "GPUComputePass | None"}, {"compute_pipeline", "GPUComputePipeline | None"}}, "None", "Binds a compute pipeline on a command buffer for use in compute dispatch. compute_pass: a compute pass handle. compute_pipeline: a compute pipeline to bind.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "BindGPUComputePipeline", a.line, a.col);
+		auto *p0 = (SDL_GPUComputePass *)ptrOrNull(a.v(0), K_GPUComputePass, a.line, a.col);
+		auto *p1 = (SDL_GPUComputePipeline *)ptrOrNull(a.v(1), K_GPUComputePipeline, a.line, a.col);
+		::SDL_BindGPUComputePipeline(p0, p1);
+		return Value::None();
+	});
+	m.fn("BindGPUComputeSamplers", {{"compute_pass", "GPUComputePass | None"}, {"first_slot", "int"}, {"texture_sampler_bindings", "list"}}, "None", "Binds texture-sampler pairs for use on the compute shader. compute_pass: a compute pass handle. first_slot: the compute sampler slot to begin binding from. texture_sampler_bindings: an array of texture-sampler binding structs. num_bindings: the number of texture-sampler bindings to bind from the array.", [](Args &a) -> Value {
+		Keep keep;
+		ensure(SDL_INIT_VIDEO, "BindGPUComputeSamplers", a.line, a.col);
+		auto *p0 = (SDL_GPUComputePass *)ptrOrNull(a.v(0), K_GPUComputePass, a.line, a.col);
+		std::vector<SDL_GPUTextureSamplerBinding> p2; for (const auto &e : listOf(a.v(2), "texture_sampler_bindings", a.line, a.col)) p2.push_back(GPUTextureSamplerBinding_from(e, keep, "texture_sampler_bindings", a.line, a.col));
+		::SDL_BindGPUComputeSamplers(p0, (Uint32)a.i(1), p2.data(), (Uint32)p2.size());
+		return Value::None();
+	});
+	m.fn("BindGPUComputeStorageTextures", {{"compute_pass", "GPUComputePass | None"}, {"first_slot", "int"}, {"storage_textures", "list[GPUTexture]"}}, "None", "Binds storage textures as readonly for use on the compute pipeline. compute_pass: a compute pass handle. first_slot: the compute storage texture slot to begin binding from. storage_textures: an array of storage textures. num_bindings: the number of storage textures to bind from the array.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "BindGPUComputeStorageTextures", a.line, a.col);
+		auto *p0 = (SDL_GPUComputePass *)ptrOrNull(a.v(0), K_GPUComputePass, a.line, a.col);
+		std::vector<SDL_GPUTexture *> p2; for (const auto &e : listOf(a.v(2), "storage_textures", a.line, a.col)) p2.push_back((SDL_GPUTexture *)ptrOf(e, K_GPUTexture, a.line, a.col));
+		::SDL_BindGPUComputeStorageTextures(p0, (Uint32)a.i(1), p2.data(), (Uint32)p2.size());
+		return Value::None();
+	});
+	m.fn("BindGPUComputeStorageBuffers", {{"compute_pass", "GPUComputePass | None"}, {"first_slot", "int"}, {"storage_buffers", "list[GPUBuffer]"}}, "None", "Binds storage buffers as readonly for use on the compute pipeline. compute_pass: a compute pass handle. first_slot: the compute storage buffer slot to begin binding from. storage_buffers: an array of storage buffer binding structs. num_bindings: the number of storage buffers to bind from the array.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "BindGPUComputeStorageBuffers", a.line, a.col);
+		auto *p0 = (SDL_GPUComputePass *)ptrOrNull(a.v(0), K_GPUComputePass, a.line, a.col);
+		std::vector<SDL_GPUBuffer *> p2; for (const auto &e : listOf(a.v(2), "storage_buffers", a.line, a.col)) p2.push_back((SDL_GPUBuffer *)ptrOf(e, K_GPUBuffer, a.line, a.col));
+		::SDL_BindGPUComputeStorageBuffers(p0, (Uint32)a.i(1), p2.data(), (Uint32)p2.size());
+		return Value::None();
+	});
+	m.fn("DispatchGPUCompute", {{"compute_pass", "GPUComputePass | None"}, {"groupcount_x", "int"}, {"groupcount_y", "int"}, {"groupcount_z", "int"}}, "None", "Dispatches compute work. compute_pass: a compute pass handle. groupcount_x: number of local workgroups to dispatch in the X dimension. groupcount_y: number of local workgroups to dispatch in the Y dimension. groupcount_z: number of local workgroups to dispatch in the Z dimension.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "DispatchGPUCompute", a.line, a.col);
+		auto *p0 = (SDL_GPUComputePass *)ptrOrNull(a.v(0), K_GPUComputePass, a.line, a.col);
+		::SDL_DispatchGPUCompute(p0, (Uint32)a.i(1), (Uint32)a.i(2), (Uint32)a.i(3));
+		return Value::None();
+	});
+	m.fn("DispatchGPUComputeIndirect", {{"compute_pass", "GPUComputePass | None"}, {"buffer", "GPUBuffer | None"}, {"offset", "int"}}, "None", "Dispatches compute work with parameters set from a buffer. compute_pass: a compute pass handle. buffer: a buffer containing dispatch parameters. offset: the offset to start reading from the dispatch buffer.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "DispatchGPUComputeIndirect", a.line, a.col);
+		auto *p0 = (SDL_GPUComputePass *)ptrOrNull(a.v(0), K_GPUComputePass, a.line, a.col);
+		auto *p1 = (SDL_GPUBuffer *)ptrOrNull(a.v(1), K_GPUBuffer, a.line, a.col);
+		::SDL_DispatchGPUComputeIndirect(p0, p1, (Uint32)a.i(2));
+		return Value::None();
+	});
+	m.fn("EndGPUComputePass", {{"compute_pass", "GPUComputePass | None"}}, "None", "Ends the current compute pass. compute_pass: a compute pass handle.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "EndGPUComputePass", a.line, a.col);
+		auto *p0 = (SDL_GPUComputePass *)ptrOrNull(a.v(0), K_GPUComputePass, a.line, a.col);
+		::SDL_EndGPUComputePass(p0);
+		released(a.v(0), K_GPUComputePass, a.line, a.col);
+		return Value::None();
+	});
+	m.fn("UnmapGPUTransferBuffer", {{"device", "GPUDevice | None"}, {"transfer_buffer", "GPUTransferBuffer | None"}}, "None", "Unmaps a previously mapped transfer buffer. device: a GPU context. transfer_buffer: a previously mapped transfer buffer.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "UnmapGPUTransferBuffer", a.line, a.col);
+		auto *p0 = (SDL_GPUDevice *)ptrOrNull(a.v(0), K_GPUDevice, a.line, a.col);
+		auto *p1 = (SDL_GPUTransferBuffer *)ptrOrNull(a.v(1), K_GPUTransferBuffer, a.line, a.col);
+		::SDL_UnmapGPUTransferBuffer(p0, p1);
+		return Value::None();
+	});
+	m.fn("BeginGPUCopyPass", {{"command_buffer", "GPUCommandBuffer | None"}}, "GPUCopyPass | None", "Begins a copy pass on a command buffer. command_buffer: a command buffer. Returns a copy pass handle.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "BeginGPUCopyPass", a.line, a.col);
+		auto *p0 = (SDL_GPUCommandBuffer *)ptrOrNull(a.v(0), K_GPUCommandBuffer, a.line, a.col);
+		auto *r = ::SDL_BeginGPUCopyPass(p0);
+		if (!r) { return Value::None(); }
+		return borrow(K_GPUCopyPass, r, handleOf(a.v(0), K_GPUCommandBuffer, a.line, a.col));
+	});
+	m.fn("UploadToGPUTexture", {{"copy_pass", "GPUCopyPass | None"}, {"source", "dict | GPUTextureTransferInfo | None"}, {"destination", "dict | GPUTextureRegion | None"}, {"cycle", "bool"}}, "None", "Uploads data from a transfer buffer to a texture. copy_pass: a copy pass handle. source: the source transfer buffer with image layout information. destination: the destination texture region. cycle: if true, cycles the texture if the texture is bound, otherwise overwrites the data.", [](Args &a) -> Value {
+		Keep keep;
+		ensure(SDL_INIT_VIDEO, "UploadToGPUTexture", a.line, a.col);
+		auto *p0 = (SDL_GPUCopyPass *)ptrOrNull(a.v(0), K_GPUCopyPass, a.line, a.col);
+		SDL_GPUTextureTransferInfo p1; if (a.has(1)) p1 = GPUTextureTransferInfo_from(a.v(1), keep, "source", a.line, a.col);
+		SDL_GPUTextureRegion p2; if (a.has(2)) p2 = GPUTextureRegion_from(a.v(2), keep, "destination", a.line, a.col);
+		::SDL_UploadToGPUTexture(p0, (a.has(1) ? &p1 : nullptr), (a.has(2) ? &p2 : nullptr), a.b(3));
+		return Value::None();
+	});
+	m.fn("UploadToGPUBuffer", {{"copy_pass", "GPUCopyPass | None"}, {"source", "dict | GPUTransferBufferLocation | None"}, {"destination", "dict | GPUBufferRegion | None"}, {"cycle", "bool"}}, "None", "Uploads data from a transfer buffer to a buffer. copy_pass: a copy pass handle. source: the source transfer buffer with offset. destination: the destination buffer with offset and size. cycle: if true, cycles the buffer if it is already bound, otherwise overwrites the data.", [](Args &a) -> Value {
+		Keep keep;
+		ensure(SDL_INIT_VIDEO, "UploadToGPUBuffer", a.line, a.col);
+		auto *p0 = (SDL_GPUCopyPass *)ptrOrNull(a.v(0), K_GPUCopyPass, a.line, a.col);
+		SDL_GPUTransferBufferLocation p1; if (a.has(1)) p1 = GPUTransferBufferLocation_from(a.v(1), keep, "source", a.line, a.col);
+		SDL_GPUBufferRegion p2; if (a.has(2)) p2 = GPUBufferRegion_from(a.v(2), keep, "destination", a.line, a.col);
+		::SDL_UploadToGPUBuffer(p0, (a.has(1) ? &p1 : nullptr), (a.has(2) ? &p2 : nullptr), a.b(3));
+		return Value::None();
+	});
+	m.fn("CopyGPUTextureToTexture", {{"copy_pass", "GPUCopyPass | None"}, {"source", "dict | GPUTextureLocation | None"}, {"destination", "dict | GPUTextureLocation | None"}, {"w", "int"}, {"h", "int"}, {"d", "int"}, {"cycle", "bool"}}, "None", "Performs a texture-to-texture copy. copy_pass: a copy pass handle. source: a source texture region. destination: a destination texture region. w: the width of the region to copy. h: the height of the region to copy. d: the depth of the region to copy. cycle: if true, cycles the destination texture if the destination texture is bound, otherwise overwrites the data.", [](Args &a) -> Value {
+		Keep keep;
+		ensure(SDL_INIT_VIDEO, "CopyGPUTextureToTexture", a.line, a.col);
+		auto *p0 = (SDL_GPUCopyPass *)ptrOrNull(a.v(0), K_GPUCopyPass, a.line, a.col);
+		SDL_GPUTextureLocation p1; if (a.has(1)) p1 = GPUTextureLocation_from(a.v(1), keep, "source", a.line, a.col);
+		SDL_GPUTextureLocation p2; if (a.has(2)) p2 = GPUTextureLocation_from(a.v(2), keep, "destination", a.line, a.col);
+		::SDL_CopyGPUTextureToTexture(p0, (a.has(1) ? &p1 : nullptr), (a.has(2) ? &p2 : nullptr), (Uint32)a.i(3), (Uint32)a.i(4), (Uint32)a.i(5), a.b(6));
+		return Value::None();
+	});
+	m.fn("CopyGPUBufferToBuffer", {{"copy_pass", "GPUCopyPass | None"}, {"source", "dict | GPUBufferLocation | None"}, {"destination", "dict | GPUBufferLocation | None"}, {"size", "int"}, {"cycle", "bool"}}, "None", "Performs a buffer-to-buffer copy. copy_pass: a copy pass handle. source: the buffer and offset to copy from. destination: the buffer and offset to copy to. size: the length of the buffer to copy. cycle: if true, cycles the destination buffer if it is already bound, otherwise overwrites the data.", [](Args &a) -> Value {
+		Keep keep;
+		ensure(SDL_INIT_VIDEO, "CopyGPUBufferToBuffer", a.line, a.col);
+		auto *p0 = (SDL_GPUCopyPass *)ptrOrNull(a.v(0), K_GPUCopyPass, a.line, a.col);
+		SDL_GPUBufferLocation p1; if (a.has(1)) p1 = GPUBufferLocation_from(a.v(1), keep, "source", a.line, a.col);
+		SDL_GPUBufferLocation p2; if (a.has(2)) p2 = GPUBufferLocation_from(a.v(2), keep, "destination", a.line, a.col);
+		::SDL_CopyGPUBufferToBuffer(p0, (a.has(1) ? &p1 : nullptr), (a.has(2) ? &p2 : nullptr), (Uint32)a.i(3), a.b(4));
+		return Value::None();
+	});
+	m.fn("DownloadFromGPUTexture", {{"copy_pass", "GPUCopyPass | None"}, {"source", "dict | GPUTextureRegion | None"}, {"destination", "dict | GPUTextureTransferInfo | None"}}, "None", "Copies data from a texture to a transfer buffer on the GPU timeline. copy_pass: a copy pass handle. source: the source texture region. destination: the destination transfer buffer with image layout information.", [](Args &a) -> Value {
+		Keep keep;
+		ensure(SDL_INIT_VIDEO, "DownloadFromGPUTexture", a.line, a.col);
+		auto *p0 = (SDL_GPUCopyPass *)ptrOrNull(a.v(0), K_GPUCopyPass, a.line, a.col);
+		SDL_GPUTextureRegion p1; if (a.has(1)) p1 = GPUTextureRegion_from(a.v(1), keep, "source", a.line, a.col);
+		SDL_GPUTextureTransferInfo p2; if (a.has(2)) p2 = GPUTextureTransferInfo_from(a.v(2), keep, "destination", a.line, a.col);
+		::SDL_DownloadFromGPUTexture(p0, (a.has(1) ? &p1 : nullptr), (a.has(2) ? &p2 : nullptr));
+		return Value::None();
+	});
+	m.fn("DownloadFromGPUBuffer", {{"copy_pass", "GPUCopyPass | None"}, {"source", "dict | GPUBufferRegion | None"}, {"destination", "dict | GPUTransferBufferLocation | None"}}, "None", "Copies data from a buffer to a transfer buffer on the GPU timeline. copy_pass: a copy pass handle. source: the source buffer with offset and size. destination: the destination transfer buffer with offset.", [](Args &a) -> Value {
+		Keep keep;
+		ensure(SDL_INIT_VIDEO, "DownloadFromGPUBuffer", a.line, a.col);
+		auto *p0 = (SDL_GPUCopyPass *)ptrOrNull(a.v(0), K_GPUCopyPass, a.line, a.col);
+		SDL_GPUBufferRegion p1; if (a.has(1)) p1 = GPUBufferRegion_from(a.v(1), keep, "source", a.line, a.col);
+		SDL_GPUTransferBufferLocation p2; if (a.has(2)) p2 = GPUTransferBufferLocation_from(a.v(2), keep, "destination", a.line, a.col);
+		::SDL_DownloadFromGPUBuffer(p0, (a.has(1) ? &p1 : nullptr), (a.has(2) ? &p2 : nullptr));
+		return Value::None();
+	});
+	m.fn("EndGPUCopyPass", {{"copy_pass", "GPUCopyPass | None"}}, "None", "Ends the current copy pass. copy_pass: a copy pass handle.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "EndGPUCopyPass", a.line, a.col);
+		auto *p0 = (SDL_GPUCopyPass *)ptrOrNull(a.v(0), K_GPUCopyPass, a.line, a.col);
+		::SDL_EndGPUCopyPass(p0);
+		released(a.v(0), K_GPUCopyPass, a.line, a.col);
+		return Value::None();
+	});
+	m.fn("GenerateMipmapsForGPUTexture", {{"command_buffer", "GPUCommandBuffer | None"}, {"texture", "GPUTexture | None"}}, "None", "Generates mipmaps for the given texture. command_buffer: a command_buffer. texture: a texture with more than 1 mip level.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "GenerateMipmapsForGPUTexture", a.line, a.col);
+		auto *p0 = (SDL_GPUCommandBuffer *)ptrOrNull(a.v(0), K_GPUCommandBuffer, a.line, a.col);
+		auto *p1 = (SDL_GPUTexture *)ptrOrNull(a.v(1), K_GPUTexture, a.line, a.col);
+		::SDL_GenerateMipmapsForGPUTexture(p0, p1);
+		return Value::None();
+	});
+	m.fn("BlitGPUTexture", {{"command_buffer", "GPUCommandBuffer | None"}, {"info", "dict | GPUBlitInfo | None"}}, "None", "Blits from a source texture region to a destination texture region. command_buffer: a command buffer. info: the blit info struct containing the blit parameters.", [](Args &a) -> Value {
+		Keep keep;
+		ensure(SDL_INIT_VIDEO, "BlitGPUTexture", a.line, a.col);
+		auto *p0 = (SDL_GPUCommandBuffer *)ptrOrNull(a.v(0), K_GPUCommandBuffer, a.line, a.col);
+		SDL_GPUBlitInfo p1; if (a.has(1)) p1 = GPUBlitInfo_from(a.v(1), keep, "info", a.line, a.col);
+		::SDL_BlitGPUTexture(p0, (a.has(1) ? &p1 : nullptr));
+		return Value::None();
+	});
+	m.fn("WindowSupportsGPUSwapchainComposition", {{"device", "GPUDevice | None"}, {"window", "Window | None"}, {"swapchain_composition", "int"}}, "bool", "Determines whether a swapchain composition is supported by the window. device: a GPU context. window: an SDL_Window. swapchain_composition: the swapchain composition to check. Returns true if supported, false if unsupported.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "WindowSupportsGPUSwapchainComposition", a.line, a.col);
+		auto *p0 = (SDL_GPUDevice *)ptrOrNull(a.v(0), K_GPUDevice, a.line, a.col);
+		auto *p1 = (SDL_Window *)ptrOrNull(a.v(1), K_Window, a.line, a.col);
+		bool r = ::SDL_WindowSupportsGPUSwapchainComposition(p0, p1, (SDL_GPUSwapchainComposition)a.i(2));
+		return Value::Bool(r);
+	});
+	m.fn("WindowSupportsGPUPresentMode", {{"device", "GPUDevice | None"}, {"window", "Window | None"}, {"present_mode", "int"}}, "bool", "Determines whether a presentation mode is supported by the window. device: a GPU context. window: an SDL_Window. present_mode: the presentation mode to check. Returns true if supported, false if unsupported.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "WindowSupportsGPUPresentMode", a.line, a.col);
+		auto *p0 = (SDL_GPUDevice *)ptrOrNull(a.v(0), K_GPUDevice, a.line, a.col);
+		auto *p1 = (SDL_Window *)ptrOrNull(a.v(1), K_Window, a.line, a.col);
+		bool r = ::SDL_WindowSupportsGPUPresentMode(p0, p1, (SDL_GPUPresentMode)a.i(2));
+		return Value::Bool(r);
+	});
+	m.fn("SetGPUSwapchainParameters", {{"device", "GPUDevice | None"}, {"window", "Window | None"}, {"swapchain_composition", "int"}, {"present_mode", "int"}}, "bool", "Changes the swapchain parameters for the given claimed window. device: a GPU context. window: an SDL_Window that has been claimed. swapchain_composition: the desired composition of the swapchain. present_mode: the desired present mode for the swapchain. Returns true if successful, false on error; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "SetGPUSwapchainParameters", a.line, a.col);
+		auto *p0 = (SDL_GPUDevice *)ptrOrNull(a.v(0), K_GPUDevice, a.line, a.col);
+		auto *p1 = (SDL_Window *)ptrOrNull(a.v(1), K_Window, a.line, a.col);
+		bool r = ::SDL_SetGPUSwapchainParameters(p0, p1, (SDL_GPUSwapchainComposition)a.i(2), (SDL_GPUPresentMode)a.i(3));
+		return Value::Bool(r);
+	});
+	m.fn("SetGPUAllowedFramesInFlight", {{"device", "GPUDevice | None"}, {"allowed_frames_in_flight", "int"}}, "bool", "Configures the maximum allowed number of frames in flight. device: a GPU context. allowed_frames_in_flight: the maximum number of frames that can be pending on the GPU. Returns true if successful, false on error; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "SetGPUAllowedFramesInFlight", a.line, a.col);
+		auto *p0 = (SDL_GPUDevice *)ptrOrNull(a.v(0), K_GPUDevice, a.line, a.col);
+		bool r = ::SDL_SetGPUAllowedFramesInFlight(p0, (Uint32)a.i(1));
+		return Value::Bool(r);
+	});
+	m.fn("GetGPUSwapchainTextureFormat", {{"device", "GPUDevice | None"}, {"window", "Window | None"}}, "int", "Obtains the texture format of the swapchain for the given window. device: a GPU context. window: an SDL_Window that has been claimed. Returns the texture format of the swapchain.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "GetGPUSwapchainTextureFormat", a.line, a.col);
+		auto *p0 = (SDL_GPUDevice *)ptrOrNull(a.v(0), K_GPUDevice, a.line, a.col);
+		auto *p1 = (SDL_Window *)ptrOrNull(a.v(1), K_Window, a.line, a.col);
+		long long r = (long long)::SDL_GetGPUSwapchainTextureFormat(p0, p1);
+		return Value::Int(r);
+	});
+	m.fn("WaitForGPUSwapchain", {{"device", "GPUDevice | None"}, {"window", "Window | None"}}, "None", "Blocks the thread until a swapchain texture is available to be acquired. device: a GPU context. window: a window that has been claimed. Returns true on success, false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "WaitForGPUSwapchain", a.line, a.col);
+		auto *p0 = (SDL_GPUDevice *)ptrOrNull(a.v(0), K_GPUDevice, a.line, a.col);
+		auto *p1 = (SDL_Window *)ptrOrNull(a.v(1), K_Window, a.line, a.col);
+		if (!::SDL_WaitForGPUSwapchain(p0, p1)) fail("WaitForGPUSwapchain", a.line, a.col);
+		return Value::None();
+	});
+	m.fn("SubmitGPUCommandBuffer", {{"command_buffer", "GPUCommandBuffer | None"}}, "None", "Submits a command buffer so its commands can be processed on the GPU. command_buffer: a command buffer. Returns true on success, false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "SubmitGPUCommandBuffer", a.line, a.col);
+		auto *p0 = (SDL_GPUCommandBuffer *)ptrOrNull(a.v(0), K_GPUCommandBuffer, a.line, a.col);
+		if (!::SDL_SubmitGPUCommandBuffer(p0)) fail("SubmitGPUCommandBuffer", a.line, a.col);
+		released(a.v(0), K_GPUCommandBuffer, a.line, a.col);
+		return Value::None();
+	});
+	m.fn("CancelGPUCommandBuffer", {{"command_buffer", "GPUCommandBuffer | None"}}, "None", "Cancels a command buffer. command_buffer: a command buffer. Returns true on success, false on error; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "CancelGPUCommandBuffer", a.line, a.col);
+		auto *p0 = (SDL_GPUCommandBuffer *)ptrOrNull(a.v(0), K_GPUCommandBuffer, a.line, a.col);
+		if (!::SDL_CancelGPUCommandBuffer(p0)) fail("CancelGPUCommandBuffer", a.line, a.col);
+		released(a.v(0), K_GPUCommandBuffer, a.line, a.col);
+		return Value::None();
+	});
+	m.fn("WaitForGPUIdle", {{"device", "GPUDevice | None"}}, "None", "Blocks the thread until the GPU is completely idle. device: a GPU context. Returns true on success, false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "WaitForGPUIdle", a.line, a.col);
+		auto *p0 = (SDL_GPUDevice *)ptrOrNull(a.v(0), K_GPUDevice, a.line, a.col);
+		if (!::SDL_WaitForGPUIdle(p0)) fail("WaitForGPUIdle", a.line, a.col);
+		return Value::None();
+	});
+	m.fn("WaitForGPUFences", {{"device", "GPUDevice | None"}, {"wait_all", "bool"}, {"fences", "list[GPUFence]"}}, "None", "Blocks the thread until the given fences are signaled. device: a GPU context. wait_all: if 0, wait for any fence to be signaled, if 1, wait for all fences to be signaled. fences: an array of fences to wait on. num_fences: the number of fences in the fences array. Returns true on success, false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "WaitForGPUFences", a.line, a.col);
+		auto *p0 = (SDL_GPUDevice *)ptrOrNull(a.v(0), K_GPUDevice, a.line, a.col);
+		std::vector<SDL_GPUFence *> p2; for (const auto &e : listOf(a.v(2), "fences", a.line, a.col)) p2.push_back((SDL_GPUFence *)ptrOf(e, K_GPUFence, a.line, a.col));
+		if (!::SDL_WaitForGPUFences(p0, a.b(1), p2.data(), (Uint32)p2.size())) fail("WaitForGPUFences", a.line, a.col);
+		return Value::None();
+	});
+	m.fn("QueryGPUFence", {{"device", "GPUDevice | None"}, {"fence", "GPUFence | None"}}, "bool", "Checks the status of a fence. device: a GPU context. fence: a fence. Returns true if the fence is signaled, false if it is not.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "QueryGPUFence", a.line, a.col);
+		auto *p0 = (SDL_GPUDevice *)ptrOrNull(a.v(0), K_GPUDevice, a.line, a.col);
+		auto *p1 = (SDL_GPUFence *)ptrOrNull(a.v(1), K_GPUFence, a.line, a.col);
+		bool r = ::SDL_QueryGPUFence(p0, p1);
+		return Value::Bool(r);
+	});
+	m.fn("GPUTextureFormatTexelBlockSize", {{"format", "int"}}, "int", "Obtains the texel block size for a texture format. format: the texture format you want to know the texel size of. Returns the texel block size of the texture format.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "GPUTextureFormatTexelBlockSize", a.line, a.col);
+		long long r = (long long)::SDL_GPUTextureFormatTexelBlockSize((SDL_GPUTextureFormat)a.i(0));
+		return Value::Int(r);
+	});
+	m.fn("GPUTextureSupportsFormat", {{"device", "GPUDevice | None"}, {"format", "int"}, {"type", "int"}, {"usage", "int"}}, "bool", "Determines whether a texture format is supported for a given type and usage. device: a GPU context. format: the texture format to check. type: the type of texture (2D, 3D, Cube). usage: a bitmask of all usage scenarios to check. Returns whether the texture format is supported for this type and usage.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "GPUTextureSupportsFormat", a.line, a.col);
+		auto *p0 = (SDL_GPUDevice *)ptrOrNull(a.v(0), K_GPUDevice, a.line, a.col);
+		bool r = ::SDL_GPUTextureSupportsFormat(p0, (SDL_GPUTextureFormat)a.i(1), (SDL_GPUTextureType)a.i(2), (SDL_GPUTextureUsageFlags)a.i(3));
+		return Value::Bool(r);
+	});
+	m.fn("GPUTextureSupportsSampleCount", {{"device", "GPUDevice | None"}, {"format", "int"}, {"sample_count", "int"}}, "bool", "Determines if a sample count for a texture format is supported. device: a GPU context. format: the texture format to check. sample_count: the sample count to check. Returns whether the sample count is supported for this texture format.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "GPUTextureSupportsSampleCount", a.line, a.col);
+		auto *p0 = (SDL_GPUDevice *)ptrOrNull(a.v(0), K_GPUDevice, a.line, a.col);
+		bool r = ::SDL_GPUTextureSupportsSampleCount(p0, (SDL_GPUTextureFormat)a.i(1), (SDL_GPUSampleCount)a.i(2));
+		return Value::Bool(r);
+	});
+	m.fn("CalculateGPUTextureFormatSize", {{"format", "int"}, {"width", "int"}, {"height", "int"}, {"depth_or_layer_count", "int"}}, "int", "Calculate the size in bytes of a texture format with dimensions. format: a texture format. width: width in pixels. height: height in pixels. depth_or_layer_count: depth for 3D textures or layer count otherwise. Returns the size of a texture with this format and dimensions.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "CalculateGPUTextureFormatSize", a.line, a.col);
+		long long r = (long long)::SDL_CalculateGPUTextureFormatSize((SDL_GPUTextureFormat)a.i(0), (Uint32)a.i(1), (Uint32)a.i(2), (Uint32)a.i(3));
+		return Value::Int(r);
+	});
+	m.fn("GetPixelFormatFromGPUTextureFormat", {{"format", "int"}}, "int", "Get the SDL pixel format corresponding to a GPU texture format. format: a texture format. Returns the corresponding pixel format, or SDL_PIXELFORMAT_UNKNOWN if there is no corresponding pixel format.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "GetPixelFormatFromGPUTextureFormat", a.line, a.col);
+		long long r = (long long)::SDL_GetPixelFormatFromGPUTextureFormat((SDL_GPUTextureFormat)a.i(0));
+		return Value::Int(r);
+	});
+	m.fn("GetGPUTextureFormatFromPixelFormat", {{"format", "int"}}, "int", "Get the GPU texture format corresponding to an SDL pixel format. format: a pixel format. Returns the corresponding GPU texture format, or SDL_GPU_TEXTUREFORMAT_INVALID if there is no corresponding GPU texture format.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "GetGPUTextureFormatFromPixelFormat", a.line, a.col);
+		long long r = (long long)::SDL_GetGPUTextureFormatFromPixelFormat((SDL_PixelFormat)a.i(0));
+		return Value::Int(r);
+	});
+	m.fn("StringToGUID", {{"pchGUID", "str | None"}}, "GUID", "Convert a GUID string into a SDL_GUID structure. pchGUID: string containing an ASCII representation of a GUID. Returns a SDL_GUID structure.", [](Args &a) -> Value {
+		std::string s0 = a.has(0) ? a.s(0) : std::string();
+		SDL_GUID r = ::SDL_StringToGUID((a.has(0) ? s0.c_str() : nullptr));
+		return GUID_out(r);
+	});
+	m.fn("GetHaptics", {}, "list", "Get a list of currently connected haptic devices. count: a pointer filled in with the number of haptic devices returned, may be NULL. Returns a 0 terminated array of haptic device instance IDs or NULL on failure; call SDL_GetError() for more information. This should be freed with SDL_free() when it is no longer needed.", [](Args &a) -> Value {
+		ensure(SDL_INIT_HAPTIC, "GetHaptics", a.line, a.col);
+		int n0 = 0;
+		auto *r = ::SDL_GetHaptics(&n0);
+		if (!r) fail("GetHaptics", a.line, a.col);
+		std::vector<Value> out;
+		for (int k = 0; k < n0; k++) out.push_back(Value::Int((long long)r[k]));
+		SDL_free((void *)r);
+		return Value::List(out);
+	});
+	m.fn("GetHapticNameForID", {{"instance_id", "int"}}, "str | None", "Get the implementation dependent name of a haptic device. instance_id: the haptic device instance ID. Returns the name of the selected haptic device. If no name can be found, this function returns NULL; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_HAPTIC, "GetHapticNameForID", a.line, a.col);
+		const char *r  = ::SDL_GetHapticNameForID((SDL_HapticID)a.i(0));
+		Value out = str(r);
+		return out;
+	});
+	m.fn("OpenHaptic", {{"instance_id", "int"}}, "Haptic | None", "Open a haptic device for use. instance_id: the haptic device instance ID. Returns the device identifier or NULL on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_HAPTIC, "OpenHaptic", a.line, a.col);
+		auto *r = ::SDL_OpenHaptic((SDL_HapticID)a.i(0));
+		if (!r) { fail("OpenHaptic", a.line, a.col); }
+		return own(K_Haptic, r);
+	});
+	m.fn("GetHapticFromID", {{"instance_id", "int"}}, "Haptic | None", "Get the SDL_Haptic associated with an instance ID, if it has been opened. instance_id: the instance ID to get the SDL_Haptic for. Returns an SDL_Haptic on success or NULL on failure or if it hasn't been opened yet; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_HAPTIC, "GetHapticFromID", a.line, a.col);
+		auto *r = ::SDL_GetHapticFromID((SDL_HapticID)a.i(0));
+		if (!r) { fail("GetHapticFromID", a.line, a.col); }
+		return borrow(K_Haptic, r);
+	});
+	m.fn("GetHapticID", {{"haptic", "Haptic | None"}}, "int", "Get the instance ID of an opened haptic device. haptic: the SDL_Haptic device to query. Returns the instance ID of the specified haptic device on success or 0 on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_HAPTIC, "GetHapticID", a.line, a.col);
+		auto *p0 = (SDL_Haptic *)ptrOrNull(a.v(0), K_Haptic, a.line, a.col);
+		long long r = (long long)::SDL_GetHapticID(p0);
+		return Value::Int(r);
+	});
 	m.fn("GetHapticName", {{"haptic", "Haptic | None"}}, "str | None", "Get the implementation dependent name of a haptic device. haptic: the SDL_Haptic obtained from SDL_OpenJoystick(). Returns the name of the selected haptic device. If no name can be found, this function returns NULL; call SDL_GetError() for more information.", [](Args &a) -> Value {
 		ensure(SDL_INIT_HAPTIC, "GetHapticName", a.line, a.col);
 		auto *p0 = (SDL_Haptic *)ptrOrNull(a.v(0), K_Haptic, a.line, a.col);
@@ -166,7 +574,7 @@ void registerGenerated1(Module &m) {
 		if (!r) { fail("hid_get_properties", a.line, a.col); }
 		return borrow(K_Properties, (void *)(uintptr_t)r, handleOf(a.v(0), K_HidDevice, a.line, a.col));
 	});
-	m.fn("hid_write", {{"dev", "HidDevice | None"}, {"data", "list[int] | str | None"}}, "int", "Write an Output report to a HID device. dev: a device handle returned from SDL_hid_open(). data: the data to send, including the report number as the first byte. length: the length in bytes of the data to send. Returns the actual number of bytes written and -1 on on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+	m.fn("hid_write", {{"dev", "HidDevice | None"}, {"data", "list | str | None"}}, "int", "Write an Output report to a HID device. dev: a device handle returned from SDL_hid_open(). data: the data to send, including the report number as the first byte. length: the length in bytes of the data to send. Returns the actual number of bytes written and -1 on on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
 		auto *p0 = (SDL_hid_device *)ptrOrNull(a.v(0), K_HidDevice, a.line, a.col);
 		std::string p1 = a.has(1) ? bytesArg(a.v(1), "data", a.line, a.col) : std::string();
 		long long r = (long long)::SDL_hid_write(p0, (p1.empty() ? nullptr : (const unsigned char *)p1.data()), (size_t)p1.size());
@@ -179,7 +587,7 @@ void registerGenerated1(Module &m) {
 		if (r < 0) fail("hid_set_nonblocking", a.line, a.col);
 		return Value::Int(r);
 	});
-	m.fn("hid_send_feature_report", {{"dev", "HidDevice | None"}, {"data", "list[int] | str | None"}}, "int", "Send a Feature report to the device. dev: a device handle returned from SDL_hid_open(). data: the data to send, including the report number as the first byte. length: the length in bytes of the data to send, including the report number. Returns the actual number of bytes written and -1 on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+	m.fn("hid_send_feature_report", {{"dev", "HidDevice | None"}, {"data", "list | str | None"}}, "int", "Send a Feature report to the device. dev: a device handle returned from SDL_hid_open(). data: the data to send, including the report number as the first byte. length: the length in bytes of the data to send, including the report number. Returns the actual number of bytes written and -1 on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
 		auto *p0 = (SDL_hid_device *)ptrOrNull(a.v(0), K_HidDevice, a.line, a.col);
 		std::string p1 = a.has(1) ? bytesArg(a.v(1), "data", a.line, a.col) : std::string();
 		long long r = (long long)::SDL_hid_send_feature_report(p0, (p1.empty() ? nullptr : (const unsigned char *)p1.data()), (size_t)p1.size());
@@ -256,7 +664,7 @@ void registerGenerated1(Module &m) {
 		if (!r) { fail("IOFromFile", a.line, a.col); }
 		return own(K_IOStream, r);
 	});
-	m.fn("IOFromConstMem", {{"mem", "list[int] | str | None"}}, "IOStream | None", "Use this function to prepare a read-only memory buffer for use with SDL_IOStream. mem: a pointer to a read-only buffer to feed an SDL_IOStream stream. size: the buffer size, in bytes. Returns a pointer to a new SDL_IOStream structure or NULL on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+	m.fn("IOFromConstMem", {{"mem", "list | str | None"}}, "IOStream | None", "Use this function to prepare a read-only memory buffer for use with SDL_IOStream. mem: a pointer to a read-only buffer to feed an SDL_IOStream stream. size: the buffer size, in bytes. Returns a pointer to a new SDL_IOStream structure or NULL on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
 		std::string p0 = a.has(0) ? bytesArg(a.v(0), "mem", a.line, a.col) : std::string();
 		auto *r = ::SDL_IOFromConstMem((p0.empty() ? nullptr : (const void *)p0.data()), (size_t)p0.size());
 		if (!r) { fail("IOFromConstMem", a.line, a.col); }
@@ -295,7 +703,7 @@ void registerGenerated1(Module &m) {
 		long long r = (long long)::SDL_TellIO(p0);
 		return Value::Int(r);
 	});
-	m.fn("WriteIO", {{"context", "IOStream | None"}, {"ptr", "list[int] | str | None"}}, "int", "Write to an SDL_IOStream data stream. context: a pointer to an SDL_IOStream structure. ptr: a pointer to a buffer containing data to write. size: the number of bytes to write. Returns the number of bytes written, which will be less than `size` on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+	m.fn("WriteIO", {{"context", "IOStream | None"}, {"ptr", "list | str | None"}}, "int", "Write to an SDL_IOStream data stream. context: a pointer to an SDL_IOStream structure. ptr: a pointer to a buffer containing data to write. size: the number of bytes to write. Returns the number of bytes written, which will be less than `size` on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
 		auto *p0 = (SDL_IOStream *)ptrOrNull(a.v(0), K_IOStream, a.line, a.col);
 		std::string p1 = a.has(1) ? bytesArg(a.v(1), "ptr", a.line, a.col) : std::string();
 		long long r = (long long)::SDL_WriteIO(p0, (p1.empty() ? nullptr : (const void *)p1.data()), (size_t)p1.size());
@@ -306,14 +714,14 @@ void registerGenerated1(Module &m) {
 		if (!::SDL_FlushIO(p0)) fail("FlushIO", a.line, a.col);
 		return Value::None();
 	});
-	m.fn("SaveFile_IO", {{"src", "IOStream | None"}, {"data", "list[int] | str | None"}, {"closeio", "bool"}}, "None", "Save all the data into an SDL data stream. src: the SDL_IOStream to write all data to. data: the data to be written. If datasize is 0, may be NULL or a invalid pointer. datasize: the number of bytes to be written. closeio: if true, calls SDL_CloseIO() on `src` before returning, even in the case of an error. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+	m.fn("SaveFile_IO", {{"src", "IOStream | None"}, {"data", "list | str | None"}, {"closeio", "bool"}}, "None", "Save all the data into an SDL data stream. src: the SDL_IOStream to write all data to. data: the data to be written. If datasize is 0, may be NULL or a invalid pointer. datasize: the number of bytes to be written. closeio: if true, calls SDL_CloseIO() on `src` before returning, even in the case of an error. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
 		auto *p0 = (SDL_IOStream *)ptrOrNull(a.v(0), K_IOStream, a.line, a.col);
 		std::string p1 = a.has(1) ? bytesArg(a.v(1), "data", a.line, a.col) : std::string();
 		if (!::SDL_SaveFile_IO(p0, (p1.empty() ? nullptr : (const void *)p1.data()), (size_t)p1.size(), a.b(2))) fail("SaveFile_IO", a.line, a.col);
 		if (a.b(2)) for (size_t k = 0; k < a.size(); k++) if (isA(a.v(k), kindClass[K_IOStream])) released(a.v(k), K_IOStream, a.line, a.col);
 		return Value::None();
 	});
-	m.fn("SaveFile", {{"file", "str | None"}, {"data", "list[int] | str | None"}}, "None", "Save all the data into a file path. file: the path to write all available data into. data: the data to be written. If datasize is 0, may be NULL or a invalid pointer. datasize: the number of bytes to be written. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+	m.fn("SaveFile", {{"file", "str | None"}, {"data", "list | str | None"}}, "None", "Save all the data into a file path. file: the path to write all available data into. data: the data to be written. If datasize is 0, may be NULL or a invalid pointer. datasize: the number of bytes to be written. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
 		std::string s0 = a.has(0) ? a.s(0) : std::string();
 		std::string p1 = a.has(1) ? bytesArg(a.v(1), "data", a.line, a.col) : std::string();
 		if (!::SDL_SaveFile((a.has(0) ? s0.c_str() : nullptr), (p1.empty() ? nullptr : (const void *)p1.data()), (size_t)p1.size())) fail("SaveFile", a.line, a.col);
@@ -818,7 +1226,7 @@ void registerGenerated1(Module &m) {
 		if (!::SDL_SetJoystickLED(p0, (Uint8)a.i(1), (Uint8)a.i(2), (Uint8)a.i(3))) fail("SetJoystickLED", a.line, a.col);
 		return Value::None();
 	});
-	m.fn("SendJoystickEffect", {{"joystick", "Joystick | None"}, {"data", "list[int] | str | None"}}, "None", "Send a joystick specific effect packet. joystick: the joystick to affect. data: the data to send to the joystick. size: the size of the data to send to the joystick. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+	m.fn("SendJoystickEffect", {{"joystick", "Joystick | None"}, {"data", "list | str | None"}}, "None", "Send a joystick specific effect packet. joystick: the joystick to affect. data: the data to send to the joystick. size: the size of the data to send to the joystick. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
 		ensure(SDL_INIT_JOYSTICK, "SendJoystickEffect", a.line, a.col);
 		auto *p0 = (SDL_Joystick *)ptrOrNull(a.v(0), K_Joystick, a.line, a.col);
 		std::string p1 = a.has(1) ? bytesArg(a.v(1), "data", a.line, a.col) : std::string();
@@ -886,240 +1294,6 @@ void registerGenerated1(Module &m) {
 		ensure(SDL_INIT_VIDEO, "GetKeyFromScancode", a.line, a.col);
 		long long r = (long long)::SDL_GetKeyFromScancode((SDL_Scancode)a.i(0), (SDL_Keymod)a.i(1), a.b(2));
 		return Value::Int(r);
-	});
-	m.fn("GetScancodeFromKey", {{"key", "int"}, {"modstate?", "any"}}, "int", "Get the scancode corresponding to the given key code according to the current keyboard layout. key: the desired SDL_Keycode to query. modstate: a pointer to the modifier state that would be used when the scancode generates this key, may be NULL. Returns the SDL_Scancode that corresponds to the given SDL_Keycode.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "GetScancodeFromKey", a.line, a.col);
-		SDL_Keymod p1 = a.has(1) ? (SDL_Keymod)num(deref(a.v(1)), "modstate", "", a.line, a.col) : (SDL_Keymod)0;
-		long long r = (long long)::SDL_GetScancodeFromKey((SDL_Keycode)a.i(0), &p1);
-		if (1 < a.size()) writeBack(a.v(1), Value::Int((long long)p1));
-		return Value::Int(r);
-	});
-	m.fn("SetScancodeName", {{"scancode", "int"}, {"name", "str | None"}}, "None", "Set a human-readable name for a scancode. scancode: the desired SDL_Scancode. name: the name to use for the scancode, encoded as UTF-8. The string is not copied, so the pointer given to this function must stay valid while SDL is being used. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "SetScancodeName", a.line, a.col);
-		std::string s1 = a.has(1) ? a.s(1) : std::string();
-		if (!::SDL_SetScancodeName((SDL_Scancode)a.i(0), (a.has(1) ? s1.c_str() : nullptr))) fail("SetScancodeName", a.line, a.col);
-		return Value::None();
-	});
-	m.fn("GetScancodeName", {{"scancode", "int"}}, "str | None", "Get a human-readable name for a scancode. scancode: the desired SDL_Scancode to query. Returns a pointer to the name for the scancode. If the scancode doesn't have a name this function returns an empty string (\"\").", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "GetScancodeName", a.line, a.col);
-		const char *r  = ::SDL_GetScancodeName((SDL_Scancode)a.i(0));
-		Value out = str(r);
-		return out;
-	});
-	m.fn("GetScancodeFromName", {{"name", "str | None"}}, "int", "Get a scancode from a human-readable name. name: the human-readable scancode name. Returns the SDL_Scancode, or `SDL_SCANCODE_UNKNOWN` if the name wasn't recognized; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "GetScancodeFromName", a.line, a.col);
-		std::string s0 = a.has(0) ? a.s(0) : std::string();
-		long long r = (long long)::SDL_GetScancodeFromName((a.has(0) ? s0.c_str() : nullptr));
-		return Value::Int(r);
-	});
-	m.fn("GetKeyName", {{"key", "int"}}, "str | None", "Get a human-readable name for a key. key: the desired SDL_Keycode to query. Returns a UTF-8 encoded string of the key name.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "GetKeyName", a.line, a.col);
-		const char *r  = ::SDL_GetKeyName((SDL_Keycode)a.i(0));
-		Value out = str(r);
-		return out;
-	});
-	m.fn("GetKeyFromName", {{"name", "str | None"}}, "int", "Get a key code from a human-readable name. name: the human-readable key name. Returns key code, or `SDLK_UNKNOWN` if the name wasn't recognized; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "GetKeyFromName", a.line, a.col);
-		std::string s0 = a.has(0) ? a.s(0) : std::string();
-		long long r = (long long)::SDL_GetKeyFromName((a.has(0) ? s0.c_str() : nullptr));
-		return Value::Int(r);
-	});
-	m.fn("StartTextInput", {{"window", "Window | None"}}, "None", "Start accepting Unicode text input events in a window. window: the window to enable text input. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "StartTextInput", a.line, a.col);
-		auto *p0 = (SDL_Window *)ptrOrNull(a.v(0), K_Window, a.line, a.col);
-		if (!::SDL_StartTextInput(p0)) fail("StartTextInput", a.line, a.col);
-		return Value::None();
-	});
-	m.fn("StartTextInputWithProperties", {{"window", "Window | None"}, {"props", "Properties | int"}}, "None", "Start accepting Unicode text input events in a window, with properties describing the input. window: the window to enable text input. props: the properties to use. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "StartTextInputWithProperties", a.line, a.col);
-		auto *p0 = (SDL_Window *)ptrOrNull(a.v(0), K_Window, a.line, a.col);
-		if (!::SDL_StartTextInputWithProperties(p0, (SDL_PropertiesID)idOf(a.v(1), K_Properties, a.line, a.col))) fail("StartTextInputWithProperties", a.line, a.col);
-		return Value::None();
-	});
-	m.fn("TextInputActive", {{"window", "Window | None"}}, "bool", "Check whether or not Unicode text input events are enabled for a window. window: the window to check. Returns true if text input events are enabled else false.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "TextInputActive", a.line, a.col);
-		auto *p0 = (SDL_Window *)ptrOrNull(a.v(0), K_Window, a.line, a.col);
-		bool r = ::SDL_TextInputActive(p0);
-		return Value::Bool(r);
-	});
-	m.fn("StopTextInput", {{"window", "Window | None"}}, "None", "Stop receiving any text input events in a window. window: the window to disable text input. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "StopTextInput", a.line, a.col);
-		auto *p0 = (SDL_Window *)ptrOrNull(a.v(0), K_Window, a.line, a.col);
-		if (!::SDL_StopTextInput(p0)) fail("StopTextInput", a.line, a.col);
-		return Value::None();
-	});
-	m.fn("ClearComposition", {{"window", "Window | None"}}, "None", "Dismiss the composition window/IME without disabling the subsystem. window: the window to affect. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "ClearComposition", a.line, a.col);
-		auto *p0 = (SDL_Window *)ptrOrNull(a.v(0), K_Window, a.line, a.col);
-		if (!::SDL_ClearComposition(p0)) fail("ClearComposition", a.line, a.col);
-		return Value::None();
-	});
-	m.fn("SetTextInputArea", {{"window", "Window | None"}, {"rect", "Rect | list | None"}, {"cursor", "int"}}, "None", "Set the area used to type Unicode text input. window: the window for which to set the text input area. rect: the SDL_Rect representing the text input area, in window coordinates, or NULL to clear it. cursor: the offset of the current cursor location relative to `rect->x`, in window coordinates. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "SetTextInputArea", a.line, a.col);
-		auto *p0 = (SDL_Window *)ptrOrNull(a.v(0), K_Window, a.line, a.col);
-		SDL_Rect p1; if (a.has(1)) p1 = Rect_in(a.v(1), "rect", a.line, a.col);
-		if (!::SDL_SetTextInputArea(p0, (a.has(1) ? &p1 : nullptr), (int)a.i(2))) fail("SetTextInputArea", a.line, a.col);
-		return Value::None();
-	});
-	m.fn("GetTextInputArea", {{"window", "Window | None"}, {"rect?", "any"}, {"cursor?", "any"}}, "None", "Get the area used to type Unicode text input. window: the window for which to query the text input area. rect: a pointer to an SDL_Rect filled in with the text input area, may be NULL. cursor: a pointer to the offset of the current cursor location relative to `rect->x`, may be NULL. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "GetTextInputArea", a.line, a.col);
-		auto *p0 = (SDL_Window *)ptrOrNull(a.v(0), K_Window, a.line, a.col);
-		SDL_Rect p1; memset(&p1, 0, sizeof p1); if (a.has(1) && isA(deref(a.v(1)), Rect_cls)) p1 = Rect_in(deref(a.v(1)), "rect", a.line, a.col);
-		int p2 = a.has(2) ? (int)num(deref(a.v(2)), "cursor", "", a.line, a.col) : (int)0;
-		if (!::SDL_GetTextInputArea(p0, &p1, &p2)) fail("GetTextInputArea", a.line, a.col);
-		if (1 < a.size()) { if (a.v(1).type == ValueType::REFERENCE) writeBack(a.v(1), Rect_out(p1)); else if (isA(a.v(1), Rect_cls)) Rect_back(a.v(1), p1); }
-		if (2 < a.size()) writeBack(a.v(2), Value::Int((long long)p2));
-		return Value::None();
-	});
-	m.fn("HasScreenKeyboardSupport", {}, "bool", "Check whether the platform has screen keyboard support. Returns true if the platform has some screen keyboard support or false if not.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "HasScreenKeyboardSupport", a.line, a.col);
-		bool r = ::SDL_HasScreenKeyboardSupport();
-		return Value::Bool(r);
-	});
-	m.fn("ScreenKeyboardShown", {{"window", "Window | None"}}, "bool", "Check whether the screen keyboard is shown for given window. window: the window for which screen keyboard should be queried. Returns true if screen keyboard is shown or false if not.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "ScreenKeyboardShown", a.line, a.col);
-		auto *p0 = (SDL_Window *)ptrOrNull(a.v(0), K_Window, a.line, a.col);
-		bool r = ::SDL_ScreenKeyboardShown(p0);
-		return Value::Bool(r);
-	});
-	m.fn("GetPreferredLocales", {}, "list", "Report the user's preferred locale. count: a pointer filled in with the number of locales returned, may be NULL. Returns a NULL terminated array of locale pointers, or NULL on failure; call SDL_GetError() for more information. This is a single allocation that should be freed with SDL_free() when it is no longer needed.", [](Args &a) -> Value {
-		int n0 = 0;
-		auto *r = ::SDL_GetPreferredLocales(&n0);
-		if (!r) fail("GetPreferredLocales", a.line, a.col);
-		std::vector<Value> out;
-		for (int k = 0; k < n0; k++) out.push_back(Locale_out(*r[k]));
-		SDL_free((void *)r);
-		return Value::List(out);
-	});
-	m.fn("SetLogPriorities", {{"priority", "int"}}, "None", "Set the priority of all log categories. priority: the SDL_LogPriority to assign.", [](Args &a) -> Value {
-		::SDL_SetLogPriorities((SDL_LogPriority)a.i(0));
-		return Value::None();
-	});
-	m.fn("SetLogPriority", {{"category", "int"}, {"priority", "int"}}, "None", "Set the priority of a particular log category. category: the category to assign a priority to. priority: the SDL_LogPriority to assign.", [](Args &a) -> Value {
-		::SDL_SetLogPriority((int)a.i(0), (SDL_LogPriority)a.i(1));
-		return Value::None();
-	});
-	m.fn("GetLogPriority", {{"category", "int"}}, "int", "Get the priority of a particular log category. category: the category to query. Returns the SDL_LogPriority for the requested category.", [](Args &a) -> Value {
-		long long r = (long long)::SDL_GetLogPriority((int)a.i(0));
-		return Value::Int(r);
-	});
-	m.fn("ResetLogPriorities", {}, "None", "Reset all priorities to default.", [](Args &a) -> Value {
-		::SDL_ResetLogPriorities();
-		return Value::None();
-	});
-	m.fn("SetLogPriorityPrefix", {{"priority", "int"}, {"prefix", "str | None"}}, "None", "Set the text prepended to log messages of a given priority. priority: the SDL_LogPriority to modify. prefix: the prefix to use for that log priority, or NULL to use no prefix. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		std::string s1 = a.has(1) ? a.s(1) : std::string();
-		if (!::SDL_SetLogPriorityPrefix((SDL_LogPriority)a.i(0), (a.has(1) ? s1.c_str() : nullptr))) fail("SetLogPriorityPrefix", a.line, a.col);
-		return Value::None();
-	});
-	m.fn("ShowSimpleMessageBox", {{"flags", "int"}, {"title", "str | None"}, {"message", "str | None"}, {"window", "Window | None"}}, "None", "Display a simple modal message box. flags: an SDL_MessageBoxFlags value. title: UTF-8 title text. message: UTF-8 message text. window: the parent window, or NULL for no parent. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		std::string s1 = a.has(1) ? a.s(1) : std::string();
-		std::string s2 = a.has(2) ? a.s(2) : std::string();
-		auto *p3 = (SDL_Window *)ptrOrNull(a.v(3), K_Window, a.line, a.col);
-		if (!::SDL_ShowSimpleMessageBox((SDL_MessageBoxFlags)a.i(0), (a.has(1) ? s1.c_str() : nullptr), (a.has(2) ? s2.c_str() : nullptr), p3)) fail("ShowSimpleMessageBox", a.line, a.col);
-		return Value::None();
-	});
-	m.fn("OpenURL", {{"url", "str | None"}}, "None", "Open a URL/URI in the browser or other appropriate external application. url: a valid URL/URI to open. Use `file:///full/path/to/file` for local files, if supported. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		std::string s0 = a.has(0) ? a.s(0) : std::string();
-		if (!::SDL_OpenURL((a.has(0) ? s0.c_str() : nullptr))) fail("OpenURL", a.line, a.col);
-		return Value::None();
-	});
-	m.fn("HasMouse", {}, "bool", "Return whether a mouse is currently connected. Returns true if a mouse is connected, false otherwise.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "HasMouse", a.line, a.col);
-		bool r = ::SDL_HasMouse();
-		return Value::Bool(r);
-	});
-	m.fn("GetMice", {}, "list", "Get a list of currently connected mice. count: a pointer filled in with the number of mice returned, may be NULL. Returns a 0 terminated array of mouse instance IDs or NULL on failure; call SDL_GetError() for more information. This should be freed with SDL_free() when it is no longer needed.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "GetMice", a.line, a.col);
-		int n0 = 0;
-		auto *r = ::SDL_GetMice(&n0);
-		if (!r) fail("GetMice", a.line, a.col);
-		std::vector<Value> out;
-		for (int k = 0; k < n0; k++) out.push_back(Value::Int((long long)r[k]));
-		SDL_free((void *)r);
-		return Value::List(out);
-	});
-	m.fn("GetMouseNameForID", {{"instance_id", "int"}}, "str | None", "Get the name of a mouse. instance_id: the mouse instance ID. Returns the name of the selected mouse, or NULL on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "GetMouseNameForID", a.line, a.col);
-		const char *r  = ::SDL_GetMouseNameForID((SDL_MouseID)a.i(0));
-		if (!r) fail("GetMouseNameForID", a.line, a.col);
-		Value out = str(r);
-		return out;
-	});
-	m.fn("GetMouseFocus", {}, "Window | None", "Get the window which currently has mouse focus. Returns the window with mouse focus.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "GetMouseFocus", a.line, a.col);
-		auto *r = ::SDL_GetMouseFocus();
-		if (!r) { return Value::None(); }
-		return borrow(K_Window, r);
-	});
-	m.fn("GetMouseState", {{"x?", "any"}, {"y?", "any"}}, "int", "Query SDL's cache for the synchronous mouse button state and the window-relative SDL-cursor position. x: a pointer to receive the SDL-cursor's x-position from the focused window's top left corner, can be NULL if unused. y: a pointer to receive the SDL-cursor's y-position from the focused window's top left corner, can be NULL if unused. Returns a 32-bit bitmask of the button state that can be bitwise-compared against the SDL_BUTTON_MASK(X) macro.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "GetMouseState", a.line, a.col);
-		float p0 = a.has(0) ? (float)num(deref(a.v(0)), "x", "", a.line, a.col) : 0;
-		float p1 = a.has(1) ? (float)num(deref(a.v(1)), "y", "", a.line, a.col) : 0;
-		long long r = (long long)::SDL_GetMouseState(&p0, &p1);
-		if (0 < a.size()) writeBack(a.v(0), Value::Float(p0));
-		if (1 < a.size()) writeBack(a.v(1), Value::Float(p1));
-		return Value::Int(r);
-	});
-	m.fn("GetGlobalMouseState", {{"x?", "any"}, {"y?", "any"}}, "int", "Query the platform for the asynchronous mouse button state and the desktop-relative platform-cursor position. x: a pointer to receive the platform-cursor's x-position from the desktop's top left corner, can be NULL if unused. y: a pointer to receive the platform-cursor's y-position from the desktop's top left corner, can be NULL if unused. Returns a 32-bit bitmask of the button state that can be bitwise-compared against the SDL_BUTTON_MASK(X) macro.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "GetGlobalMouseState", a.line, a.col);
-		float p0 = a.has(0) ? (float)num(deref(a.v(0)), "x", "", a.line, a.col) : 0;
-		float p1 = a.has(1) ? (float)num(deref(a.v(1)), "y", "", a.line, a.col) : 0;
-		long long r = (long long)::SDL_GetGlobalMouseState(&p0, &p1);
-		if (0 < a.size()) writeBack(a.v(0), Value::Float(p0));
-		if (1 < a.size()) writeBack(a.v(1), Value::Float(p1));
-		return Value::Int(r);
-	});
-	m.fn("GetRelativeMouseState", {{"x?", "any"}, {"y?", "any"}}, "int", "Query SDL's cache for the synchronous mouse button state and accumulated mouse delta since last call. x: a pointer to receive the x mouse delta accumulated since last call, can be NULL if unused. y: a pointer to receive the y mouse delta accumulated since last call, can be NULL if unused. Returns a 32-bit bitmask of the button state that can be bitwise-compared against the SDL_BUTTON_MASK(X) macro.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "GetRelativeMouseState", a.line, a.col);
-		float p0 = a.has(0) ? (float)num(deref(a.v(0)), "x", "", a.line, a.col) : 0;
-		float p1 = a.has(1) ? (float)num(deref(a.v(1)), "y", "", a.line, a.col) : 0;
-		long long r = (long long)::SDL_GetRelativeMouseState(&p0, &p1);
-		if (0 < a.size()) writeBack(a.v(0), Value::Float(p0));
-		if (1 < a.size()) writeBack(a.v(1), Value::Float(p1));
-		return Value::Int(r);
-	});
-	m.fn("WarpMouseInWindow", {{"window", "Window | None"}, {"x", "float"}, {"y", "float"}}, "None", "Move the mouse cursor to the given position within the window. window: the window to move the mouse into, or NULL for the current mouse focus. x: the x coordinate within the window. y: the y coordinate within the window.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "WarpMouseInWindow", a.line, a.col);
-		auto *p0 = (SDL_Window *)ptrOrNull(a.v(0), K_Window, a.line, a.col);
-		::SDL_WarpMouseInWindow(p0, (float)a.f(1), (float)a.f(2));
-		return Value::None();
-	});
-	m.fn("WarpMouseGlobal", {{"x", "float"}, {"y", "float"}}, "None", "Move the mouse to the given position in global screen space. x: the x coordinate. y: the y coordinate. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "WarpMouseGlobal", a.line, a.col);
-		if (!::SDL_WarpMouseGlobal((float)a.f(0), (float)a.f(1))) fail("WarpMouseGlobal", a.line, a.col);
-		return Value::None();
-	});
-	m.fn("SetWindowRelativeMouseMode", {{"window", "Window | None"}, {"enabled", "bool"}}, "None", "Set relative mouse mode for a window. window: the window to change. enabled: true to enable relative mode, false to disable. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "SetWindowRelativeMouseMode", a.line, a.col);
-		auto *p0 = (SDL_Window *)ptrOrNull(a.v(0), K_Window, a.line, a.col);
-		if (!::SDL_SetWindowRelativeMouseMode(p0, a.b(1))) fail("SetWindowRelativeMouseMode", a.line, a.col);
-		return Value::None();
-	});
-	m.fn("GetWindowRelativeMouseMode", {{"window", "Window | None"}}, "bool", "Query whether relative mouse mode is enabled for a window. window: the window to query. Returns true if relative mode is enabled for a window or false otherwise.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "GetWindowRelativeMouseMode", a.line, a.col);
-		auto *p0 = (SDL_Window *)ptrOrNull(a.v(0), K_Window, a.line, a.col);
-		bool r = ::SDL_GetWindowRelativeMouseMode(p0);
-		return Value::Bool(r);
-	});
-	m.fn("CaptureMouse", {{"enabled", "bool"}}, "None", "Capture the mouse and to track input outside an SDL window. enabled: true to enable capturing, false to disable. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "CaptureMouse", a.line, a.col);
-		if (!::SDL_CaptureMouse(a.b(0))) fail("CaptureMouse", a.line, a.col);
-		return Value::None();
-	});
-	m.fn("CreateColorCursor", {{"surface", "Surface | None"}, {"hot_x", "int"}, {"hot_y", "int"}}, "Cursor | None", "Create a color cursor. surface: an SDL_Surface structure representing the cursor image. hot_x: the x position of the cursor hot spot. hot_y: the y position of the cursor hot spot. Returns the new cursor on success or NULL on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "CreateColorCursor", a.line, a.col);
-		auto *p0 = (SDL_Surface *)ptrOrNull(a.v(0), K_Surface, a.line, a.col);
-		auto *r = ::SDL_CreateColorCursor(p0, (int)a.i(1), (int)a.i(2));
-		if (!r) { fail("CreateColorCursor", a.line, a.col); }
-		if (a.has(0)) refreshSurface(a.v(0));
-		return own(K_Cursor, r, {handleOf(a.v(0), K_Surface, a.line, a.col)});
-	});
-	m.fn("CreateSystemCursor", {{"id", "int"}}, "Cursor | None", "Create a system cursor. id: an SDL_SystemCursor enum value. Returns a cursor on success or NULL on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_VIDEO, "CreateSystemCursor", a.line, a.col);
-		auto *r = ::SDL_CreateSystemCursor((SDL_SystemCursor)a.i(0));
-		if (!r) { fail("CreateSystemCursor", a.line, a.col); }
-		return own(K_Cursor, r);
 	});
 }
 } // namespace ysdl

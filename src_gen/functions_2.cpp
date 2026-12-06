@@ -4,6 +4,240 @@
 
 namespace ysdl {
 void registerGenerated2(Module &m) {
+	m.fn("GetScancodeFromKey", {{"key", "int"}, {"modstate?", "any"}}, "int", "Get the scancode corresponding to the given key code according to the current keyboard layout. key: the desired SDL_Keycode to query. modstate: a pointer to the modifier state that would be used when the scancode generates this key, may be NULL. Returns the SDL_Scancode that corresponds to the given SDL_Keycode.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "GetScancodeFromKey", a.line, a.col);
+		SDL_Keymod p1 = a.has(1) ? (SDL_Keymod)num(deref(a.v(1)), "modstate", "", a.line, a.col) : (SDL_Keymod)0;
+		long long r = (long long)::SDL_GetScancodeFromKey((SDL_Keycode)a.i(0), &p1);
+		if (1 < a.size()) writeBack(a.v(1), Value::Int((long long)p1));
+		return Value::Int(r);
+	});
+	m.fn("SetScancodeName", {{"scancode", "int"}, {"name", "str | None"}}, "None", "Set a human-readable name for a scancode. scancode: the desired SDL_Scancode. name: the name to use for the scancode, encoded as UTF-8. The string is not copied, so the pointer given to this function must stay valid while SDL is being used. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "SetScancodeName", a.line, a.col);
+		std::string s1 = a.has(1) ? a.s(1) : std::string();
+		if (!::SDL_SetScancodeName((SDL_Scancode)a.i(0), (a.has(1) ? s1.c_str() : nullptr))) fail("SetScancodeName", a.line, a.col);
+		return Value::None();
+	});
+	m.fn("GetScancodeName", {{"scancode", "int"}}, "str | None", "Get a human-readable name for a scancode. scancode: the desired SDL_Scancode to query. Returns a pointer to the name for the scancode. If the scancode doesn't have a name this function returns an empty string (\"\").", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "GetScancodeName", a.line, a.col);
+		const char *r  = ::SDL_GetScancodeName((SDL_Scancode)a.i(0));
+		Value out = str(r);
+		return out;
+	});
+	m.fn("GetScancodeFromName", {{"name", "str | None"}}, "int", "Get a scancode from a human-readable name. name: the human-readable scancode name. Returns the SDL_Scancode, or `SDL_SCANCODE_UNKNOWN` if the name wasn't recognized; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "GetScancodeFromName", a.line, a.col);
+		std::string s0 = a.has(0) ? a.s(0) : std::string();
+		long long r = (long long)::SDL_GetScancodeFromName((a.has(0) ? s0.c_str() : nullptr));
+		return Value::Int(r);
+	});
+	m.fn("GetKeyName", {{"key", "int"}}, "str | None", "Get a human-readable name for a key. key: the desired SDL_Keycode to query. Returns a UTF-8 encoded string of the key name.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "GetKeyName", a.line, a.col);
+		const char *r  = ::SDL_GetKeyName((SDL_Keycode)a.i(0));
+		Value out = str(r);
+		return out;
+	});
+	m.fn("GetKeyFromName", {{"name", "str | None"}}, "int", "Get a key code from a human-readable name. name: the human-readable key name. Returns key code, or `SDLK_UNKNOWN` if the name wasn't recognized; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "GetKeyFromName", a.line, a.col);
+		std::string s0 = a.has(0) ? a.s(0) : std::string();
+		long long r = (long long)::SDL_GetKeyFromName((a.has(0) ? s0.c_str() : nullptr));
+		return Value::Int(r);
+	});
+	m.fn("StartTextInput", {{"window", "Window | None"}}, "None", "Start accepting Unicode text input events in a window. window: the window to enable text input. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "StartTextInput", a.line, a.col);
+		auto *p0 = (SDL_Window *)ptrOrNull(a.v(0), K_Window, a.line, a.col);
+		if (!::SDL_StartTextInput(p0)) fail("StartTextInput", a.line, a.col);
+		return Value::None();
+	});
+	m.fn("StartTextInputWithProperties", {{"window", "Window | None"}, {"props", "Properties | int"}}, "None", "Start accepting Unicode text input events in a window, with properties describing the input. window: the window to enable text input. props: the properties to use. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "StartTextInputWithProperties", a.line, a.col);
+		auto *p0 = (SDL_Window *)ptrOrNull(a.v(0), K_Window, a.line, a.col);
+		if (!::SDL_StartTextInputWithProperties(p0, (SDL_PropertiesID)idOf(a.v(1), K_Properties, a.line, a.col))) fail("StartTextInputWithProperties", a.line, a.col);
+		return Value::None();
+	});
+	m.fn("TextInputActive", {{"window", "Window | None"}}, "bool", "Check whether or not Unicode text input events are enabled for a window. window: the window to check. Returns true if text input events are enabled else false.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "TextInputActive", a.line, a.col);
+		auto *p0 = (SDL_Window *)ptrOrNull(a.v(0), K_Window, a.line, a.col);
+		bool r = ::SDL_TextInputActive(p0);
+		return Value::Bool(r);
+	});
+	m.fn("StopTextInput", {{"window", "Window | None"}}, "None", "Stop receiving any text input events in a window. window: the window to disable text input. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "StopTextInput", a.line, a.col);
+		auto *p0 = (SDL_Window *)ptrOrNull(a.v(0), K_Window, a.line, a.col);
+		if (!::SDL_StopTextInput(p0)) fail("StopTextInput", a.line, a.col);
+		return Value::None();
+	});
+	m.fn("ClearComposition", {{"window", "Window | None"}}, "None", "Dismiss the composition window/IME without disabling the subsystem. window: the window to affect. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "ClearComposition", a.line, a.col);
+		auto *p0 = (SDL_Window *)ptrOrNull(a.v(0), K_Window, a.line, a.col);
+		if (!::SDL_ClearComposition(p0)) fail("ClearComposition", a.line, a.col);
+		return Value::None();
+	});
+	m.fn("SetTextInputArea", {{"window", "Window | None"}, {"rect", "Rect | list | None"}, {"cursor", "int"}}, "None", "Set the area used to type Unicode text input. window: the window for which to set the text input area. rect: the SDL_Rect representing the text input area, in window coordinates, or NULL to clear it. cursor: the offset of the current cursor location relative to `rect->x`, in window coordinates. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "SetTextInputArea", a.line, a.col);
+		auto *p0 = (SDL_Window *)ptrOrNull(a.v(0), K_Window, a.line, a.col);
+		SDL_Rect p1; if (a.has(1)) p1 = Rect_in(a.v(1), "rect", a.line, a.col);
+		if (!::SDL_SetTextInputArea(p0, (a.has(1) ? &p1 : nullptr), (int)a.i(2))) fail("SetTextInputArea", a.line, a.col);
+		return Value::None();
+	});
+	m.fn("GetTextInputArea", {{"window", "Window | None"}, {"rect?", "any"}, {"cursor?", "any"}}, "None", "Get the area used to type Unicode text input. window: the window for which to query the text input area. rect: a pointer to an SDL_Rect filled in with the text input area, may be NULL. cursor: a pointer to the offset of the current cursor location relative to `rect->x`, may be NULL. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "GetTextInputArea", a.line, a.col);
+		auto *p0 = (SDL_Window *)ptrOrNull(a.v(0), K_Window, a.line, a.col);
+		SDL_Rect p1; memset(&p1, 0, sizeof p1); if (a.has(1) && isA(deref(a.v(1)), Rect_cls)) p1 = Rect_in(deref(a.v(1)), "rect", a.line, a.col);
+		int p2 = a.has(2) ? (int)num(deref(a.v(2)), "cursor", "", a.line, a.col) : (int)0;
+		if (!::SDL_GetTextInputArea(p0, &p1, &p2)) fail("GetTextInputArea", a.line, a.col);
+		if (1 < a.size()) { if (a.v(1).type == ValueType::REFERENCE) writeBack(a.v(1), Rect_out(p1)); else if (isA(a.v(1), Rect_cls)) Rect_back(a.v(1), p1); }
+		if (2 < a.size()) writeBack(a.v(2), Value::Int((long long)p2));
+		return Value::None();
+	});
+	m.fn("HasScreenKeyboardSupport", {}, "bool", "Check whether the platform has screen keyboard support. Returns true if the platform has some screen keyboard support or false if not.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "HasScreenKeyboardSupport", a.line, a.col);
+		bool r = ::SDL_HasScreenKeyboardSupport();
+		return Value::Bool(r);
+	});
+	m.fn("ScreenKeyboardShown", {{"window", "Window | None"}}, "bool", "Check whether the screen keyboard is shown for given window. window: the window for which screen keyboard should be queried. Returns true if screen keyboard is shown or false if not.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "ScreenKeyboardShown", a.line, a.col);
+		auto *p0 = (SDL_Window *)ptrOrNull(a.v(0), K_Window, a.line, a.col);
+		bool r = ::SDL_ScreenKeyboardShown(p0);
+		return Value::Bool(r);
+	});
+	m.fn("GetPreferredLocales", {}, "list", "Report the user's preferred locale. count: a pointer filled in with the number of locales returned, may be NULL. Returns a NULL terminated array of locale pointers, or NULL on failure; call SDL_GetError() for more information. This is a single allocation that should be freed with SDL_free() when it is no longer needed.", [](Args &a) -> Value {
+		int n0 = 0;
+		auto *r = ::SDL_GetPreferredLocales(&n0);
+		if (!r) fail("GetPreferredLocales", a.line, a.col);
+		std::vector<Value> out;
+		for (int k = 0; k < n0; k++) out.push_back(Locale_out(*r[k]));
+		SDL_free((void *)r);
+		return Value::List(out);
+	});
+	m.fn("SetLogPriorities", {{"priority", "int"}}, "None", "Set the priority of all log categories. priority: the SDL_LogPriority to assign.", [](Args &a) -> Value {
+		::SDL_SetLogPriorities((SDL_LogPriority)a.i(0));
+		return Value::None();
+	});
+	m.fn("SetLogPriority", {{"category", "int"}, {"priority", "int"}}, "None", "Set the priority of a particular log category. category: the category to assign a priority to. priority: the SDL_LogPriority to assign.", [](Args &a) -> Value {
+		::SDL_SetLogPriority((int)a.i(0), (SDL_LogPriority)a.i(1));
+		return Value::None();
+	});
+	m.fn("GetLogPriority", {{"category", "int"}}, "int", "Get the priority of a particular log category. category: the category to query. Returns the SDL_LogPriority for the requested category.", [](Args &a) -> Value {
+		long long r = (long long)::SDL_GetLogPriority((int)a.i(0));
+		return Value::Int(r);
+	});
+	m.fn("ResetLogPriorities", {}, "None", "Reset all priorities to default.", [](Args &a) -> Value {
+		::SDL_ResetLogPriorities();
+		return Value::None();
+	});
+	m.fn("SetLogPriorityPrefix", {{"priority", "int"}, {"prefix", "str | None"}}, "None", "Set the text prepended to log messages of a given priority. priority: the SDL_LogPriority to modify. prefix: the prefix to use for that log priority, or NULL to use no prefix. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		std::string s1 = a.has(1) ? a.s(1) : std::string();
+		if (!::SDL_SetLogPriorityPrefix((SDL_LogPriority)a.i(0), (a.has(1) ? s1.c_str() : nullptr))) fail("SetLogPriorityPrefix", a.line, a.col);
+		return Value::None();
+	});
+	m.fn("ShowSimpleMessageBox", {{"flags", "int"}, {"title", "str | None"}, {"message", "str | None"}, {"window", "Window | None"}}, "None", "Display a simple modal message box. flags: an SDL_MessageBoxFlags value. title: UTF-8 title text. message: UTF-8 message text. window: the parent window, or NULL for no parent. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		std::string s1 = a.has(1) ? a.s(1) : std::string();
+		std::string s2 = a.has(2) ? a.s(2) : std::string();
+		auto *p3 = (SDL_Window *)ptrOrNull(a.v(3), K_Window, a.line, a.col);
+		if (!::SDL_ShowSimpleMessageBox((SDL_MessageBoxFlags)a.i(0), (a.has(1) ? s1.c_str() : nullptr), (a.has(2) ? s2.c_str() : nullptr), p3)) fail("ShowSimpleMessageBox", a.line, a.col);
+		return Value::None();
+	});
+	m.fn("OpenURL", {{"url", "str | None"}}, "None", "Open a URL/URI in the browser or other appropriate external application. url: a valid URL/URI to open. Use `file:///full/path/to/file` for local files, if supported. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		std::string s0 = a.has(0) ? a.s(0) : std::string();
+		if (!::SDL_OpenURL((a.has(0) ? s0.c_str() : nullptr))) fail("OpenURL", a.line, a.col);
+		return Value::None();
+	});
+	m.fn("HasMouse", {}, "bool", "Return whether a mouse is currently connected. Returns true if a mouse is connected, false otherwise.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "HasMouse", a.line, a.col);
+		bool r = ::SDL_HasMouse();
+		return Value::Bool(r);
+	});
+	m.fn("GetMice", {}, "list", "Get a list of currently connected mice. count: a pointer filled in with the number of mice returned, may be NULL. Returns a 0 terminated array of mouse instance IDs or NULL on failure; call SDL_GetError() for more information. This should be freed with SDL_free() when it is no longer needed.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "GetMice", a.line, a.col);
+		int n0 = 0;
+		auto *r = ::SDL_GetMice(&n0);
+		if (!r) fail("GetMice", a.line, a.col);
+		std::vector<Value> out;
+		for (int k = 0; k < n0; k++) out.push_back(Value::Int((long long)r[k]));
+		SDL_free((void *)r);
+		return Value::List(out);
+	});
+	m.fn("GetMouseNameForID", {{"instance_id", "int"}}, "str | None", "Get the name of a mouse. instance_id: the mouse instance ID. Returns the name of the selected mouse, or NULL on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "GetMouseNameForID", a.line, a.col);
+		const char *r  = ::SDL_GetMouseNameForID((SDL_MouseID)a.i(0));
+		if (!r) fail("GetMouseNameForID", a.line, a.col);
+		Value out = str(r);
+		return out;
+	});
+	m.fn("GetMouseFocus", {}, "Window | None", "Get the window which currently has mouse focus. Returns the window with mouse focus.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "GetMouseFocus", a.line, a.col);
+		auto *r = ::SDL_GetMouseFocus();
+		if (!r) { return Value::None(); }
+		return borrow(K_Window, r);
+	});
+	m.fn("GetMouseState", {{"x?", "any"}, {"y?", "any"}}, "int", "Query SDL's cache for the synchronous mouse button state and the window-relative SDL-cursor position. x: a pointer to receive the SDL-cursor's x-position from the focused window's top left corner, can be NULL if unused. y: a pointer to receive the SDL-cursor's y-position from the focused window's top left corner, can be NULL if unused. Returns a 32-bit bitmask of the button state that can be bitwise-compared against the SDL_BUTTON_MASK(X) macro.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "GetMouseState", a.line, a.col);
+		float p0 = a.has(0) ? (float)num(deref(a.v(0)), "x", "", a.line, a.col) : 0;
+		float p1 = a.has(1) ? (float)num(deref(a.v(1)), "y", "", a.line, a.col) : 0;
+		long long r = (long long)::SDL_GetMouseState(&p0, &p1);
+		if (0 < a.size()) writeBack(a.v(0), Value::Float(p0));
+		if (1 < a.size()) writeBack(a.v(1), Value::Float(p1));
+		return Value::Int(r);
+	});
+	m.fn("GetGlobalMouseState", {{"x?", "any"}, {"y?", "any"}}, "int", "Query the platform for the asynchronous mouse button state and the desktop-relative platform-cursor position. x: a pointer to receive the platform-cursor's x-position from the desktop's top left corner, can be NULL if unused. y: a pointer to receive the platform-cursor's y-position from the desktop's top left corner, can be NULL if unused. Returns a 32-bit bitmask of the button state that can be bitwise-compared against the SDL_BUTTON_MASK(X) macro.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "GetGlobalMouseState", a.line, a.col);
+		float p0 = a.has(0) ? (float)num(deref(a.v(0)), "x", "", a.line, a.col) : 0;
+		float p1 = a.has(1) ? (float)num(deref(a.v(1)), "y", "", a.line, a.col) : 0;
+		long long r = (long long)::SDL_GetGlobalMouseState(&p0, &p1);
+		if (0 < a.size()) writeBack(a.v(0), Value::Float(p0));
+		if (1 < a.size()) writeBack(a.v(1), Value::Float(p1));
+		return Value::Int(r);
+	});
+	m.fn("GetRelativeMouseState", {{"x?", "any"}, {"y?", "any"}}, "int", "Query SDL's cache for the synchronous mouse button state and accumulated mouse delta since last call. x: a pointer to receive the x mouse delta accumulated since last call, can be NULL if unused. y: a pointer to receive the y mouse delta accumulated since last call, can be NULL if unused. Returns a 32-bit bitmask of the button state that can be bitwise-compared against the SDL_BUTTON_MASK(X) macro.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "GetRelativeMouseState", a.line, a.col);
+		float p0 = a.has(0) ? (float)num(deref(a.v(0)), "x", "", a.line, a.col) : 0;
+		float p1 = a.has(1) ? (float)num(deref(a.v(1)), "y", "", a.line, a.col) : 0;
+		long long r = (long long)::SDL_GetRelativeMouseState(&p0, &p1);
+		if (0 < a.size()) writeBack(a.v(0), Value::Float(p0));
+		if (1 < a.size()) writeBack(a.v(1), Value::Float(p1));
+		return Value::Int(r);
+	});
+	m.fn("WarpMouseInWindow", {{"window", "Window | None"}, {"x", "float"}, {"y", "float"}}, "None", "Move the mouse cursor to the given position within the window. window: the window to move the mouse into, or NULL for the current mouse focus. x: the x coordinate within the window. y: the y coordinate within the window.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "WarpMouseInWindow", a.line, a.col);
+		auto *p0 = (SDL_Window *)ptrOrNull(a.v(0), K_Window, a.line, a.col);
+		::SDL_WarpMouseInWindow(p0, (float)a.f(1), (float)a.f(2));
+		return Value::None();
+	});
+	m.fn("WarpMouseGlobal", {{"x", "float"}, {"y", "float"}}, "None", "Move the mouse to the given position in global screen space. x: the x coordinate. y: the y coordinate. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "WarpMouseGlobal", a.line, a.col);
+		if (!::SDL_WarpMouseGlobal((float)a.f(0), (float)a.f(1))) fail("WarpMouseGlobal", a.line, a.col);
+		return Value::None();
+	});
+	m.fn("SetWindowRelativeMouseMode", {{"window", "Window | None"}, {"enabled", "bool"}}, "None", "Set relative mouse mode for a window. window: the window to change. enabled: true to enable relative mode, false to disable. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "SetWindowRelativeMouseMode", a.line, a.col);
+		auto *p0 = (SDL_Window *)ptrOrNull(a.v(0), K_Window, a.line, a.col);
+		if (!::SDL_SetWindowRelativeMouseMode(p0, a.b(1))) fail("SetWindowRelativeMouseMode", a.line, a.col);
+		return Value::None();
+	});
+	m.fn("GetWindowRelativeMouseMode", {{"window", "Window | None"}}, "bool", "Query whether relative mouse mode is enabled for a window. window: the window to query. Returns true if relative mode is enabled for a window or false otherwise.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "GetWindowRelativeMouseMode", a.line, a.col);
+		auto *p0 = (SDL_Window *)ptrOrNull(a.v(0), K_Window, a.line, a.col);
+		bool r = ::SDL_GetWindowRelativeMouseMode(p0);
+		return Value::Bool(r);
+	});
+	m.fn("CaptureMouse", {{"enabled", "bool"}}, "None", "Capture the mouse and to track input outside an SDL window. enabled: true to enable capturing, false to disable. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "CaptureMouse", a.line, a.col);
+		if (!::SDL_CaptureMouse(a.b(0))) fail("CaptureMouse", a.line, a.col);
+		return Value::None();
+	});
+	m.fn("CreateColorCursor", {{"surface", "Surface | None"}, {"hot_x", "int"}, {"hot_y", "int"}}, "Cursor | None", "Create a color cursor. surface: an SDL_Surface structure representing the cursor image. hot_x: the x position of the cursor hot spot. hot_y: the y position of the cursor hot spot. Returns the new cursor on success or NULL on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "CreateColorCursor", a.line, a.col);
+		auto *p0 = (SDL_Surface *)ptrOrNull(a.v(0), K_Surface, a.line, a.col);
+		auto *r = ::SDL_CreateColorCursor(p0, (int)a.i(1), (int)a.i(2));
+		if (!r) { fail("CreateColorCursor", a.line, a.col); }
+		if (a.has(0)) refreshSurface(a.v(0));
+		return own(K_Cursor, r, {handleOf(a.v(0), K_Surface, a.line, a.col)});
+	});
+	m.fn("CreateSystemCursor", {{"id", "int"}}, "Cursor | None", "Create a system cursor. id: an SDL_SystemCursor enum value. Returns a cursor on success or NULL on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "CreateSystemCursor", a.line, a.col);
+		auto *r = ::SDL_CreateSystemCursor((SDL_SystemCursor)a.i(0));
+		if (!r) { fail("CreateSystemCursor", a.line, a.col); }
+		return own(K_Cursor, r);
+	});
 	m.fn("SetCursor", {{"cursor", "Cursor | None"}}, "None", "Set the active cursor. cursor: a cursor to make active. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
 		ensure(SDL_INIT_VIDEO, "SetCursor", a.line, a.col);
 		auto *p0 = (SDL_Cursor *)ptrOrNull(a.v(0), K_Cursor, a.line, a.col);
@@ -357,6 +591,21 @@ void registerGenerated2(Module &m) {
 		auto *r = ::SDL_CreateRendererWithProperties((SDL_PropertiesID)idOf(a.v(0), K_Properties, a.line, a.col));
 		if (!r) { fail("CreateRendererWithProperties", a.line, a.col); }
 		return own(K_Renderer, r);
+	});
+	m.fn("CreateGPURenderer", {{"device", "GPUDevice | None"}, {"window", "Window | None"}}, "Renderer | None", "Create a 2D GPU rendering context. device: the GPU device to use with the renderer, or NULL to create a device. window: the window where rendering is displayed, or NULL to create an offscreen renderer. Returns a valid rendering context or NULL if there was an error; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "CreateGPURenderer", a.line, a.col);
+		auto *p0 = (SDL_GPUDevice *)ptrOrNull(a.v(0), K_GPUDevice, a.line, a.col);
+		auto *p1 = (SDL_Window *)ptrOrNull(a.v(1), K_Window, a.line, a.col);
+		auto *r = ::SDL_CreateGPURenderer(p0, p1);
+		if (!r) { fail("CreateGPURenderer", a.line, a.col); }
+		return own(K_Renderer, r, {handleOf(a.v(0), K_GPUDevice, a.line, a.col)});
+	});
+	m.fn("GetGPURendererDevice", {{"renderer", "Renderer | None"}}, "GPUDevice | None", "Return the GPU device used by a renderer. renderer: the rendering context. Returns the GPU device used by the renderer, or NULL if the renderer is not a GPU renderer; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "GetGPURendererDevice", a.line, a.col);
+		auto *p0 = (SDL_Renderer *)ptrOrNull(a.v(0), K_Renderer, a.line, a.col);
+		auto *r = ::SDL_GetGPURendererDevice(p0);
+		if (!r) { return Value::None(); }
+		return borrow(K_GPUDevice, r, handleOf(a.v(0), K_Renderer, a.line, a.col));
 	});
 	m.fn("CreateSoftwareRenderer", {{"surface", "Surface | None"}}, "Renderer | None", "Create a 2D software rendering context for a surface. surface: the SDL_Surface structure representing the surface where rendering is done. Returns a valid rendering context or NULL if there was an error; call SDL_GetError() for more information.", [](Args &a) -> Value {
 		ensure(SDL_INIT_VIDEO, "CreateSoftwareRenderer", a.line, a.col);
@@ -965,6 +1214,29 @@ void registerGenerated2(Module &m) {
 		if (1 < a.size()) writeBack(a.v(1), Value::Int((long long)p1));
 		return Value::None();
 	});
+	m.fn("CreateGPURenderState", {{"renderer", "Renderer | None"}, {"createinfo", "dict | GPURenderStateCreateInfo | None"}}, "GPURenderState | None", "Create custom GPU render state. renderer: the renderer to use. createinfo: a struct describing the GPU render state to create. Returns a custom GPU render state or NULL on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		Keep keep;
+		ensure(SDL_INIT_VIDEO, "CreateGPURenderState", a.line, a.col);
+		auto *p0 = (SDL_Renderer *)ptrOrNull(a.v(0), K_Renderer, a.line, a.col);
+		SDL_GPURenderStateCreateInfo p1; if (a.has(1)) p1 = GPURenderStateCreateInfo_from(a.v(1), keep, "createinfo", a.line, a.col);
+		auto *r = ::SDL_CreateGPURenderState(p0, (a.has(1) ? &p1 : nullptr));
+		if (!r) { fail("CreateGPURenderState", a.line, a.col); }
+		return own(K_GPURenderState, r, {handleOf(a.v(0), K_Renderer, a.line, a.col)});
+	});
+	m.fn("SetGPURenderStateFragmentUniforms", {{"state", "GPURenderState | None"}, {"slot_index", "int"}, {"data", "list | str | None"}}, "None", "Set fragment shader uniform variables in a custom GPU render state. state: the state to modify. slot_index: the fragment uniform slot to push data to. data: client data to write. length: the length of the data to write. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "SetGPURenderStateFragmentUniforms", a.line, a.col);
+		auto *p0 = (SDL_GPURenderState *)ptrOrNull(a.v(0), K_GPURenderState, a.line, a.col);
+		std::string p2 = a.has(2) ? bytesArg(a.v(2), "data", a.line, a.col) : std::string();
+		if (!::SDL_SetGPURenderStateFragmentUniforms(p0, (Uint32)a.i(1), (p2.empty() ? nullptr : (const void *)p2.data()), (Uint32)p2.size())) fail("SetGPURenderStateFragmentUniforms", a.line, a.col);
+		return Value::None();
+	});
+	m.fn("SetGPURenderState", {{"renderer", "Renderer | None"}, {"state", "GPURenderState | None"}}, "None", "Set custom GPU render state. renderer: the renderer to use. state: the state to to use, or NULL to clear custom GPU render state. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "SetGPURenderState", a.line, a.col);
+		auto *p0 = (SDL_Renderer *)ptrOrNull(a.v(0), K_Renderer, a.line, a.col);
+		auto *p1 = (SDL_GPURenderState *)ptrOrNull(a.v(1), K_GPURenderState, a.line, a.col);
+		if (!::SDL_SetGPURenderState(p0, p1)) fail("SetGPURenderState", a.line, a.col);
+		return Value::None();
+	});
 	m.fn("GetSensors", {}, "list", "Get a list of currently connected sensors. count: a pointer filled in with the number of sensors returned, may be NULL. Returns a 0 terminated array of sensor instance IDs or NULL on failure; call SDL_GetError() for more information. This should be freed with SDL_free() when it is no longer needed.", [](Args &a) -> Value {
 		ensure(SDL_INIT_SENSOR, "GetSensors", a.line, a.col);
 		int n0 = 0;
@@ -1081,7 +1353,7 @@ void registerGenerated2(Module &m) {
 		if (2 < a.size()) writeBack(a.v(2), Value::Int((long long)p2));
 		return Value::Bool(r);
 	});
-	m.fn("WriteStorageFile", {{"storage", "Storage | None"}, {"path", "str | None"}, {"source", "list[int] | str | None"}}, "bool", "Synchronously write a file from client memory into a storage container. storage: a storage container to write to. path: the relative path of the file to write. source: a client-provided buffer to write from. length: the length of the source buffer. Returns true if the file was written or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+	m.fn("WriteStorageFile", {{"storage", "Storage | None"}, {"path", "str | None"}, {"source", "list | str | None"}}, "bool", "Synchronously write a file from client memory into a storage container. storage: a storage container to write to. path: the relative path of the file to write. source: a client-provided buffer to write from. length: the length of the source buffer. Returns true if the file was written or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
 		auto *p0 = (SDL_Storage *)ptrOrNull(a.v(0), K_Storage, a.line, a.col);
 		std::string s1 = a.has(1) ? a.s(1) : std::string();
 		std::string p2 = a.has(2) ? bytesArg(a.v(2), "source", a.line, a.col) : std::string();
@@ -1156,146 +1428,6 @@ void registerGenerated2(Module &m) {
 		if (!::SDL_SetSurfaceColorspace(p0, (SDL_Colorspace)a.i(1))) fail("SetSurfaceColorspace", a.line, a.col);
 		if (a.has(0)) refreshSurface(a.v(0));
 		return Value::None();
-	});
-	m.fn("GetSurfaceColorspace", {{"surface", "Surface | None"}}, "int", "Get the colorspace used by a surface. surface: the SDL_Surface structure to query. Returns the colorspace used by the surface, or SDL_COLORSPACE_UNKNOWN if the surface is NULL.", [](Args &a) -> Value {
-		auto *p0 = (SDL_Surface *)ptrOrNull(a.v(0), K_Surface, a.line, a.col);
-		long long r = (long long)::SDL_GetSurfaceColorspace(p0);
-		if (a.has(0)) refreshSurface(a.v(0));
-		return Value::Int(r);
-	});
-	m.fn("CreateSurfacePalette", {{"surface", "Surface | None"}}, "Palette | None", "Create a palette and associate it with a surface. surface: the SDL_Surface structure to update. Returns a new SDL_Palette structure on success or NULL on failure (e.g. if the surface didn't have an index format); call SDL_GetError() for more information.", [](Args &a) -> Value {
-		auto *p0 = (SDL_Surface *)ptrOrNull(a.v(0), K_Surface, a.line, a.col);
-		auto *r = ::SDL_CreateSurfacePalette(p0);
-		if (!r) { fail("CreateSurfacePalette", a.line, a.col); }
-		if (a.has(0)) refreshSurface(a.v(0));
-		return borrow(K_Palette, r, handleOf(a.v(0), K_Surface, a.line, a.col));
-	});
-	m.fn("SetSurfacePalette", {{"surface", "Surface | None"}, {"palette", "Palette | None"}}, "None", "Set the palette used by a surface. surface: the SDL_Surface structure to update. palette: the SDL_Palette structure to use. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		auto *p0 = (SDL_Surface *)ptrOrNull(a.v(0), K_Surface, a.line, a.col);
-		auto *p1 = (SDL_Palette *)ptrOrNull(a.v(1), K_Palette, a.line, a.col);
-		if (!::SDL_SetSurfacePalette(p0, p1)) fail("SetSurfacePalette", a.line, a.col);
-		if (a.has(0)) refreshSurface(a.v(0));
-		return Value::None();
-	});
-	m.fn("GetSurfacePalette", {{"surface", "Surface | None"}}, "Palette | None", "Get the palette used by a surface. surface: the SDL_Surface structure to query. Returns a pointer to the palette used by the surface, or NULL if there is no palette used.", [](Args &a) -> Value {
-		auto *p0 = (SDL_Surface *)ptrOrNull(a.v(0), K_Surface, a.line, a.col);
-		auto *r = ::SDL_GetSurfacePalette(p0);
-		if (!r) { return Value::None(); }
-		if (a.has(0)) refreshSurface(a.v(0));
-		return borrow(K_Palette, r, handleOf(a.v(0), K_Surface, a.line, a.col));
-	});
-	m.fn("AddSurfaceAlternateImage", {{"surface", "Surface | None"}, {"image", "Surface | None"}}, "None", "Add an alternate version of a surface. surface: the SDL_Surface structure to update. image: a pointer to an alternate SDL_Surface to associate with this surface. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		auto *p0 = (SDL_Surface *)ptrOrNull(a.v(0), K_Surface, a.line, a.col);
-		auto *p1 = (SDL_Surface *)ptrOrNull(a.v(1), K_Surface, a.line, a.col);
-		if (!::SDL_AddSurfaceAlternateImage(p0, p1)) fail("AddSurfaceAlternateImage", a.line, a.col);
-		if (a.has(0)) refreshSurface(a.v(0));
-		if (a.has(1)) refreshSurface(a.v(1));
-		return Value::None();
-	});
-	m.fn("SurfaceHasAlternateImages", {{"surface", "Surface | None"}}, "bool", "Return whether a surface has alternate versions available. surface: the SDL_Surface structure to query. Returns true if alternate versions are available or false otherwise.", [](Args &a) -> Value {
-		auto *p0 = (SDL_Surface *)ptrOrNull(a.v(0), K_Surface, a.line, a.col);
-		bool r = ::SDL_SurfaceHasAlternateImages(p0);
-		if (a.has(0)) refreshSurface(a.v(0));
-		return Value::Bool(r);
-	});
-	m.fn("RemoveSurfaceAlternateImages", {{"surface", "Surface | None"}}, "None", "Remove all alternate versions of a surface. surface: the SDL_Surface structure to update.", [](Args &a) -> Value {
-		auto *p0 = (SDL_Surface *)ptrOrNull(a.v(0), K_Surface, a.line, a.col);
-		::SDL_RemoveSurfaceAlternateImages(p0);
-		if (a.has(0)) refreshSurface(a.v(0));
-		return Value::None();
-	});
-	m.fn("LockSurface", {{"surface", "Surface | None"}}, "None", "Set up a surface for directly accessing the pixels. surface: the SDL_Surface structure to be locked. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		auto *p0 = (SDL_Surface *)ptrOrNull(a.v(0), K_Surface, a.line, a.col);
-		if (!::SDL_LockSurface(p0)) fail("LockSurface", a.line, a.col);
-		if (a.has(0)) refreshSurface(a.v(0));
-		return Value::None();
-	});
-	m.fn("UnlockSurface", {{"surface", "Surface | None"}}, "None", "Release a surface after directly accessing the pixels. surface: the SDL_Surface structure to be unlocked.", [](Args &a) -> Value {
-		auto *p0 = (SDL_Surface *)ptrOrNull(a.v(0), K_Surface, a.line, a.col);
-		::SDL_UnlockSurface(p0);
-		if (a.has(0)) refreshSurface(a.v(0));
-		return Value::None();
-	});
-	m.fn("LoadSurface_IO", {{"src", "IOStream | None"}, {"closeio", "bool"}}, "Surface | None", "Load a BMP or PNG image from a seekable SDL data stream. src: the data stream for the surface. closeio: if true, calls SDL_CloseIO() on `src` before returning, even in the case of an error. Returns a pointer to a new SDL_Surface structure or NULL on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		auto *p0 = (SDL_IOStream *)ptrOrNull(a.v(0), K_IOStream, a.line, a.col);
-		auto *r = ::SDL_LoadSurface_IO(p0, a.b(1));
-		if (!r) { fail("LoadSurface_IO", a.line, a.col); }
-		if (a.b(1)) for (size_t k = 0; k < a.size(); k++) if (isA(a.v(k), kindClass[K_IOStream])) released(a.v(k), K_IOStream, a.line, a.col);
-		return own(K_Surface, r, {handleOf(a.v(0), K_IOStream, a.line, a.col)});
-	});
-	m.fn("LoadSurface", {{"file", "str | None"}}, "Surface | None", "Load a BMP or PNG image from a file. file: the file to load. Returns a pointer to a new SDL_Surface structure or NULL on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		std::string s0 = a.has(0) ? a.s(0) : std::string();
-		auto *r = ::SDL_LoadSurface((a.has(0) ? s0.c_str() : nullptr));
-		if (!r) { fail("LoadSurface", a.line, a.col); }
-		return own(K_Surface, r);
-	});
-	m.fn("LoadBMP_IO", {{"src", "IOStream | None"}, {"closeio", "bool"}}, "Surface | None", "Load a BMP image from a seekable SDL data stream. src: the data stream for the surface. closeio: if true, calls SDL_CloseIO() on `src` before returning, even in the case of an error. Returns a pointer to a new SDL_Surface structure or NULL on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		auto *p0 = (SDL_IOStream *)ptrOrNull(a.v(0), K_IOStream, a.line, a.col);
-		auto *r = ::SDL_LoadBMP_IO(p0, a.b(1));
-		if (!r) { fail("LoadBMP_IO", a.line, a.col); }
-		if (a.b(1)) for (size_t k = 0; k < a.size(); k++) if (isA(a.v(k), kindClass[K_IOStream])) released(a.v(k), K_IOStream, a.line, a.col);
-		return own(K_Surface, r, {handleOf(a.v(0), K_IOStream, a.line, a.col)});
-	});
-	m.fn("LoadBMP", {{"file", "str | None"}}, "Surface | None", "Load a BMP image from a file. file: the BMP file to load. Returns a pointer to a new SDL_Surface structure or NULL on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		std::string s0 = a.has(0) ? a.s(0) : std::string();
-		auto *r = ::SDL_LoadBMP((a.has(0) ? s0.c_str() : nullptr));
-		if (!r) { fail("LoadBMP", a.line, a.col); }
-		return own(K_Surface, r);
-	});
-	m.fn("SaveBMP_IO", {{"surface", "Surface | None"}, {"dst", "IOStream | None"}, {"closeio", "bool"}}, "None", "Save a surface to a seekable SDL data stream in BMP format. surface: the SDL_Surface structure containing the image to be saved. dst: a data stream to save to. closeio: if true, calls SDL_CloseIO() on `dst` before returning, even in the case of an error. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		auto *p0 = (SDL_Surface *)ptrOrNull(a.v(0), K_Surface, a.line, a.col);
-		auto *p1 = (SDL_IOStream *)ptrOrNull(a.v(1), K_IOStream, a.line, a.col);
-		if (!::SDL_SaveBMP_IO(p0, p1, a.b(2))) fail("SaveBMP_IO", a.line, a.col);
-		if (a.has(0)) refreshSurface(a.v(0));
-		if (a.b(2)) for (size_t k = 0; k < a.size(); k++) if (isA(a.v(k), kindClass[K_IOStream])) released(a.v(k), K_IOStream, a.line, a.col);
-		return Value::None();
-	});
-	m.fn("SaveBMP", {{"surface", "Surface | None"}, {"file", "str | None"}}, "None", "Save a surface to a file in BMP format. surface: the SDL_Surface structure containing the image to be saved. file: a file to save to. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		auto *p0 = (SDL_Surface *)ptrOrNull(a.v(0), K_Surface, a.line, a.col);
-		std::string s1 = a.has(1) ? a.s(1) : std::string();
-		if (!::SDL_SaveBMP(p0, (a.has(1) ? s1.c_str() : nullptr))) fail("SaveBMP", a.line, a.col);
-		if (a.has(0)) refreshSurface(a.v(0));
-		return Value::None();
-	});
-	m.fn("LoadPNG_IO", {{"src", "IOStream | None"}, {"closeio", "bool"}}, "Surface | None", "Load a PNG image from a seekable SDL data stream. src: the data stream for the surface. closeio: if true, calls SDL_CloseIO() on `src` before returning, even in the case of an error. Returns a pointer to a new SDL_Surface structure or NULL on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		auto *p0 = (SDL_IOStream *)ptrOrNull(a.v(0), K_IOStream, a.line, a.col);
-		auto *r = ::SDL_LoadPNG_IO(p0, a.b(1));
-		if (!r) { fail("LoadPNG_IO", a.line, a.col); }
-		if (a.b(1)) for (size_t k = 0; k < a.size(); k++) if (isA(a.v(k), kindClass[K_IOStream])) released(a.v(k), K_IOStream, a.line, a.col);
-		return own(K_Surface, r, {handleOf(a.v(0), K_IOStream, a.line, a.col)});
-	});
-	m.fn("LoadPNG", {{"file", "str | None"}}, "Surface | None", "Load a PNG image from a file. file: the PNG file to load. Returns a pointer to a new SDL_Surface structure or NULL on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		std::string s0 = a.has(0) ? a.s(0) : std::string();
-		auto *r = ::SDL_LoadPNG((a.has(0) ? s0.c_str() : nullptr));
-		if (!r) { fail("LoadPNG", a.line, a.col); }
-		return own(K_Surface, r);
-	});
-	m.fn("SavePNG_IO", {{"surface", "Surface | None"}, {"dst", "IOStream | None"}, {"closeio", "bool"}}, "None", "Save a surface to a seekable SDL data stream in PNG format. surface: the SDL_Surface structure containing the image to be saved. dst: a data stream to save to. closeio: if true, calls SDL_CloseIO() on `dst` before returning, even in the case of an error. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		auto *p0 = (SDL_Surface *)ptrOrNull(a.v(0), K_Surface, a.line, a.col);
-		auto *p1 = (SDL_IOStream *)ptrOrNull(a.v(1), K_IOStream, a.line, a.col);
-		if (!::SDL_SavePNG_IO(p0, p1, a.b(2))) fail("SavePNG_IO", a.line, a.col);
-		if (a.has(0)) refreshSurface(a.v(0));
-		if (a.b(2)) for (size_t k = 0; k < a.size(); k++) if (isA(a.v(k), kindClass[K_IOStream])) released(a.v(k), K_IOStream, a.line, a.col);
-		return Value::None();
-	});
-	m.fn("SavePNG", {{"surface", "Surface | None"}, {"file", "str | None"}}, "None", "Save a surface to a file in PNG format. surface: the SDL_Surface structure containing the image to be saved. file: a file to save to. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		auto *p0 = (SDL_Surface *)ptrOrNull(a.v(0), K_Surface, a.line, a.col);
-		std::string s1 = a.has(1) ? a.s(1) : std::string();
-		if (!::SDL_SavePNG(p0, (a.has(1) ? s1.c_str() : nullptr))) fail("SavePNG", a.line, a.col);
-		if (a.has(0)) refreshSurface(a.v(0));
-		return Value::None();
-	});
-	m.fn("SetSurfaceRLE", {{"surface", "Surface | None"}, {"enabled", "bool"}}, "None", "Set the RLE acceleration hint for a surface. surface: the SDL_Surface structure to optimize. enabled: true to enable RLE acceleration, false to disable it. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		auto *p0 = (SDL_Surface *)ptrOrNull(a.v(0), K_Surface, a.line, a.col);
-		if (!::SDL_SetSurfaceRLE(p0, a.b(1))) fail("SetSurfaceRLE", a.line, a.col);
-		if (a.has(0)) refreshSurface(a.v(0));
-		return Value::None();
-	});
-	m.fn("SurfaceHasRLE", {{"surface", "Surface | None"}}, "bool", "Returns whether the surface is RLE enabled. surface: the SDL_Surface structure to query. Returns true if the surface is RLE enabled, false otherwise.", [](Args &a) -> Value {
-		auto *p0 = (SDL_Surface *)ptrOrNull(a.v(0), K_Surface, a.line, a.col);
-		bool r = ::SDL_SurfaceHasRLE(p0);
-		if (a.has(0)) refreshSurface(a.v(0));
-		return Value::Bool(r);
 	});
 }
 } // namespace ysdl

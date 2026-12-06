@@ -14,6 +14,8 @@ extern "C" void YlangLoadModule(std::shared_ptr<Env> env, const std::vector<std:
 	registerEvents(m);
 	registerData(m);
 	registerUi(m);
+	registerGpuStructs(m);
+	registerGpu(m);
 	registerSpecial(m);
 	m.finish();
 }

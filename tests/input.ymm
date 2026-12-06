@@ -74,7 +74,7 @@ define function main(): {
     let props = SDL.CreateProperties()
     SDL.SetNumberProperty(props, "only", 1)
     SDL.EnumerateProperties(props, eachProp)
-    let names = SDL.GlobDirectory(".", "*.ymm", 0)
+    let names = SDL.GlobDirectory("shaders", "*.spv", 0)
     names.sort()
     println(names)
     let st = SDL.OpenFileStorage(".")

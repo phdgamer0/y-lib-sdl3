@@ -1068,7 +1068,7 @@ void registerGenerated0(Module &m) {
 		if (!::SDL_SetGamepadLED(p0, (Uint8)a.i(1), (Uint8)a.i(2), (Uint8)a.i(3))) fail("SetGamepadLED", a.line, a.col);
 		return Value::None();
 	});
-	m.fn("SendGamepadEffect", {{"gamepad", "Gamepad | None"}, {"data", "list[int] | str | None"}}, "None", "Send a gamepad specific effect packet. gamepad: the gamepad to affect. data: the data to send to the gamepad. size: the size of the data to send to the gamepad. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+	m.fn("SendGamepadEffect", {{"gamepad", "Gamepad | None"}, {"data", "list | str | None"}}, "None", "Send a gamepad specific effect packet. gamepad: the gamepad to affect. data: the data to send to the gamepad. size: the size of the data to send to the gamepad. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
 		ensure(SDL_INIT_GAMEPAD, "SendGamepadEffect", a.line, a.col);
 		auto *p0 = (SDL_Gamepad *)ptrOrNull(a.v(0), K_Gamepad, a.line, a.col);
 		std::string p1 = a.has(1) ? bytesArg(a.v(1), "data", a.line, a.col) : std::string();
@@ -1089,44 +1089,204 @@ void registerGenerated0(Module &m) {
 		Value out = str(r);
 		return out;
 	});
-	m.fn("StringToGUID", {{"pchGUID", "str | None"}}, "GUID", "Convert a GUID string into a SDL_GUID structure. pchGUID: string containing an ASCII representation of a GUID. Returns a SDL_GUID structure.", [](Args &a) -> Value {
-		std::string s0 = a.has(0) ? a.s(0) : std::string();
-		SDL_GUID r = ::SDL_StringToGUID((a.has(0) ? s0.c_str() : nullptr));
-		return GUID_out(r);
+	m.fn("GPUSupportsShaderFormats", {{"format_flags", "int"}, {"name", "str | None"}}, "bool", "Checks for GPU runtime support. format_flags: a bitflag indicating which shader formats the app is able to provide. name: the preferred GPU driver, or NULL to let SDL pick the optimal driver. Returns true if supported, false otherwise.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "GPUSupportsShaderFormats", a.line, a.col);
+		std::string s1 = a.has(1) ? a.s(1) : std::string();
+		bool r = ::SDL_GPUSupportsShaderFormats((SDL_GPUShaderFormat)a.i(0), (a.has(1) ? s1.c_str() : nullptr));
+		return Value::Bool(r);
 	});
-	m.fn("GetHaptics", {}, "list", "Get a list of currently connected haptic devices. count: a pointer filled in with the number of haptic devices returned, may be NULL. Returns a 0 terminated array of haptic device instance IDs or NULL on failure; call SDL_GetError() for more information. This should be freed with SDL_free() when it is no longer needed.", [](Args &a) -> Value {
-		ensure(SDL_INIT_HAPTIC, "GetHaptics", a.line, a.col);
-		int n0 = 0;
-		auto *r = ::SDL_GetHaptics(&n0);
-		if (!r) fail("GetHaptics", a.line, a.col);
-		std::vector<Value> out;
-		for (int k = 0; k < n0; k++) out.push_back(Value::Int((long long)r[k]));
-		SDL_free((void *)r);
-		return Value::List(out);
+	m.fn("GPUSupportsProperties", {{"props", "Properties | int"}}, "bool", "Checks for GPU runtime support. props: the properties to use. Returns true if supported, false otherwise.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "GPUSupportsProperties", a.line, a.col);
+		bool r = ::SDL_GPUSupportsProperties((SDL_PropertiesID)idOf(a.v(0), K_Properties, a.line, a.col));
+		return Value::Bool(r);
 	});
-	m.fn("GetHapticNameForID", {{"instance_id", "int"}}, "str | None", "Get the implementation dependent name of a haptic device. instance_id: the haptic device instance ID. Returns the name of the selected haptic device. If no name can be found, this function returns NULL; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_HAPTIC, "GetHapticNameForID", a.line, a.col);
-		const char *r  = ::SDL_GetHapticNameForID((SDL_HapticID)a.i(0));
+	m.fn("CreateGPUDevice", {{"format_flags", "int"}, {"debug_mode", "bool"}, {"name", "str | None"}}, "GPUDevice | None", "Creates a GPU context. format_flags: a bitflag indicating which shader formats the app is able to provide. debug_mode: enable debug mode properties and validations. name: the preferred GPU driver, or NULL to let SDL pick the optimal driver. Returns a GPU context on success or NULL on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "CreateGPUDevice", a.line, a.col);
+		std::string s2 = a.has(2) ? a.s(2) : std::string();
+		auto *r = ::SDL_CreateGPUDevice((SDL_GPUShaderFormat)a.i(0), a.b(1), (a.has(2) ? s2.c_str() : nullptr));
+		if (!r) { fail("CreateGPUDevice", a.line, a.col); }
+		return own(K_GPUDevice, r);
+	});
+	m.fn("CreateGPUDeviceWithProperties", {{"props", "Properties | int"}}, "GPUDevice | None", "Creates a GPU context. props: the properties to use. Returns a GPU context on success or NULL on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "CreateGPUDeviceWithProperties", a.line, a.col);
+		auto *r = ::SDL_CreateGPUDeviceWithProperties((SDL_PropertiesID)idOf(a.v(0), K_Properties, a.line, a.col));
+		if (!r) { fail("CreateGPUDeviceWithProperties", a.line, a.col); }
+		return own(K_GPUDevice, r);
+	});
+	m.fn("GetNumGPUDrivers", {}, "int", "Get the number of GPU drivers compiled into SDL. Returns the number of built in GPU drivers.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "GetNumGPUDrivers", a.line, a.col);
+		long long r = (long long)::SDL_GetNumGPUDrivers();
+		return Value::Int(r);
+	});
+	m.fn("GetGPUDriver", {{"index", "int"}}, "str | None", "Get the name of a built in GPU driver. index: the index of a GPU driver. Returns the name of the GPU driver with the given **index**.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "GetGPUDriver", a.line, a.col);
+		const char *r  = ::SDL_GetGPUDriver((int)a.i(0));
 		Value out = str(r);
 		return out;
 	});
-	m.fn("OpenHaptic", {{"instance_id", "int"}}, "Haptic | None", "Open a haptic device for use. instance_id: the haptic device instance ID. Returns the device identifier or NULL on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_HAPTIC, "OpenHaptic", a.line, a.col);
-		auto *r = ::SDL_OpenHaptic((SDL_HapticID)a.i(0));
-		if (!r) { fail("OpenHaptic", a.line, a.col); }
-		return own(K_Haptic, r);
+	m.fn("GetGPUDeviceDriver", {{"device", "GPUDevice | None"}}, "str | None", "Returns the name of the backend used to create this GPU context. device: a GPU context to query. Returns the name of the device's driver, or NULL on error.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "GetGPUDeviceDriver", a.line, a.col);
+		auto *p0 = (SDL_GPUDevice *)ptrOrNull(a.v(0), K_GPUDevice, a.line, a.col);
+		const char *r  = ::SDL_GetGPUDeviceDriver(p0);
+		if (!r) fail("GetGPUDeviceDriver", a.line, a.col);
+		Value out = str(r);
+		return out;
 	});
-	m.fn("GetHapticFromID", {{"instance_id", "int"}}, "Haptic | None", "Get the SDL_Haptic associated with an instance ID, if it has been opened. instance_id: the instance ID to get the SDL_Haptic for. Returns an SDL_Haptic on success or NULL on failure or if it hasn't been opened yet; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_HAPTIC, "GetHapticFromID", a.line, a.col);
-		auto *r = ::SDL_GetHapticFromID((SDL_HapticID)a.i(0));
-		if (!r) { fail("GetHapticFromID", a.line, a.col); }
-		return borrow(K_Haptic, r);
-	});
-	m.fn("GetHapticID", {{"haptic", "Haptic | None"}}, "int", "Get the instance ID of an opened haptic device. haptic: the SDL_Haptic device to query. Returns the instance ID of the specified haptic device on success or 0 on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
-		ensure(SDL_INIT_HAPTIC, "GetHapticID", a.line, a.col);
-		auto *p0 = (SDL_Haptic *)ptrOrNull(a.v(0), K_Haptic, a.line, a.col);
-		long long r = (long long)::SDL_GetHapticID(p0);
+	m.fn("GetGPUShaderFormats", {{"device", "GPUDevice | None"}}, "int", "Returns the supported shader formats for this GPU context. device: a GPU context to query. Returns a bitflag indicating which shader formats the driver is able to consume.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "GetGPUShaderFormats", a.line, a.col);
+		auto *p0 = (SDL_GPUDevice *)ptrOrNull(a.v(0), K_GPUDevice, a.line, a.col);
+		long long r = (long long)::SDL_GetGPUShaderFormats(p0);
 		return Value::Int(r);
+	});
+	m.fn("GetGPUDeviceProperties", {{"device", "GPUDevice | None"}}, "Properties | None", "Get the properties associated with a GPU device. device: a GPU context to query. Returns a valid property ID on success or 0 on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "GetGPUDeviceProperties", a.line, a.col);
+		auto *p0 = (SDL_GPUDevice *)ptrOrNull(a.v(0), K_GPUDevice, a.line, a.col);
+		auto r = ::SDL_GetGPUDeviceProperties(p0);
+		if (!r) { fail("GetGPUDeviceProperties", a.line, a.col); }
+		return borrow(K_Properties, (void *)(uintptr_t)r, handleOf(a.v(0), K_GPUDevice, a.line, a.col));
+	});
+	m.fn("CreateGPUComputePipeline", {{"device", "GPUDevice | None"}, {"createinfo", "dict | GPUComputePipelineCreateInfo | None"}}, "GPUComputePipeline | None", "Creates a pipeline object to be used in a compute workflow. device: a GPU Context. createinfo: a struct describing the state of the compute pipeline to create. Returns a compute pipeline object on success, or NULL on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		Keep keep;
+		ensure(SDL_INIT_VIDEO, "CreateGPUComputePipeline", a.line, a.col);
+		auto *p0 = (SDL_GPUDevice *)ptrOrNull(a.v(0), K_GPUDevice, a.line, a.col);
+		SDL_GPUComputePipelineCreateInfo p1; if (a.has(1)) p1 = GPUComputePipelineCreateInfo_from(a.v(1), keep, "createinfo", a.line, a.col);
+		auto *r = ::SDL_CreateGPUComputePipeline(p0, (a.has(1) ? &p1 : nullptr));
+		if (!r) { fail("CreateGPUComputePipeline", a.line, a.col); }
+		return own(K_GPUComputePipeline, r, {handleOf(a.v(0), K_GPUDevice, a.line, a.col)}, handleOf(a.v(0), K_GPUDevice, a.line, a.col)->p);
+	});
+	m.fn("CreateGPUGraphicsPipeline", {{"device", "GPUDevice | None"}, {"createinfo", "dict | GPUGraphicsPipelineCreateInfo | None"}}, "GPUGraphicsPipeline | None", "Creates a pipeline object to be used in a graphics workflow. device: a GPU Context. createinfo: a struct describing the state of the graphics pipeline to create. Returns a graphics pipeline object on success, or NULL on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		Keep keep;
+		ensure(SDL_INIT_VIDEO, "CreateGPUGraphicsPipeline", a.line, a.col);
+		auto *p0 = (SDL_GPUDevice *)ptrOrNull(a.v(0), K_GPUDevice, a.line, a.col);
+		SDL_GPUGraphicsPipelineCreateInfo p1; if (a.has(1)) p1 = GPUGraphicsPipelineCreateInfo_from(a.v(1), keep, "createinfo", a.line, a.col);
+		auto *r = ::SDL_CreateGPUGraphicsPipeline(p0, (a.has(1) ? &p1 : nullptr));
+		if (!r) { fail("CreateGPUGraphicsPipeline", a.line, a.col); }
+		return own(K_GPUGraphicsPipeline, r, {handleOf(a.v(0), K_GPUDevice, a.line, a.col)}, handleOf(a.v(0), K_GPUDevice, a.line, a.col)->p);
+	});
+	m.fn("CreateGPUSampler", {{"device", "GPUDevice | None"}, {"createinfo", "dict | GPUSamplerCreateInfo | None"}}, "GPUSampler | None", "Creates a sampler object to be used when binding textures in a graphics workflow. device: a GPU Context. createinfo: a struct describing the state of the sampler to create. Returns a sampler object on success, or NULL on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		Keep keep;
+		ensure(SDL_INIT_VIDEO, "CreateGPUSampler", a.line, a.col);
+		auto *p0 = (SDL_GPUDevice *)ptrOrNull(a.v(0), K_GPUDevice, a.line, a.col);
+		SDL_GPUSamplerCreateInfo p1; if (a.has(1)) p1 = GPUSamplerCreateInfo_from(a.v(1), keep, "createinfo", a.line, a.col);
+		auto *r = ::SDL_CreateGPUSampler(p0, (a.has(1) ? &p1 : nullptr));
+		if (!r) { fail("CreateGPUSampler", a.line, a.col); }
+		return own(K_GPUSampler, r, {handleOf(a.v(0), K_GPUDevice, a.line, a.col)}, handleOf(a.v(0), K_GPUDevice, a.line, a.col)->p);
+	});
+	m.fn("CreateGPUShader", {{"device", "GPUDevice | None"}, {"createinfo", "dict | GPUShaderCreateInfo | None"}}, "GPUShader | None", "Creates a shader to be used when creating a graphics pipeline. device: a GPU Context. createinfo: a struct describing the state of the shader to create. Returns a shader object on success, or NULL on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		Keep keep;
+		ensure(SDL_INIT_VIDEO, "CreateGPUShader", a.line, a.col);
+		auto *p0 = (SDL_GPUDevice *)ptrOrNull(a.v(0), K_GPUDevice, a.line, a.col);
+		SDL_GPUShaderCreateInfo p1; if (a.has(1)) p1 = GPUShaderCreateInfo_from(a.v(1), keep, "createinfo", a.line, a.col);
+		auto *r = ::SDL_CreateGPUShader(p0, (a.has(1) ? &p1 : nullptr));
+		if (!r) { fail("CreateGPUShader", a.line, a.col); }
+		return own(K_GPUShader, r, {handleOf(a.v(0), K_GPUDevice, a.line, a.col)}, handleOf(a.v(0), K_GPUDevice, a.line, a.col)->p);
+	});
+	m.fn("CreateGPUTexture", {{"device", "GPUDevice | None"}, {"createinfo", "dict | GPUTextureCreateInfo | None"}}, "GPUTexture | None", "Creates a texture object to be used in graphics or compute workflows. device: a GPU Context. createinfo: a struct describing the state of the texture to create. Returns a texture object on success, or NULL on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		Keep keep;
+		ensure(SDL_INIT_VIDEO, "CreateGPUTexture", a.line, a.col);
+		auto *p0 = (SDL_GPUDevice *)ptrOrNull(a.v(0), K_GPUDevice, a.line, a.col);
+		SDL_GPUTextureCreateInfo p1; if (a.has(1)) p1 = GPUTextureCreateInfo_from(a.v(1), keep, "createinfo", a.line, a.col);
+		auto *r = ::SDL_CreateGPUTexture(p0, (a.has(1) ? &p1 : nullptr));
+		if (!r) { fail("CreateGPUTexture", a.line, a.col); }
+		return own(K_GPUTexture, r, {handleOf(a.v(0), K_GPUDevice, a.line, a.col)}, handleOf(a.v(0), K_GPUDevice, a.line, a.col)->p);
+	});
+	m.fn("CreateGPUBuffer", {{"device", "GPUDevice | None"}, {"createinfo", "dict | GPUBufferCreateInfo | None"}}, "GPUBuffer | None", "Creates a buffer object to be used in graphics or compute workflows. device: a GPU Context. createinfo: a struct describing the state of the buffer to create. Returns a buffer object on success, or NULL on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		Keep keep;
+		ensure(SDL_INIT_VIDEO, "CreateGPUBuffer", a.line, a.col);
+		auto *p0 = (SDL_GPUDevice *)ptrOrNull(a.v(0), K_GPUDevice, a.line, a.col);
+		SDL_GPUBufferCreateInfo p1; if (a.has(1)) p1 = GPUBufferCreateInfo_from(a.v(1), keep, "createinfo", a.line, a.col);
+		auto *r = ::SDL_CreateGPUBuffer(p0, (a.has(1) ? &p1 : nullptr));
+		if (!r) { fail("CreateGPUBuffer", a.line, a.col); }
+		return own(K_GPUBuffer, r, {handleOf(a.v(0), K_GPUDevice, a.line, a.col)}, handleOf(a.v(0), K_GPUDevice, a.line, a.col)->p);
+	});
+	m.fn("SetGPUBufferName", {{"device", "GPUDevice | None"}, {"buffer", "GPUBuffer | None"}, {"text", "str | None"}}, "None", "Sets an arbitrary string constant to label a buffer. device: a GPU Context. buffer: a buffer to attach the name to. text: a UTF-8 string constant to mark as the name of the buffer.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "SetGPUBufferName", a.line, a.col);
+		auto *p0 = (SDL_GPUDevice *)ptrOrNull(a.v(0), K_GPUDevice, a.line, a.col);
+		auto *p1 = (SDL_GPUBuffer *)ptrOrNull(a.v(1), K_GPUBuffer, a.line, a.col);
+		std::string s2 = a.has(2) ? a.s(2) : std::string();
+		::SDL_SetGPUBufferName(p0, p1, (a.has(2) ? s2.c_str() : nullptr));
+		return Value::None();
+	});
+	m.fn("SetGPUTextureName", {{"device", "GPUDevice | None"}, {"texture", "GPUTexture | None"}, {"text", "str | None"}}, "None", "Sets an arbitrary string constant to label a texture. device: a GPU Context. texture: a texture to attach the name to. text: a UTF-8 string constant to mark as the name of the texture.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "SetGPUTextureName", a.line, a.col);
+		auto *p0 = (SDL_GPUDevice *)ptrOrNull(a.v(0), K_GPUDevice, a.line, a.col);
+		auto *p1 = (SDL_GPUTexture *)ptrOrNull(a.v(1), K_GPUTexture, a.line, a.col);
+		std::string s2 = a.has(2) ? a.s(2) : std::string();
+		::SDL_SetGPUTextureName(p0, p1, (a.has(2) ? s2.c_str() : nullptr));
+		return Value::None();
+	});
+	m.fn("InsertGPUDebugLabel", {{"command_buffer", "GPUCommandBuffer | None"}, {"text", "str | None"}}, "None", "Inserts an arbitrary string label into the command buffer callstream. command_buffer: a command buffer. text: a UTF-8 string constant to insert as the label.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "InsertGPUDebugLabel", a.line, a.col);
+		auto *p0 = (SDL_GPUCommandBuffer *)ptrOrNull(a.v(0), K_GPUCommandBuffer, a.line, a.col);
+		std::string s1 = a.has(1) ? a.s(1) : std::string();
+		::SDL_InsertGPUDebugLabel(p0, (a.has(1) ? s1.c_str() : nullptr));
+		return Value::None();
+	});
+	m.fn("PushGPUDebugGroup", {{"command_buffer", "GPUCommandBuffer | None"}, {"name", "str | None"}}, "None", "Begins a debug group with an arbitrary name. command_buffer: a command buffer. name: a UTF-8 string constant that names the group.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "PushGPUDebugGroup", a.line, a.col);
+		auto *p0 = (SDL_GPUCommandBuffer *)ptrOrNull(a.v(0), K_GPUCommandBuffer, a.line, a.col);
+		std::string s1 = a.has(1) ? a.s(1) : std::string();
+		::SDL_PushGPUDebugGroup(p0, (a.has(1) ? s1.c_str() : nullptr));
+		return Value::None();
+	});
+	m.fn("PopGPUDebugGroup", {{"command_buffer", "GPUCommandBuffer | None"}}, "None", "Ends the most-recently pushed debug group. command_buffer: a command buffer.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "PopGPUDebugGroup", a.line, a.col);
+		auto *p0 = (SDL_GPUCommandBuffer *)ptrOrNull(a.v(0), K_GPUCommandBuffer, a.line, a.col);
+		::SDL_PopGPUDebugGroup(p0);
+		return Value::None();
+	});
+	m.fn("AcquireGPUCommandBuffer", {{"device", "GPUDevice | None"}}, "GPUCommandBuffer | None", "Acquire a command buffer. device: a GPU context. Returns a command buffer, or NULL on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "AcquireGPUCommandBuffer", a.line, a.col);
+		auto *p0 = (SDL_GPUDevice *)ptrOrNull(a.v(0), K_GPUDevice, a.line, a.col);
+		auto *r = ::SDL_AcquireGPUCommandBuffer(p0);
+		if (!r) { fail("AcquireGPUCommandBuffer", a.line, a.col); }
+		return borrow(K_GPUCommandBuffer, r, handleOf(a.v(0), K_GPUDevice, a.line, a.col));
+	});
+	m.fn("PushGPUVertexUniformData", {{"command_buffer", "GPUCommandBuffer | None"}, {"slot_index", "int"}, {"data", "list | str | None"}}, "None", "Pushes data to a vertex uniform slot on the command buffer. command_buffer: a command buffer. slot_index: the vertex uniform slot to push data to. data: client data to write. length: the length of the data to write.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "PushGPUVertexUniformData", a.line, a.col);
+		auto *p0 = (SDL_GPUCommandBuffer *)ptrOrNull(a.v(0), K_GPUCommandBuffer, a.line, a.col);
+		std::string p2 = a.has(2) ? bytesArg(a.v(2), "data", a.line, a.col) : std::string();
+		::SDL_PushGPUVertexUniformData(p0, (Uint32)a.i(1), (p2.empty() ? nullptr : (const void *)p2.data()), (Uint32)p2.size());
+		return Value::None();
+	});
+	m.fn("PushGPUFragmentUniformData", {{"command_buffer", "GPUCommandBuffer | None"}, {"slot_index", "int"}, {"data", "list | str | None"}}, "None", "Pushes data to a fragment uniform slot on the command buffer. command_buffer: a command buffer. slot_index: the fragment uniform slot to push data to. data: client data to write. length: the length of the data to write.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "PushGPUFragmentUniformData", a.line, a.col);
+		auto *p0 = (SDL_GPUCommandBuffer *)ptrOrNull(a.v(0), K_GPUCommandBuffer, a.line, a.col);
+		std::string p2 = a.has(2) ? bytesArg(a.v(2), "data", a.line, a.col) : std::string();
+		::SDL_PushGPUFragmentUniformData(p0, (Uint32)a.i(1), (p2.empty() ? nullptr : (const void *)p2.data()), (Uint32)p2.size());
+		return Value::None();
+	});
+	m.fn("PushGPUComputeUniformData", {{"command_buffer", "GPUCommandBuffer | None"}, {"slot_index", "int"}, {"data", "list | str | None"}}, "None", "Pushes data to a uniform slot on the command buffer. command_buffer: a command buffer. slot_index: the uniform slot to push data to. data: client data to write. length: the length of the data to write.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "PushGPUComputeUniformData", a.line, a.col);
+		auto *p0 = (SDL_GPUCommandBuffer *)ptrOrNull(a.v(0), K_GPUCommandBuffer, a.line, a.col);
+		std::string p2 = a.has(2) ? bytesArg(a.v(2), "data", a.line, a.col) : std::string();
+		::SDL_PushGPUComputeUniformData(p0, (Uint32)a.i(1), (p2.empty() ? nullptr : (const void *)p2.data()), (Uint32)p2.size());
+		return Value::None();
+	});
+	m.fn("BeginGPURenderPass", {{"command_buffer", "GPUCommandBuffer | None"}, {"color_target_infos", "list"}, {"depth_stencil_target_info", "dict | GPUDepthStencilTargetInfo | None"}}, "GPURenderPass | None", "Begins a render pass on a command buffer. command_buffer: a command buffer. color_target_infos: an array of texture subresources with corresponding clear values and load/store ops. num_color_targets: the number of color targets in the color_target_infos array. depth_stencil_target_info: a texture subresource with corresponding clear value and load/store ops, may be NULL. Returns a render pass handle.", [](Args &a) -> Value {
+		Keep keep;
+		ensure(SDL_INIT_VIDEO, "BeginGPURenderPass", a.line, a.col);
+		auto *p0 = (SDL_GPUCommandBuffer *)ptrOrNull(a.v(0), K_GPUCommandBuffer, a.line, a.col);
+		std::vector<SDL_GPUColorTargetInfo> p1; for (const auto &e : listOf(a.v(1), "color_target_infos", a.line, a.col)) p1.push_back(GPUColorTargetInfo_from(e, keep, "color_target_infos", a.line, a.col));
+		SDL_GPUDepthStencilTargetInfo p3; if (a.has(2)) p3 = GPUDepthStencilTargetInfo_from(a.v(2), keep, "depth_stencil_target_info", a.line, a.col);
+		auto *r = ::SDL_BeginGPURenderPass(p0, p1.data(), (Uint32)p1.size(), (a.has(2) ? &p3 : nullptr));
+		if (!r) { return Value::None(); }
+		return borrow(K_GPURenderPass, r, handleOf(a.v(0), K_GPUCommandBuffer, a.line, a.col));
+	});
+	m.fn("BindGPUGraphicsPipeline", {{"render_pass", "GPURenderPass | None"}, {"graphics_pipeline", "GPUGraphicsPipeline | None"}}, "None", "Binds a graphics pipeline on a render pass to be used in rendering. render_pass: a render pass handle. graphics_pipeline: the graphics pipeline to bind.", [](Args &a) -> Value {
+		ensure(SDL_INIT_VIDEO, "BindGPUGraphicsPipeline", a.line, a.col);
+		auto *p0 = (SDL_GPURenderPass *)ptrOrNull(a.v(0), K_GPURenderPass, a.line, a.col);
+		auto *p1 = (SDL_GPUGraphicsPipeline *)ptrOrNull(a.v(1), K_GPUGraphicsPipeline, a.line, a.col);
+		::SDL_BindGPUGraphicsPipeline(p0, p1);
+		return Value::None();
+	});
+	m.fn("SetGPUViewport", {{"render_pass", "GPURenderPass | None"}, {"viewport", "dict | GPUViewport | None"}}, "None", "Sets the current viewport state on a command buffer. render_pass: a render pass handle. viewport: the viewport to set.", [](Args &a) -> Value {
+		Keep keep;
+		ensure(SDL_INIT_VIDEO, "SetGPUViewport", a.line, a.col);
+		auto *p0 = (SDL_GPURenderPass *)ptrOrNull(a.v(0), K_GPURenderPass, a.line, a.col);
+		SDL_GPUViewport p1; if (a.has(1)) p1 = GPUViewport_from(a.v(1), keep, "viewport", a.line, a.col);
+		::SDL_SetGPUViewport(p0, (a.has(1) ? &p1 : nullptr));
+		return Value::None();
 	});
 }
 } // namespace ysdl

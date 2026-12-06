@@ -4,10 +4,10 @@
 `SDL.CreateWindow`, `SDL.RenderFillRect`, `SDL.INIT_VIDEO`, `SDL.EVENT_QUIT`; key codes `SDLK_a` are `SDL.K_a`. The
 build fetches SDL at a pinned version and links it statically into `liby-sdl.so`.
 
-This first part covers everything but the GPU API: 837 functions are bound (730 generated from SDL's headers, 107
-written by hand); 434 are left out on purpose, each with its reason in `src_gen/coverage.txt`. Most of those are
-`SDL_stdinc` (C library replacements), threads, mutexes and atomics (the planned threads library), `SDL_gpu`
-(next part), the destroy and close functions (objects do that) and platform plumbing (Android, iOS, Windows hooks).
+928 functions are bound (814 generated from SDL's headers, 114 written by hand), the GPU API included; 343 are
+left out on purpose, each with its reason in `src_gen/coverage.txt`. Most of those are `SDL_stdinc` (C library
+replacements), threads, mutexes and atomics (the planned threads library), the destroy and release functions
+(objects do that) and platform plumbing (Android, iOS, Windows hooks, Xbox).
 
 ```ymm
 import SDL
@@ -66,6 +66,22 @@ define function main(): {
 - **Clipboard data** is offered as a dict from mime type to bytes: `SDL.SetClipboardData({"text/plain": "hi"})`.
 - **Haptic effects** and **virtual joysticks** are described with dicts that use the C struct's field names.
 
+## The GPU API
+
+- `CreateGPUDevice` gives a GPUDevice; every buffer, texture, sampler, shader, pipeline and fence made from it is
+  released through it when its object goes, and keeps the device alive. Windows the device claimed are released
+  from it before it goes.
+- Create-info and binding structs are dicts with the C field names, or objects of the same name (`GPUColorTargetInfo`,
+  `GPUTextureCreateInfo`, ...); nested structs are dicts too, arrays are lists, shader code is bytes
+  (`SDL.LoadFile("shader.spv")`): `SDL.CreateGPUBuffer(dev, {"usage": SDL.GPU_BUFFERUSAGE_VERTEX, "size": 1024})`.
+- A command buffer is usable until it is submitted or cancelled, a pass until it ends; after that its object reports
+  that it is closed.
+- Transfer buffers: `WriteGPUTransferBuffer(dev, tb, data)` and `ReadGPUTransferBuffer(dev, tb)` map, copy and
+  unmap (C writes through the mapped pointer). Data given as floats is stored as 32-bit floats;
+  `PackData(values, layout)` and `UnpackData(bytes, layout)` convert other layouts ("f32", "i32", "u16", "u8", ...).
+- Uniform data (`PushGPUVertexUniformData` and the like) takes floats or bytes.
+- `AcquireGPUSwapchainTexture(cmd, window)` returns the texture (or None this frame) and also fills references.
+
 ## Building and testing
 
 With `y---lang` and `y-lib-kit` next to this folder: `bash ../y-lib-kit/libtest.sh . ../y---lang` builds the
@@ -73,18 +89,21 @@ library, runs `tests/` on the VM, from `.ymc` and as a native executable, and wr
 `sdl.json`). The tests use the offscreen video driver and the dummy audio driver, so they need no display or sound
 card: properties, surfaces, BMP files, streams, events, timers, rendering read back pixel by pixel, textures, audio
 stream conversion and devices, a child process, asynchronous I/O, a virtual gamepad, event filters and watches, hint
-and log callbacks, enumerations and storage. Both pass under AddressSanitizer (the binding's code instrumented).
+and log callbacks, enumerations and storage; and on the GPU (Vulkan, shaders compiled with glslc in
+`tests/shaders/`), a compute shader that scales a buffer and a triangle drawn into a texture, both read back. All
+pass under AddressSanitizer (the binding's code instrumented).
 
 The bindings are generated: `python3 gen/parse.py <SDL source>` reads SDL's headers into `gen/api.json`, and
 `python3 gen/generate.py` writes `src_gen/`. Do not edit `src_gen/`; change the generator, or the hand-written
 files in `src/` (`events.cpp` callbacks and events, `data.cpp` buffers, `ui.cpp` dialogs and structs with pointers,
-`handles.cpp` object lifetimes).
+`handles.cpp` object lifetimes, `gpu.cpp` transfer buffers, swapchain and fences).
 
-## Not covered yet
+## Not covered
 
-- The GPU API (`SDL_gpu.h`, 97 functions, and the GPU render state functions): the next part.
+- `SDL_GPUVulkanOptions` (native Vulkan feature pointers) and `GDKSuspendGPU`/`GDKResumeGPU` (Xbox).
 - Audio callbacks (stream get/put, postmix) and `PutAudioStreamDataNoCopy`: they run on the audio thread, where y--
   code never runs. Streams are fed with `PutAudioStreamData` and read with `GetAudioStreamData` instead.
 - Streams and storage implemented in y-- (`OpenIO`, `OpenStorage`): SDL may call them from any thread.
 - Not run here: a real window with input, real gamepads, haptics, sensors, cameras, file dialogs, message boxes,
-  tray icons and audio you can hear.
+  tray icons, audio you can hear, a GPU swapchain on a visible window, and the GPU 2D renderer (the offscreen video
+  driver needs `VK_EXT_headless_surface`, which this machine's NVIDIA driver lacks).

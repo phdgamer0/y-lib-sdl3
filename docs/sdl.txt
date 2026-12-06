@@ -702,7 +702,7 @@ FUNCTION: SDL.SetGamepadLED(gamepad: Gamepad | None, red: int, green: int, blue:
     Update a gamepad's LED color. gamepad: the gamepad to update. red: the intensity of the red LED. green: the intensity of the green LED. blue: the intensity of the blue LED. Returns true on success or false on failure; call SDL_GetError() for more information.
 
 ----------------------------------------------------------------------------
-FUNCTION: SDL.SendGamepadEffect(gamepad: Gamepad | None, data: list[int] | str | None) -> None
+FUNCTION: SDL.SendGamepadEffect(gamepad: Gamepad | None, data: list | str | None) -> None
     Send a gamepad specific effect packet. gamepad: the gamepad to affect. data: the data to send to the gamepad. size: the size of the data to send to the gamepad. Returns true on success or false on failure; call SDL_GetError() for more information.
 
 ----------------------------------------------------------------------------
@@ -712,6 +712,322 @@ FUNCTION: SDL.GetGamepadAppleSFSymbolsNameForButton(gamepad: Gamepad | None, but
 ----------------------------------------------------------------------------
 FUNCTION: SDL.GetGamepadAppleSFSymbolsNameForAxis(gamepad: Gamepad | None, axis: int) -> str | None
     Return the sfSymbolsName for a given axis on a gamepad on Apple platforms. gamepad: the gamepad to query. axis: an axis on the gamepad. Returns the sfSymbolsName or NULL if the name can't be found.
+
+----------------------------------------------------------------------------
+FUNCTION: SDL.GPUSupportsShaderFormats(format_flags: int, name: str | None) -> bool
+    Checks for GPU runtime support. format_flags: a bitflag indicating which shader formats the app is able to provide. name: the preferred GPU driver, or NULL to let SDL pick the optimal driver. Returns true if supported, false otherwise.
+
+----------------------------------------------------------------------------
+FUNCTION: SDL.GPUSupportsProperties(props: Properties | int) -> bool
+    Checks for GPU runtime support. props: the properties to use. Returns true if supported, false otherwise.
+
+----------------------------------------------------------------------------
+FUNCTION: SDL.CreateGPUDevice(format_flags: int, debug_mode: bool, name: str | None) -> GPUDevice | None
+    Creates a GPU context. format_flags: a bitflag indicating which shader formats the app is able to provide. debug_mode: enable debug mode properties and validations. name: the preferred GPU driver, or NULL to let SDL pick the optimal driver. Returns a GPU context on success or NULL on failure; call SDL_GetError() for more information.
+
+----------------------------------------------------------------------------
+FUNCTION: SDL.CreateGPUDeviceWithProperties(props: Properties | int) -> GPUDevice | None
+    Creates a GPU context. props: the properties to use. Returns a GPU context on success or NULL on failure; call SDL_GetError() for more information.
+
+----------------------------------------------------------------------------
+FUNCTION: SDL.GetNumGPUDrivers() -> int
+    Get the number of GPU drivers compiled into SDL. Returns the number of built in GPU drivers.
+
+----------------------------------------------------------------------------
+FUNCTION: SDL.GetGPUDriver(index: int) -> str | None
+    Get the name of a built in GPU driver. index: the index of a GPU driver. Returns the name of the GPU driver with the given **index**.
+
+----------------------------------------------------------------------------
+FUNCTION: SDL.GetGPUDeviceDriver(device: GPUDevice | None) -> str | None
+    Returns the name of the backend used to create this GPU context. device: a GPU context to query. Returns the name of the device's driver, or NULL on error.
+
+----------------------------------------------------------------------------
+FUNCTION: SDL.GetGPUShaderFormats(device: GPUDevice | None) -> int
+    Returns the supported shader formats for this GPU context. device: a GPU context to query. Returns a bitflag indicating which shader formats the driver is able to consume.
+
+----------------------------------------------------------------------------
+FUNCTION: SDL.GetGPUDeviceProperties(device: GPUDevice | None) -> Properties | None
+    Get the properties associated with a GPU device. device: a GPU context to query. Returns a valid property ID on success or 0 on failure; call SDL_GetError() for more information.
+
+----------------------------------------------------------------------------
+FUNCTION: SDL.CreateGPUComputePipeline(device: GPUDevice | None, createinfo: dict | GPUComputePipelineCreateInfo | None) -> GPUComputePipeline | None
+    Creates a pipeline object to be used in a compute workflow. device: a GPU Context. createinfo: a struct describing the state of the compute pipeline to create. Returns a compute pipeline object on success, or NULL on failure; call SDL_GetError() for more information.
+
+----------------------------------------------------------------------------
+FUNCTION: SDL.CreateGPUGraphicsPipeline(device: GPUDevice | None, createinfo: dict | GPUGraphicsPipelineCreateInfo | None) -> GPUGraphicsPipeline | None
+    Creates a pipeline object to be used in a graphics workflow. device: a GPU Context. createinfo: a struct describing the state of the graphics pipeline to create. Returns a graphics pipeline object on success, or NULL on failure; call SDL_GetError() for more information.
+
+----------------------------------------------------------------------------
+FUNCTION: SDL.CreateGPUSampler(device: GPUDevice | None, createinfo: dict | GPUSamplerCreateInfo | None) -> GPUSampler | None
+    Creates a sampler object to be used when binding textures in a graphics workflow. device: a GPU Context. createinfo: a struct describing the state of the sampler to create. Returns a sampler object on success, or NULL on failure; call SDL_GetError() for more information.
+
+----------------------------------------------------------------------------
+FUNCTION: SDL.CreateGPUShader(device: GPUDevice | None, createinfo: dict | GPUShaderCreateInfo | None) -> GPUShader | None
+    Creates a shader to be used when creating a graphics pipeline. device: a GPU Context. createinfo: a struct describing the state of the shader to create. Returns a shader object on success, or NULL on failure; call SDL_GetError() for more information.
+
+----------------------------------------------------------------------------
+FUNCTION: SDL.CreateGPUTexture(device: GPUDevice | None, createinfo: dict | GPUTextureCreateInfo | None) -> GPUTexture | None
+    Creates a texture object to be used in graphics or compute workflows. device: a GPU Context. createinfo: a struct describing the state of the texture to create. Returns a texture object on success, or NULL on failure; call SDL_GetError() for more information.
+
+----------------------------------------------------------------------------
+FUNCTION: SDL.CreateGPUBuffer(device: GPUDevice | None, createinfo: dict | GPUBufferCreateInfo | None) -> GPUBuffer | None
+    Creates a buffer object to be used in graphics or compute workflows. device: a GPU Context. createinfo: a struct describing the state of the buffer to create. Returns a buffer object on success, or NULL on failure; call SDL_GetError() for more information.
+
+----------------------------------------------------------------------------
+FUNCTION: SDL.SetGPUBufferName(device: GPUDevice | None, buffer: GPUBuffer | None, text: str | None) -> None
+    Sets an arbitrary string constant to label a buffer. device: a GPU Context. buffer: a buffer to attach the name to. text: a UTF-8 string constant to mark as the name of the buffer.
+
+----------------------------------------------------------------------------
+FUNCTION: SDL.SetGPUTextureName(device: GPUDevice | None, texture: GPUTexture | None, text: str | None) -> None
+    Sets an arbitrary string constant to label a texture. device: a GPU Context. texture: a texture to attach the name to. text: a UTF-8 string constant to mark as the name of the texture.
+
+----------------------------------------------------------------------------
+FUNCTION: SDL.InsertGPUDebugLabel(command_buffer: GPUCommandBuffer | None, text: str | None) -> None
+    Inserts an arbitrary string label into the command buffer callstream. command_buffer: a command buffer. text: a UTF-8 string constant to insert as the label.
+
+----------------------------------------------------------------------------
+FUNCTION: SDL.PushGPUDebugGroup(command_buffer: GPUCommandBuffer | None, name: str | None) -> None
+    Begins a debug group with an arbitrary name. command_buffer: a command buffer. name: a UTF-8 string constant that names the group.
+
+----------------------------------------------------------------------------
+FUNCTION: SDL.PopGPUDebugGroup(command_buffer: GPUCommandBuffer | None) -> None
+    Ends the most-recently pushed debug group. command_buffer: a command buffer.
+
+----------------------------------------------------------------------------
+FUNCTION: SDL.AcquireGPUCommandBuffer(device: GPUDevice | None) -> GPUCommandBuffer | None
+    Acquire a command buffer. device: a GPU context. Returns a command buffer, or NULL on failure; call SDL_GetError() for more information.
+
+----------------------------------------------------------------------------
+FUNCTION: SDL.PushGPUVertexUniformData(command_buffer: GPUCommandBuffer | None, slot_index: int, data: list | str | None) -> None
+    Pushes data to a vertex uniform slot on the command buffer. command_buffer: a command buffer. slot_index: the vertex uniform slot to push data to. data: client data to write. length: the length of the data to write.
+
+----------------------------------------------------------------------------
+FUNCTION: SDL.PushGPUFragmentUniformData(command_buffer: GPUCommandBuffer | None, slot_index: int, data: list | str | None) -> None
+    Pushes data to a fragment uniform slot on the command buffer. command_buffer: a command buffer. slot_index: the fragment uniform slot to push data to. data: client data to write. length: the length of the data to write.
+
+----------------------------------------------------------------------------
+FUNCTION: SDL.PushGPUComputeUniformData(command_buffer: GPUCommandBuffer | None, slot_index: int, data: list | str | None) -> None
+    Pushes data to a uniform slot on the command buffer. command_buffer: a command buffer. slot_index: the uniform slot to push data to. data: client data to write. length: the length of the data to write.
+
+----------------------------------------------------------------------------
+FUNCTION: SDL.BeginGPURenderPass(command_buffer: GPUCommandBuffer | None, color_target_infos: list, depth_stencil_target_info: dict | GPUDepthStencilTargetInfo | None) -> GPURenderPass | None
+    Begins a render pass on a command buffer. command_buffer: a command buffer. color_target_infos: an array of texture subresources with corresponding clear values and load/store ops. num_color_targets: the number of color targets in the color_target_infos array. depth_stencil_target_info: a texture subresource with corresponding clear value and load/store ops, may be NULL. Returns a render pass handle.
+
+----------------------------------------------------------------------------
+FUNCTION: SDL.BindGPUGraphicsPipeline(render_pass: GPURenderPass | None, graphics_pipeline: GPUGraphicsPipeline | None) -> None
+    Binds a graphics pipeline on a render pass to be used in rendering. render_pass: a render pass handle. graphics_pipeline: the graphics pipeline to bind.
+
+----------------------------------------------------------------------------
+FUNCTION: SDL.SetGPUViewport(render_pass: GPURenderPass | None, viewport: dict | GPUViewport | None) -> None
+    Sets the current viewport state on a command buffer. render_pass: a render pass handle. viewport: the viewport to set.
+
+----------------------------------------------------------------------------
+FUNCTION: SDL.SetGPUScissor(render_pass: GPURenderPass | None, scissor: Rect | list | None) -> None
+    Sets the current scissor state on a command buffer. render_pass: a render pass handle. scissor: the scissor area to set.
+
+----------------------------------------------------------------------------
+FUNCTION: SDL.SetGPUBlendConstants(render_pass: GPURenderPass | None, blend_constants: FColor | list) -> None
+    Sets the current blend constants on a command buffer. render_pass: a render pass handle. blend_constants: the blend constant color.
+
+----------------------------------------------------------------------------
+FUNCTION: SDL.SetGPUStencilReference(render_pass: GPURenderPass | None, reference: int) -> None
+    Sets the current stencil reference value on a command buffer. render_pass: a render pass handle. reference: the stencil reference value to set.
+
+----------------------------------------------------------------------------
+FUNCTION: SDL.BindGPUVertexBuffers(render_pass: GPURenderPass | None, first_slot: int, bindings: list) -> None
+    Binds vertex buffers on a command buffer for use with subsequent draw calls. render_pass: a render pass handle. first_slot: the vertex buffer slot to begin binding from. bindings: an array of SDL_GPUBufferBinding structs containing vertex buffers and offset values. num_bindings: the number of bindings in the bindings array.
+
+----------------------------------------------------------------------------
+FUNCTION: SDL.BindGPUIndexBuffer(render_pass: GPURenderPass | None, binding: dict | GPUBufferBinding | None, index_element_size: int) -> None
+    Binds an index buffer on a command buffer for use with subsequent draw calls. render_pass: a render pass handle. binding: a pointer to a struct containing an index buffer and offset. index_element_size: whether the index values in the buffer are 16- or 32-bit.
+
+----------------------------------------------------------------------------
+FUNCTION: SDL.BindGPUVertexSamplers(render_pass: GPURenderPass | None, first_slot: int, texture_sampler_bindings: list) -> None
+    Binds texture-sampler pairs for use on the vertex shader. render_pass: a render pass handle. first_slot: the vertex sampler slot to begin binding from. texture_sampler_bindings: an array of texture-sampler binding structs. num_bindings: the number of texture-sampler pairs to bind from the array.
+
+----------------------------------------------------------------------------
+FUNCTION: SDL.BindGPUVertexStorageTextures(render_pass: GPURenderPass | None, first_slot: int, storage_textures: list[GPUTexture]) -> None
+    Binds storage textures for use on the vertex shader. render_pass: a render pass handle. first_slot: the vertex storage texture slot to begin binding from. storage_textures: an array of storage textures. num_bindings: the number of storage texture to bind from the array.
+
+----------------------------------------------------------------------------
+FUNCTION: SDL.BindGPUVertexStorageBuffers(render_pass: GPURenderPass | None, first_slot: int, storage_buffers: list[GPUBuffer]) -> None
+    Binds storage buffers for use on the vertex shader. render_pass: a render pass handle. first_slot: the vertex storage buffer slot to begin binding from. storage_buffers: an array of buffers. num_bindings: the number of buffers to bind from the array.
+
+----------------------------------------------------------------------------
+FUNCTION: SDL.BindGPUFragmentSamplers(render_pass: GPURenderPass | None, first_slot: int, texture_sampler_bindings: list) -> None
+    Binds texture-sampler pairs for use on the fragment shader. render_pass: a render pass handle. first_slot: the fragment sampler slot to begin binding from. texture_sampler_bindings: an array of texture-sampler binding structs. num_bindings: the number of texture-sampler pairs to bind from the array.
+
+----------------------------------------------------------------------------
+FUNCTION: SDL.BindGPUFragmentStorageTextures(render_pass: GPURenderPass | None, first_slot: int, storage_textures: list[GPUTexture]) -> None
+    Binds storage textures for use on the fragment shader. render_pass: a render pass handle. first_slot: the fragment storage texture slot to begin binding from. storage_textures: an array of storage textures. num_bindings: the number of storage textures to bind from the array.
+
+----------------------------------------------------------------------------
+FUNCTION: SDL.BindGPUFragmentStorageBuffers(render_pass: GPURenderPass | None, first_slot: int, storage_buffers: list[GPUBuffer]) -> None
+    Binds storage buffers for use on the fragment shader. render_pass: a render pass handle. first_slot: the fragment storage buffer slot to begin binding from. storage_buffers: an array of storage buffers. num_bindings: the number of storage buffers to bind from the array.
+
+----------------------------------------------------------------------------
+FUNCTION: SDL.DrawGPUIndexedPrimitives(render_pass: GPURenderPass | None, num_indices: int, num_instances: int, first_index: int, vertex_offset: int, first_instance: int) -> None
+    Draws data using bound graphics state with an index buffer and instancing enabled. render_pass: a render pass handle. num_indices: the number of indices to draw per instance. num_instances: the number of instances to draw. first_index: the starting index within the index buffer. vertex_offset: value added to vertex index before indexing into the vertex buffer. first_instance: the ID of the first instance to draw.
+
+----------------------------------------------------------------------------
+FUNCTION: SDL.DrawGPUPrimitives(render_pass: GPURenderPass | None, num_vertices: int, num_instances: int, first_vertex: int, first_instance: int) -> None
+    Draws data using bound graphics state. render_pass: a render pass handle. num_vertices: the number of vertices to draw. num_instances: the number of instances that will be drawn. first_vertex: the index of the first vertex to draw. first_instance: the ID of the first instance to draw.
+
+----------------------------------------------------------------------------
+FUNCTION: SDL.DrawGPUPrimitivesIndirect(render_pass: GPURenderPass | None, buffer: GPUBuffer | None, offset: int, draw_count: int) -> None
+    Draws data using bound graphics state and with draw parameters set from a buffer. render_pass: a render pass handle. buffer: a buffer containing draw parameters. offset: the offset to start reading from the draw buffer. draw_count: the number of draw parameter sets that should be read from the draw buffer.
+
+----------------------------------------------------------------------------
+FUNCTION: SDL.DrawGPUIndexedPrimitivesIndirect(render_pass: GPURenderPass | None, buffer: GPUBuffer | None, offset: int, draw_count: int) -> None
+    Draws data using bound graphics state with an index buffer enabled and with draw parameters set from a buffer. render_pass: a render pass handle. buffer: a buffer containing draw parameters. offset: the offset to start reading from the draw buffer. draw_count: the number of draw parameter sets that should be read from the draw buffer.
+
+----------------------------------------------------------------------------
+FUNCTION: SDL.EndGPURenderPass(render_pass: GPURenderPass | None) -> None
+    Ends the given render pass. render_pass: a render pass handle.
+
+----------------------------------------------------------------------------
+FUNCTION: SDL.BeginGPUComputePass(command_buffer: GPUCommandBuffer | None, storage_texture_bindings: list, storage_buffer_bindings: list) -> GPUComputePass | None
+    Begins a compute pass on a command buffer. command_buffer: a command buffer. storage_texture_bindings: an array of writeable storage texture binding structs. num_storage_texture_bindings: the number of storage textures to bind from the array. storage_buffer_bindings: an array of writeable storage buffer binding structs. num_storage_buffer_bindings: the number of storage buffers to bind from the array. Returns a compute pass handle.
+
+----------------------------------------------------------------------------
+FUNCTION: SDL.BindGPUComputePipeline(compute_pass: GPUComputePass | None, compute_pipeline: GPUComputePipeline | None) -> None
+    Binds a compute pipeline on a command buffer for use in compute dispatch. compute_pass: a compute pass handle. compute_pipeline: a compute pipeline to bind.
+
+----------------------------------------------------------------------------
+FUNCTION: SDL.BindGPUComputeSamplers(compute_pass: GPUComputePass | None, first_slot: int, texture_sampler_bindings: list) -> None
+    Binds texture-sampler pairs for use on the compute shader. compute_pass: a compute pass handle. first_slot: the compute sampler slot to begin binding from. texture_sampler_bindings: an array of texture-sampler binding structs. num_bindings: the number of texture-sampler bindings to bind from the array.
+
+----------------------------------------------------------------------------
+FUNCTION: SDL.BindGPUComputeStorageTextures(compute_pass: GPUComputePass | None, first_slot: int, storage_textures: list[GPUTexture]) -> None
+    Binds storage textures as readonly for use on the compute pipeline. compute_pass: a compute pass handle. first_slot: the compute storage texture slot to begin binding from. storage_textures: an array of storage textures. num_bindings: the number of storage textures to bind from the array.
+
+----------------------------------------------------------------------------
+FUNCTION: SDL.BindGPUComputeStorageBuffers(compute_pass: GPUComputePass | None, first_slot: int, storage_buffers: list[GPUBuffer]) -> None
+    Binds storage buffers as readonly for use on the compute pipeline. compute_pass: a compute pass handle. first_slot: the compute storage buffer slot to begin binding from. storage_buffers: an array of storage buffer binding structs. num_bindings: the number of storage buffers to bind from the array.
+
+----------------------------------------------------------------------------
+FUNCTION: SDL.DispatchGPUCompute(compute_pass: GPUComputePass | None, groupcount_x: int, groupcount_y: int, groupcount_z: int) -> None
+    Dispatches compute work. compute_pass: a compute pass handle. groupcount_x: number of local workgroups to dispatch in the X dimension. groupcount_y: number of local workgroups to dispatch in the Y dimension. groupcount_z: number of local workgroups to dispatch in the Z dimension.
+
+----------------------------------------------------------------------------
+FUNCTION: SDL.DispatchGPUComputeIndirect(compute_pass: GPUComputePass | None, buffer: GPUBuffer | None, offset: int) -> None
+    Dispatches compute work with parameters set from a buffer. compute_pass: a compute pass handle. buffer: a buffer containing dispatch parameters. offset: the offset to start reading from the dispatch buffer.
+
+----------------------------------------------------------------------------
+FUNCTION: SDL.EndGPUComputePass(compute_pass: GPUComputePass | None) -> None
+    Ends the current compute pass. compute_pass: a compute pass handle.
+
+----------------------------------------------------------------------------
+FUNCTION: SDL.UnmapGPUTransferBuffer(device: GPUDevice | None, transfer_buffer: GPUTransferBuffer | None) -> None
+    Unmaps a previously mapped transfer buffer. device: a GPU context. transfer_buffer: a previously mapped transfer buffer.
+
+----------------------------------------------------------------------------
+FUNCTION: SDL.BeginGPUCopyPass(command_buffer: GPUCommandBuffer | None) -> GPUCopyPass | None
+    Begins a copy pass on a command buffer. command_buffer: a command buffer. Returns a copy pass handle.
+
+----------------------------------------------------------------------------
+FUNCTION: SDL.UploadToGPUTexture(copy_pass: GPUCopyPass | None, source: dict | GPUTextureTransferInfo | None, destination: dict | GPUTextureRegion | None, cycle: bool) -> None
+    Uploads data from a transfer buffer to a texture. copy_pass: a copy pass handle. source: the source transfer buffer with image layout information. destination: the destination texture region. cycle: if true, cycles the texture if the texture is bound, otherwise overwrites the data.
+
+----------------------------------------------------------------------------
+FUNCTION: SDL.UploadToGPUBuffer(copy_pass: GPUCopyPass | None, source: dict | GPUTransferBufferLocation | None, destination: dict | GPUBufferRegion | None, cycle: bool) -> None
+    Uploads data from a transfer buffer to a buffer. copy_pass: a copy pass handle. source: the source transfer buffer with offset. destination: the destination buffer with offset and size. cycle: if true, cycles the buffer if it is already bound, otherwise overwrites the data.
+
+----------------------------------------------------------------------------
+FUNCTION: SDL.CopyGPUTextureToTexture(copy_pass: GPUCopyPass | None, source: dict | GPUTextureLocation | None, destination: dict | GPUTextureLocation | None, w: int, h: int, d: int, cycle: bool) -> None
+    Performs a texture-to-texture copy. copy_pass: a copy pass handle. source: a source texture region. destination: a destination texture region. w: the width of the region to copy. h: the height of the region to copy. d: the depth of the region to copy. cycle: if true, cycles the destination texture if the destination texture is bound, otherwise overwrites the data.
+
+----------------------------------------------------------------------------
+FUNCTION: SDL.CopyGPUBufferToBuffer(copy_pass: GPUCopyPass | None, source: dict | GPUBufferLocation | None, destination: dict | GPUBufferLocation | None, size: int, cycle: bool) -> None
+    Performs a buffer-to-buffer copy. copy_pass: a copy pass handle. source: the buffer and offset to copy from. destination: the buffer and offset to copy to. size: the length of the buffer to copy. cycle: if true, cycles the destination buffer if it is already bound, otherwise overwrites the data.
+
+----------------------------------------------------------------------------
+FUNCTION: SDL.DownloadFromGPUTexture(copy_pass: GPUCopyPass | None, source: dict | GPUTextureRegion | None, destination: dict | GPUTextureTransferInfo | None) -> None
+    Copies data from a texture to a transfer buffer on the GPU timeline. copy_pass: a copy pass handle. source: the source texture region. destination: the destination transfer buffer with image layout information.
+
+----------------------------------------------------------------------------
+FUNCTION: SDL.DownloadFromGPUBuffer(copy_pass: GPUCopyPass | None, source: dict | GPUBufferRegion | None, destination: dict | GPUTransferBufferLocation | None) -> None
+    Copies data from a buffer to a transfer buffer on the GPU timeline. copy_pass: a copy pass handle. source: the source buffer with offset and size. destination: the destination transfer buffer with offset.
+
+----------------------------------------------------------------------------
+FUNCTION: SDL.EndGPUCopyPass(copy_pass: GPUCopyPass | None) -> None
+    Ends the current copy pass. copy_pass: a copy pass handle.
+
+----------------------------------------------------------------------------
+FUNCTION: SDL.GenerateMipmapsForGPUTexture(command_buffer: GPUCommandBuffer | None, texture: GPUTexture | None) -> None
+    Generates mipmaps for the given texture. command_buffer: a command_buffer. texture: a texture with more than 1 mip level.
+
+----------------------------------------------------------------------------
+FUNCTION: SDL.BlitGPUTexture(command_buffer: GPUCommandBuffer | None, info: dict | GPUBlitInfo | None) -> None
+    Blits from a source texture region to a destination texture region. command_buffer: a command buffer. info: the blit info struct containing the blit parameters.
+
+----------------------------------------------------------------------------
+FUNCTION: SDL.WindowSupportsGPUSwapchainComposition(device: GPUDevice | None, window: Window | None, swapchain_composition: int) -> bool
+    Determines whether a swapchain composition is supported by the window. device: a GPU context. window: an SDL_Window. swapchain_composition: the swapchain composition to check. Returns true if supported, false if unsupported.
+
+----------------------------------------------------------------------------
+FUNCTION: SDL.WindowSupportsGPUPresentMode(device: GPUDevice | None, window: Window | None, present_mode: int) -> bool
+    Determines whether a presentation mode is supported by the window. device: a GPU context. window: an SDL_Window. present_mode: the presentation mode to check. Returns true if supported, false if unsupported.
+
+----------------------------------------------------------------------------
+FUNCTION: SDL.SetGPUSwapchainParameters(device: GPUDevice | None, window: Window | None, swapchain_composition: int, present_mode: int) -> bool
+    Changes the swapchain parameters for the given claimed window. device: a GPU context. window: an SDL_Window that has been claimed. swapchain_composition: the desired composition of the swapchain. present_mode: the desired present mode for the swapchain. Returns true if successful, false on error; call SDL_GetError() for more information.
+
+----------------------------------------------------------------------------
+FUNCTION: SDL.SetGPUAllowedFramesInFlight(device: GPUDevice | None, allowed_frames_in_flight: int) -> bool
+    Configures the maximum allowed number of frames in flight. device: a GPU context. allowed_frames_in_flight: the maximum number of frames that can be pending on the GPU. Returns true if successful, false on error; call SDL_GetError() for more information.
+
+----------------------------------------------------------------------------
+FUNCTION: SDL.GetGPUSwapchainTextureFormat(device: GPUDevice | None, window: Window | None) -> int
+    Obtains the texture format of the swapchain for the given window. device: a GPU context. window: an SDL_Window that has been claimed. Returns the texture format of the swapchain.
+
+----------------------------------------------------------------------------
+FUNCTION: SDL.WaitForGPUSwapchain(device: GPUDevice | None, window: Window | None) -> None
+    Blocks the thread until a swapchain texture is available to be acquired. device: a GPU context. window: a window that has been claimed. Returns true on success, false on failure; call SDL_GetError() for more information.
+
+----------------------------------------------------------------------------
+FUNCTION: SDL.SubmitGPUCommandBuffer(command_buffer: GPUCommandBuffer | None) -> None
+    Submits a command buffer so its commands can be processed on the GPU. command_buffer: a command buffer. Returns true on success, false on failure; call SDL_GetError() for more information.
+
+----------------------------------------------------------------------------
+FUNCTION: SDL.CancelGPUCommandBuffer(command_buffer: GPUCommandBuffer | None) -> None
+    Cancels a command buffer. command_buffer: a command buffer. Returns true on success, false on error; call SDL_GetError() for more information.
+
+----------------------------------------------------------------------------
+FUNCTION: SDL.WaitForGPUIdle(device: GPUDevice | None) -> None
+    Blocks the thread until the GPU is completely idle. device: a GPU context. Returns true on success, false on failure; call SDL_GetError() for more information.
+
+----------------------------------------------------------------------------
+FUNCTION: SDL.WaitForGPUFences(device: GPUDevice | None, wait_all: bool, fences: list[GPUFence]) -> None
+    Blocks the thread until the given fences are signaled. device: a GPU context. wait_all: if 0, wait for any fence to be signaled, if 1, wait for all fences to be signaled. fences: an array of fences to wait on. num_fences: the number of fences in the fences array. Returns true on success, false on failure; call SDL_GetError() for more information.
+
+----------------------------------------------------------------------------
+FUNCTION: SDL.QueryGPUFence(device: GPUDevice | None, fence: GPUFence | None) -> bool
+    Checks the status of a fence. device: a GPU context. fence: a fence. Returns true if the fence is signaled, false if it is not.
+
+----------------------------------------------------------------------------
+FUNCTION: SDL.GPUTextureFormatTexelBlockSize(format: int) -> int
+    Obtains the texel block size for a texture format. format: the texture format you want to know the texel size of. Returns the texel block size of the texture format.
+
+----------------------------------------------------------------------------
+FUNCTION: SDL.GPUTextureSupportsFormat(device: GPUDevice | None, format: int, type: int, usage: int) -> bool
+    Determines whether a texture format is supported for a given type and usage. device: a GPU context. format: the texture format to check. type: the type of texture (2D, 3D, Cube). usage: a bitmask of all usage scenarios to check. Returns whether the texture format is supported for this type and usage.
+
+----------------------------------------------------------------------------
+FUNCTION: SDL.GPUTextureSupportsSampleCount(device: GPUDevice | None, format: int, sample_count: int) -> bool
+    Determines if a sample count for a texture format is supported. device: a GPU context. format: the texture format to check. sample_count: the sample count to check. Returns whether the sample count is supported for this texture format.
+
+----------------------------------------------------------------------------
+FUNCTION: SDL.CalculateGPUTextureFormatSize(format: int, width: int, height: int, depth_or_layer_count: int) -> int
+    Calculate the size in bytes of a texture format with dimensions. format: a texture format. width: width in pixels. height: height in pixels. depth_or_layer_count: depth for 3D textures or layer count otherwise. Returns the size of a texture with this format and dimensions.
+
+----------------------------------------------------------------------------
+FUNCTION: SDL.GetPixelFormatFromGPUTextureFormat(format: int) -> int
+    Get the SDL pixel format corresponding to a GPU texture format. format: a texture format. Returns the corresponding pixel format, or SDL_PIXELFORMAT_UNKNOWN if there is no corresponding pixel format.
+
+----------------------------------------------------------------------------
+FUNCTION: SDL.GetGPUTextureFormatFromPixelFormat(format: int) -> int
+    Get the GPU texture format corresponding to an SDL pixel format. format: a pixel format. Returns the corresponding GPU texture format, or SDL_GPU_TEXTUREFORMAT_INVALID if there is no corresponding GPU texture format.
 
 ----------------------------------------------------------------------------
 FUNCTION: SDL.StringToGUID(pchGUID: str | None) -> GUID
@@ -846,7 +1162,7 @@ FUNCTION: SDL.hid_get_properties(dev: HidDevice | None) -> Properties | None
     Get the properties associated with an SDL_hid_device. dev: a device handle returned from SDL_hid_open(). Returns a valid property ID on success or 0 on failure; call SDL_GetError() for more information.
 
 ----------------------------------------------------------------------------
-FUNCTION: SDL.hid_write(dev: HidDevice | None, data: list[int] | str | None) -> int
+FUNCTION: SDL.hid_write(dev: HidDevice | None, data: list | str | None) -> int
     Write an Output report to a HID device. dev: a device handle returned from SDL_hid_open(). data: the data to send, including the report number as the first byte. length: the length in bytes of the data to send. Returns the actual number of bytes written and -1 on on failure; call SDL_GetError() for more information.
 
 ----------------------------------------------------------------------------
@@ -854,7 +1170,7 @@ FUNCTION: SDL.hid_set_nonblocking(dev: HidDevice | None, nonblock: int) -> int
     Set the device handle to be non-blocking. dev: a device handle returned from SDL_hid_open(). nonblock: enable or not the nonblocking reads - 1 to enable nonblocking - 0 to disable nonblocking. Returns 0 on success or a negative error code on failure; call SDL_GetError() for more information.
 
 ----------------------------------------------------------------------------
-FUNCTION: SDL.hid_send_feature_report(dev: HidDevice | None, data: list[int] | str | None) -> int
+FUNCTION: SDL.hid_send_feature_report(dev: HidDevice | None, data: list | str | None) -> int
     Send a Feature report to the device. dev: a device handle returned from SDL_hid_open(). data: the data to send, including the report number as the first byte. length: the length in bytes of the data to send, including the report number. Returns the actual number of bytes written and -1 on failure; call SDL_GetError() for more information.
 
 ----------------------------------------------------------------------------
@@ -910,7 +1226,7 @@ FUNCTION: SDL.IOFromFile(file: str | None, mode: str | None) -> IOStream | None
     Use this function to create a new SDL_IOStream structure for reading from and/or writing to a named file. file: a UTF-8 string representing the filename to open. mode: an ASCII string representing the mode to be used for opening the file. Returns a pointer to the SDL_IOStream structure that is created or NULL on failure; call SDL_GetError() for more information.
 
 ----------------------------------------------------------------------------
-FUNCTION: SDL.IOFromConstMem(mem: list[int] | str | None) -> IOStream | None
+FUNCTION: SDL.IOFromConstMem(mem: list | str | None) -> IOStream | None
     Use this function to prepare a read-only memory buffer for use with SDL_IOStream. mem: a pointer to a read-only buffer to feed an SDL_IOStream stream. size: the buffer size, in bytes. Returns a pointer to a new SDL_IOStream structure or NULL on failure; call SDL_GetError() for more information.
 
 ----------------------------------------------------------------------------
@@ -938,7 +1254,7 @@ FUNCTION: SDL.TellIO(context: IOStream | None) -> int
     Determine the current read/write offset in an SDL_IOStream data stream. context: an SDL_IOStream data stream object from which to get the current offset. Returns the current offset in the stream, or -1 if the information can not be determined.
 
 ----------------------------------------------------------------------------
-FUNCTION: SDL.WriteIO(context: IOStream | None, ptr: list[int] | str | None) -> int
+FUNCTION: SDL.WriteIO(context: IOStream | None, ptr: list | str | None) -> int
     Write to an SDL_IOStream data stream. context: a pointer to an SDL_IOStream structure. ptr: a pointer to a buffer containing data to write. size: the number of bytes to write. Returns the number of bytes written, which will be less than `size` on failure; call SDL_GetError() for more information.
 
 ----------------------------------------------------------------------------
@@ -946,11 +1262,11 @@ FUNCTION: SDL.FlushIO(context: IOStream | None) -> None
     Flush any buffered data in the stream. context: SDL_IOStream structure to flush. Returns true on success or false on failure; call SDL_GetError() for more information.
 
 ----------------------------------------------------------------------------
-FUNCTION: SDL.SaveFile_IO(src: IOStream | None, data: list[int] | str | None, closeio: bool) -> None
+FUNCTION: SDL.SaveFile_IO(src: IOStream | None, data: list | str | None, closeio: bool) -> None
     Save all the data into an SDL data stream. src: the SDL_IOStream to write all data to. data: the data to be written. If datasize is 0, may be NULL or a invalid pointer. datasize: the number of bytes to be written. closeio: if true, calls SDL_CloseIO() on `src` before returning, even in the case of an error. Returns true on success or false on failure; call SDL_GetError() for more information.
 
 ----------------------------------------------------------------------------
-FUNCTION: SDL.SaveFile(file: str | None, data: list[int] | str | None) -> None
+FUNCTION: SDL.SaveFile(file: str | None, data: list | str | None) -> None
     Save all the data into a file path. file: the path to write all available data into. data: the data to be written. If datasize is 0, may be NULL or a invalid pointer. datasize: the number of bytes to be written. Returns true on success or false on failure; call SDL_GetError() for more information.
 
 ----------------------------------------------------------------------------
@@ -1278,7 +1594,7 @@ FUNCTION: SDL.SetJoystickLED(joystick: Joystick | None, red: int, green: int, bl
     Update a joystick's LED color. joystick: the joystick to update. red: the intensity of the red LED. green: the intensity of the green LED. blue: the intensity of the blue LED. Returns true on success or false on failure; call SDL_GetError() for more information.
 
 ----------------------------------------------------------------------------
-FUNCTION: SDL.SendJoystickEffect(joystick: Joystick | None, data: list[int] | str | None) -> None
+FUNCTION: SDL.SendJoystickEffect(joystick: Joystick | None, data: list | str | None) -> None
     Send a joystick specific effect packet. joystick: the joystick to affect. data: the data to send to the joystick. size: the size of the data to send to the joystick. Returns true on success or false on failure; call SDL_GetError() for more information.
 
 ----------------------------------------------------------------------------
@@ -1690,6 +2006,14 @@ FUNCTION: SDL.CreateRendererWithProperties(props: Properties | int) -> Renderer 
     Create a 2D rendering context for a window, with the specified properties. props: the properties to use. Returns a valid rendering context or NULL if there was an error; call SDL_GetError() for more information.
 
 ----------------------------------------------------------------------------
+FUNCTION: SDL.CreateGPURenderer(device: GPUDevice | None, window: Window | None) -> Renderer | None
+    Create a 2D GPU rendering context. device: the GPU device to use with the renderer, or NULL to create a device. window: the window where rendering is displayed, or NULL to create an offscreen renderer. Returns a valid rendering context or NULL if there was an error; call SDL_GetError() for more information.
+
+----------------------------------------------------------------------------
+FUNCTION: SDL.GetGPURendererDevice(renderer: Renderer | None) -> GPUDevice | None
+    Return the GPU device used by a renderer. renderer: the rendering context. Returns the GPU device used by the renderer, or NULL if the renderer is not a GPU renderer; call SDL_GetError() for more information.
+
+----------------------------------------------------------------------------
 FUNCTION: SDL.CreateSoftwareRenderer(surface: Surface | None) -> Renderer | None
     Create a 2D software rendering context for a surface. surface: the SDL_Surface structure representing the surface where rendering is done. Returns a valid rendering context or NULL if there was an error; call SDL_GetError() for more information.
 
@@ -2002,6 +2326,18 @@ FUNCTION: SDL.GetDefaultTextureScaleMode(renderer: Renderer | None, scale_mode?:
     Get default texture scale mode of the given renderer. renderer: the renderer to get data from. scale_mode: a SDL_ScaleMode filled with current default scale mode. See SDL_SetDefaultTextureScaleMode() for the meaning of the value. Returns true on success or false on failure; call SDL_GetError() for more information.
 
 ----------------------------------------------------------------------------
+FUNCTION: SDL.CreateGPURenderState(renderer: Renderer | None, createinfo: dict | GPURenderStateCreateInfo | None) -> GPURenderState | None
+    Create custom GPU render state. renderer: the renderer to use. createinfo: a struct describing the GPU render state to create. Returns a custom GPU render state or NULL on failure; call SDL_GetError() for more information.
+
+----------------------------------------------------------------------------
+FUNCTION: SDL.SetGPURenderStateFragmentUniforms(state: GPURenderState | None, slot_index: int, data: list | str | None) -> None
+    Set fragment shader uniform variables in a custom GPU render state. state: the state to modify. slot_index: the fragment uniform slot to push data to. data: client data to write. length: the length of the data to write. Returns true on success or false on failure; call SDL_GetError() for more information.
+
+----------------------------------------------------------------------------
+FUNCTION: SDL.SetGPURenderState(renderer: Renderer | None, state: GPURenderState | None) -> None
+    Set custom GPU render state. renderer: the renderer to use. state: the state to to use, or NULL to clear custom GPU render state. Returns true on success or false on failure; call SDL_GetError() for more information.
+
+----------------------------------------------------------------------------
 FUNCTION: SDL.GetSensors() -> list
     Get a list of currently connected sensors. count: a pointer filled in with the number of sensors returned, may be NULL. Returns a 0 terminated array of sensor instance IDs or NULL on failure; call SDL_GetError() for more information. This should be freed with SDL_free() when it is no longer needed.
 
@@ -2074,7 +2410,7 @@ FUNCTION: SDL.GetStorageFileSize(storage: Storage | None, path: str | None, leng
     Query the size of a file within a storage container. storage: a storage container to query. path: the relative path of the file to query. length: a pointer to be filled with the file's length. Returns true if the file could be queried or false on failure; call SDL_GetError() for more information.
 
 ----------------------------------------------------------------------------
-FUNCTION: SDL.WriteStorageFile(storage: Storage | None, path: str | None, source: list[int] | str | None) -> bool
+FUNCTION: SDL.WriteStorageFile(storage: Storage | None, path: str | None, source: list | str | None) -> bool
     Synchronously write a file from client memory into a storage container. storage: a storage container to write to. path: the relative path of the file to write. source: a client-provided buffer to write from. length: the length of the source buffer. Returns true if the file was written or false on failure; call SDL_GetError() for more information.
 
 ----------------------------------------------------------------------------
@@ -3362,6 +3698,50 @@ FUNCTION: SDL.GetGamepadBindings(gamepad: Gamepad) -> list[GamepadBinding]
     Get the SDL joystick layer bindings for a gamepad.
 
 ----------------------------------------------------------------------------
+FUNCTION: SDL.ClaimWindowForGPUDevice(device: GPUDevice, window: Window) -> None
+    Claim a window, creating a swapchain structure for it. The device keeps the window alive and releases it before it goes.
+
+----------------------------------------------------------------------------
+FUNCTION: SDL.ReleaseWindowFromGPUDevice(device: GPUDevice, window: Window) -> None
+    Unclaim a window, destroying its swapchain structure.
+
+----------------------------------------------------------------------------
+FUNCTION: SDL.CreateGPUTransferBuffer(device: GPUDevice, createinfo: dict | GPUTransferBufferCreateInfo) -> GPUTransferBuffer
+    Create a transfer buffer to be used when uploading to or downloading from graphics resources: {"usage": GPU_TRANSFERBUFFERUSAGE_UPLOAD or _DOWNLOAD, "size": bytes}.
+
+----------------------------------------------------------------------------
+FUNCTION: SDL.MapGPUTransferBuffer(device: GPUDevice, transfer_buffer: GPUTransferBuffer, cycle: bool) -> list[int]
+    Map a transfer buffer: returns a copy of its bytes; the buffer stays mapped until UnmapGPUTransferBuffer. To change its contents use WriteGPUTransferBuffer.
+
+----------------------------------------------------------------------------
+FUNCTION: SDL.WriteGPUTransferBuffer(device: GPUDevice, transfer_buffer: GPUTransferBuffer, data: list | str, offset?: int, cycle?: bool) -> None
+    Write bytes into a transfer buffer at offset (maps, copies, unmaps). Not in C, where the mapped pointer is written. data: bytes, or floats stored as 32-bit floats (see PackData for other layouts).
+
+----------------------------------------------------------------------------
+FUNCTION: SDL.ReadGPUTransferBuffer(device: GPUDevice, transfer_buffer: GPUTransferBuffer, offset?: int, size?: int) -> list[int]
+    Read bytes from a (download) transfer buffer (maps, copies, unmaps); size defaults to the rest of the buffer. Wait for the copy first (WaitForGPUFences or WaitForGPUIdle).
+
+----------------------------------------------------------------------------
+FUNCTION: SDL.AcquireGPUSwapchainTexture(command_buffer: GPUCommandBuffer, window: Window, swapchain_texture?: any, swapchain_texture_width?: any, swapchain_texture_height?: any) -> GPUTexture | None
+    Acquire a texture to use in presentation: returned (None when no texture is available this frame) and written to @swapchain_texture; the size goes to the references after it.
+
+----------------------------------------------------------------------------
+FUNCTION: SDL.WaitAndAcquireGPUSwapchainTexture(command_buffer: GPUCommandBuffer, window: Window, swapchain_texture?: any, swapchain_texture_width?: any, swapchain_texture_height?: any) -> GPUTexture | None
+    Block until a swapchain texture is available, then acquire it (as AcquireGPUSwapchainTexture).
+
+----------------------------------------------------------------------------
+FUNCTION: SDL.SubmitGPUCommandBufferAndAcquireFence(command_buffer: GPUCommandBuffer) -> GPUFence
+    Submit a command buffer and acquire a fence to wait on (WaitForGPUFences, QueryGPUFence). The command buffer cannot be used after this.
+
+----------------------------------------------------------------------------
+FUNCTION: SDL.PackData(values: list, layout: str | list[str]) -> list[int]
+    Not in C: numbers as bytes in a layout, for vertex, index and uniform data. layout: one of "f32", "i32", "u32", "i16", "u16", "i8", "u8" for every value, or a list of them used in turn ("f32", "f32", "u8", ... for an interleaved vertex).
+
+----------------------------------------------------------------------------
+FUNCTION: SDL.UnpackData(data: list[int] | str, layout: str | list[str]) -> list
+    Not in C: bytes read back as numbers in a layout (as PackData): floats for "f32", ints otherwise. Trailing bytes that do not fill a value are ignored.
+
+----------------------------------------------------------------------------
 VALUE: SDL.ASYNCIO_TASK_READ: int
     AsyncIOTaskType
 
@@ -4360,6 +4740,926 @@ VALUE: SDL.GAMEPAD_BINDTYPE_AXIS: int
 ----------------------------------------------------------------------------
 VALUE: SDL.GAMEPAD_BINDTYPE_HAT: int
     GamepadBindingType
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_PRIMITIVETYPE_TRIANGLELIST: int
+    GPUPrimitiveType
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_PRIMITIVETYPE_TRIANGLESTRIP: int
+    GPUPrimitiveType
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_PRIMITIVETYPE_LINELIST: int
+    GPUPrimitiveType
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_PRIMITIVETYPE_LINESTRIP: int
+    GPUPrimitiveType
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_PRIMITIVETYPE_POINTLIST: int
+    GPUPrimitiveType
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_LOADOP_LOAD: int
+    GPULoadOp
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_LOADOP_CLEAR: int
+    GPULoadOp
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_LOADOP_DONT_CARE: int
+    GPULoadOp
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_STOREOP_STORE: int
+    GPUStoreOp
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_STOREOP_DONT_CARE: int
+    GPUStoreOp
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_STOREOP_RESOLVE: int
+    GPUStoreOp
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_STOREOP_RESOLVE_AND_STORE: int
+    GPUStoreOp
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_INDEXELEMENTSIZE_16BIT: int
+    GPUIndexElementSize
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_INDEXELEMENTSIZE_32BIT: int
+    GPUIndexElementSize
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_TEXTUREFORMAT_INVALID: int
+    GPUTextureFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_TEXTUREFORMAT_A8_UNORM: int
+    GPUTextureFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_TEXTUREFORMAT_R8_UNORM: int
+    GPUTextureFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_TEXTUREFORMAT_R8G8_UNORM: int
+    GPUTextureFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_TEXTUREFORMAT_R8G8B8A8_UNORM: int
+    GPUTextureFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_TEXTUREFORMAT_R16_UNORM: int
+    GPUTextureFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_TEXTUREFORMAT_R16G16_UNORM: int
+    GPUTextureFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_TEXTUREFORMAT_R16G16B16A16_UNORM: int
+    GPUTextureFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_TEXTUREFORMAT_R10G10B10A2_UNORM: int
+    GPUTextureFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_TEXTUREFORMAT_B5G6R5_UNORM: int
+    GPUTextureFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_TEXTUREFORMAT_B5G5R5A1_UNORM: int
+    GPUTextureFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_TEXTUREFORMAT_B4G4R4A4_UNORM: int
+    GPUTextureFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_TEXTUREFORMAT_B8G8R8A8_UNORM: int
+    GPUTextureFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_TEXTUREFORMAT_BC1_RGBA_UNORM: int
+    GPUTextureFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_TEXTUREFORMAT_BC2_RGBA_UNORM: int
+    GPUTextureFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_TEXTUREFORMAT_BC3_RGBA_UNORM: int
+    GPUTextureFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_TEXTUREFORMAT_BC4_R_UNORM: int
+    GPUTextureFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_TEXTUREFORMAT_BC5_RG_UNORM: int
+    GPUTextureFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_TEXTUREFORMAT_BC7_RGBA_UNORM: int
+    GPUTextureFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_TEXTUREFORMAT_BC6H_RGB_FLOAT: int
+    GPUTextureFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_TEXTUREFORMAT_BC6H_RGB_UFLOAT: int
+    GPUTextureFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_TEXTUREFORMAT_R8_SNORM: int
+    GPUTextureFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_TEXTUREFORMAT_R8G8_SNORM: int
+    GPUTextureFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_TEXTUREFORMAT_R8G8B8A8_SNORM: int
+    GPUTextureFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_TEXTUREFORMAT_R16_SNORM: int
+    GPUTextureFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_TEXTUREFORMAT_R16G16_SNORM: int
+    GPUTextureFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_TEXTUREFORMAT_R16G16B16A16_SNORM: int
+    GPUTextureFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_TEXTUREFORMAT_R16_FLOAT: int
+    GPUTextureFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_TEXTUREFORMAT_R16G16_FLOAT: int
+    GPUTextureFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_TEXTUREFORMAT_R16G16B16A16_FLOAT: int
+    GPUTextureFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_TEXTUREFORMAT_R32_FLOAT: int
+    GPUTextureFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_TEXTUREFORMAT_R32G32_FLOAT: int
+    GPUTextureFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_TEXTUREFORMAT_R32G32B32A32_FLOAT: int
+    GPUTextureFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_TEXTUREFORMAT_R11G11B10_UFLOAT: int
+    GPUTextureFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_TEXTUREFORMAT_R8_UINT: int
+    GPUTextureFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_TEXTUREFORMAT_R8G8_UINT: int
+    GPUTextureFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_TEXTUREFORMAT_R8G8B8A8_UINT: int
+    GPUTextureFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_TEXTUREFORMAT_R16_UINT: int
+    GPUTextureFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_TEXTUREFORMAT_R16G16_UINT: int
+    GPUTextureFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_TEXTUREFORMAT_R16G16B16A16_UINT: int
+    GPUTextureFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_TEXTUREFORMAT_R32_UINT: int
+    GPUTextureFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_TEXTUREFORMAT_R32G32_UINT: int
+    GPUTextureFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_TEXTUREFORMAT_R32G32B32A32_UINT: int
+    GPUTextureFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_TEXTUREFORMAT_R8_INT: int
+    GPUTextureFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_TEXTUREFORMAT_R8G8_INT: int
+    GPUTextureFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_TEXTUREFORMAT_R8G8B8A8_INT: int
+    GPUTextureFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_TEXTUREFORMAT_R16_INT: int
+    GPUTextureFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_TEXTUREFORMAT_R16G16_INT: int
+    GPUTextureFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_TEXTUREFORMAT_R16G16B16A16_INT: int
+    GPUTextureFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_TEXTUREFORMAT_R32_INT: int
+    GPUTextureFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_TEXTUREFORMAT_R32G32_INT: int
+    GPUTextureFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_TEXTUREFORMAT_R32G32B32A32_INT: int
+    GPUTextureFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_TEXTUREFORMAT_R8G8B8A8_UNORM_SRGB: int
+    GPUTextureFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_TEXTUREFORMAT_B8G8R8A8_UNORM_SRGB: int
+    GPUTextureFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_TEXTUREFORMAT_BC1_RGBA_UNORM_SRGB: int
+    GPUTextureFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_TEXTUREFORMAT_BC2_RGBA_UNORM_SRGB: int
+    GPUTextureFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_TEXTUREFORMAT_BC3_RGBA_UNORM_SRGB: int
+    GPUTextureFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_TEXTUREFORMAT_BC7_RGBA_UNORM_SRGB: int
+    GPUTextureFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_TEXTUREFORMAT_D16_UNORM: int
+    GPUTextureFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_TEXTUREFORMAT_D24_UNORM: int
+    GPUTextureFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_TEXTUREFORMAT_D32_FLOAT: int
+    GPUTextureFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_TEXTUREFORMAT_D24_UNORM_S8_UINT: int
+    GPUTextureFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_TEXTUREFORMAT_D32_FLOAT_S8_UINT: int
+    GPUTextureFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_TEXTUREFORMAT_ASTC_4x4_UNORM: int
+    GPUTextureFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_TEXTUREFORMAT_ASTC_5x4_UNORM: int
+    GPUTextureFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_TEXTUREFORMAT_ASTC_5x5_UNORM: int
+    GPUTextureFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_TEXTUREFORMAT_ASTC_6x5_UNORM: int
+    GPUTextureFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_TEXTUREFORMAT_ASTC_6x6_UNORM: int
+    GPUTextureFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_TEXTUREFORMAT_ASTC_8x5_UNORM: int
+    GPUTextureFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_TEXTUREFORMAT_ASTC_8x6_UNORM: int
+    GPUTextureFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_TEXTUREFORMAT_ASTC_8x8_UNORM: int
+    GPUTextureFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_TEXTUREFORMAT_ASTC_10x5_UNORM: int
+    GPUTextureFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_TEXTUREFORMAT_ASTC_10x6_UNORM: int
+    GPUTextureFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_TEXTUREFORMAT_ASTC_10x8_UNORM: int
+    GPUTextureFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_TEXTUREFORMAT_ASTC_10x10_UNORM: int
+    GPUTextureFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_TEXTUREFORMAT_ASTC_12x10_UNORM: int
+    GPUTextureFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_TEXTUREFORMAT_ASTC_12x12_UNORM: int
+    GPUTextureFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_TEXTUREFORMAT_ASTC_4x4_UNORM_SRGB: int
+    GPUTextureFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_TEXTUREFORMAT_ASTC_5x4_UNORM_SRGB: int
+    GPUTextureFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_TEXTUREFORMAT_ASTC_5x5_UNORM_SRGB: int
+    GPUTextureFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_TEXTUREFORMAT_ASTC_6x5_UNORM_SRGB: int
+    GPUTextureFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_TEXTUREFORMAT_ASTC_6x6_UNORM_SRGB: int
+    GPUTextureFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_TEXTUREFORMAT_ASTC_8x5_UNORM_SRGB: int
+    GPUTextureFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_TEXTUREFORMAT_ASTC_8x6_UNORM_SRGB: int
+    GPUTextureFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_TEXTUREFORMAT_ASTC_8x8_UNORM_SRGB: int
+    GPUTextureFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_TEXTUREFORMAT_ASTC_10x5_UNORM_SRGB: int
+    GPUTextureFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_TEXTUREFORMAT_ASTC_10x6_UNORM_SRGB: int
+    GPUTextureFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_TEXTUREFORMAT_ASTC_10x8_UNORM_SRGB: int
+    GPUTextureFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_TEXTUREFORMAT_ASTC_10x10_UNORM_SRGB: int
+    GPUTextureFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_TEXTUREFORMAT_ASTC_12x10_UNORM_SRGB: int
+    GPUTextureFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_TEXTUREFORMAT_ASTC_12x12_UNORM_SRGB: int
+    GPUTextureFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_TEXTUREFORMAT_ASTC_4x4_FLOAT: int
+    GPUTextureFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_TEXTUREFORMAT_ASTC_5x4_FLOAT: int
+    GPUTextureFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_TEXTUREFORMAT_ASTC_5x5_FLOAT: int
+    GPUTextureFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_TEXTUREFORMAT_ASTC_6x5_FLOAT: int
+    GPUTextureFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_TEXTUREFORMAT_ASTC_6x6_FLOAT: int
+    GPUTextureFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_TEXTUREFORMAT_ASTC_8x5_FLOAT: int
+    GPUTextureFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_TEXTUREFORMAT_ASTC_8x6_FLOAT: int
+    GPUTextureFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_TEXTUREFORMAT_ASTC_8x8_FLOAT: int
+    GPUTextureFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_TEXTUREFORMAT_ASTC_10x5_FLOAT: int
+    GPUTextureFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_TEXTUREFORMAT_ASTC_10x6_FLOAT: int
+    GPUTextureFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_TEXTUREFORMAT_ASTC_10x8_FLOAT: int
+    GPUTextureFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_TEXTUREFORMAT_ASTC_10x10_FLOAT: int
+    GPUTextureFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_TEXTUREFORMAT_ASTC_12x10_FLOAT: int
+    GPUTextureFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_TEXTUREFORMAT_ASTC_12x12_FLOAT: int
+    GPUTextureFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_TEXTURETYPE_2D: int
+    GPUTextureType
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_TEXTURETYPE_2D_ARRAY: int
+    GPUTextureType
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_TEXTURETYPE_3D: int
+    GPUTextureType
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_TEXTURETYPE_CUBE: int
+    GPUTextureType
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_TEXTURETYPE_CUBE_ARRAY: int
+    GPUTextureType
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_SAMPLECOUNT_1: int
+    GPUSampleCount
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_SAMPLECOUNT_2: int
+    GPUSampleCount
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_SAMPLECOUNT_4: int
+    GPUSampleCount
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_SAMPLECOUNT_8: int
+    GPUSampleCount
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_CUBEMAPFACE_POSITIVEX: int
+    GPUCubeMapFace
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_CUBEMAPFACE_NEGATIVEX: int
+    GPUCubeMapFace
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_CUBEMAPFACE_POSITIVEY: int
+    GPUCubeMapFace
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_CUBEMAPFACE_NEGATIVEY: int
+    GPUCubeMapFace
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_CUBEMAPFACE_POSITIVEZ: int
+    GPUCubeMapFace
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_CUBEMAPFACE_NEGATIVEZ: int
+    GPUCubeMapFace
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_TRANSFERBUFFERUSAGE_UPLOAD: int
+    GPUTransferBufferUsage
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_TRANSFERBUFFERUSAGE_DOWNLOAD: int
+    GPUTransferBufferUsage
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_SHADERSTAGE_VERTEX: int
+    GPUShaderStage
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_SHADERSTAGE_FRAGMENT: int
+    GPUShaderStage
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_VERTEXELEMENTFORMAT_INVALID: int
+    GPUVertexElementFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_VERTEXELEMENTFORMAT_INT: int
+    GPUVertexElementFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_VERTEXELEMENTFORMAT_INT2: int
+    GPUVertexElementFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_VERTEXELEMENTFORMAT_INT3: int
+    GPUVertexElementFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_VERTEXELEMENTFORMAT_INT4: int
+    GPUVertexElementFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_VERTEXELEMENTFORMAT_UINT: int
+    GPUVertexElementFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_VERTEXELEMENTFORMAT_UINT2: int
+    GPUVertexElementFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_VERTEXELEMENTFORMAT_UINT3: int
+    GPUVertexElementFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_VERTEXELEMENTFORMAT_UINT4: int
+    GPUVertexElementFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_VERTEXELEMENTFORMAT_FLOAT: int
+    GPUVertexElementFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_VERTEXELEMENTFORMAT_FLOAT2: int
+    GPUVertexElementFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_VERTEXELEMENTFORMAT_FLOAT3: int
+    GPUVertexElementFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_VERTEXELEMENTFORMAT_FLOAT4: int
+    GPUVertexElementFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_VERTEXELEMENTFORMAT_BYTE2: int
+    GPUVertexElementFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_VERTEXELEMENTFORMAT_BYTE4: int
+    GPUVertexElementFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_VERTEXELEMENTFORMAT_UBYTE2: int
+    GPUVertexElementFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_VERTEXELEMENTFORMAT_UBYTE4: int
+    GPUVertexElementFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_VERTEXELEMENTFORMAT_BYTE2_NORM: int
+    GPUVertexElementFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_VERTEXELEMENTFORMAT_BYTE4_NORM: int
+    GPUVertexElementFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_VERTEXELEMENTFORMAT_UBYTE2_NORM: int
+    GPUVertexElementFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_VERTEXELEMENTFORMAT_UBYTE4_NORM: int
+    GPUVertexElementFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_VERTEXELEMENTFORMAT_SHORT2: int
+    GPUVertexElementFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_VERTEXELEMENTFORMAT_SHORT4: int
+    GPUVertexElementFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_VERTEXELEMENTFORMAT_USHORT2: int
+    GPUVertexElementFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_VERTEXELEMENTFORMAT_USHORT4: int
+    GPUVertexElementFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_VERTEXELEMENTFORMAT_SHORT2_NORM: int
+    GPUVertexElementFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_VERTEXELEMENTFORMAT_SHORT4_NORM: int
+    GPUVertexElementFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_VERTEXELEMENTFORMAT_USHORT2_NORM: int
+    GPUVertexElementFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_VERTEXELEMENTFORMAT_USHORT4_NORM: int
+    GPUVertexElementFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_VERTEXELEMENTFORMAT_HALF2: int
+    GPUVertexElementFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_VERTEXELEMENTFORMAT_HALF4: int
+    GPUVertexElementFormat
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_VERTEXINPUTRATE_VERTEX: int
+    GPUVertexInputRate
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_VERTEXINPUTRATE_INSTANCE: int
+    GPUVertexInputRate
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_FILLMODE_FILL: int
+    GPUFillMode
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_FILLMODE_LINE: int
+    GPUFillMode
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_CULLMODE_NONE: int
+    GPUCullMode
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_CULLMODE_FRONT: int
+    GPUCullMode
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_CULLMODE_BACK: int
+    GPUCullMode
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_FRONTFACE_COUNTER_CLOCKWISE: int
+    GPUFrontFace
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_FRONTFACE_CLOCKWISE: int
+    GPUFrontFace
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_COMPAREOP_INVALID: int
+    GPUCompareOp
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_COMPAREOP_NEVER: int
+    GPUCompareOp
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_COMPAREOP_LESS: int
+    GPUCompareOp
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_COMPAREOP_EQUAL: int
+    GPUCompareOp
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_COMPAREOP_LESS_OR_EQUAL: int
+    GPUCompareOp
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_COMPAREOP_GREATER: int
+    GPUCompareOp
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_COMPAREOP_NOT_EQUAL: int
+    GPUCompareOp
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_COMPAREOP_GREATER_OR_EQUAL: int
+    GPUCompareOp
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_COMPAREOP_ALWAYS: int
+    GPUCompareOp
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_STENCILOP_INVALID: int
+    GPUStencilOp
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_STENCILOP_KEEP: int
+    GPUStencilOp
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_STENCILOP_ZERO: int
+    GPUStencilOp
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_STENCILOP_REPLACE: int
+    GPUStencilOp
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_STENCILOP_INCREMENT_AND_CLAMP: int
+    GPUStencilOp
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_STENCILOP_DECREMENT_AND_CLAMP: int
+    GPUStencilOp
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_STENCILOP_INVERT: int
+    GPUStencilOp
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_STENCILOP_INCREMENT_AND_WRAP: int
+    GPUStencilOp
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_STENCILOP_DECREMENT_AND_WRAP: int
+    GPUStencilOp
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_BLENDOP_INVALID: int
+    GPUBlendOp
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_BLENDOP_ADD: int
+    GPUBlendOp
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_BLENDOP_SUBTRACT: int
+    GPUBlendOp
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_BLENDOP_REVERSE_SUBTRACT: int
+    GPUBlendOp
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_BLENDOP_MIN: int
+    GPUBlendOp
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_BLENDOP_MAX: int
+    GPUBlendOp
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_BLENDFACTOR_INVALID: int
+    GPUBlendFactor
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_BLENDFACTOR_ZERO: int
+    GPUBlendFactor
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_BLENDFACTOR_ONE: int
+    GPUBlendFactor
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_BLENDFACTOR_SRC_COLOR: int
+    GPUBlendFactor
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_BLENDFACTOR_ONE_MINUS_SRC_COLOR: int
+    GPUBlendFactor
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_BLENDFACTOR_DST_COLOR: int
+    GPUBlendFactor
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_BLENDFACTOR_ONE_MINUS_DST_COLOR: int
+    GPUBlendFactor
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_BLENDFACTOR_SRC_ALPHA: int
+    GPUBlendFactor
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_BLENDFACTOR_ONE_MINUS_SRC_ALPHA: int
+    GPUBlendFactor
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_BLENDFACTOR_DST_ALPHA: int
+    GPUBlendFactor
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_BLENDFACTOR_ONE_MINUS_DST_ALPHA: int
+    GPUBlendFactor
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_BLENDFACTOR_CONSTANT_COLOR: int
+    GPUBlendFactor
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_BLENDFACTOR_ONE_MINUS_CONSTANT_COLOR: int
+    GPUBlendFactor
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_BLENDFACTOR_SRC_ALPHA_SATURATE: int
+    GPUBlendFactor
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_FILTER_NEAREST: int
+    GPUFilter
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_FILTER_LINEAR: int
+    GPUFilter
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_SAMPLERMIPMAPMODE_NEAREST: int
+    GPUSamplerMipmapMode
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_SAMPLERMIPMAPMODE_LINEAR: int
+    GPUSamplerMipmapMode
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_SAMPLERADDRESSMODE_REPEAT: int
+    GPUSamplerAddressMode
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_SAMPLERADDRESSMODE_MIRRORED_REPEAT: int
+    GPUSamplerAddressMode
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_SAMPLERADDRESSMODE_CLAMP_TO_EDGE: int
+    GPUSamplerAddressMode
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_PRESENTMODE_VSYNC: int
+    GPUPresentMode
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_PRESENTMODE_IMMEDIATE: int
+    GPUPresentMode
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_PRESENTMODE_MAILBOX: int
+    GPUPresentMode
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_SWAPCHAINCOMPOSITION_SDR: int
+    GPUSwapchainComposition
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_SWAPCHAINCOMPOSITION_SDR_LINEAR: int
+    GPUSwapchainComposition
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_SWAPCHAINCOMPOSITION_HDR_EXTENDED_LINEAR: int
+    GPUSwapchainComposition
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_SWAPCHAINCOMPOSITION_HDR10_ST2084: int
+    GPUSwapchainComposition
 
 ----------------------------------------------------------------------------
 VALUE: SDL.HID_API_BUS_UNKNOWN: int
@@ -7164,6 +8464,254 @@ VALUE: SDL.PROP_GAMEPAD_CAP_RUMBLE_BOOLEAN: int
 ----------------------------------------------------------------------------
 VALUE: SDL.PROP_GAMEPAD_CAP_TRIGGER_RUMBLE_BOOLEAN: int
     gamepad
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_TEXTUREUSAGE_SAMPLER: int
+    gpu
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_TEXTUREUSAGE_COLOR_TARGET: int
+    gpu
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_TEXTUREUSAGE_DEPTH_STENCIL_TARGET: int
+    gpu
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_TEXTUREUSAGE_GRAPHICS_STORAGE_READ: int
+    gpu
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_TEXTUREUSAGE_COMPUTE_STORAGE_READ: int
+    gpu
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_TEXTUREUSAGE_COMPUTE_STORAGE_WRITE: int
+    gpu
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_TEXTUREUSAGE_COMPUTE_STORAGE_SIMULTANEOUS_READ_WRITE: int
+    gpu
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_BUFFERUSAGE_VERTEX: int
+    gpu
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_BUFFERUSAGE_INDEX: int
+    gpu
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_BUFFERUSAGE_INDIRECT: int
+    gpu
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_BUFFERUSAGE_GRAPHICS_STORAGE_READ: int
+    gpu
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_BUFFERUSAGE_COMPUTE_STORAGE_READ: int
+    gpu
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_BUFFERUSAGE_COMPUTE_STORAGE_WRITE: int
+    gpu
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_SHADERFORMAT_INVALID: int
+    gpu
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_SHADERFORMAT_PRIVATE: int
+    gpu
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_SHADERFORMAT_SPIRV: int
+    gpu
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_SHADERFORMAT_DXBC: int
+    gpu
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_SHADERFORMAT_DXIL: int
+    gpu
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_SHADERFORMAT_MSL: int
+    gpu
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_SHADERFORMAT_METALLIB: int
+    gpu
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_COLORCOMPONENT_R: int
+    gpu
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_COLORCOMPONENT_G: int
+    gpu
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_COLORCOMPONENT_B: int
+    gpu
+
+----------------------------------------------------------------------------
+VALUE: SDL.GPU_COLORCOMPONENT_A: int
+    gpu
+
+----------------------------------------------------------------------------
+VALUE: SDL.PROP_GPU_DEVICE_CREATE_DEBUGMODE_BOOLEAN: str
+    gpu
+
+----------------------------------------------------------------------------
+VALUE: SDL.PROP_GPU_DEVICE_CREATE_PREFERLOWPOWER_BOOLEAN: str
+    gpu
+
+----------------------------------------------------------------------------
+VALUE: SDL.PROP_GPU_DEVICE_CREATE_VERBOSE_BOOLEAN: str
+    gpu
+
+----------------------------------------------------------------------------
+VALUE: SDL.PROP_GPU_DEVICE_CREATE_NAME_STRING: str
+    gpu
+
+----------------------------------------------------------------------------
+VALUE: SDL.PROP_GPU_DEVICE_CREATE_FEATURE_CLIP_DISTANCE_BOOLEAN: str
+    gpu
+
+----------------------------------------------------------------------------
+VALUE: SDL.PROP_GPU_DEVICE_CREATE_FEATURE_DEPTH_CLAMPING_BOOLEAN: str
+    gpu
+
+----------------------------------------------------------------------------
+VALUE: SDL.PROP_GPU_DEVICE_CREATE_FEATURE_INDIRECT_DRAW_FIRST_INSTANCE_BOOLEAN: str
+    gpu
+
+----------------------------------------------------------------------------
+VALUE: SDL.PROP_GPU_DEVICE_CREATE_FEATURE_ANISOTROPY_BOOLEAN: str
+    gpu
+
+----------------------------------------------------------------------------
+VALUE: SDL.PROP_GPU_DEVICE_CREATE_SHADERS_PRIVATE_BOOLEAN: str
+    gpu
+
+----------------------------------------------------------------------------
+VALUE: SDL.PROP_GPU_DEVICE_CREATE_SHADERS_SPIRV_BOOLEAN: str
+    gpu
+
+----------------------------------------------------------------------------
+VALUE: SDL.PROP_GPU_DEVICE_CREATE_SHADERS_DXBC_BOOLEAN: str
+    gpu
+
+----------------------------------------------------------------------------
+VALUE: SDL.PROP_GPU_DEVICE_CREATE_SHADERS_DXIL_BOOLEAN: str
+    gpu
+
+----------------------------------------------------------------------------
+VALUE: SDL.PROP_GPU_DEVICE_CREATE_SHADERS_MSL_BOOLEAN: str
+    gpu
+
+----------------------------------------------------------------------------
+VALUE: SDL.PROP_GPU_DEVICE_CREATE_SHADERS_METALLIB_BOOLEAN: str
+    gpu
+
+----------------------------------------------------------------------------
+VALUE: SDL.PROP_GPU_DEVICE_CREATE_D3D12_ALLOW_FEWER_RESOURCE_SLOTS_BOOLEAN: str
+    gpu
+
+----------------------------------------------------------------------------
+VALUE: SDL.PROP_GPU_DEVICE_CREATE_D3D12_SEMANTIC_NAME_STRING: str
+    gpu
+
+----------------------------------------------------------------------------
+VALUE: SDL.PROP_GPU_DEVICE_CREATE_D3D12_AGILITY_SDK_VERSION_NUMBER: str
+    gpu
+
+----------------------------------------------------------------------------
+VALUE: SDL.PROP_GPU_DEVICE_CREATE_D3D12_AGILITY_SDK_PATH_STRING: str
+    gpu
+
+----------------------------------------------------------------------------
+VALUE: SDL.PROP_GPU_DEVICE_CREATE_VULKAN_REQUIRE_HARDWARE_ACCELERATION_BOOLEAN: str
+    gpu
+
+----------------------------------------------------------------------------
+VALUE: SDL.PROP_GPU_DEVICE_CREATE_VULKAN_OPTIONS_POINTER: str
+    gpu
+
+----------------------------------------------------------------------------
+VALUE: SDL.PROP_GPU_DEVICE_CREATE_METAL_ALLOW_MACFAMILY1_BOOLEAN: str
+    gpu
+
+----------------------------------------------------------------------------
+VALUE: SDL.PROP_GPU_DEVICE_NAME_STRING: str
+    gpu
+
+----------------------------------------------------------------------------
+VALUE: SDL.PROP_GPU_DEVICE_DRIVER_NAME_STRING: str
+    gpu
+
+----------------------------------------------------------------------------
+VALUE: SDL.PROP_GPU_DEVICE_DRIVER_VERSION_STRING: str
+    gpu
+
+----------------------------------------------------------------------------
+VALUE: SDL.PROP_GPU_DEVICE_DRIVER_INFO_STRING: str
+    gpu
+
+----------------------------------------------------------------------------
+VALUE: SDL.PROP_GPU_COMPUTEPIPELINE_CREATE_NAME_STRING: str
+    gpu
+
+----------------------------------------------------------------------------
+VALUE: SDL.PROP_GPU_GRAPHICSPIPELINE_CREATE_NAME_STRING: str
+    gpu
+
+----------------------------------------------------------------------------
+VALUE: SDL.PROP_GPU_SAMPLER_CREATE_NAME_STRING: str
+    gpu
+
+----------------------------------------------------------------------------
+VALUE: SDL.PROP_GPU_SHADER_CREATE_NAME_STRING: str
+    gpu
+
+----------------------------------------------------------------------------
+VALUE: SDL.PROP_GPU_TEXTURE_CREATE_D3D12_CLEAR_R_FLOAT: str
+    gpu
+
+----------------------------------------------------------------------------
+VALUE: SDL.PROP_GPU_TEXTURE_CREATE_D3D12_CLEAR_G_FLOAT: str
+    gpu
+
+----------------------------------------------------------------------------
+VALUE: SDL.PROP_GPU_TEXTURE_CREATE_D3D12_CLEAR_B_FLOAT: str
+    gpu
+
+----------------------------------------------------------------------------
+VALUE: SDL.PROP_GPU_TEXTURE_CREATE_D3D12_CLEAR_A_FLOAT: str
+    gpu
+
+----------------------------------------------------------------------------
+VALUE: SDL.PROP_GPU_TEXTURE_CREATE_D3D12_CLEAR_DEPTH_FLOAT: str
+    gpu
+
+----------------------------------------------------------------------------
+VALUE: SDL.PROP_GPU_TEXTURE_CREATE_D3D12_CLEAR_STENCIL_NUMBER: str
+    gpu
+
+----------------------------------------------------------------------------
+VALUE: SDL.PROP_GPU_TEXTURE_CREATE_NAME_STRING: str
+    gpu
+
+----------------------------------------------------------------------------
+VALUE: SDL.PROP_GPU_BUFFER_CREATE_NAME_STRING: str
+    gpu
+
+----------------------------------------------------------------------------
+VALUE: SDL.PROP_GPU_TRANSFERBUFFER_CREATE_NAME_STRING: str
+    gpu
 
 ----------------------------------------------------------------------------
 VALUE: SDL.HAPTIC_INFINITY: int
@@ -11090,6 +12638,174 @@ METHOD: GLContext.closed() -> bool
     True once the resource was released.
 
 ----------------------------------------------------------------------------
+CLASS: SDL.GPUDevice
+    A GPU device (CreateGPUDevice). Its resources keep it alive; windows it claimed are released from it when it goes. Owns a resource: released by close(), by `delete`, or when the last reference dies.
+
+
+METHOD: GPUDevice.close() -> None
+    Release the resource now. Safe to call twice.
+
+
+METHOD: GPUDevice.closed() -> bool
+    True once the resource was released.
+
+----------------------------------------------------------------------------
+CLASS: SDL.GPUBuffer
+    A GPU buffer (vertices, indices, storage, indirect commands). Owns a resource: released by close(), by `delete`, or when the last reference dies.
+
+
+METHOD: GPUBuffer.close() -> None
+    Release the resource now. Safe to call twice.
+
+
+METHOD: GPUBuffer.closed() -> bool
+    True once the resource was released.
+
+----------------------------------------------------------------------------
+CLASS: SDL.GPUTransferBuffer
+    A buffer to move data between the CPU and the GPU: WriteGPUTransferBuffer, ReadGPUTransferBuffer. Owns a resource: released by close(), by `delete`, or when the last reference dies.
+
+
+METHOD: GPUTransferBuffer.close() -> None
+    Release the resource now. Safe to call twice.
+
+
+METHOD: GPUTransferBuffer.closed() -> bool
+    True once the resource was released.
+
+----------------------------------------------------------------------------
+CLASS: SDL.GPUTexture
+    A GPU texture. A swapchain texture belongs to its window and is never released by the program. Owns a resource: released by close(), by `delete`, or when the last reference dies.
+
+
+METHOD: GPUTexture.close() -> None
+    Release the resource now. Safe to call twice.
+
+
+METHOD: GPUTexture.closed() -> bool
+    True once the resource was released.
+
+----------------------------------------------------------------------------
+CLASS: SDL.GPUSampler
+    A GPU sampler. Owns a resource: released by close(), by `delete`, or when the last reference dies.
+
+
+METHOD: GPUSampler.close() -> None
+    Release the resource now. Safe to call twice.
+
+
+METHOD: GPUSampler.closed() -> bool
+    True once the resource was released.
+
+----------------------------------------------------------------------------
+CLASS: SDL.GPUShader
+    A GPU shader. Owns a resource: released by close(), by `delete`, or when the last reference dies.
+
+
+METHOD: GPUShader.close() -> None
+    Release the resource now. Safe to call twice.
+
+
+METHOD: GPUShader.closed() -> bool
+    True once the resource was released.
+
+----------------------------------------------------------------------------
+CLASS: SDL.GPUComputePipeline
+    A GPU compute pipeline. Owns a resource: released by close(), by `delete`, or when the last reference dies.
+
+
+METHOD: GPUComputePipeline.close() -> None
+    Release the resource now. Safe to call twice.
+
+
+METHOD: GPUComputePipeline.closed() -> bool
+    True once the resource was released.
+
+----------------------------------------------------------------------------
+CLASS: SDL.GPUGraphicsPipeline
+    A GPU graphics pipeline. Owns a resource: released by close(), by `delete`, or when the last reference dies.
+
+
+METHOD: GPUGraphicsPipeline.close() -> None
+    Release the resource now. Safe to call twice.
+
+
+METHOD: GPUGraphicsPipeline.closed() -> bool
+    True once the resource was released.
+
+----------------------------------------------------------------------------
+CLASS: SDL.GPUFence
+    A fence to wait for submitted GPU work. Owns a resource: released by close(), by `delete`, or when the last reference dies.
+
+
+METHOD: GPUFence.close() -> None
+    Release the resource now. Safe to call twice.
+
+
+METHOD: GPUFence.closed() -> bool
+    True once the resource was released.
+
+----------------------------------------------------------------------------
+CLASS: SDL.GPUCommandBuffer
+    A GPU command buffer: valid until SubmitGPUCommandBuffer or CancelGPUCommandBuffer. Owns a resource: released by close(), by `delete`, or when the last reference dies.
+
+
+METHOD: GPUCommandBuffer.close() -> None
+    Release the resource now. Safe to call twice.
+
+
+METHOD: GPUCommandBuffer.closed() -> bool
+    True once the resource was released.
+
+----------------------------------------------------------------------------
+CLASS: SDL.GPURenderPass
+    A GPU render pass: valid until EndGPURenderPass. Owns a resource: released by close(), by `delete`, or when the last reference dies.
+
+
+METHOD: GPURenderPass.close() -> None
+    Release the resource now. Safe to call twice.
+
+
+METHOD: GPURenderPass.closed() -> bool
+    True once the resource was released.
+
+----------------------------------------------------------------------------
+CLASS: SDL.GPUComputePass
+    A GPU compute pass: valid until EndGPUComputePass. Owns a resource: released by close(), by `delete`, or when the last reference dies.
+
+
+METHOD: GPUComputePass.close() -> None
+    Release the resource now. Safe to call twice.
+
+
+METHOD: GPUComputePass.closed() -> bool
+    True once the resource was released.
+
+----------------------------------------------------------------------------
+CLASS: SDL.GPUCopyPass
+    A GPU copy pass: valid until EndGPUCopyPass. Owns a resource: released by close(), by `delete`, or when the last reference dies.
+
+
+METHOD: GPUCopyPass.close() -> None
+    Release the resource now. Safe to call twice.
+
+
+METHOD: GPUCopyPass.closed() -> bool
+    True once the resource was released.
+
+----------------------------------------------------------------------------
+CLASS: SDL.GPURenderState
+    A custom GPU render state for a 2D renderer. Owns a resource: released by close(), by `delete`, or when the last reference dies.
+
+
+METHOD: GPURenderState.close() -> None
+    Release the resource now. Safe to call twice.
+
+
+METHOD: GPURenderState.closed() -> bool
+    True once the resource was released.
+
+----------------------------------------------------------------------------
 CLASS: SDL.Point
     SDL_Point: a value with fields x, y; a list in this order is accepted wherever one is asked
 
@@ -11544,3 +13260,291 @@ CLASS: SDL.AsyncIOOutcome
 ----------------------------------------------------------------------------
 CLASS: SDL.GamepadBinding
     One binding of a gamepad mapping: input_type (GAMEPAD_BINDTYPE_*) with input_button, input_axis, input_axis_min, input_axis_max, input_hat, input_hat_mask; output_type with output_button, output_axis, output_axis_min, output_axis_max.
+
+----------------------------------------------------------------------------
+CLASS: SDL.GPUViewport
+    SDL_GPUViewport: fields x, y, w, h, min_depth, max_depth. A dict with these keys works wherever one is asked; arrays are lists, shader code is bytes.
+
+
+CONSTRUCTOR: SDL.GPUViewport(x?: any, y?: any, w?: any, h?: any, min_depth?: any, max_depth?: any) -> GPUViewport
+    Every field is optional.
+
+----------------------------------------------------------------------------
+CLASS: SDL.GPUTextureTransferInfo
+    SDL_GPUTextureTransferInfo: fields transfer_buffer, offset, pixels_per_row, rows_per_layer. A dict with these keys works wherever one is asked; arrays are lists, shader code is bytes.
+
+
+CONSTRUCTOR: SDL.GPUTextureTransferInfo(transfer_buffer?: any, offset?: any, pixels_per_row?: any, rows_per_layer?: any) -> GPUTextureTransferInfo
+    Every field is optional.
+
+----------------------------------------------------------------------------
+CLASS: SDL.GPUTransferBufferLocation
+    SDL_GPUTransferBufferLocation: fields transfer_buffer, offset. A dict with these keys works wherever one is asked; arrays are lists, shader code is bytes.
+
+
+CONSTRUCTOR: SDL.GPUTransferBufferLocation(transfer_buffer?: any, offset?: any) -> GPUTransferBufferLocation
+    Every field is optional.
+
+----------------------------------------------------------------------------
+CLASS: SDL.GPUTextureLocation
+    SDL_GPUTextureLocation: fields texture, mip_level, layer, x, y, z. A dict with these keys works wherever one is asked; arrays are lists, shader code is bytes.
+
+
+CONSTRUCTOR: SDL.GPUTextureLocation(texture?: any, mip_level?: any, layer?: any, x?: any, y?: any, z?: any) -> GPUTextureLocation
+    Every field is optional.
+
+----------------------------------------------------------------------------
+CLASS: SDL.GPUTextureRegion
+    SDL_GPUTextureRegion: fields texture, mip_level, layer, x, y, z, w, h, d. A dict with these keys works wherever one is asked; arrays are lists, shader code is bytes.
+
+
+CONSTRUCTOR: SDL.GPUTextureRegion(texture?: any, mip_level?: any, layer?: any, x?: any, y?: any, z?: any, w?: any, h?: any, d?: any) -> GPUTextureRegion
+    Every field is optional.
+
+----------------------------------------------------------------------------
+CLASS: SDL.GPUBlitRegion
+    SDL_GPUBlitRegion: fields texture, mip_level, layer_or_depth_plane, x, y, w, h. A dict with these keys works wherever one is asked; arrays are lists, shader code is bytes.
+
+
+CONSTRUCTOR: SDL.GPUBlitRegion(texture?: any, mip_level?: any, layer_or_depth_plane?: any, x?: any, y?: any, w?: any, h?: any) -> GPUBlitRegion
+    Every field is optional.
+
+----------------------------------------------------------------------------
+CLASS: SDL.GPUBufferLocation
+    SDL_GPUBufferLocation: fields buffer, offset. A dict with these keys works wherever one is asked; arrays are lists, shader code is bytes.
+
+
+CONSTRUCTOR: SDL.GPUBufferLocation(buffer?: any, offset?: any) -> GPUBufferLocation
+    Every field is optional.
+
+----------------------------------------------------------------------------
+CLASS: SDL.GPUBufferRegion
+    SDL_GPUBufferRegion: fields buffer, offset, size. A dict with these keys works wherever one is asked; arrays are lists, shader code is bytes.
+
+
+CONSTRUCTOR: SDL.GPUBufferRegion(buffer?: any, offset?: any, size?: any) -> GPUBufferRegion
+    Every field is optional.
+
+----------------------------------------------------------------------------
+CLASS: SDL.GPUIndirectDrawCommand
+    SDL_GPUIndirectDrawCommand: fields num_vertices, num_instances, first_vertex, first_instance. A dict with these keys works wherever one is asked; arrays are lists, shader code is bytes.
+
+
+CONSTRUCTOR: SDL.GPUIndirectDrawCommand(num_vertices?: any, num_instances?: any, first_vertex?: any, first_instance?: any) -> GPUIndirectDrawCommand
+    Every field is optional.
+
+----------------------------------------------------------------------------
+CLASS: SDL.GPUIndexedIndirectDrawCommand
+    SDL_GPUIndexedIndirectDrawCommand: fields num_indices, num_instances, first_index, vertex_offset, first_instance. A dict with these keys works wherever one is asked; arrays are lists, shader code is bytes.
+
+
+CONSTRUCTOR: SDL.GPUIndexedIndirectDrawCommand(num_indices?: any, num_instances?: any, first_index?: any, vertex_offset?: any, first_instance?: any) -> GPUIndexedIndirectDrawCommand
+    Every field is optional.
+
+----------------------------------------------------------------------------
+CLASS: SDL.GPUIndirectDispatchCommand
+    SDL_GPUIndirectDispatchCommand: fields groupcount_x, groupcount_y, groupcount_z. A dict with these keys works wherever one is asked; arrays are lists, shader code is bytes.
+
+
+CONSTRUCTOR: SDL.GPUIndirectDispatchCommand(groupcount_x?: any, groupcount_y?: any, groupcount_z?: any) -> GPUIndirectDispatchCommand
+    Every field is optional.
+
+----------------------------------------------------------------------------
+CLASS: SDL.GPUSamplerCreateInfo
+    SDL_GPUSamplerCreateInfo: fields min_filter, mag_filter, mipmap_mode, address_mode_u, address_mode_v, address_mode_w, mip_lod_bias, max_anisotropy, compare_op, min_lod, max_lod, enable_anisotropy, enable_compare, props. A dict with these keys works wherever one is asked; arrays are lists, shader code is bytes.
+
+
+CONSTRUCTOR: SDL.GPUSamplerCreateInfo(min_filter?: any, mag_filter?: any, mipmap_mode?: any, address_mode_u?: any, address_mode_v?: any, address_mode_w?: any, mip_lod_bias?: any, max_anisotropy?: any, compare_op?: any, min_lod?: any, max_lod?: any, enable_anisotropy?: any, enable_compare?: any, props?: any) -> GPUSamplerCreateInfo
+    Every field is optional.
+
+----------------------------------------------------------------------------
+CLASS: SDL.GPUVertexBufferDescription
+    SDL_GPUVertexBufferDescription: fields slot, pitch, input_rate, instance_step_rate. A dict with these keys works wherever one is asked; arrays are lists, shader code is bytes.
+
+
+CONSTRUCTOR: SDL.GPUVertexBufferDescription(slot?: any, pitch?: any, input_rate?: any, instance_step_rate?: any) -> GPUVertexBufferDescription
+    Every field is optional.
+
+----------------------------------------------------------------------------
+CLASS: SDL.GPUVertexAttribute
+    SDL_GPUVertexAttribute: fields location, buffer_slot, format, offset. A dict with these keys works wherever one is asked; arrays are lists, shader code is bytes.
+
+
+CONSTRUCTOR: SDL.GPUVertexAttribute(location?: any, buffer_slot?: any, format?: any, offset?: any) -> GPUVertexAttribute
+    Every field is optional.
+
+----------------------------------------------------------------------------
+CLASS: SDL.GPUVertexInputState
+    SDL_GPUVertexInputState: fields vertex_buffer_descriptions, vertex_attributes. A dict with these keys works wherever one is asked; arrays are lists, shader code is bytes.
+
+
+CONSTRUCTOR: SDL.GPUVertexInputState(vertex_buffer_descriptions?: any, vertex_attributes?: any) -> GPUVertexInputState
+    Every field is optional.
+
+----------------------------------------------------------------------------
+CLASS: SDL.GPUStencilOpState
+    SDL_GPUStencilOpState: fields fail_op, pass_op, depth_fail_op, compare_op. A dict with these keys works wherever one is asked; arrays are lists, shader code is bytes.
+
+
+CONSTRUCTOR: SDL.GPUStencilOpState(fail_op?: any, pass_op?: any, depth_fail_op?: any, compare_op?: any) -> GPUStencilOpState
+    Every field is optional.
+
+----------------------------------------------------------------------------
+CLASS: SDL.GPUColorTargetBlendState
+    SDL_GPUColorTargetBlendState: fields src_color_blendfactor, dst_color_blendfactor, color_blend_op, src_alpha_blendfactor, dst_alpha_blendfactor, alpha_blend_op, color_write_mask, enable_blend, enable_color_write_mask. A dict with these keys works wherever one is asked; arrays are lists, shader code is bytes.
+
+
+CONSTRUCTOR: SDL.GPUColorTargetBlendState(src_color_blendfactor?: any, dst_color_blendfactor?: any, color_blend_op?: any, src_alpha_blendfactor?: any, dst_alpha_blendfactor?: any, alpha_blend_op?: any, color_write_mask?: any, enable_blend?: any, enable_color_write_mask?: any) -> GPUColorTargetBlendState
+    Every field is optional.
+
+----------------------------------------------------------------------------
+CLASS: SDL.GPUShaderCreateInfo
+    SDL_GPUShaderCreateInfo: fields code, entrypoint, format, stage, num_samplers, num_uniform_buffers, props. A dict with these keys works wherever one is asked; arrays are lists, shader code is bytes.
+
+
+CONSTRUCTOR: SDL.GPUShaderCreateInfo(code?: any, entrypoint?: any, format?: any, stage?: any, num_samplers?: any, num_uniform_buffers?: any, props?: any) -> GPUShaderCreateInfo
+    Every field is optional.
+
+----------------------------------------------------------------------------
+CLASS: SDL.GPUTextureCreateInfo
+    SDL_GPUTextureCreateInfo: fields type, format, usage, width, height, layer_count_or_depth, num_levels, sample_count, props. A dict with these keys works wherever one is asked; arrays are lists, shader code is bytes.
+
+
+CONSTRUCTOR: SDL.GPUTextureCreateInfo(type?: any, format?: any, usage?: any, width?: any, height?: any, layer_count_or_depth?: any, num_levels?: any, sample_count?: any, props?: any) -> GPUTextureCreateInfo
+    Every field is optional.
+
+----------------------------------------------------------------------------
+CLASS: SDL.GPUBufferCreateInfo
+    SDL_GPUBufferCreateInfo: fields usage, size, props. A dict with these keys works wherever one is asked; arrays are lists, shader code is bytes.
+
+
+CONSTRUCTOR: SDL.GPUBufferCreateInfo(usage?: any, size?: any, props?: any) -> GPUBufferCreateInfo
+    Every field is optional.
+
+----------------------------------------------------------------------------
+CLASS: SDL.GPUTransferBufferCreateInfo
+    SDL_GPUTransferBufferCreateInfo: fields usage, size, props. A dict with these keys works wherever one is asked; arrays are lists, shader code is bytes.
+
+
+CONSTRUCTOR: SDL.GPUTransferBufferCreateInfo(usage?: any, size?: any, props?: any) -> GPUTransferBufferCreateInfo
+    Every field is optional.
+
+----------------------------------------------------------------------------
+CLASS: SDL.GPURasterizerState
+    SDL_GPURasterizerState: fields fill_mode, cull_mode, front_face, depth_bias_constant_factor, depth_bias_clamp, depth_bias_slope_factor, enable_depth_bias, enable_depth_clip. A dict with these keys works wherever one is asked; arrays are lists, shader code is bytes.
+
+
+CONSTRUCTOR: SDL.GPURasterizerState(fill_mode?: any, cull_mode?: any, front_face?: any, depth_bias_constant_factor?: any, depth_bias_clamp?: any, depth_bias_slope_factor?: any, enable_depth_bias?: any, enable_depth_clip?: any) -> GPURasterizerState
+    Every field is optional.
+
+----------------------------------------------------------------------------
+CLASS: SDL.GPUMultisampleState
+    SDL_GPUMultisampleState: fields sample_count, sample_mask, enable_mask, enable_alpha_to_coverage. A dict with these keys works wherever one is asked; arrays are lists, shader code is bytes.
+
+
+CONSTRUCTOR: SDL.GPUMultisampleState(sample_count?: any, sample_mask?: any, enable_mask?: any, enable_alpha_to_coverage?: any) -> GPUMultisampleState
+    Every field is optional.
+
+----------------------------------------------------------------------------
+CLASS: SDL.GPUDepthStencilState
+    SDL_GPUDepthStencilState: fields compare_op, back_stencil_state, front_stencil_state, compare_mask, write_mask, enable_depth_test, enable_depth_write, enable_stencil_test. A dict with these keys works wherever one is asked; arrays are lists, shader code is bytes.
+
+
+CONSTRUCTOR: SDL.GPUDepthStencilState(compare_op?: any, back_stencil_state?: any, front_stencil_state?: any, compare_mask?: any, write_mask?: any, enable_depth_test?: any, enable_depth_write?: any, enable_stencil_test?: any) -> GPUDepthStencilState
+    Every field is optional.
+
+----------------------------------------------------------------------------
+CLASS: SDL.GPUColorTargetDescription
+    SDL_GPUColorTargetDescription: fields format, blend_state. A dict with these keys works wherever one is asked; arrays are lists, shader code is bytes.
+
+
+CONSTRUCTOR: SDL.GPUColorTargetDescription(format?: any, blend_state?: any) -> GPUColorTargetDescription
+    Every field is optional.
+
+----------------------------------------------------------------------------
+CLASS: SDL.GPUGraphicsPipelineTargetInfo
+    SDL_GPUGraphicsPipelineTargetInfo: fields color_target_descriptions, depth_stencil_format, has_depth_stencil_target. A dict with these keys works wherever one is asked; arrays are lists, shader code is bytes.
+
+
+CONSTRUCTOR: SDL.GPUGraphicsPipelineTargetInfo(color_target_descriptions?: any, depth_stencil_format?: any, has_depth_stencil_target?: any) -> GPUGraphicsPipelineTargetInfo
+    Every field is optional.
+
+----------------------------------------------------------------------------
+CLASS: SDL.GPUGraphicsPipelineCreateInfo
+    SDL_GPUGraphicsPipelineCreateInfo: fields vertex_shader, fragment_shader, vertex_input_state, primitive_type, rasterizer_state, multisample_state, depth_stencil_state, target_info, props. A dict with these keys works wherever one is asked; arrays are lists, shader code is bytes.
+
+
+CONSTRUCTOR: SDL.GPUGraphicsPipelineCreateInfo(vertex_shader?: any, fragment_shader?: any, vertex_input_state?: any, primitive_type?: any, rasterizer_state?: any, multisample_state?: any, depth_stencil_state?: any, target_info?: any, props?: any) -> GPUGraphicsPipelineCreateInfo
+    Every field is optional.
+
+----------------------------------------------------------------------------
+CLASS: SDL.GPUComputePipelineCreateInfo
+    SDL_GPUComputePipelineCreateInfo: fields code, entrypoint, format, num_samplers, num_readonly_storage_textures, num_readonly_storage_buffers, num_readwrite_storage_textures, num_readwrite_storage_buffers, num_uniform_buffers, threadcount_x, threadcount_y, threadcount_z, props. A dict with these keys works wherever one is asked; arrays are lists, shader code is bytes.
+
+
+CONSTRUCTOR: SDL.GPUComputePipelineCreateInfo(code?: any, entrypoint?: any, format?: any, num_samplers?: any, num_readonly_storage_textures?: any, num_readonly_storage_buffers?: any, num_readwrite_storage_textures?: any, num_readwrite_storage_buffers?: any, num_uniform_buffers?: any, threadcount_x?: any, threadcount_y?: any, threadcount_z?: any, props?: any) -> GPUComputePipelineCreateInfo
+    Every field is optional.
+
+----------------------------------------------------------------------------
+CLASS: SDL.GPUColorTargetInfo
+    SDL_GPUColorTargetInfo: fields texture, mip_level, layer_or_depth_plane, clear_color, load_op, store_op, resolve_texture, resolve_mip_level, resolve_layer, cycle, cycle_resolve_texture. A dict with these keys works wherever one is asked; arrays are lists, shader code is bytes.
+
+
+CONSTRUCTOR: SDL.GPUColorTargetInfo(texture?: any, mip_level?: any, layer_or_depth_plane?: any, clear_color?: any, load_op?: any, store_op?: any, resolve_texture?: any, resolve_mip_level?: any, resolve_layer?: any, cycle?: any, cycle_resolve_texture?: any) -> GPUColorTargetInfo
+    Every field is optional.
+
+----------------------------------------------------------------------------
+CLASS: SDL.GPUDepthStencilTargetInfo
+    SDL_GPUDepthStencilTargetInfo: fields texture, clear_depth, load_op, store_op, stencil_load_op, stencil_store_op, cycle, clear_stencil, mip_level, layer. A dict with these keys works wherever one is asked; arrays are lists, shader code is bytes.
+
+
+CONSTRUCTOR: SDL.GPUDepthStencilTargetInfo(texture?: any, clear_depth?: any, load_op?: any, store_op?: any, stencil_load_op?: any, stencil_store_op?: any, cycle?: any, clear_stencil?: any, mip_level?: any, layer?: any) -> GPUDepthStencilTargetInfo
+    Every field is optional.
+
+----------------------------------------------------------------------------
+CLASS: SDL.GPUBlitInfo
+    SDL_GPUBlitInfo: fields source, destination, load_op, clear_color, flip_mode, filter, cycle. A dict with these keys works wherever one is asked; arrays are lists, shader code is bytes.
+
+
+CONSTRUCTOR: SDL.GPUBlitInfo(source?: any, destination?: any, load_op?: any, clear_color?: any, flip_mode?: any, filter?: any, cycle?: any) -> GPUBlitInfo
+    Every field is optional.
+
+----------------------------------------------------------------------------
+CLASS: SDL.GPUBufferBinding
+    SDL_GPUBufferBinding: fields buffer, offset. A dict with these keys works wherever one is asked; arrays are lists, shader code is bytes.
+
+
+CONSTRUCTOR: SDL.GPUBufferBinding(buffer?: any, offset?: any) -> GPUBufferBinding
+    Every field is optional.
+
+----------------------------------------------------------------------------
+CLASS: SDL.GPUTextureSamplerBinding
+    SDL_GPUTextureSamplerBinding: fields texture, sampler. A dict with these keys works wherever one is asked; arrays are lists, shader code is bytes.
+
+
+CONSTRUCTOR: SDL.GPUTextureSamplerBinding(texture?: any, sampler?: any) -> GPUTextureSamplerBinding
+    Every field is optional.
+
+----------------------------------------------------------------------------
+CLASS: SDL.GPUStorageBufferReadWriteBinding
+    SDL_GPUStorageBufferReadWriteBinding: fields buffer, cycle. A dict with these keys works wherever one is asked; arrays are lists, shader code is bytes.
+
+
+CONSTRUCTOR: SDL.GPUStorageBufferReadWriteBinding(buffer?: any, cycle?: any) -> GPUStorageBufferReadWriteBinding
+    Every field is optional.
+
+----------------------------------------------------------------------------
+CLASS: SDL.GPUStorageTextureReadWriteBinding
+    SDL_GPUStorageTextureReadWriteBinding: fields texture, mip_level, layer, cycle. A dict with these keys works wherever one is asked; arrays are lists, shader code is bytes.
+
+
+CONSTRUCTOR: SDL.GPUStorageTextureReadWriteBinding(texture?: any, mip_level?: any, layer?: any, cycle?: any) -> GPUStorageTextureReadWriteBinding
+    Every field is optional.
+
+----------------------------------------------------------------------------
+CLASS: SDL.GPURenderStateCreateInfo
+    SDL_GPURenderStateCreateInfo: fields fragment_shader, sampler_bindings, storage_textures, storage_buffers, props. A dict with these keys works wherever one is asked; arrays are lists, shader code is bytes.
+
+
+CONSTRUCTOR: SDL.GPURenderStateCreateInfo(fragment_shader?: any, sampler_bindings?: any, storage_textures?: any, storage_buffers?: any, props?: any) -> GPURenderStateCreateInfo
+    Every field is optional.

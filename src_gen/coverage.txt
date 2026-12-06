@@ -1,4 +1,4 @@
-# 1271 functions: 730 generated, 107 hand-written, 434 left out on purpose, 0 not bound
+# 1271 functions: 814 generated, 114 hand-written, 343 left out on purpose, 0 not bound
 SDL_assert	SDL_ReportAssertion	left out: C assertion machinery
 SDL_assert	SDL_SetAssertionHandler	left out: C assertion machinery
 SDL_assert	SDL_GetDefaultAssertionHandler	left out: C assertion machinery
@@ -249,103 +249,103 @@ SDL_gamepad	SDL_SendGamepadEffect	generated
 SDL_gamepad	SDL_CloseGamepad	left out: the object releases itself when it goes (or with close())
 SDL_gamepad	SDL_GetGamepadAppleSFSymbolsNameForButton	generated
 SDL_gamepad	SDL_GetGamepadAppleSFSymbolsNameForAxis	generated
-SDL_gpu	SDL_GPUSupportsShaderFormats	left out: the GPU API comes in the next part
-SDL_gpu	SDL_GPUSupportsProperties	left out: the GPU API comes in the next part
-SDL_gpu	SDL_CreateGPUDevice	left out: the GPU API comes in the next part
-SDL_gpu	SDL_CreateGPUDeviceWithProperties	left out: the GPU API comes in the next part
-SDL_gpu	SDL_DestroyGPUDevice	left out: the GPU API comes in the next part
-SDL_gpu	SDL_GetNumGPUDrivers	left out: the GPU API comes in the next part
-SDL_gpu	SDL_GetGPUDriver	left out: the GPU API comes in the next part
-SDL_gpu	SDL_GetGPUDeviceDriver	left out: the GPU API comes in the next part
-SDL_gpu	SDL_GetGPUShaderFormats	left out: the GPU API comes in the next part
-SDL_gpu	SDL_GetGPUDeviceProperties	left out: the GPU API comes in the next part
-SDL_gpu	SDL_CreateGPUComputePipeline	left out: the GPU API comes in the next part
-SDL_gpu	SDL_CreateGPUGraphicsPipeline	left out: the GPU API comes in the next part
-SDL_gpu	SDL_CreateGPUSampler	left out: the GPU API comes in the next part
-SDL_gpu	SDL_CreateGPUShader	left out: the GPU API comes in the next part
-SDL_gpu	SDL_CreateGPUTexture	left out: the GPU API comes in the next part
-SDL_gpu	SDL_CreateGPUBuffer	left out: the GPU API comes in the next part
-SDL_gpu	SDL_CreateGPUTransferBuffer	left out: the GPU API comes in the next part
-SDL_gpu	SDL_SetGPUBufferName	left out: the GPU API comes in the next part
-SDL_gpu	SDL_SetGPUTextureName	left out: the GPU API comes in the next part
-SDL_gpu	SDL_InsertGPUDebugLabel	left out: the GPU API comes in the next part
-SDL_gpu	SDL_PushGPUDebugGroup	left out: the GPU API comes in the next part
-SDL_gpu	SDL_PopGPUDebugGroup	left out: the GPU API comes in the next part
-SDL_gpu	SDL_ReleaseGPUTexture	left out: the GPU API comes in the next part
-SDL_gpu	SDL_ReleaseGPUSampler	left out: the GPU API comes in the next part
-SDL_gpu	SDL_ReleaseGPUBuffer	left out: the GPU API comes in the next part
-SDL_gpu	SDL_ReleaseGPUTransferBuffer	left out: the GPU API comes in the next part
-SDL_gpu	SDL_ReleaseGPUComputePipeline	left out: the GPU API comes in the next part
-SDL_gpu	SDL_ReleaseGPUShader	left out: the GPU API comes in the next part
-SDL_gpu	SDL_ReleaseGPUGraphicsPipeline	left out: the GPU API comes in the next part
-SDL_gpu	SDL_AcquireGPUCommandBuffer	left out: the GPU API comes in the next part
-SDL_gpu	SDL_PushGPUVertexUniformData	left out: the GPU API comes in the next part
-SDL_gpu	SDL_PushGPUFragmentUniformData	left out: the GPU API comes in the next part
-SDL_gpu	SDL_PushGPUComputeUniformData	left out: the GPU API comes in the next part
-SDL_gpu	SDL_BeginGPURenderPass	left out: the GPU API comes in the next part
-SDL_gpu	SDL_BindGPUGraphicsPipeline	left out: the GPU API comes in the next part
-SDL_gpu	SDL_SetGPUViewport	left out: the GPU API comes in the next part
-SDL_gpu	SDL_SetGPUScissor	left out: the GPU API comes in the next part
-SDL_gpu	SDL_SetGPUBlendConstants	left out: the GPU API comes in the next part
-SDL_gpu	SDL_SetGPUStencilReference	left out: the GPU API comes in the next part
-SDL_gpu	SDL_BindGPUVertexBuffers	left out: the GPU API comes in the next part
-SDL_gpu	SDL_BindGPUIndexBuffer	left out: the GPU API comes in the next part
-SDL_gpu	SDL_BindGPUVertexSamplers	left out: the GPU API comes in the next part
-SDL_gpu	SDL_BindGPUVertexStorageTextures	left out: the GPU API comes in the next part
-SDL_gpu	SDL_BindGPUVertexStorageBuffers	left out: the GPU API comes in the next part
-SDL_gpu	SDL_BindGPUFragmentSamplers	left out: the GPU API comes in the next part
-SDL_gpu	SDL_BindGPUFragmentStorageTextures	left out: the GPU API comes in the next part
-SDL_gpu	SDL_BindGPUFragmentStorageBuffers	left out: the GPU API comes in the next part
-SDL_gpu	SDL_DrawGPUIndexedPrimitives	left out: the GPU API comes in the next part
-SDL_gpu	SDL_DrawGPUPrimitives	left out: the GPU API comes in the next part
-SDL_gpu	SDL_DrawGPUPrimitivesIndirect	left out: the GPU API comes in the next part
-SDL_gpu	SDL_DrawGPUIndexedPrimitivesIndirect	left out: the GPU API comes in the next part
-SDL_gpu	SDL_EndGPURenderPass	left out: the GPU API comes in the next part
-SDL_gpu	SDL_BeginGPUComputePass	left out: the GPU API comes in the next part
-SDL_gpu	SDL_BindGPUComputePipeline	left out: the GPU API comes in the next part
-SDL_gpu	SDL_BindGPUComputeSamplers	left out: the GPU API comes in the next part
-SDL_gpu	SDL_BindGPUComputeStorageTextures	left out: the GPU API comes in the next part
-SDL_gpu	SDL_BindGPUComputeStorageBuffers	left out: the GPU API comes in the next part
-SDL_gpu	SDL_DispatchGPUCompute	left out: the GPU API comes in the next part
-SDL_gpu	SDL_DispatchGPUComputeIndirect	left out: the GPU API comes in the next part
-SDL_gpu	SDL_EndGPUComputePass	left out: the GPU API comes in the next part
-SDL_gpu	SDL_MapGPUTransferBuffer	left out: the GPU API comes in the next part
-SDL_gpu	SDL_UnmapGPUTransferBuffer	left out: the GPU API comes in the next part
-SDL_gpu	SDL_BeginGPUCopyPass	left out: the GPU API comes in the next part
-SDL_gpu	SDL_UploadToGPUTexture	left out: the GPU API comes in the next part
-SDL_gpu	SDL_UploadToGPUBuffer	left out: the GPU API comes in the next part
-SDL_gpu	SDL_CopyGPUTextureToTexture	left out: the GPU API comes in the next part
-SDL_gpu	SDL_CopyGPUBufferToBuffer	left out: the GPU API comes in the next part
-SDL_gpu	SDL_DownloadFromGPUTexture	left out: the GPU API comes in the next part
-SDL_gpu	SDL_DownloadFromGPUBuffer	left out: the GPU API comes in the next part
-SDL_gpu	SDL_EndGPUCopyPass	left out: the GPU API comes in the next part
-SDL_gpu	SDL_GenerateMipmapsForGPUTexture	left out: the GPU API comes in the next part
-SDL_gpu	SDL_BlitGPUTexture	left out: the GPU API comes in the next part
-SDL_gpu	SDL_WindowSupportsGPUSwapchainComposition	left out: the GPU API comes in the next part
-SDL_gpu	SDL_WindowSupportsGPUPresentMode	left out: the GPU API comes in the next part
-SDL_gpu	SDL_ClaimWindowForGPUDevice	left out: the GPU API comes in the next part
-SDL_gpu	SDL_ReleaseWindowFromGPUDevice	left out: the GPU API comes in the next part
-SDL_gpu	SDL_SetGPUSwapchainParameters	left out: the GPU API comes in the next part
-SDL_gpu	SDL_SetGPUAllowedFramesInFlight	left out: the GPU API comes in the next part
-SDL_gpu	SDL_GetGPUSwapchainTextureFormat	left out: the GPU API comes in the next part
-SDL_gpu	SDL_AcquireGPUSwapchainTexture	left out: the GPU API comes in the next part
-SDL_gpu	SDL_WaitForGPUSwapchain	left out: the GPU API comes in the next part
-SDL_gpu	SDL_WaitAndAcquireGPUSwapchainTexture	left out: the GPU API comes in the next part
-SDL_gpu	SDL_SubmitGPUCommandBuffer	left out: the GPU API comes in the next part
-SDL_gpu	SDL_SubmitGPUCommandBufferAndAcquireFence	left out: the GPU API comes in the next part
-SDL_gpu	SDL_CancelGPUCommandBuffer	left out: the GPU API comes in the next part
-SDL_gpu	SDL_WaitForGPUIdle	left out: the GPU API comes in the next part
-SDL_gpu	SDL_WaitForGPUFences	left out: the GPU API comes in the next part
-SDL_gpu	SDL_QueryGPUFence	left out: the GPU API comes in the next part
-SDL_gpu	SDL_ReleaseGPUFence	left out: the GPU API comes in the next part
-SDL_gpu	SDL_GPUTextureFormatTexelBlockSize	left out: the GPU API comes in the next part
-SDL_gpu	SDL_GPUTextureSupportsFormat	left out: the GPU API comes in the next part
-SDL_gpu	SDL_GPUTextureSupportsSampleCount	left out: the GPU API comes in the next part
-SDL_gpu	SDL_CalculateGPUTextureFormatSize	left out: the GPU API comes in the next part
-SDL_gpu	SDL_GetPixelFormatFromGPUTextureFormat	left out: the GPU API comes in the next part
-SDL_gpu	SDL_GetGPUTextureFormatFromPixelFormat	left out: the GPU API comes in the next part
-SDL_gpu	SDL_GDKSuspendGPU	left out: the GPU API comes in the next part
-SDL_gpu	SDL_GDKResumeGPU	left out: the GPU API comes in the next part
+SDL_gpu	SDL_GPUSupportsShaderFormats	generated
+SDL_gpu	SDL_GPUSupportsProperties	generated
+SDL_gpu	SDL_CreateGPUDevice	generated
+SDL_gpu	SDL_CreateGPUDeviceWithProperties	generated
+SDL_gpu	SDL_DestroyGPUDevice	left out: the object releases itself when it goes (or with close())
+SDL_gpu	SDL_GetNumGPUDrivers	generated
+SDL_gpu	SDL_GetGPUDriver	generated
+SDL_gpu	SDL_GetGPUDeviceDriver	generated
+SDL_gpu	SDL_GetGPUShaderFormats	generated
+SDL_gpu	SDL_GetGPUDeviceProperties	generated
+SDL_gpu	SDL_CreateGPUComputePipeline	generated
+SDL_gpu	SDL_CreateGPUGraphicsPipeline	generated
+SDL_gpu	SDL_CreateGPUSampler	generated
+SDL_gpu	SDL_CreateGPUShader	generated
+SDL_gpu	SDL_CreateGPUTexture	generated
+SDL_gpu	SDL_CreateGPUBuffer	generated
+SDL_gpu	SDL_CreateGPUTransferBuffer	hand-written (src/special.cpp)
+SDL_gpu	SDL_SetGPUBufferName	generated
+SDL_gpu	SDL_SetGPUTextureName	generated
+SDL_gpu	SDL_InsertGPUDebugLabel	generated
+SDL_gpu	SDL_PushGPUDebugGroup	generated
+SDL_gpu	SDL_PopGPUDebugGroup	generated
+SDL_gpu	SDL_ReleaseGPUTexture	left out: the object releases itself when it goes (or with close())
+SDL_gpu	SDL_ReleaseGPUSampler	left out: the object releases itself when it goes (or with close())
+SDL_gpu	SDL_ReleaseGPUBuffer	left out: the object releases itself when it goes (or with close())
+SDL_gpu	SDL_ReleaseGPUTransferBuffer	left out: the object releases itself when it goes (or with close())
+SDL_gpu	SDL_ReleaseGPUComputePipeline	left out: the object releases itself when it goes (or with close())
+SDL_gpu	SDL_ReleaseGPUShader	left out: the object releases itself when it goes (or with close())
+SDL_gpu	SDL_ReleaseGPUGraphicsPipeline	left out: the object releases itself when it goes (or with close())
+SDL_gpu	SDL_AcquireGPUCommandBuffer	generated
+SDL_gpu	SDL_PushGPUVertexUniformData	generated
+SDL_gpu	SDL_PushGPUFragmentUniformData	generated
+SDL_gpu	SDL_PushGPUComputeUniformData	generated
+SDL_gpu	SDL_BeginGPURenderPass	generated
+SDL_gpu	SDL_BindGPUGraphicsPipeline	generated
+SDL_gpu	SDL_SetGPUViewport	generated
+SDL_gpu	SDL_SetGPUScissor	generated
+SDL_gpu	SDL_SetGPUBlendConstants	generated
+SDL_gpu	SDL_SetGPUStencilReference	generated
+SDL_gpu	SDL_BindGPUVertexBuffers	generated
+SDL_gpu	SDL_BindGPUIndexBuffer	generated
+SDL_gpu	SDL_BindGPUVertexSamplers	generated
+SDL_gpu	SDL_BindGPUVertexStorageTextures	generated
+SDL_gpu	SDL_BindGPUVertexStorageBuffers	generated
+SDL_gpu	SDL_BindGPUFragmentSamplers	generated
+SDL_gpu	SDL_BindGPUFragmentStorageTextures	generated
+SDL_gpu	SDL_BindGPUFragmentStorageBuffers	generated
+SDL_gpu	SDL_DrawGPUIndexedPrimitives	generated
+SDL_gpu	SDL_DrawGPUPrimitives	generated
+SDL_gpu	SDL_DrawGPUPrimitivesIndirect	generated
+SDL_gpu	SDL_DrawGPUIndexedPrimitivesIndirect	generated
+SDL_gpu	SDL_EndGPURenderPass	generated
+SDL_gpu	SDL_BeginGPUComputePass	generated
+SDL_gpu	SDL_BindGPUComputePipeline	generated
+SDL_gpu	SDL_BindGPUComputeSamplers	generated
+SDL_gpu	SDL_BindGPUComputeStorageTextures	generated
+SDL_gpu	SDL_BindGPUComputeStorageBuffers	generated
+SDL_gpu	SDL_DispatchGPUCompute	generated
+SDL_gpu	SDL_DispatchGPUComputeIndirect	generated
+SDL_gpu	SDL_EndGPUComputePass	generated
+SDL_gpu	SDL_MapGPUTransferBuffer	hand-written (src/special.cpp)
+SDL_gpu	SDL_UnmapGPUTransferBuffer	generated
+SDL_gpu	SDL_BeginGPUCopyPass	generated
+SDL_gpu	SDL_UploadToGPUTexture	generated
+SDL_gpu	SDL_UploadToGPUBuffer	generated
+SDL_gpu	SDL_CopyGPUTextureToTexture	generated
+SDL_gpu	SDL_CopyGPUBufferToBuffer	generated
+SDL_gpu	SDL_DownloadFromGPUTexture	generated
+SDL_gpu	SDL_DownloadFromGPUBuffer	generated
+SDL_gpu	SDL_EndGPUCopyPass	generated
+SDL_gpu	SDL_GenerateMipmapsForGPUTexture	generated
+SDL_gpu	SDL_BlitGPUTexture	generated
+SDL_gpu	SDL_WindowSupportsGPUSwapchainComposition	generated
+SDL_gpu	SDL_WindowSupportsGPUPresentMode	generated
+SDL_gpu	SDL_ClaimWindowForGPUDevice	hand-written (src/special.cpp)
+SDL_gpu	SDL_ReleaseWindowFromGPUDevice	hand-written (src/special.cpp)
+SDL_gpu	SDL_SetGPUSwapchainParameters	generated
+SDL_gpu	SDL_SetGPUAllowedFramesInFlight	generated
+SDL_gpu	SDL_GetGPUSwapchainTextureFormat	generated
+SDL_gpu	SDL_AcquireGPUSwapchainTexture	hand-written (src/special.cpp)
+SDL_gpu	SDL_WaitForGPUSwapchain	generated
+SDL_gpu	SDL_WaitAndAcquireGPUSwapchainTexture	hand-written (src/special.cpp)
+SDL_gpu	SDL_SubmitGPUCommandBuffer	generated
+SDL_gpu	SDL_SubmitGPUCommandBufferAndAcquireFence	hand-written (src/special.cpp)
+SDL_gpu	SDL_CancelGPUCommandBuffer	generated
+SDL_gpu	SDL_WaitForGPUIdle	generated
+SDL_gpu	SDL_WaitForGPUFences	generated
+SDL_gpu	SDL_QueryGPUFence	generated
+SDL_gpu	SDL_ReleaseGPUFence	left out: the object releases itself when it goes (or with close())
+SDL_gpu	SDL_GPUTextureFormatTexelBlockSize	generated
+SDL_gpu	SDL_GPUTextureSupportsFormat	generated
+SDL_gpu	SDL_GPUTextureSupportsSampleCount	generated
+SDL_gpu	SDL_CalculateGPUTextureFormatSize	generated
+SDL_gpu	SDL_GetPixelFormatFromGPUTextureFormat	generated
+SDL_gpu	SDL_GetGPUTextureFormatFromPixelFormat	generated
+SDL_gpu	SDL_GDKSuspendGPU	left out: Xbox only
+SDL_gpu	SDL_GDKResumeGPU	left out: Xbox only
 SDL_guid	SDL_GUIDToString	hand-written (src/special.cpp)
 SDL_guid	SDL_StringToGUID	generated
 SDL_haptic	SDL_GetHaptics	generated
@@ -695,8 +695,8 @@ SDL_render	SDL_GetRenderDriver	generated
 SDL_render	SDL_CreateWindowAndRenderer	hand-written (src/special.cpp)
 SDL_render	SDL_CreateRenderer	generated
 SDL_render	SDL_CreateRendererWithProperties	generated
-SDL_render	SDL_CreateGPURenderer	left out: GPU part
-SDL_render	SDL_GetGPURendererDevice	left out: GPU part
+SDL_render	SDL_CreateGPURenderer	generated
+SDL_render	SDL_GetGPURendererDevice	generated
 SDL_render	SDL_CreateSoftwareRenderer	generated
 SDL_render	SDL_GetRenderer	generated
 SDL_render	SDL_GetRenderWindow	generated
@@ -788,10 +788,10 @@ SDL_render	SDL_RenderDebugText	generated
 SDL_render	SDL_RenderDebugTextFormat	hand-written (src/special.cpp)
 SDL_render	SDL_SetDefaultTextureScaleMode	generated
 SDL_render	SDL_GetDefaultTextureScaleMode	generated
-SDL_render	SDL_CreateGPURenderState	left out: GPU part
-SDL_render	SDL_SetGPURenderStateFragmentUniforms	left out: GPU part
-SDL_render	SDL_SetGPURenderState	left out: GPU part
-SDL_render	SDL_DestroyGPURenderState	left out: GPU part
+SDL_render	SDL_CreateGPURenderState	generated
+SDL_render	SDL_SetGPURenderStateFragmentUniforms	generated
+SDL_render	SDL_SetGPURenderState	generated
+SDL_render	SDL_DestroyGPURenderState	left out: the object releases itself when it goes (or with close())
 SDL_sensor	SDL_GetSensors	generated
 SDL_sensor	SDL_GetSensorNameForID	generated
 SDL_sensor	SDL_GetSensorTypeForID	generated

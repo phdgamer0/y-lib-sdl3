@@ -13,7 +13,7 @@ log 0 true careful
 true
 found input.ymm
 property only
-["core.ymm", "input.ymm"]
+["color.frag.spv", "scale.comp.spv", "tri.vert.spv"]
 true true
 true true
 true
