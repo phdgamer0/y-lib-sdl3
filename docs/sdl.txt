@@ -14,7 +14,7 @@ FUNCTION: SDL.get_silence_value_for_format(format: int) -> int
     Get the appropriate memset value for silencing an audio format. format: the audio data format to query. Returns a byte value that can be passed to memset. [SDL: SDL_GetSilenceValueForFormat]
 
 ----------------------------------------------------------------------------
-FUNCTION: SDL.compose_custom_blend_mode(srcColorFactor: int, dstColorFactor: int, colorOperation: int, srcAlphaFactor: int, dstAlphaFactor: int, alphaOperation: int) -> int
+FUNCTION: SDL.compose_custom_blend_mode(src_color_factor: int, dst_color_factor: int, color_operation: int, src_alpha_factor: int, dst_alpha_factor: int, alpha_operation: int) -> int
     Compose a custom blend mode for renderers. srcColorFactor: the SDL_BlendFactor applied to the red, green, and blue components of the source pixels. dstColorFactor: the SDL_BlendFactor applied to the red, green, and blue components of the destination pixels. colorOperation: the SDL_BlendOperation used to combine the red, green, and blue components of the source and destination pixels. srcAlphaFactor: the SDL_BlendFactor applied to the alpha component of the source pixels. dstAlphaFactor: the SDL_BlendFactor applied to the alpha component of the destination pixels. alphaOperation: the SDL_BlendOperation used to combine the alpha component of the source and destination pixels. Returns an SDL_BlendMode that represents the chosen factors and operations. [SDL: SDL_ComposeCustomBlendMode]
 
 ----------------------------------------------------------------------------
@@ -110,7 +110,7 @@ FUNCTION: SDL.has_event(type: int) -> bool
     Check for the existence of a certain event type in the event queue. type: the type of event to be queried; see SDL_EventType for details. Returns true if events matching `type` are present, or false if events matching `type` are not present. [SDL: SDL_HasEvent]
 
 ----------------------------------------------------------------------------
-FUNCTION: SDL.has_events(minType: int, maxType: int) -> bool
+FUNCTION: SDL.has_events(min_type: int, max_type: int) -> bool
     Check for the existence of certain event types in the event queue. minType: the low end of event type to be queried, inclusive; see SDL_EventType for details. maxType: the high end of event type to be queried, inclusive; see SDL_EventType for details. Returns true if events with type >= `minType` and <= `maxType` are present, or false if not. [SDL: SDL_HasEvents]
 
 ----------------------------------------------------------------------------
@@ -118,7 +118,7 @@ FUNCTION: SDL.flush_event(type: int) -> None
     Clear events of a specific type from the event queue. type: the type of event to be cleared; see SDL_EventType for details. [SDL: SDL_FlushEvent]
 
 ----------------------------------------------------------------------------
-FUNCTION: SDL.flush_events(minType: int, maxType: int) -> None
+FUNCTION: SDL.flush_events(min_type: int, max_type: int) -> None
     Clear events of a range of types from the event queue. minType: the low end of event type to be cleared, inclusive; see SDL_EventType for details. maxType: the high end of event type to be cleared, inclusive; see SDL_EventType for details. [SDL: SDL_FlushEvents]
 
 ----------------------------------------------------------------------------
@@ -190,7 +190,7 @@ FUNCTION: SDL.gpu_texture_format_from_pixel_format(format: int) -> int
     Get the GPU texture format corresponding to an SDL pixel format. format: a pixel format. Returns the corresponding GPU texture format, or SDL_GPU_TEXTUREFORMAT_INVALID if there is no corresponding GPU texture format. [SDL: SDL_GetGPUTextureFormatFromPixelFormat]
 
 ----------------------------------------------------------------------------
-FUNCTION: SDL.string_to_guid(pchGUID: str | None) -> GUID
+FUNCTION: SDL.string_to_guid(pch_guid: str | None) -> GUID
     Convert a GUID string into a SDL_GUID structure. pchGUID: string containing an ASCII representation of a GUID. Returns a SDL_GUID structure. [SDL: SDL_StringToGUID]
 
 ----------------------------------------------------------------------------
@@ -254,11 +254,11 @@ FUNCTION: SDL.get_pixel_format_name(format: int) -> str | None
     Get the human readable name of a pixel format. format: the pixel format to query. Returns the human readable name of the specified pixel format or "SDL_PIXELFORMAT_UNKNOWN" if the format isn't recognized. [SDL: SDL_GetPixelFormatName]
 
 ----------------------------------------------------------------------------
-FUNCTION: SDL.get_masks_for_pixel_format(format: int, bpp?: any, Rmask?: any, Gmask?: any, Bmask?: any, Amask?: any) -> None
+FUNCTION: SDL.get_masks_for_pixel_format(format: int, bpp?: any, rmask?: any, gmask?: any, bmask?: any, amask?: any) -> None
     Convert one of the enumerated pixel formats to a bpp value and RGBA masks. format: one of the SDL_PixelFormat values. bpp: a bits per pixel value; usually 15, 16, or 32. Rmask: a pointer filled in with the red mask for the format. Gmask: a pointer filled in with the green mask for the format. Bmask: a pointer filled in with the blue mask for the format. Amask: a pointer filled in with the alpha mask for the format. Returns true on success or false on failure; call SDL_GetError() for more information. [SDL: SDL_GetMasksForPixelFormat]
 
 ----------------------------------------------------------------------------
-FUNCTION: SDL.get_pixel_format_for_masks(bpp: int, Rmask: int, Gmask: int, Bmask: int, Amask: int) -> int
+FUNCTION: SDL.get_pixel_format_for_masks(bpp: int, rmask: int, gmask: int, bmask: int, amask: int) -> int
     Convert a bpp value and RGBA masks to an enumerated pixel format. bpp: a bits per pixel value; usually 15, 16, or 32. Rmask: the red mask for the format. Gmask: the green mask for the format. Bmask: the blue mask for the format. Amask: the alpha mask for the format. Returns the SDL_PixelFormat value corresponding to the format masks, or SDL_PIXELFORMAT_UNKNOWN if there isn't a match. [SDL: SDL_GetPixelFormatForMasks]
 
 ----------------------------------------------------------------------------
@@ -314,7 +314,7 @@ FUNCTION: SDL.get_sandbox() -> int
     Get the application sandbox environment, if any. Returns the application sandbox environment or SDL_SANDBOX_NONE if the application is not running in a sandbox environment. [SDL: SDL_GetSandbox]
 
 ----------------------------------------------------------------------------
-FUNCTION: SDL.get_date_time_locale_preferences(dateFormat?: any, timeFormat?: any) -> None
+FUNCTION: SDL.get_date_time_locale_preferences(date_format?: any, time_format?: any) -> None
     Gets the current preferred date and time format for the system locale. dateFormat: a pointer to the SDL_DateFormat to hold the returned date format, may be NULL. timeFormat: a pointer to the SDL_TimeFormat to hold the returned time format, may be NULL. Returns true on success or false on failure; call SDL_GetError() for more information. [SDL: SDL_GetDateTimeLocalePreferences]
 
 ----------------------------------------------------------------------------
@@ -322,7 +322,7 @@ FUNCTION: SDL.get_current_time(ticks?: any) -> None
     Gets the current value of the system realtime clock in nanoseconds since Jan 1, 1970 in Universal Coordinated Time (UTC). ticks: the SDL_Time to hold the returned tick count. Returns true on success or false on failure; call SDL_GetError() for more information. [SDL: SDL_GetCurrentTime]
 
 ----------------------------------------------------------------------------
-FUNCTION: SDL.time_to_date_time(ticks: int, dt: any, localTime: bool) -> None
+FUNCTION: SDL.time_to_date_time(ticks: int, dt: any, local_time: bool) -> None
     Converts an SDL_Time in nanoseconds since the epoch to a calendar time in the SDL_DateTime format. ticks: the SDL_Time to be converted. dt: the resulting SDL_DateTime. localTime: the resulting SDL_DateTime will be expressed in local time if true, otherwise it will be in Universal Coordinated Time (UTC). Returns true on success or false on failure; call SDL_GetError() for more information. [SDL: SDL_TimeToDateTime]
 
 ----------------------------------------------------------------------------
@@ -330,11 +330,11 @@ FUNCTION: SDL.date_time_to_time(dt: DateTime | vector | list | None, ticks?: any
     Converts a calendar time to an SDL_Time in nanoseconds since the epoch. dt: the source SDL_DateTime. ticks: the resulting SDL_Time. Returns true on success or false on failure; call SDL_GetError() for more information. [SDL: SDL_DateTimeToTime]
 
 ----------------------------------------------------------------------------
-FUNCTION: SDL.time_to_windows(ticks: int, dwLowDateTime?: any, dwHighDateTime?: any) -> None
+FUNCTION: SDL.time_to_windows(ticks: int, dw_low_date_time?: any, dw_high_date_time?: any) -> None
     Converts an SDL time into a Windows FILETIME (100-nanosecond intervals since January 1, 1601). ticks: the time to convert. dwLowDateTime: a pointer filled in with the low portion of the Windows FILETIME value. dwHighDateTime: a pointer filled in with the high portion of the Windows FILETIME value. [SDL: SDL_TimeToWindows]
 
 ----------------------------------------------------------------------------
-FUNCTION: SDL.time_from_windows(dwLowDateTime: int, dwHighDateTime: int) -> int
+FUNCTION: SDL.time_from_windows(dw_low_date_time: int, dw_high_date_time: int) -> int
     Converts a Windows FILETIME (100-nanosecond intervals since January 1, 1601) to an SDL time. dwLowDateTime: the low portion of the Windows FILETIME value. dwHighDateTime: the high portion of the Windows FILETIME value. Returns the converted SDL time. [SDL: SDL_TimeFromWindows]
 
 ----------------------------------------------------------------------------
@@ -446,7 +446,7 @@ FUNCTION: SDL.wait_event(event?: any) -> Event | bool
     Wait indefinitely for the next available event (fills @e and returns true, or returns the Event). [SDL: SDL_WaitEvent]
 
 ----------------------------------------------------------------------------
-FUNCTION: SDL.wait_event_timeout(event: any, timeoutMS: int) -> Event | bool | None
+FUNCTION: SDL.wait_event_timeout(event: any, timeout_ms: int) -> Event | bool | None
     Wait until the timeout for the next available event: with @e it fills it and returns true or false; with None it returns the Event or None. [SDL: SDL_WaitEventTimeout]
 
 ----------------------------------------------------------------------------
@@ -454,7 +454,7 @@ FUNCTION: SDL.pump_events() -> None
     Pump the event loop, gathering events from the input devices. Queued callbacks run here. [SDL: SDL_PumpEvents]
 
 ----------------------------------------------------------------------------
-FUNCTION: SDL.peep_events(events: list[Event] | None, numevents: int, action: int, minType: int, maxType: int) -> list[Event]
+FUNCTION: SDL.peep_events(events: list[Event] | None, numevents: int, action: int, min_type: int, max_type: int) -> list[Event]
     Check the event queue for messages: action GETEVENT or PEEKEVENT returns up to numevents events; ADDEVENT adds the given events (and returns them). [SDL: SDL_PeepEvents]
 
 ----------------------------------------------------------------------------
@@ -1682,11 +1682,11 @@ METHOD: Renderer.clip_enabled() -> bool
     Get whether clipping is enabled on the given render target. renderer: the rendering context. Returns true if clipping is enabled or false if not; call SDL_GetError() for more information. [SDL: SDL_RenderClipEnabled]
 
 
-METHOD: Renderer.set_scale(scaleX: float, scaleY: float) -> None
+METHOD: Renderer.set_scale(scale_x: float, scale_y: float) -> None
     Set the drawing scale for rendering on the current target. renderer: the rendering context. scaleX: the horizontal scaling factor. scaleY: the vertical scaling factor. Returns true on success or false on failure; call SDL_GetError() for more information. [SDL: SDL_SetRenderScale]
 
 
-METHOD: Renderer.scale(scaleX?: any, scaleY?: any) -> None
+METHOD: Renderer.scale(scale_x?: any, scale_y?: any) -> None
     Get the drawing scale for the current target. renderer: the rendering context. scaleX: a pointer filled in with the horizontal scaling factor. scaleY: a pointer filled in with the vertical scaling factor. Returns true on success or false on failure; call SDL_GetError() for more information. [SDL: SDL_GetRenderScale]
 
 
@@ -1714,11 +1714,11 @@ METHOD: Renderer.color_scale(scale?: any) -> None
     Get the color scale used for render operations. renderer: the rendering context. scale: a pointer filled in with the current color scale value. Returns true on success or false on failure; call SDL_GetError() for more information. [SDL: SDL_GetRenderColorScale]
 
 
-METHOD: Renderer.set_draw_blend_mode(blendMode: int) -> None
+METHOD: Renderer.set_draw_blend_mode(blend_mode: int) -> None
     Set the blend mode used for drawing operations. renderer: the rendering context. blendMode: the SDL_BlendMode to use for blending. Returns true on success or false on failure; call SDL_GetError() for more information. [SDL: SDL_SetRenderDrawBlendMode]
 
 
-METHOD: Renderer.draw_blend_mode(blendMode?: any) -> None
+METHOD: Renderer.draw_blend_mode(blend_mode?: any) -> None
     Get the blend mode used for drawing operations. renderer: the rendering context. blendMode: a pointer filled in with the current SDL_BlendMode. Returns true on success or false on failure; call SDL_GetError() for more information. [SDL: SDL_GetRenderDrawBlendMode]
 
 
@@ -1778,7 +1778,7 @@ METHOD: Renderer.draw_texture_9grid(texture: Texture | None, srcrect: FRect | ve
     Perform a scaled copy using the 9-grid algorithm to the current rendering target at subpixel precision. renderer: the renderer which should copy parts of a texture. texture: the source texture. srcrect: the SDL_Rect structure representing the rectangle to be used for the 9-grid, or NULL to use the entire texture. left_width: the width, in pixels, of the left corners in `srcrect`. right_width: the width, in pixels, of the right corners in `srcrect`. top_height: the height, in pixels, of the top corners in `srcrect`. bottom_height: the height, in pixels, of the bottom corners in `srcrect`. scale: the scale used to transform the corner of `srcrect` into the corner of `dstrect`, or 0.0f for an unscaled copy. dstrect: a pointer to the destination rectangle, or NULL for the entire rendering target. Returns true on success or false on failure; call SDL_GetError() for more information. [SDL: SDL_RenderTexture9Grid]
 
 
-METHOD: Renderer.draw_texture_9grid_tiled(texture: Texture | None, srcrect: FRect | vector | list | None, left_width: float, right_width: float, top_height: float, bottom_height: float, scale: float, dstrect: FRect | vector | list | None, tileScale: float) -> None
+METHOD: Renderer.draw_texture_9grid_tiled(texture: Texture | None, srcrect: FRect | vector | list | None, left_width: float, right_width: float, top_height: float, bottom_height: float, scale: float, dstrect: FRect | vector | list | None, tile_scale: float) -> None
     Perform a scaled copy using the 9-grid algorithm to the current rendering target at subpixel precision. renderer: the renderer which should copy parts of a texture. texture: the source texture. srcrect: the SDL_Rect structure representing the rectangle to be used for the 9-grid, or NULL to use the entire texture. left_width: the width, in pixels, of the left corners in `srcrect`. right_width: the width, in pixels, of the right corners in `srcrect`. top_height: the height, in pixels, of the top corners in `srcrect`. bottom_height: the height, in pixels, of the bottom corners in `srcrect`. scale: the scale used to transform the corner of `srcrect` into the corner of `dstrect`, or 0.0f for an unscaled copy. dstrect: a pointer to the destination rectangle, or NULL for the entire rendering target. tileScale: the scale used to transform the borders and center of `srcrect` into the borders and middle of `dstrect`, or 1.0f for an unscaled copy. Returns true on success or false on failure; call SDL_GetError() for more information. [SDL: SDL_RenderTexture9GridTiled]
 
 
@@ -1910,19 +1910,19 @@ METHOD: Texture.alpha_mod_float(alpha?: any) -> None
     Get the additional alpha value multiplied into render copy operations. texture: the texture to query. alpha: a pointer filled in with the current alpha value. Returns true on success or false on failure; call SDL_GetError() for more information. [SDL: SDL_GetTextureAlphaModFloat]
 
 
-METHOD: Texture.set_blend_mode(blendMode: int) -> None
+METHOD: Texture.set_blend_mode(blend_mode: int) -> None
     Set the blend mode for a texture, used by SDL_RenderTexture(). texture: the texture to update. blendMode: the SDL_BlendMode to use for texture blending. Returns true on success or false on failure; call SDL_GetError() for more information. [SDL: SDL_SetTextureBlendMode]
 
 
-METHOD: Texture.blend_mode(blendMode?: any) -> None
+METHOD: Texture.blend_mode(blend_mode?: any) -> None
     Get the blend mode used for texture copy operations. texture: the texture to query. blendMode: a pointer filled in with the current SDL_BlendMode. Returns true on success or false on failure; call SDL_GetError() for more information. [SDL: SDL_GetTextureBlendMode]
 
 
-METHOD: Texture.set_scale_mode(scaleMode: int) -> None
+METHOD: Texture.set_scale_mode(scale_mode: int) -> None
     Set the scale mode used for texture scale operations. texture: the texture to update. scaleMode: the SDL_ScaleMode to use for texture scaling. Returns true on success or false on failure; call SDL_GetError() for more information. [SDL: SDL_SetTextureScaleMode]
 
 
-METHOD: Texture.scale_mode(scaleMode?: any) -> None
+METHOD: Texture.scale_mode(scale_mode?: any) -> None
     Get the scale mode used for texture scale operations. texture: the texture to query. scaleMode: a pointer filled in with the current scale mode. Returns true on success or false on failure; call SDL_GetError() for more information. [SDL: SDL_GetTextureScaleMode]
 
 
@@ -1934,11 +1934,11 @@ METHOD: Texture.update(rect: Rect | list | None, pixels: list[int] | str, pitch:
     Update the given texture rectangle with new pixel data (bytes in the texture's format). [SDL: SDL_UpdateTexture]
 
 
-METHOD: Texture.update_yuv(rect: Rect | list | None, Yplane: list[int] | str, Ypitch: int, Uplane: list[int] | str, Upitch: int, Vplane: list[int] | str, Vpitch: int) -> None
+METHOD: Texture.update_yuv(rect: Rect | list | None, yplane: list[int] | str, ypitch: int, uplane: list[int] | str, upitch: int, vplane: list[int] | str, vpitch: int) -> None
     Update a rectangle within a planar YV12 or IYUV texture with new pixel data. [SDL: SDL_UpdateYUVTexture]
 
 
-METHOD: Texture.update_nv(rect: Rect | list | None, Yplane: list[int] | str, Ypitch: int, UVplane: list[int] | str, UVpitch: int) -> None
+METHOD: Texture.update_nv(rect: Rect | list | None, yplane: list[int] | str, ypitch: int, uvplane: list[int] | str, uvpitch: int) -> None
     Update a rectangle within a planar NV12 or NV21 texture with new pixels. [SDL: SDL_UpdateNVTexture]
 
 
@@ -2086,11 +2086,11 @@ METHOD: Surface.alpha_mod(alpha?: any) -> None
     Get the additional alpha value used in blit operations. surface: the SDL_Surface structure to query. alpha: a pointer filled in with the current alpha value. Returns true on success or false on failure; call SDL_GetError() for more information. [SDL: SDL_GetSurfaceAlphaMod]
 
 
-METHOD: Surface.set_blend_mode(blendMode: int) -> None
+METHOD: Surface.set_blend_mode(blend_mode: int) -> None
     Set the blend mode used for blit operations. surface: the SDL_Surface structure to update. blendMode: the SDL_BlendMode to use for blit blending. Returns true on success or false on failure; call SDL_GetError() for more information. [SDL: SDL_SetSurfaceBlendMode]
 
 
-METHOD: Surface.blend_mode(blendMode?: any) -> None
+METHOD: Surface.blend_mode(blend_mode?: any) -> None
     Get the blend mode used for blit operations. surface: the SDL_Surface structure to query. blendMode: a pointer filled in with the current SDL_BlendMode. Returns true on success or false on failure; call SDL_GetError() for more information. [SDL: SDL_GetSurfaceBlendMode]
 
 
@@ -2114,7 +2114,7 @@ METHOD: Surface.duplicate() -> Surface | None
     Creates a new surface identical to the existing surface. surface: the surface to duplicate. Returns a copy of the surface or NULL on failure; call SDL_GetError() for more information. [SDL: SDL_DuplicateSurface]
 
 
-METHOD: Surface.scale(width: int, height: int, scaleMode: int) -> Surface | None
+METHOD: Surface.scale(width: int, height: int, scale_mode: int) -> Surface | None
     Creates a new surface identical to the existing surface, scaled to the desired size. surface: the surface to duplicate and scale. width: the width of the new surface. height: the height of the new surface. scaleMode: the SDL_ScaleMode to be used. Returns a copy of the surface or NULL on failure; call SDL_GetError() for more information. [SDL: SDL_ScaleSurface]
 
 
@@ -2150,15 +2150,15 @@ METHOD: Surface.blit_unchecked(srcrect: Rect | vector | list | None, dst: Surfac
     Perform low-level surface blitting only. src: the SDL_Surface structure to be copied from. srcrect: the SDL_Rect structure representing the rectangle to be copied, may not be NULL. dst: the SDL_Surface structure that is the blit target. dstrect: the SDL_Rect structure representing the target rectangle in the destination surface, may not be NULL. Returns true on success or false on failure; call SDL_GetError() for more information. [SDL: SDL_BlitSurfaceUnchecked]
 
 
-METHOD: Surface.blit_scaled(srcrect: Rect | vector | list | None, dst: Surface | None, dstrect: Rect | vector | list | None, scaleMode: int) -> None
+METHOD: Surface.blit_scaled(srcrect: Rect | vector | list | None, dst: Surface | None, dstrect: Rect | vector | list | None, scale_mode: int) -> None
     Perform a scaled blit to a destination surface, which may be of a different format. src: the SDL_Surface structure to be copied from. srcrect: the SDL_Rect structure representing the rectangle to be copied, or NULL to copy the entire surface. dst: the SDL_Surface structure that is the blit target. dstrect: the SDL_Rect structure representing the target rectangle in the destination surface, or NULL to fill the entire destination surface. scaleMode: the SDL_ScaleMode to be used. Returns true on success or false on failure; call SDL_GetError() for more information. [SDL: SDL_BlitSurfaceScaled]
 
 
-METHOD: Surface.blit_unchecked_scaled(srcrect: Rect | vector | list | None, dst: Surface | None, dstrect: Rect | vector | list | None, scaleMode: int) -> None
+METHOD: Surface.blit_unchecked_scaled(srcrect: Rect | vector | list | None, dst: Surface | None, dstrect: Rect | vector | list | None, scale_mode: int) -> None
     Perform low-level surface scaled blitting only. src: the SDL_Surface structure to be copied from. srcrect: the SDL_Rect structure representing the rectangle to be copied, may not be NULL. dst: the SDL_Surface structure that is the blit target. dstrect: the SDL_Rect structure representing the target rectangle in the destination surface, may not be NULL. scaleMode: the SDL_ScaleMode to be used. Returns true on success or false on failure; call SDL_GetError() for more information. [SDL: SDL_BlitSurfaceUncheckedScaled]
 
 
-METHOD: Surface.stretch(srcrect: Rect | vector | list | None, dst: Surface | None, dstrect: Rect | vector | list | None, scaleMode: int) -> None
+METHOD: Surface.stretch(srcrect: Rect | vector | list | None, dst: Surface | None, dstrect: Rect | vector | list | None, scale_mode: int) -> None
     Perform a stretched pixel copy from one surface to another. src: the SDL_Surface structure to be copied from. srcrect: the SDL_Rect structure representing the rectangle to be copied, or NULL to copy the entire surface. dst: the SDL_Surface structure that is the blit target. dstrect: the SDL_Rect structure representing the target rectangle in the destination surface, or NULL to fill the entire destination surface. scaleMode: the SDL_ScaleMode to be used. Returns true on success or false on failure; call SDL_GetError() for more information. [SDL: SDL_StretchSurface]
 
 
@@ -2166,11 +2166,11 @@ METHOD: Surface.blit_tiled(srcrect: Rect | vector | list | None, dst: Surface | 
     Perform a tiled blit to a destination surface, which may be of a different format. src: the SDL_Surface structure to be copied from. srcrect: the SDL_Rect structure representing the rectangle to be copied, or NULL to copy the entire surface. dst: the SDL_Surface structure that is the blit target. dstrect: the SDL_Rect structure representing the target rectangle in the destination surface, or NULL to fill the entire surface. Returns true on success or false on failure; call SDL_GetError() for more information. [SDL: SDL_BlitSurfaceTiled]
 
 
-METHOD: Surface.blit_tiled_with_scale(srcrect: Rect | vector | list | None, scale: float, scaleMode: int, dst: Surface | None, dstrect: Rect | vector | list | None) -> None
+METHOD: Surface.blit_tiled_with_scale(srcrect: Rect | vector | list | None, scale: float, scale_mode: int, dst: Surface | None, dstrect: Rect | vector | list | None) -> None
     Perform a scaled and tiled blit to a destination surface, which may be of a different format. src: the SDL_Surface structure to be copied from. srcrect: the SDL_Rect structure representing the rectangle to be copied, or NULL to copy the entire surface. scale: the scale used to transform srcrect into the destination rectangle, e.g. a 32x32 texture with a scale of 2 would fill 64x64 tiles. scaleMode: scale algorithm to be used. dst: the SDL_Surface structure that is the blit target. dstrect: the SDL_Rect structure representing the target rectangle in the destination surface, or NULL to fill the entire surface. Returns true on success or false on failure; call SDL_GetError() for more information. [SDL: SDL_BlitSurfaceTiledWithScale]
 
 
-METHOD: Surface.blit9grid(srcrect: Rect | vector | list | None, left_width: int, right_width: int, top_height: int, bottom_height: int, scale: float, scaleMode: int, dst: Surface | None, dstrect: Rect | vector | list | None) -> None
+METHOD: Surface.blit9grid(srcrect: Rect | vector | list | None, left_width: int, right_width: int, top_height: int, bottom_height: int, scale: float, scale_mode: int, dst: Surface | None, dstrect: Rect | vector | list | None) -> None
     Perform a scaled blit using the 9-grid algorithm to a destination surface, which may be of a different format. src: the SDL_Surface structure to be copied from. srcrect: the SDL_Rect structure representing the rectangle to be used for the 9-grid, or NULL to use the entire surface. left_width: the width, in pixels, of the left corners in `srcrect`. right_width: the width, in pixels, of the right corners in `srcrect`. top_height: the height, in pixels, of the top corners in `srcrect`. bottom_height: the height, in pixels, of the bottom corners in `srcrect`. scale: the scale used to transform the corner of `srcrect` into the corner of `dstrect`, or 0.0f for an unscaled blit. scaleMode: scale algorithm to be used. dst: the SDL_Surface structure that is the blit target. dstrect: the SDL_Rect structure representing the target rectangle in the destination surface, or NULL to fill the entire surface. Returns true on success or false on failure; call SDL_GetError() for more information. [SDL: SDL_BlitSurface9Grid]
 
 
@@ -3202,7 +3202,7 @@ METHOD: Camera.format(spec?: any) -> None
     Get the spec that a camera is using when generating images. camera: opened camera device. spec: the SDL_CameraSpec to be initialized by this function. Returns true on success or false on failure; call SDL_GetError() for more information. [SDL: SDL_GetCameraFormat]
 
 
-METHOD: Camera.acquire_frame(timestampNS?: any) -> Surface | None
+METHOD: Camera.acquire_frame(timestamp_ns?: any) -> Surface | None
     Acquire a frame. camera: opened camera device. timestampNS: a pointer filled in with the frame's timestamp, or 0 on error. Can be NULL. Returns a new frame of video on success, NULL if none is currently available. [SDL: SDL_AcquireCameraFrame]
 
 
@@ -3766,7 +3766,7 @@ METHOD: AsyncIOQueue.result() -> AsyncIOOutcome | None
     Query an async I/O task queue for completed tasks: the next outcome, or None. [SDL: SDL_GetAsyncIOResult]
 
 
-METHOD: AsyncIOQueue.wait_result(timeoutMS: int) -> AsyncIOOutcome | None
+METHOD: AsyncIOQueue.wait_result(timeout_ms: int) -> AsyncIOOutcome | None
     Block until an async I/O task queue has a completed task (-1 waits forever); None on timeout. [SDL: SDL_WaitAsyncIOResult]
 
 
@@ -4522,19 +4522,19 @@ STATIC: Rect.enclosing(points: list[Point] | list | None, clip: Rect | vector | 
     Calculate a minimal rectangle enclosing a set of points. points: an array of SDL_Point structures representing points to be enclosed. count: the number of structures in the `points` array. clip: an SDL_Rect used for clipping or NULL to enclose all points. result: an SDL_Rect structure filled in with the minimal enclosing rectangle. Returns true if any points were enclosed or false if all the points were outside of the clipping rectangle. [SDL: SDL_GetRectEnclosingPoints]
 
 
-METHOD: Rect.has_intersection(B: Rect | vector | list | None) -> bool
+METHOD: Rect.has_intersection(b: Rect | vector | list | None) -> bool
     Determine whether two rectangles intersect. A: an SDL_Rect structure representing the first rectangle. B: an SDL_Rect structure representing the second rectangle. Returns true if there is an intersection, false otherwise. [SDL: SDL_HasRectIntersection]
 
 
-METHOD: Rect.intersection(B: Rect | vector | list | None, result?: any) -> bool
+METHOD: Rect.intersection(b: Rect | vector | list | None, result?: any) -> bool
     Calculate the intersection of two rectangles. A: an SDL_Rect structure representing the first rectangle. B: an SDL_Rect structure representing the second rectangle. result: an SDL_Rect structure filled in with the intersection of rectangles `A` and `B`. Returns true if there is an intersection, false otherwise. [SDL: SDL_GetRectIntersection]
 
 
-METHOD: Rect.union(B: Rect | vector | list | None, result?: any) -> None
+METHOD: Rect.union(b: Rect | vector | list | None, result?: any) -> None
     Calculate the union of two rectangles. A: an SDL_Rect structure representing the first rectangle. B: an SDL_Rect structure representing the second rectangle. result: an SDL_Rect structure filled in with the union of rectangles `A` and `B`. Returns true on success or false on failure; call SDL_GetError() for more information. [SDL: SDL_GetRectUnion]
 
 
-METHOD: Rect.line_intersection(X1?: any, Y1?: any, X2?: any, Y2?: any) -> bool
+METHOD: Rect.line_intersection(x1?: any, y1?: any, x2?: any, y2?: any) -> bool
     Calculate the intersection of a rectangle and line segment. rect: an SDL_Rect structure representing the rectangle to intersect. X1: a pointer to the starting X-coordinate of the line. Y1: a pointer to the starting Y-coordinate of the line. X2: a pointer to the ending X-coordinate of the line. Y2: a pointer to the ending Y-coordinate of the line. Returns true if there is an intersection, false otherwise. [SDL: SDL_GetRectAndLineIntersection]
 
 ----------------------------------------------------------------------------
@@ -4550,19 +4550,19 @@ STATIC: FRect.enclosing(points: list[FPoint] | list | None, clip: FRect | vector
     Calculate a minimal rectangle enclosing a set of points with float precision. points: an array of SDL_FPoint structures representing points to be enclosed. count: the number of structures in the `points` array. clip: an SDL_FRect used for clipping or NULL to enclose all points. result: an SDL_FRect structure filled in with the minimal enclosing rectangle. Returns true if any points were enclosed or false if all the points were outside of the clipping rectangle. [SDL: SDL_GetRectEnclosingPointsFloat]
 
 
-METHOD: FRect.has_intersection(B: FRect | vector | list | None) -> bool
+METHOD: FRect.has_intersection(b: FRect | vector | list | None) -> bool
     Determine whether two rectangles intersect with float precision. A: an SDL_FRect structure representing the first rectangle. B: an SDL_FRect structure representing the second rectangle. Returns true if there is an intersection, false otherwise. [SDL: SDL_HasRectIntersectionFloat]
 
 
-METHOD: FRect.intersection(B: FRect | vector | list | None, result?: any) -> bool
+METHOD: FRect.intersection(b: FRect | vector | list | None, result?: any) -> bool
     Calculate the intersection of two rectangles with float precision. A: an SDL_FRect structure representing the first rectangle. B: an SDL_FRect structure representing the second rectangle. result: an SDL_FRect structure filled in with the intersection of rectangles `A` and `B`. Returns true if there is an intersection, false otherwise. [SDL: SDL_GetRectIntersectionFloat]
 
 
-METHOD: FRect.union(B: FRect | vector | list | None, result?: any) -> None
+METHOD: FRect.union(b: FRect | vector | list | None, result?: any) -> None
     Calculate the union of two rectangles with float precision. A: an SDL_FRect structure representing the first rectangle. B: an SDL_FRect structure representing the second rectangle. result: an SDL_FRect structure filled in with the union of rectangles `A` and `B`. Returns true on success or false on failure; call SDL_GetError() for more information. [SDL: SDL_GetRectUnionFloat]
 
 
-METHOD: FRect.line_intersection(X1?: any, Y1?: any, X2?: any, Y2?: any) -> bool
+METHOD: FRect.line_intersection(x1?: any, y1?: any, x2?: any, y2?: any) -> bool
     Calculate the intersection of a rectangle and line segment with float precision. rect: an SDL_FRect structure representing the rectangle to intersect. X1: a pointer to the starting X-coordinate of the line. Y1: a pointer to the starting Y-coordinate of the line. X2: a pointer to the ending X-coordinate of the line. Y2: a pointer to the ending Y-coordinate of the line. Returns true if there is an intersection, false otherwise. [SDL: SDL_GetRectAndLineIntersectionFloat]
 
 ----------------------------------------------------------------------------
@@ -5114,15 +5114,15 @@ STATIC: Touch.devices() -> list
     Get a list of registered touch devices. count: a pointer filled in with the number of devices returned, may be NULL. Returns a 0 terminated array of touch device IDs or NULL on failure; call SDL_GetError() for more information. This should be freed with SDL_free() when it is no longer needed. [SDL: SDL_GetTouchDevices]
 
 
-STATIC: Touch.device_name(touchID: int) -> str | None
+STATIC: Touch.device_name(touch_id: int) -> str | None
     Get the touch device name as reported from the driver. touchID: the touch device instance ID. Returns touch device name, or NULL on failure; call SDL_GetError() for more information. [SDL: SDL_GetTouchDeviceName]
 
 
-STATIC: Touch.device_type(touchID: int) -> int
+STATIC: Touch.device_type(touch_id: int) -> int
     Get the type of the given touch device. touchID: the ID of a touch device. Returns touch device type. [SDL: SDL_GetTouchDeviceType]
 
 
-STATIC: Touch.fingers(touchID: int) -> list
+STATIC: Touch.fingers(touch_id: int) -> list
     Get a list of active fingers for a given touch device. touchID: the ID of a touch device. count: a pointer filled in with the number of fingers returned, can be NULL. Returns a NULL terminated array of SDL_Finger pointers or NULL on failure; call SDL_GetError() for more information. This is a single allocation that should be freed with SDL_free() when it is no longer needed. [SDL: SDL_GetTouchFingers]
 
 ----------------------------------------------------------------------------

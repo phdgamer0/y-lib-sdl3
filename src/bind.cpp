@@ -48,11 +48,36 @@ static void *adopt(const Value &made, Args &a, Class *c) {
 	return new std::shared_ptr<Res>(*static_cast<std::shared_ptr<Res> *>(c->handleOf(made, a.line, a.col)));
 }
 
+// C parameter names in snake_case: centerX -> center_x, aBpp -> a_bpp, HTTPServer -> http_server, Rmask -> rmask
+static std::string snakeName(const std::string &n) {
+	auto up = [](char c) { return c >= 'A' && c <= 'Z'; };
+	auto lowOrDigit = [](char c) { return (c >= 'a' && c <= 'z') || (c >= '0' && c <= '9'); };
+	std::string o;
+	size_t i = 0;
+	while (i < n.size() && (n[i] == '*' || n[i] == '@')) o += n[i++];
+	size_t start = i;
+	for (; i < n.size(); i++) {
+		char c = n[i];
+		if (!up(c)) { o += c; continue; }
+		size_t run = 0; // capitals right before this one
+		for (size_t k = i; k > start && up(n[k - 1]); k--) run++;
+		bool nextLow = i + 1 < n.size() && n[i + 1] >= 'a' && n[i + 1] <= 'z';
+		if (i > start && (lowOrDigit(n[i - 1]) || (run >= 2 && nextLow))) o += '_';
+		o += (char)(c - 'A' + 'a');
+	}
+	return o;
+}
+static std::vector<Param> snakeParams(std::vector<Param> ps) {
+	for (auto &p : ps) p.name = snakeName(p.name);
+	return ps;
+}
+
 void bindAs(Module &m, const std::string &cname, std::vector<Param> params, const std::string &ret, const std::string &doc, Impl impl) {
 	// a Display object is accepted wherever a display id is
 	for (auto &p : params)
 		if (p.type == "int" && (p.name.find("display") != std::string::npos || p.name == "displayID"))
 			p.type = "Display | int";
+	params = snakeParams(params);
 	auto it = apiMap().find(cname);
 	if (it == apiMap().end()) {
 		m.fn(cname.substr(0, 4) == "SDL_" ? cname.substr(4) : cname, params, ret, doc, impl);
