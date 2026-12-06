@@ -609,11 +609,11 @@ void registerGenerated3(Module &m) {
 		::SDL_RemoveTrayEntry(p0);
 		return Value::None();
 	});
-	bindAs(m, "SDL_InsertTrayEntryAt", {{"menu", "TrayMenu | None"}, {"pos", "int"}, {"label", "str | None"}, {"flags", "int"}}, "TrayEntry | None", "Insert a tray entry at a given position. menu: the menu to append the entry to. pos: the desired position for the new entry. Entries at or following this place will be moved. If pos is -1, the entry is appended. label: the text to be displayed on the entry, in UTF-8 encoding, or NULL for a separator. flags: a combination of flags, some of which are mandatory. Returns the newly created entry, or NULL if pos is out of bounds.", [](Args &a) -> Value {
+	bindAs(m, "SDL_InsertTrayEntryAt", {{"menu", "TrayMenu | None"}, {"pos", "int"}, {"label", "str | None"}, {"*flags", "TrayEntryFlags | list | int"}}, "TrayEntry | None", "Insert a tray entry at a given position. menu: the menu to append the entry to. pos: the desired position for the new entry. Entries at or following this place will be moved. If pos is -1, the entry is appended. label: the text to be displayed on the entry, in UTF-8 encoding, or NULL for a separator. flags: a combination of flags, some of which are mandatory. Returns the newly created entry, or NULL if pos is out of bounds.", [](Args &a) -> Value {
 		ensure(SDL_INIT_VIDEO, "TrayMenu.insert_entry", a.line, a.col);
 		auto *p0 = (SDL_TrayMenu *)ptrOrNull(a.v(0), K_TrayMenu, a.line, a.col);
 		std::string s2 = a.has(2) ? a.s(2) : std::string();
-		auto *r = ::SDL_InsertTrayEntryAt(p0, (int)a.i(1), (a.has(2) ? s2.c_str() : nullptr), (SDL_TrayEntryFlags)a.i(3));
+		auto *r = ::SDL_InsertTrayEntryAt(p0, (int)a.i(1), (a.has(2) ? s2.c_str() : nullptr), (SDL_TrayEntryFlags)a.flags(3, "flags"));
 		if (!r) { return Value::None(); }
 		return borrow(K_TrayEntry, r, handleOf(a.v(0), K_TrayMenu, a.line, a.col));
 	});
@@ -854,17 +854,17 @@ void registerGenerated3(Module &m) {
 		long long r = (long long)::SDL_GetWindowPixelFormat(p0);
 		return Value::Int(r);
 	});
-	bindAs(m, "SDL_CreateWindow", {{"title", "str | None"}, {"w", "int"}, {"h", "int"}, {"flags", "int"}}, "Window | None", "Create a window with the specified dimensions and flags. title: the title of the window, in UTF-8 encoding. w: the width of the window. h: the height of the window. flags: 0, or one or more SDL_WindowFlags OR'd together. Returns the window that was created or NULL on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+	bindAs(m, "SDL_CreateWindow", {{"title", "str | None"}, {"w", "int"}, {"h", "int"}, {"*flags", "WindowFlags | list | int"}}, "Window | None", "Create a window with the specified dimensions and flags. title: the title of the window, in UTF-8 encoding. w: the width of the window. h: the height of the window. flags: 0, or one or more SDL_WindowFlags OR'd together. Returns the window that was created or NULL on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
 		ensure(SDL_INIT_VIDEO, "SDL.Window", a.line, a.col);
 		std::string s0 = a.has(0) ? a.s(0) : std::string();
-		auto *r = ::SDL_CreateWindow((a.has(0) ? s0.c_str() : nullptr), (int)a.i(1), (int)a.i(2), (SDL_WindowFlags)a.i(3));
+		auto *r = ::SDL_CreateWindow((a.has(0) ? s0.c_str() : nullptr), (int)a.i(1), (int)a.i(2), (SDL_WindowFlags)a.flags(3, "flags"));
 		if (!r) { fail("SDL.Window", a.line, a.col); }
 		return own(K_Window, r);
 	});
-	bindAs(m, "SDL_CreatePopupWindow", {{"parent", "Window | None"}, {"offset_x", "int"}, {"offset_y", "int"}, {"w", "int"}, {"h", "int"}, {"flags", "int"}}, "Window | None", "Create a child popup window of the specified parent window. parent: the parent of the window, must not be NULL. offset_x: the x position of the popup window relative to the origin of the parent. offset_y: the y position of the popup window relative to the origin of the parent window. w: the width of the window. h: the height of the window. flags: SDL_WINDOW_TOOLTIP or SDL_WINDOW_POPUP_MENU, and zero or more additional SDL_WindowFlags OR'd together. Returns the window that was created or NULL on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+	bindAs(m, "SDL_CreatePopupWindow", {{"parent", "Window | None"}, {"offset_x", "int"}, {"offset_y", "int"}, {"w", "int"}, {"h", "int"}, {"*flags", "WindowFlags | list | int"}}, "Window | None", "Create a child popup window of the specified parent window. parent: the parent of the window, must not be NULL. offset_x: the x position of the popup window relative to the origin of the parent. offset_y: the y position of the popup window relative to the origin of the parent window. w: the width of the window. h: the height of the window. flags: SDL_WINDOW_TOOLTIP or SDL_WINDOW_POPUP_MENU, and zero or more additional SDL_WindowFlags OR'd together. Returns the window that was created or NULL on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
 		ensure(SDL_INIT_VIDEO, "Window.create_popup", a.line, a.col);
 		auto *p0 = (SDL_Window *)ptrOrNull(a.v(0), K_Window, a.line, a.col);
-		auto *r = ::SDL_CreatePopupWindow(p0, (int)a.i(1), (int)a.i(2), (int)a.i(3), (int)a.i(4), (SDL_WindowFlags)a.i(5));
+		auto *r = ::SDL_CreatePopupWindow(p0, (int)a.i(1), (int)a.i(2), (int)a.i(3), (int)a.i(4), (SDL_WindowFlags)a.flags(5, "flags"));
 		if (!r) { fail("Window.create_popup", a.line, a.col); }
 		return own(K_Window, r);
 	});

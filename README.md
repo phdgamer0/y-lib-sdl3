@@ -71,6 +71,10 @@ Hint and property names are constants of `SDL.Hint` and `SDL.Prop`.
 - Structs (`Rect`, `FRect`, `Point`, `FPoint`, `Color`, `Vertex`, `AudioSpec`, `DisplayMode`, events, ...) are objects
   with snake_case fields (`e.window.window_id`); wherever one is asked, a list or a built-in vector `<x, y>` in field
   order works too.
+- Flags are enum members given one after another, or as a list: `SDL.Window("t", 640, 480, SDL.WindowFlags.RESIZABLE,
+  SDL.WindowFlags.HIGH_PIXEL_DENSITY)`, `SDL.Keyboard.set_mod_state(SDL.Keymod.LSHIFT, SDL.Keymod.LCTRL)`; in GPU dicts
+  `"usage": [SDL.GPUBufferUsage.VERTEX, SDL.GPUBufferUsage.INDEX]`. (To combine flags by hand, y-- spells bitwise or `||`
+  and bitwise and `&&`; single `|` and `&` are logical.)
 - A pointer to a number is a reference: `win.size(@w, @h)`. A pointer to a struct takes an object to fill
   (`display.bounds(rect)`) or a reference that receives a new one (`@rect`).
 - A function that fails raises an IOError with SDL's message (`SDL.Window: ...`, `Surface.from_pixels: ...`).

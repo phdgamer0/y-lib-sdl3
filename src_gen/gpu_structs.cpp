@@ -301,7 +301,7 @@ SDL_GPUColorTargetBlendState GPUColorTargetBlendState_from(const Value &v, Keep 
 	f = field(v, "alpha_blend_op", what, l, c);
 	if (f.type != ValueType::NONE) x.alpha_blend_op = (SDL_GPUBlendOp)num(f, what, "alpha_blend_op", l, c);
 	f = field(v, "color_write_mask", what, l, c);
-	if (f.type != ValueType::NONE) x.color_write_mask = (SDL_GPUColorComponentFlags)num(f, what, "color_write_mask", l, c);
+	if (f.type != ValueType::NONE) x.color_write_mask = (SDL_GPUColorComponentFlags)flagsOf(f, what, l, c);
 	f = field(v, "enable_blend", what, l, c);
 	if (f.type != ValueType::NONE) x.enable_blend = truth(f, what, "enable_blend", l, c);
 	f = field(v, "enable_color_write_mask", what, l, c);
@@ -325,7 +325,7 @@ SDL_GPUShaderCreateInfo GPUShaderCreateInfo_from(const Value &v, Keep &keep, con
 		x.entrypoint = t->c_str();
 	}
 	f = field(v, "format", what, l, c);
-	if (f.type != ValueType::NONE) x.format = (SDL_GPUShaderFormat)num(f, what, "format", l, c);
+	if (f.type != ValueType::NONE) x.format = (SDL_GPUShaderFormat)flagsOf(f, what, l, c);
 	f = field(v, "stage", what, l, c);
 	if (f.type != ValueType::NONE) x.stage = (SDL_GPUShaderStage)num(f, what, "stage", l, c);
 	f = field(v, "num_samplers", what, l, c);
@@ -350,7 +350,7 @@ SDL_GPUTextureCreateInfo GPUTextureCreateInfo_from(const Value &v, Keep &keep, c
 	f = field(v, "format", what, l, c);
 	if (f.type != ValueType::NONE) x.format = (SDL_GPUTextureFormat)num(f, what, "format", l, c);
 	f = field(v, "usage", what, l, c);
-	if (f.type != ValueType::NONE) x.usage = (SDL_GPUTextureUsageFlags)num(f, what, "usage", l, c);
+	if (f.type != ValueType::NONE) x.usage = (SDL_GPUTextureUsageFlags)flagsOf(f, what, l, c);
 	f = field(v, "width", what, l, c);
 	if (f.type != ValueType::NONE) x.width = (Uint32)num(f, what, "width", l, c);
 	f = field(v, "height", what, l, c);
@@ -371,7 +371,7 @@ SDL_GPUBufferCreateInfo GPUBufferCreateInfo_from(const Value &v, Keep &keep, con
 	(void)keep;
 	Value f;
 	f = field(v, "usage", what, l, c);
-	if (f.type != ValueType::NONE) x.usage = (SDL_GPUBufferUsageFlags)num(f, what, "usage", l, c);
+	if (f.type != ValueType::NONE) x.usage = (SDL_GPUBufferUsageFlags)flagsOf(f, what, l, c);
 	f = field(v, "size", what, l, c);
 	if (f.type != ValueType::NONE) x.size = (Uint32)num(f, what, "size", l, c);
 	f = field(v, "props", what, l, c);
@@ -523,7 +523,7 @@ SDL_GPUComputePipelineCreateInfo GPUComputePipelineCreateInfo_from(const Value &
 		x.entrypoint = t->c_str();
 	}
 	f = field(v, "format", what, l, c);
-	if (f.type != ValueType::NONE) x.format = (SDL_GPUShaderFormat)num(f, what, "format", l, c);
+	if (f.type != ValueType::NONE) x.format = (SDL_GPUShaderFormat)flagsOf(f, what, l, c);
 	f = field(v, "num_samplers", what, l, c);
 	if (f.type != ValueType::NONE) x.num_samplers = (Uint32)num(f, what, "num_samplers", l, c);
 	f = field(v, "num_readonly_storage_textures", what, l, c);

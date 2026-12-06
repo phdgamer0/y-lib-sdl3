@@ -164,7 +164,7 @@ Copy a file. oldpath: the old path. newpath: the new path. Returns true on succe
 .PP
 Get information about a filesystem path. path: the path to query. info: a pointer filled in with information about the path, or NULL to check for the existence of a file. Returns true on success or false if the file doesn't exist, or another failure; call SDL_GetError() for more information. [SDL: SDL_GetPathInfo]
 .SH FUNCTION
-.B SDL.glob_directory(path: str | None, pattern: str | None, flags: int) \-> list
+.B SDL.glob_directory(path: str | None, pattern: str | None, flags: GlobFlags | list | int) \-> list
 .PP
 Enumerate a directory tree, filtered by pattern, and return a list. path: the path of the directory to enumerate. pattern: the pattern that files in the directory must match. Can be NULL. flags: `SDL_GLOB_*` bitflags that affect this search. count: on return, will be set to the number of items in the returned array. Can be NULL. Returns an array of strings on success or NULL on failure; call SDL_GetError() for more information. This is a single allocation that should be freed with SDL_free() when it is no longer needed. [SDL: SDL_GlobDirectory]
 .SH FUNCTION
@@ -208,7 +208,7 @@ Check to see if devices may have been added or removed. Returns a change counter
 .PP
 Start or stop a BLE scan on iOS and tvOS to pair Steam Controllers. active: true to start the scan, false to stop the scan. [SDL: SDL_hid_ble_scan]
 .SH FUNCTION
-.B SDL.was_init(flags: int) \-> int
+.B SDL.was_init(*flags: InitFlags | list | int) \-> int
 .PP
 Get a mask of the specified subsystems which are currently initialized. flags: any of the flags used by SDL_Init(); see SDL_Init for details. Returns a mask of all initialized subsystems if `flags` is 0, otherwise it returns the initialization status of the specified subsystems. [SDL: SDL_WasInit]
 .SH FUNCTION
@@ -236,7 +236,7 @@ Save all the data into a file path. file: the path to write all available data i
 .PP
 Report the user's preferred locale. count: a pointer filled in with the number of locales returned, may be NULL. Returns a NULL terminated array of locale pointers, or NULL on failure; call SDL_GetError() for more information. This is a single allocation that should be freed with SDL_free() when it is no longer needed. [SDL: SDL_GetPreferredLocales]
 .SH FUNCTION
-.B SDL.show_simple_message_box(flags: int, title: str | None, message: str | None, window: Window | None) \-> None
+.B SDL.show_simple_message_box(flags: MessageBoxFlags | list | int, title: str | None, message: str | None, window: Window | None) \-> None
 .PP
 Display a simple modal message box. flags: an SDL_MessageBoxFlags value. title: UTF\-8 title text. message: UTF\-8 message text. window: the parent window, or NULL for no parent. Returns true on success or false on failure; call SDL_GetError() for more information. [SDL: SDL_ShowSimpleMessageBox]
 .SH FUNCTION
@@ -1200,7 +1200,7 @@ GlobFlags Members: CASEINSENSITIVE = 1
 .PP
 A window (SDL_CreateWindow). Destroyed when the last reference and every renderer of it are gone. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 .SH CONSTRUCTOR
-.B SDL.Window(title: str | None, w: int, h: int, flags: int) \-> Window
+.B SDL.Window(title: str | None, w: int, h: int, *flags: WindowFlags | list | int) \-> Window
 .PP
 Create a window with the specified dimensions and flags. title: the title of the window, in UTF\-8 encoding. w: the width of the window. h: the height of the window. flags: 0, or one or more SDL_WindowFlags OR'd together. Returns the window that was created or NULL on failure; call SDL_GetError() for more information. [SDL: SDL_CreateWindow]
 .SH STATIC
@@ -1320,7 +1320,7 @@ Query the display mode to use when a window is visible at fullscreen. window: th
 .PP
 Get the pixel format associated with the window. window: the window to query. Returns the pixel format of the window on success or SDL_PIXELFORMAT_UNKNOWN on failure; call SDL_GetError() for more information. [SDL: SDL_GetWindowPixelFormat]
 .SH METHOD
-.B Window.create_popup(offset_x: int, offset_y: int, w: int, h: int, flags: int) \-> Window | None
+.B Window.create_popup(offset_x: int, offset_y: int, w: int, h: int, *flags: WindowFlags | list | int) \-> Window | None
 .PP
 Create a child popup window of the specified parent window. parent: the parent of the window, must not be NULL. offset_x: the x position of the popup window relative to the origin of the parent. offset_y: the y position of the popup window relative to the origin of the parent window. w: the width of the window. h: the height of the window. flags: SDL_WINDOW_TOOLTIP or SDL_WINDOW_POPUP_MENU, and zero or more additional SDL_WindowFlags OR'd together. Returns the window that was created or NULL on failure; call SDL_GetError() for more information. [SDL: SDL_CreatePopupWindow]
 .SH METHOD
@@ -3452,7 +3452,7 @@ Get information about a filesystem path in a storage container. storage: a stora
 .PP
 Queries the remaining space in a storage container. storage: a storage container to query. Returns the amount of remaining space, in bytes. [SDL: SDL_GetStorageSpaceRemaining]
 .SH METHOD
-.B Storage.glob_directory(path: str | None, pattern: str | None, flags: int) \-> list
+.B Storage.glob_directory(path: str | None, pattern: str | None, flags: GlobFlags | list | int) \-> list
 .PP
 Enumerate a directory tree, filtered by pattern, and return a list. storage: a storage container. path: the path of the directory to enumerate, or NULL for the root. pattern: the pattern that files in the directory must match. Can be NULL. flags: `SDL_GLOB_*` bitflags that affect this search. count: on return, will be set to the number of items in the returned array. Can be NULL. Returns an array of strings on success or NULL on failure; call SDL_GetError() for more information. The caller should pass the returned pointer to SDL_free when done with it. This is a single allocation that should be freed with SDL_free() when it is no longer needed. [SDL: SDL_GlobStorageDirectory]
 .SH METHOD
@@ -3556,7 +3556,7 @@ Release the resource now. Safe to call twice.
 .PP
 True once the resource was released.
 .SH METHOD
-.B TrayMenu.insert_entry(pos: int, label: str | None, flags: int) \-> TrayEntry | None
+.B TrayMenu.insert_entry(pos: int, label: str | None, *flags: TrayEntryFlags | list | int) \-> TrayEntry | None
 .PP
 Insert a tray entry at a given position. menu: the menu to append the entry to. pos: the desired position for the new entry. Entries at or following this place will be moved. If pos is \-1, the entry is appended. label: the text to be displayed on the entry, in UTF\-8 encoding, or NULL for a separator. flags: a combination of flags, some of which are mandatory. Returns the newly created entry, or NULL if pos is out of bounds. [SDL: SDL_InsertTrayEntryAt]
 .SH METHOD
@@ -3984,11 +3984,11 @@ True once the resource was released.
 .PP
 A GPU device (CreateGPUDevice). Its resources keep it alive; windows it claimed are released from it when it goes. Owns a resource: released by close(), by `delete`, or when the last reference dies.
 .SH CONSTRUCTOR
-.B SDL.GPUDevice(format_flags: int, debug_mode: bool, name: str | None) \-> GPUDevice
+.B SDL.GPUDevice(format_flags: GPUShaderFormat | list | int, debug_mode: bool, name: str | None) \-> GPUDevice
 .PP
 Creates a GPU context. format_flags: a bitflag indicating which shader formats the app is able to provide. debug_mode: enable debug mode properties and validations. name: the preferred GPU driver, or NULL to let SDL pick the optimal driver. Returns a GPU context on success or NULL on failure; call SDL_GetError() for more information. [SDL: SDL_CreateGPUDevice]
 .SH STATIC
-.B GPUDevice.supports_shader_formats(format_flags: int, name: str | None) \-> bool
+.B GPUDevice.supports_shader_formats(format_flags: GPUShaderFormat | list | int, name: str | None) \-> bool
 .PP
 Checks for GPU runtime support. format_flags: a bitflag indicating which shader formats the app is able to provide. name: the preferred GPU driver, or NULL to let SDL pick the optimal driver. Returns true if supported, false otherwise. [SDL: SDL_GPUSupportsShaderFormats]
 .SH STATIC
@@ -4096,7 +4096,7 @@ Blocks the thread until the GPU is completely idle. device: a GPU context. Retur
 .PP
 Blocks the thread until the given fences are signaled. device: a GPU context. wait_all: if 0, wait for any fence to be signaled, if 1, wait for all fences to be signaled. fences: an array of fences to wait on. num_fences: the number of fences in the fences array. Returns true on success, false on failure; call SDL_GetError() for more information. [SDL: SDL_WaitForGPUFences]
 .SH METHOD
-.B GPUDevice.texture_supports_format(format: int, type: int, usage: int) \-> bool
+.B GPUDevice.texture_supports_format(format: int, type: int, *usage: GPUTextureUsage | list | int) \-> bool
 .PP
 Determines whether a texture format is supported for a given type and usage. device: a GPU context. format: the texture format to check. type: the type of texture (2D, 3D, Cube). usage: a bitmask of all usage scenarios to check. Returns whether the texture format is supported for this type and usage. [SDL: SDL_GPUTextureSupportsFormat]
 .SH METHOD
@@ -5012,11 +5012,11 @@ Clear the state of the keyboard. [SDL: SDL_ResetKeyboard]
 .PP
 Get the current key modifier state for the keyboard. Returns an OR'd combination of the modifier keys for the keyboard. [SDL: SDL_GetModState]
 .SH STATIC
-.B Keyboard.set_mod_state(modstate: int) \-> None
+.B Keyboard.set_mod_state(*modstate: Keymod | list | int) \-> None
 .PP
 Set the current key modifier state for the keyboard. modstate: the desired SDL_Keymod for the keyboard. [SDL: SDL_SetModState]
 .SH STATIC
-.B Keyboard.key_from_scancode(scancode: int, modstate: int, key_event: bool) \-> int
+.B Keyboard.key_from_scancode(scancode: int, modstate: Keymod | list | int, key_event: bool) \-> int
 .PP
 Get the key code corresponding to the given scancode according to the current keyboard layout. scancode: the desired SDL_Scancode to query. modstate: the modifier state to use when translating the scancode to a keycode. key_event: true if the keycode will be used in key events. Returns the SDL_Keycode that corresponds to the given SDL_Scancode. [SDL: SDL_GetKeyFromScancode]
 .SH STATIC

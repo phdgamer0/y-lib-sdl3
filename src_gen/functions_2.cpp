@@ -129,11 +129,11 @@ void registerGenerated2(Module &m) {
 		if (!::SDL_SetLogPriorityPrefix((SDL_LogPriority)a.i(0), (a.has(1) ? s1.c_str() : nullptr))) fail("Log.set_priority_prefix", a.line, a.col);
 		return Value::None();
 	});
-	bindAs(m, "SDL_ShowSimpleMessageBox", {{"flags", "int"}, {"title", "str | None"}, {"message", "str | None"}, {"window", "Window | None"}}, "None", "Display a simple modal message box. flags: an SDL_MessageBoxFlags value. title: UTF-8 title text. message: UTF-8 message text. window: the parent window, or NULL for no parent. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+	bindAs(m, "SDL_ShowSimpleMessageBox", {{"flags", "MessageBoxFlags | list | int"}, {"title", "str | None"}, {"message", "str | None"}, {"window", "Window | None"}}, "None", "Display a simple modal message box. flags: an SDL_MessageBoxFlags value. title: UTF-8 title text. message: UTF-8 message text. window: the parent window, or NULL for no parent. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
 		std::string s1 = a.has(1) ? a.s(1) : std::string();
 		std::string s2 = a.has(2) ? a.s(2) : std::string();
 		auto *p3 = (SDL_Window *)ptrOrNull(a.v(3), K_Window, a.line, a.col);
-		if (!::SDL_ShowSimpleMessageBox((SDL_MessageBoxFlags)a.i(0), (a.has(1) ? s1.c_str() : nullptr), (a.has(2) ? s2.c_str() : nullptr), p3)) fail("SDL.show_simple_message_box", a.line, a.col);
+		if (!::SDL_ShowSimpleMessageBox((SDL_MessageBoxFlags)flagsOf(a.v(0), "flags", a.line, a.col), (a.has(1) ? s1.c_str() : nullptr), (a.has(2) ? s2.c_str() : nullptr), p3)) fail("SDL.show_simple_message_box", a.line, a.col);
 		return Value::None();
 	});
 	bindAs(m, "SDL_OpenURL", {{"url", "str | None"}}, "None", "Open a URL/URI in the browser or other appropriate external application. url: a valid URL/URI to open. Use `file:///full/path/to/file` for local files, if supported. Returns true on success or false on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
@@ -1399,12 +1399,12 @@ void registerGenerated2(Module &m) {
 		long long r = (long long)::SDL_GetStorageSpaceRemaining(p0);
 		return Value::Int(r);
 	});
-	bindAs(m, "SDL_GlobStorageDirectory", {{"storage", "Storage | None"}, {"path", "str | None"}, {"pattern", "str | None"}, {"flags", "int"}}, "list", "Enumerate a directory tree, filtered by pattern, and return a list. storage: a storage container. path: the path of the directory to enumerate, or NULL for the root. pattern: the pattern that files in the directory must match. Can be NULL. flags: `SDL_GLOB_*` bitflags that affect this search. count: on return, will be set to the number of items in the returned array. Can be NULL. Returns an array of strings on success or NULL on failure; call SDL_GetError() for more information. The caller should pass the returned pointer to SDL_free when done with it. This is a single allocation that should be freed with SDL_free() when it is no longer needed.", [](Args &a) -> Value {
+	bindAs(m, "SDL_GlobStorageDirectory", {{"storage", "Storage | None"}, {"path", "str | None"}, {"pattern", "str | None"}, {"flags", "GlobFlags | list | int"}}, "list", "Enumerate a directory tree, filtered by pattern, and return a list. storage: a storage container. path: the path of the directory to enumerate, or NULL for the root. pattern: the pattern that files in the directory must match. Can be NULL. flags: `SDL_GLOB_*` bitflags that affect this search. count: on return, will be set to the number of items in the returned array. Can be NULL. Returns an array of strings on success or NULL on failure; call SDL_GetError() for more information. The caller should pass the returned pointer to SDL_free when done with it. This is a single allocation that should be freed with SDL_free() when it is no longer needed.", [](Args &a) -> Value {
 		auto *p0 = (SDL_Storage *)ptrOrNull(a.v(0), K_Storage, a.line, a.col);
 		std::string s1 = a.has(1) ? a.s(1) : std::string();
 		std::string s2 = a.has(2) ? a.s(2) : std::string();
 		int n4 = 0;
-		auto *r = ::SDL_GlobStorageDirectory(p0, (a.has(1) ? s1.c_str() : nullptr), (a.has(2) ? s2.c_str() : nullptr), (SDL_GlobFlags)a.i(3), &n4);
+		auto *r = ::SDL_GlobStorageDirectory(p0, (a.has(1) ? s1.c_str() : nullptr), (a.has(2) ? s2.c_str() : nullptr), (SDL_GlobFlags)flagsOf(a.v(3), "flags", a.line, a.col), &n4);
 		if (!r) fail("Storage.glob_directory", a.line, a.col);
 		std::vector<Value> out;
 		for (int k = 0; k < n4; k++) out.push_back(str(r[k]));

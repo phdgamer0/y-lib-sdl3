@@ -340,6 +340,8 @@ def gen_gpu_structs():
                 o.append(f'\t{get}\n\tif (f.type != ValueType::NONE) x.{fn} = {short(tt)}_from(f, keep, "{fn}", l, c);')
             elif tt in VALUES:
                 o.append(f'\t{get}\n\tif (f.type != ValueType::NONE) x.{fn} = {short(tt)}_in(f, "{fn}", l, c);')
+            elif tt in FLAG_TYPES:
+                o.append(f'\t{get}\n\tif (f.type != ValueType::NONE) x.{fn} = ({tt})flagsOf(f, what, l, c);')
             elif is_int(tt):
                 o.append(f'\t{get}\n\tif (f.type != ValueType::NONE) x.{fn} = ({tt})num(f, what, "{fn}", l, c);')
             else:
@@ -438,6 +440,14 @@ def gen_constants():
 # --------------------------------------------------------------------------------------------- functions
 class Unhandled(Exception):
     pass
+
+
+# typedefs of OR-able flags -> the y-- enum of their members. A last parameter of one of these becomes '*name'
+# (any number of members); every flag parameter and struct field also takes one int or a list of members
+FLAG_TYPES = {'SDL_WindowFlags': 'WindowFlags', 'SDL_InitFlags': 'InitFlags', 'SDL_GPUShaderFormat': 'GPUShaderFormat', 'SDL_GlobFlags': 'GlobFlags',
+              'SDL_MessageBoxFlags': 'MessageBoxFlags', 'SDL_TrayEntryFlags': 'TrayEntryFlags', 'SDL_Keymod': 'Keymod',
+              'SDL_GPUTextureUsageFlags': 'GPUTextureUsage', 'SDL_GPUBufferUsageFlags': 'GPUBufferUsage', 'SDL_SurfaceFlags': 'SurfaceFlags',
+              'SDL_GPUColorComponentFlags': 'GPUColorComponent', 'SDL_MessageBoxButtonFlags': 'MessageBoxFlags'}
 
 
 SUBSYSTEM = {'SDL_video': 'SDL_INIT_VIDEO', 'SDL_render': 'SDL_INIT_VIDEO', 'SDL_keyboard': 'SDL_INIT_VIDEO', 'SDL_mouse': 'SDL_INIT_VIDEO',
@@ -546,6 +556,14 @@ def bind(f):
             call.append(f'a.b({ai})')
             if pn in ('closeio', 'closedst', 'closesrc'):
                 post.append(f'if (a.b({ai})) for (size_t k = 0; k < a.size(); k++) if (isA(a.v(k), kindClass[K_IOStream])) released(a.v(k), K_IOStream, {loc});')
+        elif tt in FLAG_TYPES:
+            en = FLAG_TYPES[tt]
+            if i == len(params) - 1:
+                ps.append(('*' + pn, f'{en} | list | int'))
+                call.append(f'({tt})a.flags({ai}, "{pn}")')
+            else:
+                ps.append((pn, f'{en} | list | int'))
+                call.append(f'({tt})flagsOf(a.v({ai}), "{pn}", {loc})')
         elif tt in IDS:
             k = IDS[tt]
             ps.append((pn, f'{KIND_NAME[k]} | int'))

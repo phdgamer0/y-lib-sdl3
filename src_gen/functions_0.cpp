@@ -622,11 +622,11 @@ void registerGenerated0(Module &m) {
 		if (1 < a.size()) { if (a.v(1).type == ValueType::REFERENCE) writeBack(a.v(1), PathInfo_out(p1)); else if (isA(a.v(1), PathInfo_cls)) PathInfo_back(a.v(1), p1); }
 		return Value::None();
 	});
-	bindAs(m, "SDL_GlobDirectory", {{"path", "str | None"}, {"pattern", "str | None"}, {"flags", "int"}}, "list", "Enumerate a directory tree, filtered by pattern, and return a list. path: the path of the directory to enumerate. pattern: the pattern that files in the directory must match. Can be NULL. flags: `SDL_GLOB_*` bitflags that affect this search. count: on return, will be set to the number of items in the returned array. Can be NULL. Returns an array of strings on success or NULL on failure; call SDL_GetError() for more information. This is a single allocation that should be freed with SDL_free() when it is no longer needed.", [](Args &a) -> Value {
+	bindAs(m, "SDL_GlobDirectory", {{"path", "str | None"}, {"pattern", "str | None"}, {"flags", "GlobFlags | list | int"}}, "list", "Enumerate a directory tree, filtered by pattern, and return a list. path: the path of the directory to enumerate. pattern: the pattern that files in the directory must match. Can be NULL. flags: `SDL_GLOB_*` bitflags that affect this search. count: on return, will be set to the number of items in the returned array. Can be NULL. Returns an array of strings on success or NULL on failure; call SDL_GetError() for more information. This is a single allocation that should be freed with SDL_free() when it is no longer needed.", [](Args &a) -> Value {
 		std::string s0 = a.has(0) ? a.s(0) : std::string();
 		std::string s1 = a.has(1) ? a.s(1) : std::string();
 		int n3 = 0;
-		auto *r = ::SDL_GlobDirectory((a.has(0) ? s0.c_str() : nullptr), (a.has(1) ? s1.c_str() : nullptr), (SDL_GlobFlags)a.i(2), &n3);
+		auto *r = ::SDL_GlobDirectory((a.has(0) ? s0.c_str() : nullptr), (a.has(1) ? s1.c_str() : nullptr), (SDL_GlobFlags)flagsOf(a.v(2), "flags", a.line, a.col), &n3);
 		if (!r) fail("SDL.glob_directory", a.line, a.col);
 		std::vector<Value> out;
 		for (int k = 0; k < n3; k++) out.push_back(str(r[k]));
@@ -1089,10 +1089,10 @@ void registerGenerated0(Module &m) {
 		Value out = str(r);
 		return out;
 	});
-	bindAs(m, "SDL_GPUSupportsShaderFormats", {{"format_flags", "int"}, {"name", "str | None"}}, "bool", "Checks for GPU runtime support. format_flags: a bitflag indicating which shader formats the app is able to provide. name: the preferred GPU driver, or NULL to let SDL pick the optimal driver. Returns true if supported, false otherwise.", [](Args &a) -> Value {
+	bindAs(m, "SDL_GPUSupportsShaderFormats", {{"format_flags", "GPUShaderFormat | list | int"}, {"name", "str | None"}}, "bool", "Checks for GPU runtime support. format_flags: a bitflag indicating which shader formats the app is able to provide. name: the preferred GPU driver, or NULL to let SDL pick the optimal driver. Returns true if supported, false otherwise.", [](Args &a) -> Value {
 		ensure(SDL_INIT_VIDEO, "GPUDevice.supports_shader_formats", a.line, a.col);
 		std::string s1 = a.has(1) ? a.s(1) : std::string();
-		bool r = ::SDL_GPUSupportsShaderFormats((SDL_GPUShaderFormat)a.i(0), (a.has(1) ? s1.c_str() : nullptr));
+		bool r = ::SDL_GPUSupportsShaderFormats((SDL_GPUShaderFormat)flagsOf(a.v(0), "format_flags", a.line, a.col), (a.has(1) ? s1.c_str() : nullptr));
 		return Value::Bool(r);
 	});
 	bindAs(m, "SDL_GPUSupportsProperties", {{"props", "Properties | int"}}, "bool", "Checks for GPU runtime support. props: the properties to use. Returns true if supported, false otherwise.", [](Args &a) -> Value {
@@ -1100,10 +1100,10 @@ void registerGenerated0(Module &m) {
 		bool r = ::SDL_GPUSupportsProperties((SDL_PropertiesID)idOf(a.v(0), K_Properties, a.line, a.col));
 		return Value::Bool(r);
 	});
-	bindAs(m, "SDL_CreateGPUDevice", {{"format_flags", "int"}, {"debug_mode", "bool"}, {"name", "str | None"}}, "GPUDevice | None", "Creates a GPU context. format_flags: a bitflag indicating which shader formats the app is able to provide. debug_mode: enable debug mode properties and validations. name: the preferred GPU driver, or NULL to let SDL pick the optimal driver. Returns a GPU context on success or NULL on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
+	bindAs(m, "SDL_CreateGPUDevice", {{"format_flags", "GPUShaderFormat | list | int"}, {"debug_mode", "bool"}, {"name", "str | None"}}, "GPUDevice | None", "Creates a GPU context. format_flags: a bitflag indicating which shader formats the app is able to provide. debug_mode: enable debug mode properties and validations. name: the preferred GPU driver, or NULL to let SDL pick the optimal driver. Returns a GPU context on success or NULL on failure; call SDL_GetError() for more information.", [](Args &a) -> Value {
 		ensure(SDL_INIT_VIDEO, "SDL.GPUDevice", a.line, a.col);
 		std::string s2 = a.has(2) ? a.s(2) : std::string();
-		auto *r = ::SDL_CreateGPUDevice((SDL_GPUShaderFormat)a.i(0), a.b(1), (a.has(2) ? s2.c_str() : nullptr));
+		auto *r = ::SDL_CreateGPUDevice((SDL_GPUShaderFormat)flagsOf(a.v(0), "format_flags", a.line, a.col), a.b(1), (a.has(2) ? s2.c_str() : nullptr));
 		if (!r) { fail("SDL.GPUDevice", a.line, a.col); }
 		return own(K_GPUDevice, r);
 	});

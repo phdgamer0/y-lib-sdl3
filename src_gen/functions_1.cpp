@@ -346,10 +346,10 @@ void registerGenerated1(Module &m) {
 		long long r = (long long)::SDL_GPUTextureFormatTexelBlockSize((SDL_GPUTextureFormat)a.i(0));
 		return Value::Int(r);
 	});
-	bindAs(m, "SDL_GPUTextureSupportsFormat", {{"device", "GPUDevice | None"}, {"format", "int"}, {"type", "int"}, {"usage", "int"}}, "bool", "Determines whether a texture format is supported for a given type and usage. device: a GPU context. format: the texture format to check. type: the type of texture (2D, 3D, Cube). usage: a bitmask of all usage scenarios to check. Returns whether the texture format is supported for this type and usage.", [](Args &a) -> Value {
+	bindAs(m, "SDL_GPUTextureSupportsFormat", {{"device", "GPUDevice | None"}, {"format", "int"}, {"type", "int"}, {"*usage", "GPUTextureUsage | list | int"}}, "bool", "Determines whether a texture format is supported for a given type and usage. device: a GPU context. format: the texture format to check. type: the type of texture (2D, 3D, Cube). usage: a bitmask of all usage scenarios to check. Returns whether the texture format is supported for this type and usage.", [](Args &a) -> Value {
 		ensure(SDL_INIT_VIDEO, "GPUDevice.texture_supports_format", a.line, a.col);
 		auto *p0 = (SDL_GPUDevice *)ptrOrNull(a.v(0), K_GPUDevice, a.line, a.col);
-		bool r = ::SDL_GPUTextureSupportsFormat(p0, (SDL_GPUTextureFormat)a.i(1), (SDL_GPUTextureType)a.i(2), (SDL_GPUTextureUsageFlags)a.i(3));
+		bool r = ::SDL_GPUTextureSupportsFormat(p0, (SDL_GPUTextureFormat)a.i(1), (SDL_GPUTextureType)a.i(2), (SDL_GPUTextureUsageFlags)a.flags(3, "usage"));
 		return Value::Bool(r);
 	});
 	bindAs(m, "SDL_GPUTextureSupportsSampleCount", {{"device", "GPUDevice | None"}, {"format", "int"}, {"sample_count", "int"}}, "bool", "Determines if a sample count for a texture format is supported. device: a GPU context. format: the texture format to check. sample_count: the sample count to check. Returns whether the sample count is supported for this texture format.", [](Args &a) -> Value {
@@ -630,8 +630,8 @@ void registerGenerated1(Module &m) {
 		bool r = ::SDL_GetHintBoolean((a.has(0) ? s0.c_str() : nullptr), a.b(1));
 		return Value::Bool(r);
 	});
-	bindAs(m, "SDL_WasInit", {{"flags", "int"}}, "int", "Get a mask of the specified subsystems which are currently initialized. flags: any of the flags used by SDL_Init(); see SDL_Init for details. Returns a mask of all initialized subsystems if `flags` is 0, otherwise it returns the initialization status of the specified subsystems.", [](Args &a) -> Value {
-		long long r = (long long)::SDL_WasInit((SDL_InitFlags)a.i(0));
+	bindAs(m, "SDL_WasInit", {{"*flags", "InitFlags | list | int"}}, "int", "Get a mask of the specified subsystems which are currently initialized. flags: any of the flags used by SDL_Init(); see SDL_Init for details. Returns a mask of all initialized subsystems if `flags` is 0, otherwise it returns the initialization status of the specified subsystems.", [](Args &a) -> Value {
+		long long r = (long long)::SDL_WasInit((SDL_InitFlags)a.flags(0, "flags"));
 		return Value::Int(r);
 	});
 	bindAs(m, "SDL_IsMainThread", {}, "bool", "Return whether this is the main thread. Returns true if this thread is the main thread, or false otherwise.", [](Args &a) -> Value {
@@ -1285,14 +1285,14 @@ void registerGenerated1(Module &m) {
 		long long r = (long long)::SDL_GetModState();
 		return Value::Int(r);
 	});
-	bindAs(m, "SDL_SetModState", {{"modstate", "int"}}, "None", "Set the current key modifier state for the keyboard. modstate: the desired SDL_Keymod for the keyboard.", [](Args &a) -> Value {
+	bindAs(m, "SDL_SetModState", {{"*modstate", "Keymod | list | int"}}, "None", "Set the current key modifier state for the keyboard. modstate: the desired SDL_Keymod for the keyboard.", [](Args &a) -> Value {
 		ensure(SDL_INIT_VIDEO, "Keyboard.set_mod_state", a.line, a.col);
-		::SDL_SetModState((SDL_Keymod)a.i(0));
+		::SDL_SetModState((SDL_Keymod)a.flags(0, "modstate"));
 		return Value::None();
 	});
-	bindAs(m, "SDL_GetKeyFromScancode", {{"scancode", "int"}, {"modstate", "int"}, {"key_event", "bool"}}, "int", "Get the key code corresponding to the given scancode according to the current keyboard layout. scancode: the desired SDL_Scancode to query. modstate: the modifier state to use when translating the scancode to a keycode. key_event: true if the keycode will be used in key events. Returns the SDL_Keycode that corresponds to the given SDL_Scancode.", [](Args &a) -> Value {
+	bindAs(m, "SDL_GetKeyFromScancode", {{"scancode", "int"}, {"modstate", "Keymod | list | int"}, {"key_event", "bool"}}, "int", "Get the key code corresponding to the given scancode according to the current keyboard layout. scancode: the desired SDL_Scancode to query. modstate: the modifier state to use when translating the scancode to a keycode. key_event: true if the keycode will be used in key events. Returns the SDL_Keycode that corresponds to the given SDL_Scancode.", [](Args &a) -> Value {
 		ensure(SDL_INIT_VIDEO, "Keyboard.key_from_scancode", a.line, a.col);
-		long long r = (long long)::SDL_GetKeyFromScancode((SDL_Scancode)a.i(0), (SDL_Keymod)a.i(1), a.b(2));
+		long long r = (long long)::SDL_GetKeyFromScancode((SDL_Scancode)a.i(0), (SDL_Keymod)flagsOf(a.v(1), "modstate", a.line, a.col), a.b(2));
 		return Value::Int(r);
 	});
 }

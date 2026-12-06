@@ -81,7 +81,14 @@ define function main(): {
     println(SDL.Keyboard.key_from_name("A") === SDL.Keycode.A, SDL.Keyboard.scancode_name(SDL.Scancode.SPACE))
 
     ~ a window and its renderer on the offscreen driver
-    let win = SDL.Window("test", 32, 24, 0)
+    let win = SDL.Window("test", 32, 24, SDL.WindowFlags.RESIZABLE, SDL.WindowFlags.HIGH_PIXEL_DENSITY)
+    println((win.flags() && SDL.WindowFlags.RESIZABLE) !== 0, (win.flags() && SDL.WindowFlags.HIGH_PIXEL_DENSITY) !== 0)
+    let plain = SDL.Window("plain", 8, 8)
+    println((plain.flags() && SDL.WindowFlags.RESIZABLE) === 0)
+    plain = None
+    SDL.Keyboard.set_mod_state(SDL.Keymod.LSHIFT, SDL.Keymod.LCTRL)
+    println(SDL.Keyboard.mod_state() === (SDL.Keymod.LSHIFT || SDL.Keymod.LCTRL))
+    SDL.Keyboard.set_mod_state()
     let ren = win.create_renderer(None)
     ren.set_draw_color(0, 128, 255, 255)
     ren.clear()

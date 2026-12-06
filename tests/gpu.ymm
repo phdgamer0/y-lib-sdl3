@@ -5,12 +5,12 @@ define function main(): {
     SDL.Log.set_priorities(SDL.LogPriority.CRITICAL)
     println(SDL.GPUDevice.supports_shader_formats(SDL.GPUShaderFormat.SPIRV, None))
     let dev = SDL.GPUDevice(SDL.GPUShaderFormat.SPIRV, false, None)
-    println(dev.driver(), (dev.shader_formats() & SDL.GPUShaderFormat.SPIRV) !== 0)
+    println(dev.driver(), (dev.shader_formats() && SDL.GPUShaderFormat.SPIRV) !== 0)
 
     ~ compute: scale 64 floats on the GPU
     let values = []
     for i in range(64) do: { values.append(i * 1.0) }
-    let buf = dev.create_buffer({"usage": SDL.GPUBufferUsage.COMPUTE_STORAGE_READ | SDL.GPUBufferUsage.COMPUTE_STORAGE_WRITE, "size": 256})
+    let buf = dev.create_buffer({"usage": [SDL.GPUBufferUsage.COMPUTE_STORAGE_READ, SDL.GPUBufferUsage.COMPUTE_STORAGE_WRITE], "size": 256})
     let up = dev.create_transfer_buffer({"usage": SDL.GPUTransferBufferUsage.UPLOAD, "size": 256})
     up.write(dev, values)
     let down = dev.create_transfer_buffer({"usage": SDL.GPUTransferBufferUsage.DOWNLOAD, "size": 256})

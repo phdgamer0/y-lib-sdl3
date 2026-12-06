@@ -23,6 +23,8 @@ struct Fields {
 	}
 	long long i(const char *k, long long def = 0) const {
 		Value x = get(k);
+		if (x.type == ValueType::LIST || x.type == ValueType::TUPLE) // flags as a list of members
+			return flagsOf(x, std::string(what) + "." + k, l, c);
 		return x.type == ValueType::NONE ? def : (long long)num(x, what, k, l, c);
 	}
 	double f(const char *k, double def = 0) const {
