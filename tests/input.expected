@@ -1,0 +1,19 @@
+true y-- pad true
+16000 true y-- pad
+true true true
+false
+false
+watch saw user event 3
+true true
+events polled true
+2 2
+hint Y_TEST_HINT None None
+hint Y_TEST_HINT None on
+log 0 true careful
+true
+found input.ymm
+property only
+["core.ymm", "input.ymm"]
+true true
+true true
+true

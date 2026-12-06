@@ -1,0 +1,1272 @@
+# 1271 functions: 730 generated, 107 hand-written, 434 left out on purpose, 0 not bound
+SDL_assert	SDL_ReportAssertion	left out: C assertion machinery
+SDL_assert	SDL_SetAssertionHandler	left out: C assertion machinery
+SDL_assert	SDL_GetDefaultAssertionHandler	left out: C assertion machinery
+SDL_assert	SDL_GetAssertionHandler	left out: C assertion machinery
+SDL_assert	SDL_GetAssertionReport	left out: C assertion machinery
+SDL_assert	SDL_ResetAssertionReport	left out: C assertion machinery
+SDL_asyncio	SDL_AsyncIOFromFile	generated
+SDL_asyncio	SDL_GetAsyncIOSize	generated
+SDL_asyncio	SDL_ReadAsyncIO	hand-written (src/special.cpp)
+SDL_asyncio	SDL_WriteAsyncIO	hand-written (src/special.cpp)
+SDL_asyncio	SDL_CloseAsyncIO	hand-written (src/special.cpp)
+SDL_asyncio	SDL_CreateAsyncIOQueue	generated
+SDL_asyncio	SDL_DestroyAsyncIOQueue	left out: the object releases itself when it goes (or with close())
+SDL_asyncio	SDL_GetAsyncIOResult	hand-written (src/special.cpp)
+SDL_asyncio	SDL_WaitAsyncIOResult	hand-written (src/special.cpp)
+SDL_asyncio	SDL_SignalAsyncIOQueue	generated
+SDL_asyncio	SDL_LoadFileAsync	hand-written (src/special.cpp)
+SDL_atomic	SDL_TryLockSpinlock	left out: threads: see SDL_mutex
+SDL_atomic	SDL_LockSpinlock	left out: threads: see SDL_mutex
+SDL_atomic	SDL_UnlockSpinlock	left out: threads: see SDL_mutex
+SDL_atomic	SDL_MemoryBarrierReleaseFunction	left out: threads: see SDL_mutex
+SDL_atomic	SDL_MemoryBarrierAcquireFunction	left out: threads: see SDL_mutex
+SDL_atomic	SDL_CompareAndSwapAtomicInt	left out: threads: see SDL_mutex
+SDL_atomic	SDL_SetAtomicInt	left out: threads: see SDL_mutex
+SDL_atomic	SDL_GetAtomicInt	left out: threads: see SDL_mutex
+SDL_atomic	SDL_AddAtomicInt	left out: threads: see SDL_mutex
+SDL_atomic	SDL_CompareAndSwapAtomicU32	left out: threads: see SDL_mutex
+SDL_atomic	SDL_SetAtomicU32	left out: threads: see SDL_mutex
+SDL_atomic	SDL_GetAtomicU32	left out: threads: see SDL_mutex
+SDL_atomic	SDL_AddAtomicU32	left out: threads: see SDL_mutex
+SDL_atomic	SDL_CompareAndSwapAtomicPointer	left out: threads: see SDL_mutex
+SDL_atomic	SDL_SetAtomicPointer	left out: threads: see SDL_mutex
+SDL_atomic	SDL_GetAtomicPointer	left out: threads: see SDL_mutex
+SDL_audio	SDL_GetNumAudioDrivers	generated
+SDL_audio	SDL_GetAudioDriver	generated
+SDL_audio	SDL_GetCurrentAudioDriver	generated
+SDL_audio	SDL_GetAudioPlaybackDevices	generated
+SDL_audio	SDL_GetAudioRecordingDevices	generated
+SDL_audio	SDL_GetAudioDeviceName	generated
+SDL_audio	SDL_GetAudioDeviceFormat	generated
+SDL_audio	SDL_GetAudioDeviceChannelMap	generated
+SDL_audio	SDL_OpenAudioDevice	generated
+SDL_audio	SDL_IsAudioDevicePhysical	generated
+SDL_audio	SDL_IsAudioDevicePlayback	generated
+SDL_audio	SDL_PauseAudioDevice	generated
+SDL_audio	SDL_ResumeAudioDevice	generated
+SDL_audio	SDL_AudioDevicePaused	generated
+SDL_audio	SDL_GetAudioDeviceGain	generated
+SDL_audio	SDL_SetAudioDeviceGain	generated
+SDL_audio	SDL_CloseAudioDevice	left out: the object releases itself when it goes (or with close())
+SDL_audio	SDL_BindAudioStreams	hand-written (src/special.cpp)
+SDL_audio	SDL_BindAudioStream	hand-written (src/special.cpp)
+SDL_audio	SDL_UnbindAudioStreams	hand-written (src/special.cpp)
+SDL_audio	SDL_UnbindAudioStream	hand-written (src/special.cpp)
+SDL_audio	SDL_GetAudioStreamDevice	generated
+SDL_audio	SDL_CreateAudioStream	generated
+SDL_audio	SDL_GetAudioStreamProperties	generated
+SDL_audio	SDL_GetAudioStreamFormat	generated
+SDL_audio	SDL_SetAudioStreamFormat	generated
+SDL_audio	SDL_GetAudioStreamFrequencyRatio	generated
+SDL_audio	SDL_SetAudioStreamFrequencyRatio	generated
+SDL_audio	SDL_GetAudioStreamGain	generated
+SDL_audio	SDL_SetAudioStreamGain	generated
+SDL_audio	SDL_GetAudioStreamInputChannelMap	generated
+SDL_audio	SDL_GetAudioStreamOutputChannelMap	generated
+SDL_audio	SDL_SetAudioStreamInputChannelMap	generated
+SDL_audio	SDL_SetAudioStreamOutputChannelMap	generated
+SDL_audio	SDL_PutAudioStreamData	hand-written (src/special.cpp)
+SDL_audio	SDL_PutAudioStreamDataNoCopy	left out: its completion callback runs on the audio thread; PutAudioStreamData copies instead
+SDL_audio	SDL_PutAudioStreamPlanarData	hand-written (src/special.cpp)
+SDL_audio	SDL_GetAudioStreamData	hand-written (src/special.cpp)
+SDL_audio	SDL_GetAudioStreamAvailable	generated
+SDL_audio	SDL_GetAudioStreamQueued	generated
+SDL_audio	SDL_FlushAudioStream	generated
+SDL_audio	SDL_ClearAudioStream	generated
+SDL_audio	SDL_PauseAudioStreamDevice	generated
+SDL_audio	SDL_ResumeAudioStreamDevice	generated
+SDL_audio	SDL_AudioStreamDevicePaused	generated
+SDL_audio	SDL_LockAudioStream	generated
+SDL_audio	SDL_UnlockAudioStream	generated
+SDL_audio	SDL_SetAudioStreamGetCallback	left out: runs on the audio thread, where y-- code never runs (put data with PutAudioStreamData)
+SDL_audio	SDL_SetAudioStreamPutCallback	left out: runs on the audio thread, where y-- code never runs (read data with GetAudioStreamData)
+SDL_audio	SDL_DestroyAudioStream	left out: the object releases itself when it goes (or with close())
+SDL_audio	SDL_OpenAudioDeviceStream	hand-written (src/special.cpp)
+SDL_audio	SDL_SetAudioPostmixCallback	left out: runs on the audio thread, where y-- code never runs
+SDL_audio	SDL_LoadWAV_IO	hand-written (src/special.cpp)
+SDL_audio	SDL_LoadWAV	hand-written (src/special.cpp)
+SDL_audio	SDL_MixAudio	hand-written (src/special.cpp)
+SDL_audio	SDL_ConvertAudioSamples	hand-written (src/special.cpp)
+SDL_audio	SDL_GetAudioFormatName	generated
+SDL_audio	SDL_GetSilenceValueForFormat	generated
+SDL_blendmode	SDL_ComposeCustomBlendMode	generated
+SDL_camera	SDL_GetNumCameraDrivers	generated
+SDL_camera	SDL_GetCameraDriver	generated
+SDL_camera	SDL_GetCurrentCameraDriver	generated
+SDL_camera	SDL_GetCameras	generated
+SDL_camera	SDL_GetCameraSupportedFormats	generated
+SDL_camera	SDL_GetCameraName	generated
+SDL_camera	SDL_GetCameraPosition	generated
+SDL_camera	SDL_OpenCamera	generated
+SDL_camera	SDL_GetCameraPermissionState	generated
+SDL_camera	SDL_GetCameraID	generated
+SDL_camera	SDL_GetCameraProperties	generated
+SDL_camera	SDL_GetCameraFormat	generated
+SDL_camera	SDL_AcquireCameraFrame	generated
+SDL_camera	SDL_ReleaseCameraFrame	generated
+SDL_camera	SDL_CloseCamera	left out: the object releases itself when it goes (or with close())
+SDL_clipboard	SDL_SetClipboardText	generated
+SDL_clipboard	SDL_GetClipboardText	generated
+SDL_clipboard	SDL_HasClipboardText	generated
+SDL_clipboard	SDL_SetPrimarySelectionText	generated
+SDL_clipboard	SDL_GetPrimarySelectionText	generated
+SDL_clipboard	SDL_HasPrimarySelectionText	generated
+SDL_clipboard	SDL_SetClipboardData	hand-written (src/special.cpp)
+SDL_clipboard	SDL_ClearClipboardData	generated
+SDL_clipboard	SDL_GetClipboardData	hand-written (src/special.cpp)
+SDL_clipboard	SDL_HasClipboardData	generated
+SDL_clipboard	SDL_GetClipboardMimeTypes	hand-written (src/special.cpp)
+SDL_cpuinfo	SDL_GetNumLogicalCPUCores	generated
+SDL_cpuinfo	SDL_GetCPUCacheLineSize	generated
+SDL_cpuinfo	SDL_HasAltiVec	generated
+SDL_cpuinfo	SDL_HasMMX	generated
+SDL_cpuinfo	SDL_HasSSE	generated
+SDL_cpuinfo	SDL_HasSSE2	generated
+SDL_cpuinfo	SDL_HasSSE3	generated
+SDL_cpuinfo	SDL_HasSSE41	generated
+SDL_cpuinfo	SDL_HasSSE42	generated
+SDL_cpuinfo	SDL_HasAVX	generated
+SDL_cpuinfo	SDL_HasAVX2	generated
+SDL_cpuinfo	SDL_HasAVX512F	generated
+SDL_cpuinfo	SDL_HasARMSIMD	generated
+SDL_cpuinfo	SDL_HasNEON	generated
+SDL_cpuinfo	SDL_HasLSX	generated
+SDL_cpuinfo	SDL_HasLASX	generated
+SDL_cpuinfo	SDL_GetSystemRAM	generated
+SDL_cpuinfo	SDL_GetSIMDAlignment	generated
+SDL_cpuinfo	SDL_GetSystemPageSize	generated
+SDL_dialog	SDL_ShowOpenFileDialog	hand-written (src/special.cpp)
+SDL_dialog	SDL_ShowSaveFileDialog	hand-written (src/special.cpp)
+SDL_dialog	SDL_ShowOpenFolderDialog	hand-written (src/special.cpp)
+SDL_dialog	SDL_ShowFileDialogWithProperties	hand-written (src/special.cpp)
+SDL_error	SDL_SetError	hand-written (src/special.cpp)
+SDL_error	SDL_SetErrorV	left out: va_list form of SetError
+SDL_error	SDL_OutOfMemory	generated
+SDL_error	SDL_GetError	generated
+SDL_error	SDL_ClearError	generated
+SDL_events	SDL_PumpEvents	hand-written (src/special.cpp)
+SDL_events	SDL_PeepEvents	hand-written (src/special.cpp)
+SDL_events	SDL_HasEvent	generated
+SDL_events	SDL_HasEvents	generated
+SDL_events	SDL_FlushEvent	generated
+SDL_events	SDL_FlushEvents	generated
+SDL_events	SDL_PollEvent	hand-written (src/special.cpp)
+SDL_events	SDL_WaitEvent	hand-written (src/special.cpp)
+SDL_events	SDL_WaitEventTimeout	hand-written (src/special.cpp)
+SDL_events	SDL_PushEvent	hand-written (src/special.cpp)
+SDL_events	SDL_SetEventFilter	hand-written (src/special.cpp)
+SDL_events	SDL_GetEventFilter	hand-written (src/special.cpp)
+SDL_events	SDL_AddEventWatch	hand-written (src/special.cpp)
+SDL_events	SDL_RemoveEventWatch	hand-written (src/special.cpp)
+SDL_events	SDL_FilterEvents	hand-written (src/special.cpp)
+SDL_events	SDL_SetEventEnabled	generated
+SDL_events	SDL_EventEnabled	generated
+SDL_events	SDL_RegisterEvents	generated
+SDL_events	SDL_GetWindowFromEvent	hand-written (src/special.cpp)
+SDL_events	SDL_GetEventDescription	hand-written (src/special.cpp)
+SDL_filesystem	SDL_GetBasePath	generated
+SDL_filesystem	SDL_GetPrefPath	generated
+SDL_filesystem	SDL_GetUserFolder	generated
+SDL_filesystem	SDL_CreateDirectory	generated
+SDL_filesystem	SDL_EnumerateDirectory	hand-written (src/special.cpp)
+SDL_filesystem	SDL_RemovePath	generated
+SDL_filesystem	SDL_RenamePath	generated
+SDL_filesystem	SDL_CopyFile	generated
+SDL_filesystem	SDL_GetPathInfo	generated
+SDL_filesystem	SDL_GlobDirectory	generated
+SDL_filesystem	SDL_GetCurrentDirectory	generated
+SDL_gamepad	SDL_AddGamepadMapping	generated
+SDL_gamepad	SDL_AddGamepadMappingsFromIO	generated
+SDL_gamepad	SDL_AddGamepadMappingsFromFile	generated
+SDL_gamepad	SDL_ReloadGamepadMappings	generated
+SDL_gamepad	SDL_GetGamepadMappings	generated
+SDL_gamepad	SDL_GetGamepadMappingForGUID	generated
+SDL_gamepad	SDL_GetGamepadMapping	generated
+SDL_gamepad	SDL_SetGamepadMapping	generated
+SDL_gamepad	SDL_HasGamepad	generated
+SDL_gamepad	SDL_GetGamepads	generated
+SDL_gamepad	SDL_IsGamepad	generated
+SDL_gamepad	SDL_GetGamepadNameForID	generated
+SDL_gamepad	SDL_GetGamepadPathForID	generated
+SDL_gamepad	SDL_GetGamepadPlayerIndexForID	generated
+SDL_gamepad	SDL_GetGamepadGUIDForID	generated
+SDL_gamepad	SDL_GetGamepadVendorForID	generated
+SDL_gamepad	SDL_GetGamepadProductForID	generated
+SDL_gamepad	SDL_GetGamepadProductVersionForID	generated
+SDL_gamepad	SDL_GetGamepadTypeForID	generated
+SDL_gamepad	SDL_GetRealGamepadTypeForID	generated
+SDL_gamepad	SDL_GetGamepadMappingForID	generated
+SDL_gamepad	SDL_OpenGamepad	generated
+SDL_gamepad	SDL_GetGamepadFromID	generated
+SDL_gamepad	SDL_GetGamepadFromPlayerIndex	generated
+SDL_gamepad	SDL_GetGamepadProperties	generated
+SDL_gamepad	SDL_GetGamepadID	generated
+SDL_gamepad	SDL_GetGamepadName	generated
+SDL_gamepad	SDL_GetGamepadPath	generated
+SDL_gamepad	SDL_GetGamepadType	generated
+SDL_gamepad	SDL_GetRealGamepadType	generated
+SDL_gamepad	SDL_GetGamepadPlayerIndex	generated
+SDL_gamepad	SDL_SetGamepadPlayerIndex	generated
+SDL_gamepad	SDL_GetGamepadVendor	generated
+SDL_gamepad	SDL_GetGamepadProduct	generated
+SDL_gamepad	SDL_GetGamepadProductVersion	generated
+SDL_gamepad	SDL_GetGamepadFirmwareVersion	generated
+SDL_gamepad	SDL_GetGamepadSerial	generated
+SDL_gamepad	SDL_GetGamepadSteamHandle	generated
+SDL_gamepad	SDL_GetGamepadConnectionState	generated
+SDL_gamepad	SDL_GetGamepadPowerInfo	generated
+SDL_gamepad	SDL_GamepadConnected	generated
+SDL_gamepad	SDL_GetGamepadJoystick	generated
+SDL_gamepad	SDL_SetGamepadEventsEnabled	generated
+SDL_gamepad	SDL_GamepadEventsEnabled	generated
+SDL_gamepad	SDL_GetGamepadBindings	hand-written (src/special.cpp)
+SDL_gamepad	SDL_UpdateGamepads	generated
+SDL_gamepad	SDL_GetGamepadTypeFromString	generated
+SDL_gamepad	SDL_GetGamepadStringForType	generated
+SDL_gamepad	SDL_GetGamepadAxisFromString	generated
+SDL_gamepad	SDL_GetGamepadStringForAxis	generated
+SDL_gamepad	SDL_GamepadHasAxis	generated
+SDL_gamepad	SDL_GetGamepadAxis	generated
+SDL_gamepad	SDL_GetGamepadButtonFromString	generated
+SDL_gamepad	SDL_GetGamepadStringForButton	generated
+SDL_gamepad	SDL_GamepadHasButton	generated
+SDL_gamepad	SDL_GetGamepadButton	generated
+SDL_gamepad	SDL_GetGamepadButtonLabelForType	generated
+SDL_gamepad	SDL_GetGamepadButtonLabel	generated
+SDL_gamepad	SDL_GetNumGamepadTouchpads	generated
+SDL_gamepad	SDL_GetNumGamepadTouchpadFingers	generated
+SDL_gamepad	SDL_GetGamepadTouchpadFinger	generated
+SDL_gamepad	SDL_GamepadHasSensor	generated
+SDL_gamepad	SDL_SetGamepadSensorEnabled	generated
+SDL_gamepad	SDL_GamepadSensorEnabled	generated
+SDL_gamepad	SDL_GetGamepadSensorDataRate	generated
+SDL_gamepad	SDL_GetGamepadSensorData	generated
+SDL_gamepad	SDL_RumbleGamepad	generated
+SDL_gamepad	SDL_RumbleGamepadTriggers	generated
+SDL_gamepad	SDL_SetGamepadLED	generated
+SDL_gamepad	SDL_SendGamepadEffect	generated
+SDL_gamepad	SDL_CloseGamepad	left out: the object releases itself when it goes (or with close())
+SDL_gamepad	SDL_GetGamepadAppleSFSymbolsNameForButton	generated
+SDL_gamepad	SDL_GetGamepadAppleSFSymbolsNameForAxis	generated
+SDL_gpu	SDL_GPUSupportsShaderFormats	left out: the GPU API comes in the next part
+SDL_gpu	SDL_GPUSupportsProperties	left out: the GPU API comes in the next part
+SDL_gpu	SDL_CreateGPUDevice	left out: the GPU API comes in the next part
+SDL_gpu	SDL_CreateGPUDeviceWithProperties	left out: the GPU API comes in the next part
+SDL_gpu	SDL_DestroyGPUDevice	left out: the GPU API comes in the next part
+SDL_gpu	SDL_GetNumGPUDrivers	left out: the GPU API comes in the next part
+SDL_gpu	SDL_GetGPUDriver	left out: the GPU API comes in the next part
+SDL_gpu	SDL_GetGPUDeviceDriver	left out: the GPU API comes in the next part
+SDL_gpu	SDL_GetGPUShaderFormats	left out: the GPU API comes in the next part
+SDL_gpu	SDL_GetGPUDeviceProperties	left out: the GPU API comes in the next part
+SDL_gpu	SDL_CreateGPUComputePipeline	left out: the GPU API comes in the next part
+SDL_gpu	SDL_CreateGPUGraphicsPipeline	left out: the GPU API comes in the next part
+SDL_gpu	SDL_CreateGPUSampler	left out: the GPU API comes in the next part
+SDL_gpu	SDL_CreateGPUShader	left out: the GPU API comes in the next part
+SDL_gpu	SDL_CreateGPUTexture	left out: the GPU API comes in the next part
+SDL_gpu	SDL_CreateGPUBuffer	left out: the GPU API comes in the next part
+SDL_gpu	SDL_CreateGPUTransferBuffer	left out: the GPU API comes in the next part
+SDL_gpu	SDL_SetGPUBufferName	left out: the GPU API comes in the next part
+SDL_gpu	SDL_SetGPUTextureName	left out: the GPU API comes in the next part
+SDL_gpu	SDL_InsertGPUDebugLabel	left out: the GPU API comes in the next part
+SDL_gpu	SDL_PushGPUDebugGroup	left out: the GPU API comes in the next part
+SDL_gpu	SDL_PopGPUDebugGroup	left out: the GPU API comes in the next part
+SDL_gpu	SDL_ReleaseGPUTexture	left out: the GPU API comes in the next part
+SDL_gpu	SDL_ReleaseGPUSampler	left out: the GPU API comes in the next part
+SDL_gpu	SDL_ReleaseGPUBuffer	left out: the GPU API comes in the next part
+SDL_gpu	SDL_ReleaseGPUTransferBuffer	left out: the GPU API comes in the next part
+SDL_gpu	SDL_ReleaseGPUComputePipeline	left out: the GPU API comes in the next part
+SDL_gpu	SDL_ReleaseGPUShader	left out: the GPU API comes in the next part
+SDL_gpu	SDL_ReleaseGPUGraphicsPipeline	left out: the GPU API comes in the next part
+SDL_gpu	SDL_AcquireGPUCommandBuffer	left out: the GPU API comes in the next part
+SDL_gpu	SDL_PushGPUVertexUniformData	left out: the GPU API comes in the next part
+SDL_gpu	SDL_PushGPUFragmentUniformData	left out: the GPU API comes in the next part
+SDL_gpu	SDL_PushGPUComputeUniformData	left out: the GPU API comes in the next part
+SDL_gpu	SDL_BeginGPURenderPass	left out: the GPU API comes in the next part
+SDL_gpu	SDL_BindGPUGraphicsPipeline	left out: the GPU API comes in the next part
+SDL_gpu	SDL_SetGPUViewport	left out: the GPU API comes in the next part
+SDL_gpu	SDL_SetGPUScissor	left out: the GPU API comes in the next part
+SDL_gpu	SDL_SetGPUBlendConstants	left out: the GPU API comes in the next part
+SDL_gpu	SDL_SetGPUStencilReference	left out: the GPU API comes in the next part
+SDL_gpu	SDL_BindGPUVertexBuffers	left out: the GPU API comes in the next part
+SDL_gpu	SDL_BindGPUIndexBuffer	left out: the GPU API comes in the next part
+SDL_gpu	SDL_BindGPUVertexSamplers	left out: the GPU API comes in the next part
+SDL_gpu	SDL_BindGPUVertexStorageTextures	left out: the GPU API comes in the next part
+SDL_gpu	SDL_BindGPUVertexStorageBuffers	left out: the GPU API comes in the next part
+SDL_gpu	SDL_BindGPUFragmentSamplers	left out: the GPU API comes in the next part
+SDL_gpu	SDL_BindGPUFragmentStorageTextures	left out: the GPU API comes in the next part
+SDL_gpu	SDL_BindGPUFragmentStorageBuffers	left out: the GPU API comes in the next part
+SDL_gpu	SDL_DrawGPUIndexedPrimitives	left out: the GPU API comes in the next part
+SDL_gpu	SDL_DrawGPUPrimitives	left out: the GPU API comes in the next part
+SDL_gpu	SDL_DrawGPUPrimitivesIndirect	left out: the GPU API comes in the next part
+SDL_gpu	SDL_DrawGPUIndexedPrimitivesIndirect	left out: the GPU API comes in the next part
+SDL_gpu	SDL_EndGPURenderPass	left out: the GPU API comes in the next part
+SDL_gpu	SDL_BeginGPUComputePass	left out: the GPU API comes in the next part
+SDL_gpu	SDL_BindGPUComputePipeline	left out: the GPU API comes in the next part
+SDL_gpu	SDL_BindGPUComputeSamplers	left out: the GPU API comes in the next part
+SDL_gpu	SDL_BindGPUComputeStorageTextures	left out: the GPU API comes in the next part
+SDL_gpu	SDL_BindGPUComputeStorageBuffers	left out: the GPU API comes in the next part
+SDL_gpu	SDL_DispatchGPUCompute	left out: the GPU API comes in the next part
+SDL_gpu	SDL_DispatchGPUComputeIndirect	left out: the GPU API comes in the next part
+SDL_gpu	SDL_EndGPUComputePass	left out: the GPU API comes in the next part
+SDL_gpu	SDL_MapGPUTransferBuffer	left out: the GPU API comes in the next part
+SDL_gpu	SDL_UnmapGPUTransferBuffer	left out: the GPU API comes in the next part
+SDL_gpu	SDL_BeginGPUCopyPass	left out: the GPU API comes in the next part
+SDL_gpu	SDL_UploadToGPUTexture	left out: the GPU API comes in the next part
+SDL_gpu	SDL_UploadToGPUBuffer	left out: the GPU API comes in the next part
+SDL_gpu	SDL_CopyGPUTextureToTexture	left out: the GPU API comes in the next part
+SDL_gpu	SDL_CopyGPUBufferToBuffer	left out: the GPU API comes in the next part
+SDL_gpu	SDL_DownloadFromGPUTexture	left out: the GPU API comes in the next part
+SDL_gpu	SDL_DownloadFromGPUBuffer	left out: the GPU API comes in the next part
+SDL_gpu	SDL_EndGPUCopyPass	left out: the GPU API comes in the next part
+SDL_gpu	SDL_GenerateMipmapsForGPUTexture	left out: the GPU API comes in the next part
+SDL_gpu	SDL_BlitGPUTexture	left out: the GPU API comes in the next part
+SDL_gpu	SDL_WindowSupportsGPUSwapchainComposition	left out: the GPU API comes in the next part
+SDL_gpu	SDL_WindowSupportsGPUPresentMode	left out: the GPU API comes in the next part
+SDL_gpu	SDL_ClaimWindowForGPUDevice	left out: the GPU API comes in the next part
+SDL_gpu	SDL_ReleaseWindowFromGPUDevice	left out: the GPU API comes in the next part
+SDL_gpu	SDL_SetGPUSwapchainParameters	left out: the GPU API comes in the next part
+SDL_gpu	SDL_SetGPUAllowedFramesInFlight	left out: the GPU API comes in the next part
+SDL_gpu	SDL_GetGPUSwapchainTextureFormat	left out: the GPU API comes in the next part
+SDL_gpu	SDL_AcquireGPUSwapchainTexture	left out: the GPU API comes in the next part
+SDL_gpu	SDL_WaitForGPUSwapchain	left out: the GPU API comes in the next part
+SDL_gpu	SDL_WaitAndAcquireGPUSwapchainTexture	left out: the GPU API comes in the next part
+SDL_gpu	SDL_SubmitGPUCommandBuffer	left out: the GPU API comes in the next part
+SDL_gpu	SDL_SubmitGPUCommandBufferAndAcquireFence	left out: the GPU API comes in the next part
+SDL_gpu	SDL_CancelGPUCommandBuffer	left out: the GPU API comes in the next part
+SDL_gpu	SDL_WaitForGPUIdle	left out: the GPU API comes in the next part
+SDL_gpu	SDL_WaitForGPUFences	left out: the GPU API comes in the next part
+SDL_gpu	SDL_QueryGPUFence	left out: the GPU API comes in the next part
+SDL_gpu	SDL_ReleaseGPUFence	left out: the GPU API comes in the next part
+SDL_gpu	SDL_GPUTextureFormatTexelBlockSize	left out: the GPU API comes in the next part
+SDL_gpu	SDL_GPUTextureSupportsFormat	left out: the GPU API comes in the next part
+SDL_gpu	SDL_GPUTextureSupportsSampleCount	left out: the GPU API comes in the next part
+SDL_gpu	SDL_CalculateGPUTextureFormatSize	left out: the GPU API comes in the next part
+SDL_gpu	SDL_GetPixelFormatFromGPUTextureFormat	left out: the GPU API comes in the next part
+SDL_gpu	SDL_GetGPUTextureFormatFromPixelFormat	left out: the GPU API comes in the next part
+SDL_gpu	SDL_GDKSuspendGPU	left out: the GPU API comes in the next part
+SDL_gpu	SDL_GDKResumeGPU	left out: the GPU API comes in the next part
+SDL_guid	SDL_GUIDToString	hand-written (src/special.cpp)
+SDL_guid	SDL_StringToGUID	generated
+SDL_haptic	SDL_GetHaptics	generated
+SDL_haptic	SDL_GetHapticNameForID	generated
+SDL_haptic	SDL_OpenHaptic	generated
+SDL_haptic	SDL_GetHapticFromID	generated
+SDL_haptic	SDL_GetHapticID	generated
+SDL_haptic	SDL_GetHapticName	generated
+SDL_haptic	SDL_IsMouseHaptic	generated
+SDL_haptic	SDL_OpenHapticFromMouse	generated
+SDL_haptic	SDL_IsJoystickHaptic	generated
+SDL_haptic	SDL_OpenHapticFromJoystick	generated
+SDL_haptic	SDL_CloseHaptic	left out: the object releases itself when it goes (or with close())
+SDL_haptic	SDL_GetMaxHapticEffects	generated
+SDL_haptic	SDL_GetMaxHapticEffectsPlaying	generated
+SDL_haptic	SDL_GetHapticFeatures	generated
+SDL_haptic	SDL_GetNumHapticAxes	generated
+SDL_haptic	SDL_HapticEffectSupported	hand-written (src/special.cpp)
+SDL_haptic	SDL_CreateHapticEffect	hand-written (src/special.cpp)
+SDL_haptic	SDL_UpdateHapticEffect	hand-written (src/special.cpp)
+SDL_haptic	SDL_RunHapticEffect	generated
+SDL_haptic	SDL_StopHapticEffect	generated
+SDL_haptic	SDL_DestroyHapticEffect	generated
+SDL_haptic	SDL_GetHapticEffectStatus	generated
+SDL_haptic	SDL_SetHapticGain	generated
+SDL_haptic	SDL_SetHapticAutocenter	generated
+SDL_haptic	SDL_PauseHaptic	generated
+SDL_haptic	SDL_ResumeHaptic	generated
+SDL_haptic	SDL_StopHapticEffects	generated
+SDL_haptic	SDL_HapticRumbleSupported	generated
+SDL_haptic	SDL_InitHapticRumble	generated
+SDL_haptic	SDL_PlayHapticRumble	generated
+SDL_haptic	SDL_StopHapticRumble	generated
+SDL_hidapi	SDL_hid_init	generated
+SDL_hidapi	SDL_hid_exit	generated
+SDL_hidapi	SDL_hid_device_change_count	generated
+SDL_hidapi	SDL_hid_enumerate	hand-written (src/special.cpp)
+SDL_hidapi	SDL_hid_free_enumeration	left out: hid_enumerate returns a y-- list
+SDL_hidapi	SDL_hid_open	hand-written (src/special.cpp)
+SDL_hidapi	SDL_hid_open_path	generated
+SDL_hidapi	SDL_hid_get_properties	generated
+SDL_hidapi	SDL_hid_write	generated
+SDL_hidapi	SDL_hid_read_timeout	hand-written (src/special.cpp)
+SDL_hidapi	SDL_hid_read	hand-written (src/special.cpp)
+SDL_hidapi	SDL_hid_set_nonblocking	generated
+SDL_hidapi	SDL_hid_send_feature_report	generated
+SDL_hidapi	SDL_hid_get_feature_report	hand-written (src/special.cpp)
+SDL_hidapi	SDL_hid_get_input_report	hand-written (src/special.cpp)
+SDL_hidapi	SDL_hid_close	left out: the object releases itself when it goes (or with close())
+SDL_hidapi	SDL_hid_get_manufacturer_string	hand-written (src/special.cpp)
+SDL_hidapi	SDL_hid_get_product_string	hand-written (src/special.cpp)
+SDL_hidapi	SDL_hid_get_serial_number_string	hand-written (src/special.cpp)
+SDL_hidapi	SDL_hid_get_indexed_string	hand-written (src/special.cpp)
+SDL_hidapi	SDL_hid_get_device_info	hand-written (src/special.cpp)
+SDL_hidapi	SDL_hid_get_report_descriptor	hand-written (src/special.cpp)
+SDL_hidapi	SDL_hid_ble_scan	generated
+SDL_hints	SDL_SetHintWithPriority	generated
+SDL_hints	SDL_SetHint	generated
+SDL_hints	SDL_ResetHint	generated
+SDL_hints	SDL_ResetHints	generated
+SDL_hints	SDL_GetHint	generated
+SDL_hints	SDL_GetHintBoolean	generated
+SDL_hints	SDL_AddHintCallback	hand-written (src/special.cpp)
+SDL_hints	SDL_RemoveHintCallback	hand-written (src/special.cpp)
+SDL_init	SDL_Init	left out: subsystems start on first use and stop when the program ends
+SDL_init	SDL_InitSubSystem	left out: subsystems start on first use and stop when the program ends
+SDL_init	SDL_QuitSubSystem	left out: subsystems start on first use and stop when the program ends
+SDL_init	SDL_WasInit	generated
+SDL_init	SDL_Quit	left out: subsystems start on first use and stop when the program ends
+SDL_init	SDL_IsMainThread	generated
+SDL_init	SDL_RunOnMainThread	left out: the program runs on the main thread already
+SDL_init	SDL_SetAppMetadata	generated
+SDL_init	SDL_SetAppMetadataProperty	generated
+SDL_init	SDL_GetAppMetadataProperty	generated
+SDL_iostream	SDL_IOFromFile	generated
+SDL_iostream	SDL_IOFromMem	hand-written (src/special.cpp)
+SDL_iostream	SDL_IOFromConstMem	generated
+SDL_iostream	SDL_IOFromDynamicMem	generated
+SDL_iostream	SDL_OpenIO	left out: a stream implemented in y-- would be called by SDL from any thread
+SDL_iostream	SDL_CloseIO	left out: the object releases itself when it goes (or with close())
+SDL_iostream	SDL_GetIOProperties	generated
+SDL_iostream	SDL_GetIOStatus	generated
+SDL_iostream	SDL_GetIOSize	generated
+SDL_iostream	SDL_SeekIO	generated
+SDL_iostream	SDL_TellIO	generated
+SDL_iostream	SDL_ReadIO	hand-written (src/special.cpp)
+SDL_iostream	SDL_WriteIO	generated
+SDL_iostream	SDL_IOprintf	hand-written (src/special.cpp)
+SDL_iostream	SDL_IOvprintf	left out: va_list form of IOprintf
+SDL_iostream	SDL_FlushIO	generated
+SDL_iostream	SDL_LoadFile_IO	hand-written (src/special.cpp)
+SDL_iostream	SDL_LoadFile	hand-written (src/special.cpp)
+SDL_iostream	SDL_SaveFile_IO	generated
+SDL_iostream	SDL_SaveFile	generated
+SDL_iostream	SDL_ReadU8	generated
+SDL_iostream	SDL_ReadS8	generated
+SDL_iostream	SDL_ReadU16LE	generated
+SDL_iostream	SDL_ReadS16LE	generated
+SDL_iostream	SDL_ReadU16BE	generated
+SDL_iostream	SDL_ReadS16BE	generated
+SDL_iostream	SDL_ReadU32LE	generated
+SDL_iostream	SDL_ReadS32LE	generated
+SDL_iostream	SDL_ReadU32BE	generated
+SDL_iostream	SDL_ReadS32BE	generated
+SDL_iostream	SDL_ReadU64LE	generated
+SDL_iostream	SDL_ReadS64LE	generated
+SDL_iostream	SDL_ReadU64BE	generated
+SDL_iostream	SDL_ReadS64BE	generated
+SDL_iostream	SDL_WriteU8	generated
+SDL_iostream	SDL_WriteS8	generated
+SDL_iostream	SDL_WriteU16LE	generated
+SDL_iostream	SDL_WriteS16LE	generated
+SDL_iostream	SDL_WriteU16BE	generated
+SDL_iostream	SDL_WriteS16BE	generated
+SDL_iostream	SDL_WriteU32LE	generated
+SDL_iostream	SDL_WriteS32LE	generated
+SDL_iostream	SDL_WriteU32BE	generated
+SDL_iostream	SDL_WriteS32BE	generated
+SDL_iostream	SDL_WriteU64LE	generated
+SDL_iostream	SDL_WriteS64LE	generated
+SDL_iostream	SDL_WriteU64BE	generated
+SDL_iostream	SDL_WriteS64BE	generated
+SDL_joystick	SDL_LockJoysticks	generated
+SDL_joystick	SDL_UnlockJoysticks	generated
+SDL_joystick	SDL_HasJoystick	generated
+SDL_joystick	SDL_GetJoysticks	generated
+SDL_joystick	SDL_GetJoystickNameForID	generated
+SDL_joystick	SDL_GetJoystickPathForID	generated
+SDL_joystick	SDL_GetJoystickPlayerIndexForID	generated
+SDL_joystick	SDL_GetJoystickGUIDForID	generated
+SDL_joystick	SDL_GetJoystickVendorForID	generated
+SDL_joystick	SDL_GetJoystickProductForID	generated
+SDL_joystick	SDL_GetJoystickProductVersionForID	generated
+SDL_joystick	SDL_GetJoystickTypeForID	generated
+SDL_joystick	SDL_OpenJoystick	generated
+SDL_joystick	SDL_GetJoystickFromID	generated
+SDL_joystick	SDL_GetJoystickFromPlayerIndex	generated
+SDL_joystick	SDL_AttachVirtualJoystick	hand-written (src/special.cpp)
+SDL_joystick	SDL_DetachVirtualJoystick	generated
+SDL_joystick	SDL_IsJoystickVirtual	generated
+SDL_joystick	SDL_SetJoystickVirtualAxis	generated
+SDL_joystick	SDL_SetJoystickVirtualBall	generated
+SDL_joystick	SDL_SetJoystickVirtualButton	generated
+SDL_joystick	SDL_SetJoystickVirtualHat	generated
+SDL_joystick	SDL_SetJoystickVirtualTouchpad	generated
+SDL_joystick	SDL_SendJoystickVirtualSensorData	generated
+SDL_joystick	SDL_GetJoystickProperties	generated
+SDL_joystick	SDL_GetJoystickName	generated
+SDL_joystick	SDL_GetJoystickPath	generated
+SDL_joystick	SDL_GetJoystickPlayerIndex	generated
+SDL_joystick	SDL_SetJoystickPlayerIndex	generated
+SDL_joystick	SDL_GetJoystickGUID	generated
+SDL_joystick	SDL_GetJoystickVendor	generated
+SDL_joystick	SDL_GetJoystickProduct	generated
+SDL_joystick	SDL_GetJoystickProductVersion	generated
+SDL_joystick	SDL_GetJoystickFirmwareVersion	generated
+SDL_joystick	SDL_GetJoystickSerial	generated
+SDL_joystick	SDL_GetJoystickType	generated
+SDL_joystick	SDL_GetJoystickGUIDInfo	generated
+SDL_joystick	SDL_JoystickConnected	generated
+SDL_joystick	SDL_GetJoystickID	generated
+SDL_joystick	SDL_GetNumJoystickAxes	generated
+SDL_joystick	SDL_GetNumJoystickBalls	generated
+SDL_joystick	SDL_GetNumJoystickHats	generated
+SDL_joystick	SDL_GetNumJoystickButtons	generated
+SDL_joystick	SDL_SetJoystickEventsEnabled	generated
+SDL_joystick	SDL_JoystickEventsEnabled	generated
+SDL_joystick	SDL_UpdateJoysticks	generated
+SDL_joystick	SDL_GetJoystickAxis	generated
+SDL_joystick	SDL_GetJoystickAxisInitialState	generated
+SDL_joystick	SDL_GetJoystickBall	generated
+SDL_joystick	SDL_GetJoystickHat	generated
+SDL_joystick	SDL_GetJoystickButton	generated
+SDL_joystick	SDL_RumbleJoystick	generated
+SDL_joystick	SDL_RumbleJoystickTriggers	generated
+SDL_joystick	SDL_SetJoystickLED	generated
+SDL_joystick	SDL_SendJoystickEffect	generated
+SDL_joystick	SDL_CloseJoystick	left out: the object releases itself when it goes (or with close())
+SDL_joystick	SDL_GetJoystickConnectionState	generated
+SDL_joystick	SDL_GetJoystickPowerInfo	generated
+SDL_keyboard	SDL_HasKeyboard	generated
+SDL_keyboard	SDL_GetKeyboards	generated
+SDL_keyboard	SDL_GetKeyboardNameForID	generated
+SDL_keyboard	SDL_GetKeyboardFocus	generated
+SDL_keyboard	SDL_GetKeyboardState	hand-written (src/special.cpp)
+SDL_keyboard	SDL_ResetKeyboard	generated
+SDL_keyboard	SDL_GetModState	generated
+SDL_keyboard	SDL_SetModState	generated
+SDL_keyboard	SDL_GetKeyFromScancode	generated
+SDL_keyboard	SDL_GetScancodeFromKey	generated
+SDL_keyboard	SDL_SetScancodeName	generated
+SDL_keyboard	SDL_GetScancodeName	generated
+SDL_keyboard	SDL_GetScancodeFromName	generated
+SDL_keyboard	SDL_GetKeyName	generated
+SDL_keyboard	SDL_GetKeyFromName	generated
+SDL_keyboard	SDL_StartTextInput	generated
+SDL_keyboard	SDL_StartTextInputWithProperties	generated
+SDL_keyboard	SDL_TextInputActive	generated
+SDL_keyboard	SDL_StopTextInput	generated
+SDL_keyboard	SDL_ClearComposition	generated
+SDL_keyboard	SDL_SetTextInputArea	generated
+SDL_keyboard	SDL_GetTextInputArea	generated
+SDL_keyboard	SDL_HasScreenKeyboardSupport	generated
+SDL_keyboard	SDL_ScreenKeyboardShown	generated
+SDL_loadso	SDL_LoadObject	left out: loading shared objects belongs to an FFI library
+SDL_loadso	SDL_LoadFunction	left out: loading shared objects belongs to an FFI library
+SDL_loadso	SDL_UnloadObject	left out: loading shared objects belongs to an FFI library
+SDL_locale	SDL_GetPreferredLocales	generated
+SDL_log	SDL_SetLogPriorities	generated
+SDL_log	SDL_SetLogPriority	generated
+SDL_log	SDL_GetLogPriority	generated
+SDL_log	SDL_ResetLogPriorities	generated
+SDL_log	SDL_SetLogPriorityPrefix	generated
+SDL_log	SDL_Log	hand-written (src/special.cpp)
+SDL_log	SDL_LogTrace	hand-written (src/special.cpp)
+SDL_log	SDL_LogVerbose	hand-written (src/special.cpp)
+SDL_log	SDL_LogDebug	hand-written (src/special.cpp)
+SDL_log	SDL_LogInfo	hand-written (src/special.cpp)
+SDL_log	SDL_LogWarn	hand-written (src/special.cpp)
+SDL_log	SDL_LogError	hand-written (src/special.cpp)
+SDL_log	SDL_LogCritical	hand-written (src/special.cpp)
+SDL_log	SDL_LogMessage	hand-written (src/special.cpp)
+SDL_log	SDL_LogMessageV	left out: va_list form of LogMessage
+SDL_log	SDL_GetDefaultLogOutputFunction	left out: a native function pointer (SetLogOutputFunction(None) restores it)
+SDL_log	SDL_GetLogOutputFunction	hand-written (src/special.cpp)
+SDL_log	SDL_SetLogOutputFunction	hand-written (src/special.cpp)
+SDL_main	SDL_SetMainReady	left out: application entry plumbing for C programs
+SDL_main	SDL_RunApp	left out: application entry plumbing for C programs
+SDL_main	SDL_EnterAppMainCallbacks	left out: application entry plumbing for C programs
+SDL_main	SDL_RegisterApp	left out: application entry plumbing for C programs
+SDL_main	SDL_UnregisterApp	left out: application entry plumbing for C programs
+SDL_main	SDL_GDKSuspendComplete	left out: application entry plumbing for C programs
+SDL_messagebox	SDL_ShowMessageBox	hand-written (src/special.cpp)
+SDL_messagebox	SDL_ShowSimpleMessageBox	generated
+SDL_metal	SDL_Metal_CreateView	left out: native Metal handles
+SDL_metal	SDL_Metal_DestroyView	left out: native Metal handles
+SDL_metal	SDL_Metal_GetLayer	left out: native Metal handles
+SDL_misc	SDL_OpenURL	generated
+SDL_mouse	SDL_HasMouse	generated
+SDL_mouse	SDL_GetMice	generated
+SDL_mouse	SDL_GetMouseNameForID	generated
+SDL_mouse	SDL_GetMouseFocus	generated
+SDL_mouse	SDL_GetMouseState	generated
+SDL_mouse	SDL_GetGlobalMouseState	generated
+SDL_mouse	SDL_GetRelativeMouseState	generated
+SDL_mouse	SDL_WarpMouseInWindow	generated
+SDL_mouse	SDL_WarpMouseGlobal	generated
+SDL_mouse	SDL_SetRelativeMouseTransform	hand-written (src/special.cpp)
+SDL_mouse	SDL_SetWindowRelativeMouseMode	generated
+SDL_mouse	SDL_GetWindowRelativeMouseMode	generated
+SDL_mouse	SDL_CaptureMouse	generated
+SDL_mouse	SDL_CreateCursor	hand-written (src/special.cpp)
+SDL_mouse	SDL_CreateColorCursor	generated
+SDL_mouse	SDL_CreateAnimatedCursor	hand-written (src/special.cpp)
+SDL_mouse	SDL_CreateSystemCursor	generated
+SDL_mouse	SDL_SetCursor	generated
+SDL_mouse	SDL_GetCursor	generated
+SDL_mouse	SDL_GetDefaultCursor	generated
+SDL_mouse	SDL_DestroyCursor	left out: the object releases itself when it goes (or with close())
+SDL_mouse	SDL_ShowCursor	generated
+SDL_mouse	SDL_HideCursor	generated
+SDL_mouse	SDL_CursorVisible	generated
+SDL_mutex	SDL_CreateMutex	left out: threads: a library never runs y-- code on another thread (see the planned threads library)
+SDL_mutex	SDL_LockMutex	left out: threads: a library never runs y-- code on another thread (see the planned threads library)
+SDL_mutex	SDL_TryLockMutex	left out: threads: a library never runs y-- code on another thread (see the planned threads library)
+SDL_mutex	SDL_UnlockMutex	left out: threads: a library never runs y-- code on another thread (see the planned threads library)
+SDL_mutex	SDL_DestroyMutex	left out: threads: a library never runs y-- code on another thread (see the planned threads library)
+SDL_mutex	SDL_CreateRWLock	left out: threads: a library never runs y-- code on another thread (see the planned threads library)
+SDL_mutex	SDL_LockRWLockForReading	left out: threads: a library never runs y-- code on another thread (see the planned threads library)
+SDL_mutex	SDL_LockRWLockForWriting	left out: threads: a library never runs y-- code on another thread (see the planned threads library)
+SDL_mutex	SDL_TryLockRWLockForReading	left out: threads: a library never runs y-- code on another thread (see the planned threads library)
+SDL_mutex	SDL_TryLockRWLockForWriting	left out: threads: a library never runs y-- code on another thread (see the planned threads library)
+SDL_mutex	SDL_UnlockRWLock	left out: threads: a library never runs y-- code on another thread (see the planned threads library)
+SDL_mutex	SDL_DestroyRWLock	left out: threads: a library never runs y-- code on another thread (see the planned threads library)
+SDL_mutex	SDL_CreateSemaphore	left out: threads: a library never runs y-- code on another thread (see the planned threads library)
+SDL_mutex	SDL_DestroySemaphore	left out: threads: a library never runs y-- code on another thread (see the planned threads library)
+SDL_mutex	SDL_WaitSemaphore	left out: threads: a library never runs y-- code on another thread (see the planned threads library)
+SDL_mutex	SDL_TryWaitSemaphore	left out: threads: a library never runs y-- code on another thread (see the planned threads library)
+SDL_mutex	SDL_WaitSemaphoreTimeout	left out: threads: a library never runs y-- code on another thread (see the planned threads library)
+SDL_mutex	SDL_SignalSemaphore	left out: threads: a library never runs y-- code on another thread (see the planned threads library)
+SDL_mutex	SDL_GetSemaphoreValue	left out: threads: a library never runs y-- code on another thread (see the planned threads library)
+SDL_mutex	SDL_CreateCondition	left out: threads: a library never runs y-- code on another thread (see the planned threads library)
+SDL_mutex	SDL_DestroyCondition	left out: threads: a library never runs y-- code on another thread (see the planned threads library)
+SDL_mutex	SDL_SignalCondition	left out: threads: a library never runs y-- code on another thread (see the planned threads library)
+SDL_mutex	SDL_BroadcastCondition	left out: threads: a library never runs y-- code on another thread (see the planned threads library)
+SDL_mutex	SDL_WaitCondition	left out: threads: a library never runs y-- code on another thread (see the planned threads library)
+SDL_mutex	SDL_WaitConditionTimeout	left out: threads: a library never runs y-- code on another thread (see the planned threads library)
+SDL_mutex	SDL_ShouldInit	left out: threads: a library never runs y-- code on another thread (see the planned threads library)
+SDL_mutex	SDL_ShouldQuit	left out: threads: a library never runs y-- code on another thread (see the planned threads library)
+SDL_mutex	SDL_SetInitialized	left out: threads: a library never runs y-- code on another thread (see the planned threads library)
+SDL_pen	SDL_GetPenDeviceType	generated
+SDL_pixels	SDL_GetPixelFormatName	generated
+SDL_pixels	SDL_GetMasksForPixelFormat	generated
+SDL_pixels	SDL_GetPixelFormatForMasks	generated
+SDL_pixels	SDL_GetPixelFormatDetails	generated
+SDL_pixels	SDL_CreatePalette	generated
+SDL_pixels	SDL_SetPaletteColors	generated
+SDL_pixels	SDL_DestroyPalette	left out: the object releases itself when it goes (or with close())
+SDL_pixels	SDL_MapRGB	generated
+SDL_pixels	SDL_MapRGBA	generated
+SDL_pixels	SDL_GetRGB	generated
+SDL_pixels	SDL_GetRGBA	generated
+SDL_platform	SDL_GetPlatform	generated
+SDL_power	SDL_GetPowerInfo	generated
+SDL_process	SDL_CreateProcess	hand-written (src/special.cpp)
+SDL_process	SDL_CreateProcessWithProperties	generated
+SDL_process	SDL_GetProcessProperties	generated
+SDL_process	SDL_ReadProcess	hand-written (src/special.cpp)
+SDL_process	SDL_GetProcessInput	generated
+SDL_process	SDL_GetProcessOutput	generated
+SDL_process	SDL_KillProcess	generated
+SDL_process	SDL_WaitProcess	generated
+SDL_process	SDL_DestroyProcess	left out: the object releases itself when it goes (or with close())
+SDL_properties	SDL_GetGlobalProperties	generated
+SDL_properties	SDL_CreateProperties	generated
+SDL_properties	SDL_CopyProperties	generated
+SDL_properties	SDL_LockProperties	generated
+SDL_properties	SDL_UnlockProperties	generated
+SDL_properties	SDL_SetPointerPropertyWithCleanup	left out: native pointers
+SDL_properties	SDL_SetPointerProperty	left out: native pointers
+SDL_properties	SDL_SetStringProperty	generated
+SDL_properties	SDL_SetNumberProperty	generated
+SDL_properties	SDL_SetFloatProperty	generated
+SDL_properties	SDL_SetBooleanProperty	generated
+SDL_properties	SDL_HasProperty	generated
+SDL_properties	SDL_GetPropertyType	generated
+SDL_properties	SDL_GetPointerProperty	left out: native pointers
+SDL_properties	SDL_GetStringProperty	generated
+SDL_properties	SDL_GetNumberProperty	generated
+SDL_properties	SDL_GetFloatProperty	generated
+SDL_properties	SDL_GetBooleanProperty	generated
+SDL_properties	SDL_ClearProperty	generated
+SDL_properties	SDL_EnumerateProperties	hand-written (src/special.cpp)
+SDL_properties	SDL_DestroyProperties	left out: the object releases itself when it goes (or with close())
+SDL_rect	SDL_HasRectIntersection	generated
+SDL_rect	SDL_GetRectIntersection	generated
+SDL_rect	SDL_GetRectUnion	generated
+SDL_rect	SDL_GetRectEnclosingPoints	generated
+SDL_rect	SDL_GetRectAndLineIntersection	generated
+SDL_rect	SDL_HasRectIntersectionFloat	generated
+SDL_rect	SDL_GetRectIntersectionFloat	generated
+SDL_rect	SDL_GetRectUnionFloat	generated
+SDL_rect	SDL_GetRectEnclosingPointsFloat	generated
+SDL_rect	SDL_GetRectAndLineIntersectionFloat	generated
+SDL_render	SDL_GetNumRenderDrivers	generated
+SDL_render	SDL_GetRenderDriver	generated
+SDL_render	SDL_CreateWindowAndRenderer	hand-written (src/special.cpp)
+SDL_render	SDL_CreateRenderer	generated
+SDL_render	SDL_CreateRendererWithProperties	generated
+SDL_render	SDL_CreateGPURenderer	left out: GPU part
+SDL_render	SDL_GetGPURendererDevice	left out: GPU part
+SDL_render	SDL_CreateSoftwareRenderer	generated
+SDL_render	SDL_GetRenderer	generated
+SDL_render	SDL_GetRenderWindow	generated
+SDL_render	SDL_GetRendererName	generated
+SDL_render	SDL_GetRendererProperties	generated
+SDL_render	SDL_GetRenderOutputSize	generated
+SDL_render	SDL_GetCurrentRenderOutputSize	generated
+SDL_render	SDL_CreateTexture	generated
+SDL_render	SDL_CreateTextureFromSurface	generated
+SDL_render	SDL_CreateTextureWithProperties	generated
+SDL_render	SDL_GetTextureProperties	generated
+SDL_render	SDL_GetRendererFromTexture	generated
+SDL_render	SDL_GetTextureSize	generated
+SDL_render	SDL_SetTexturePalette	generated
+SDL_render	SDL_GetTexturePalette	generated
+SDL_render	SDL_SetTextureColorMod	generated
+SDL_render	SDL_SetTextureColorModFloat	generated
+SDL_render	SDL_GetTextureColorMod	generated
+SDL_render	SDL_GetTextureColorModFloat	generated
+SDL_render	SDL_SetTextureAlphaMod	generated
+SDL_render	SDL_SetTextureAlphaModFloat	generated
+SDL_render	SDL_GetTextureAlphaMod	generated
+SDL_render	SDL_GetTextureAlphaModFloat	generated
+SDL_render	SDL_SetTextureBlendMode	generated
+SDL_render	SDL_GetTextureBlendMode	generated
+SDL_render	SDL_SetTextureScaleMode	generated
+SDL_render	SDL_GetTextureScaleMode	generated
+SDL_render	SDL_UpdateTexture	hand-written (src/special.cpp)
+SDL_render	SDL_UpdateYUVTexture	hand-written (src/special.cpp)
+SDL_render	SDL_UpdateNVTexture	hand-written (src/special.cpp)
+SDL_render	SDL_LockTexture	hand-written (src/special.cpp)
+SDL_render	SDL_LockTextureToSurface	hand-written (src/special.cpp)
+SDL_render	SDL_UnlockTexture	generated
+SDL_render	SDL_SetRenderTarget	generated
+SDL_render	SDL_GetRenderTarget	generated
+SDL_render	SDL_SetRenderLogicalPresentation	generated
+SDL_render	SDL_GetRenderLogicalPresentation	generated
+SDL_render	SDL_GetRenderLogicalPresentationRect	generated
+SDL_render	SDL_RenderCoordinatesFromWindow	generated
+SDL_render	SDL_RenderCoordinatesToWindow	generated
+SDL_render	SDL_ConvertEventToRenderCoordinates	hand-written (src/special.cpp)
+SDL_render	SDL_SetRenderViewport	generated
+SDL_render	SDL_GetRenderViewport	generated
+SDL_render	SDL_RenderViewportSet	generated
+SDL_render	SDL_GetRenderSafeArea	generated
+SDL_render	SDL_SetRenderClipRect	generated
+SDL_render	SDL_GetRenderClipRect	generated
+SDL_render	SDL_RenderClipEnabled	generated
+SDL_render	SDL_SetRenderScale	generated
+SDL_render	SDL_GetRenderScale	generated
+SDL_render	SDL_SetRenderDrawColor	generated
+SDL_render	SDL_SetRenderDrawColorFloat	generated
+SDL_render	SDL_GetRenderDrawColor	generated
+SDL_render	SDL_GetRenderDrawColorFloat	generated
+SDL_render	SDL_SetRenderColorScale	generated
+SDL_render	SDL_GetRenderColorScale	generated
+SDL_render	SDL_SetRenderDrawBlendMode	generated
+SDL_render	SDL_GetRenderDrawBlendMode	generated
+SDL_render	SDL_RenderClear	generated
+SDL_render	SDL_RenderPoint	generated
+SDL_render	SDL_RenderPoints	generated
+SDL_render	SDL_RenderLine	generated
+SDL_render	SDL_RenderLines	generated
+SDL_render	SDL_RenderRect	generated
+SDL_render	SDL_RenderRects	generated
+SDL_render	SDL_RenderFillRect	generated
+SDL_render	SDL_RenderFillRects	generated
+SDL_render	SDL_RenderTexture	generated
+SDL_render	SDL_RenderTextureRotated	generated
+SDL_render	SDL_RenderTextureAffine	generated
+SDL_render	SDL_RenderTextureTiled	generated
+SDL_render	SDL_RenderTexture9Grid	generated
+SDL_render	SDL_RenderTexture9GridTiled	generated
+SDL_render	SDL_RenderGeometry	generated
+SDL_render	SDL_RenderGeometryRaw	hand-written (src/special.cpp)
+SDL_render	SDL_SetRenderTextureAddressMode	generated
+SDL_render	SDL_GetRenderTextureAddressMode	generated
+SDL_render	SDL_RenderReadPixels	generated
+SDL_render	SDL_RenderPresent	generated
+SDL_render	SDL_DestroyTexture	left out: the object releases itself when it goes (or with close())
+SDL_render	SDL_DestroyRenderer	left out: the object releases itself when it goes (or with close())
+SDL_render	SDL_FlushRenderer	generated
+SDL_render	SDL_GetRenderMetalLayer	left out: native handle
+SDL_render	SDL_GetRenderMetalCommandEncoder	left out: native handle
+SDL_render	SDL_AddVulkanRenderSemaphores	left out: native handle
+SDL_render	SDL_SetRenderVSync	generated
+SDL_render	SDL_GetRenderVSync	generated
+SDL_render	SDL_RenderDebugText	generated
+SDL_render	SDL_RenderDebugTextFormat	hand-written (src/special.cpp)
+SDL_render	SDL_SetDefaultTextureScaleMode	generated
+SDL_render	SDL_GetDefaultTextureScaleMode	generated
+SDL_render	SDL_CreateGPURenderState	left out: GPU part
+SDL_render	SDL_SetGPURenderStateFragmentUniforms	left out: GPU part
+SDL_render	SDL_SetGPURenderState	left out: GPU part
+SDL_render	SDL_DestroyGPURenderState	left out: GPU part
+SDL_sensor	SDL_GetSensors	generated
+SDL_sensor	SDL_GetSensorNameForID	generated
+SDL_sensor	SDL_GetSensorTypeForID	generated
+SDL_sensor	SDL_GetSensorNonPortableTypeForID	generated
+SDL_sensor	SDL_OpenSensor	generated
+SDL_sensor	SDL_GetSensorFromID	generated
+SDL_sensor	SDL_GetSensorProperties	generated
+SDL_sensor	SDL_GetSensorName	generated
+SDL_sensor	SDL_GetSensorType	generated
+SDL_sensor	SDL_GetSensorNonPortableType	generated
+SDL_sensor	SDL_GetSensorID	generated
+SDL_sensor	SDL_GetSensorData	generated
+SDL_sensor	SDL_CloseSensor	left out: the object releases itself when it goes (or with close())
+SDL_sensor	SDL_UpdateSensors	generated
+SDL_stdinc	SDL_malloc	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_calloc	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_realloc	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_free	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_GetOriginalMemoryFunctions	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_GetMemoryFunctions	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_SetMemoryFunctions	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_aligned_alloc	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_aligned_free	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_GetNumAllocations	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_GetEnvironment	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_CreateEnvironment	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_GetEnvironmentVariable	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_GetEnvironmentVariables	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_SetEnvironmentVariable	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_UnsetEnvironmentVariable	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_DestroyEnvironment	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_getenv	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_getenv_unsafe	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_setenv_unsafe	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_unsetenv_unsafe	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_qsort	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_bsearch	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_qsort_r	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_bsearch_r	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_abs	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_isalpha	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_isalnum	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_isblank	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_iscntrl	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_isdigit	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_isxdigit	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_ispunct	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_isspace	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_isupper	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_islower	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_isprint	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_isgraph	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_toupper	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_tolower	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_crc16	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_crc32	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_murmur3_32	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_memcpy	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_memmove	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_memset	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_memset4	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_memcmp	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_wcslen	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_wcsnlen	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_wcslcpy	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_wcslcat	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_wcsdup	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_wcsstr	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_wcsnstr	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_wcscmp	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_wcsncmp	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_wcscasecmp	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_wcsncasecmp	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_wcstol	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_strlen	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_strnlen	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_strlcpy	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_utf8strlcpy	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_strlcat	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_strdup	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_strndup	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_strrev	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_strupr	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_strlwr	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_strchr	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_strrchr	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_strstr	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_strnstr	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_strcasestr	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_strtok_r	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_utf8strlen	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_utf8strnlen	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_itoa	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_uitoa	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_ltoa	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_ultoa	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_lltoa	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_ulltoa	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_atoi	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_atof	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_strtol	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_strtoul	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_strtoll	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_strtoull	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_strtod	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_strcmp	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_strncmp	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_strcasecmp	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_strncasecmp	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_strpbrk	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_StepUTF8	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_StepBackUTF8	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_UCS4ToUTF8	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_sscanf	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_vsscanf	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_snprintf	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_swprintf	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_vsnprintf	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_vswprintf	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_asprintf	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_vasprintf	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_srand	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_rand	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_randf	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_rand_bits	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_rand_r	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_randf_r	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_rand_bits_r	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_acos	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_acosf	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_asin	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_asinf	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_atan	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_atanf	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_atan2	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_atan2f	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_ceil	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_ceilf	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_copysign	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_copysignf	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_cos	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_cosf	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_exp	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_expf	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_fabs	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_fabsf	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_floor	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_floorf	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_trunc	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_truncf	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_fmod	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_fmodf	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_isinf	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_isinff	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_isnan	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_isnanf	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_log	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_logf	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_log10	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_log10f	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_modf	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_modff	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_pow	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_powf	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_round	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_roundf	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_lround	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_lroundf	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_scalbn	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_scalbnf	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_sin	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_sinf	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_sqrt	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_sqrtf	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_tan	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_tanf	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_iconv_open	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_iconv_close	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_iconv	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_stdinc	SDL_iconv_string	left out: C library replacements (memory, strings, math, iconv, sorting): y-- has its own
+SDL_storage	SDL_OpenTitleStorage	generated
+SDL_storage	SDL_OpenUserStorage	generated
+SDL_storage	SDL_OpenFileStorage	generated
+SDL_storage	SDL_OpenStorage	left out: a storage implemented in y-- would be called by SDL from any thread
+SDL_storage	SDL_CloseStorage	left out: the object releases itself when it goes (or with close())
+SDL_storage	SDL_StorageReady	generated
+SDL_storage	SDL_GetStorageFileSize	generated
+SDL_storage	SDL_ReadStorageFile	hand-written (src/special.cpp)
+SDL_storage	SDL_WriteStorageFile	generated
+SDL_storage	SDL_CreateStorageDirectory	generated
+SDL_storage	SDL_EnumerateStorageDirectory	hand-written (src/special.cpp)
+SDL_storage	SDL_RemoveStoragePath	generated
+SDL_storage	SDL_RenameStoragePath	generated
+SDL_storage	SDL_CopyStorageFile	generated
+SDL_storage	SDL_GetStoragePathInfo	generated
+SDL_storage	SDL_GetStorageSpaceRemaining	generated
+SDL_storage	SDL_GlobStorageDirectory	generated
+SDL_surface	SDL_CreateSurface	generated
+SDL_surface	SDL_CreateSurfaceFrom	hand-written (src/special.cpp)
+SDL_surface	SDL_DestroySurface	left out: the object releases itself when it goes (or with close())
+SDL_surface	SDL_GetSurfaceProperties	generated
+SDL_surface	SDL_SetSurfaceColorspace	generated
+SDL_surface	SDL_GetSurfaceColorspace	generated
+SDL_surface	SDL_CreateSurfacePalette	generated
+SDL_surface	SDL_SetSurfacePalette	generated
+SDL_surface	SDL_GetSurfacePalette	generated
+SDL_surface	SDL_AddSurfaceAlternateImage	generated
+SDL_surface	SDL_SurfaceHasAlternateImages	generated
+SDL_surface	SDL_GetSurfaceImages	hand-written (src/special.cpp)
+SDL_surface	SDL_RemoveSurfaceAlternateImages	generated
+SDL_surface	SDL_LockSurface	generated
+SDL_surface	SDL_UnlockSurface	generated
+SDL_surface	SDL_LoadSurface_IO	generated
+SDL_surface	SDL_LoadSurface	generated
+SDL_surface	SDL_LoadBMP_IO	generated
+SDL_surface	SDL_LoadBMP	generated
+SDL_surface	SDL_SaveBMP_IO	generated
+SDL_surface	SDL_SaveBMP	generated
+SDL_surface	SDL_LoadPNG_IO	generated
+SDL_surface	SDL_LoadPNG	generated
+SDL_surface	SDL_SavePNG_IO	generated
+SDL_surface	SDL_SavePNG	generated
+SDL_surface	SDL_SetSurfaceRLE	generated
+SDL_surface	SDL_SurfaceHasRLE	generated
+SDL_surface	SDL_SetSurfaceColorKey	generated
+SDL_surface	SDL_SurfaceHasColorKey	generated
+SDL_surface	SDL_GetSurfaceColorKey	generated
+SDL_surface	SDL_SetSurfaceColorMod	generated
+SDL_surface	SDL_GetSurfaceColorMod	generated
+SDL_surface	SDL_SetSurfaceAlphaMod	generated
+SDL_surface	SDL_GetSurfaceAlphaMod	generated
+SDL_surface	SDL_SetSurfaceBlendMode	generated
+SDL_surface	SDL_GetSurfaceBlendMode	generated
+SDL_surface	SDL_SetSurfaceClipRect	generated
+SDL_surface	SDL_GetSurfaceClipRect	generated
+SDL_surface	SDL_FlipSurface	generated
+SDL_surface	SDL_RotateSurface	generated
+SDL_surface	SDL_DuplicateSurface	generated
+SDL_surface	SDL_ScaleSurface	generated
+SDL_surface	SDL_ConvertSurface	generated
+SDL_surface	SDL_ConvertSurfaceAndColorspace	generated
+SDL_surface	SDL_ConvertPixels	hand-written (src/special.cpp)
+SDL_surface	SDL_ConvertPixelsAndColorspace	hand-written (src/special.cpp)
+SDL_surface	SDL_PremultiplyAlpha	hand-written (src/special.cpp)
+SDL_surface	SDL_PremultiplySurfaceAlpha	generated
+SDL_surface	SDL_ClearSurface	generated
+SDL_surface	SDL_FillSurfaceRect	generated
+SDL_surface	SDL_FillSurfaceRects	generated
+SDL_surface	SDL_BlitSurface	generated
+SDL_surface	SDL_BlitSurfaceUnchecked	generated
+SDL_surface	SDL_BlitSurfaceScaled	generated
+SDL_surface	SDL_BlitSurfaceUncheckedScaled	generated
+SDL_surface	SDL_StretchSurface	generated
+SDL_surface	SDL_BlitSurfaceTiled	generated
+SDL_surface	SDL_BlitSurfaceTiledWithScale	generated
+SDL_surface	SDL_BlitSurface9Grid	generated
+SDL_surface	SDL_MapSurfaceRGB	generated
+SDL_surface	SDL_MapSurfaceRGBA	generated
+SDL_surface	SDL_ReadSurfacePixel	generated
+SDL_surface	SDL_ReadSurfacePixelFloat	generated
+SDL_surface	SDL_WriteSurfacePixel	generated
+SDL_surface	SDL_WriteSurfacePixelFloat	generated
+SDL_system	SDL_SetWindowsMessageHook	left out: Windows only
+SDL_system	SDL_GetDirect3D9AdapterIndex	left out: Windows only
+SDL_system	SDL_GetDXGIOutputInfo	left out: Windows only
+SDL_system	SDL_SetX11EventHook	left out: native X11 events
+SDL_system	SDL_SetLinuxThreadPriority	left out: thread plumbing
+SDL_system	SDL_SetLinuxThreadPriorityAndPolicy	left out: thread plumbing
+SDL_system	SDL_SetiOSAnimationCallback	left out: iOS only
+SDL_system	SDL_SetiOSEventPump	left out: iOS only
+SDL_system	SDL_GetAndroidJNIEnv	left out: Android only
+SDL_system	SDL_GetAndroidActivity	left out: Android only
+SDL_system	SDL_GetAndroidSDKVersion	left out: Android only
+SDL_system	SDL_IsChromebook	left out: Android only
+SDL_system	SDL_IsDeXMode	left out: Android only
+SDL_system	SDL_SendAndroidBackButton	left out: Android only
+SDL_system	SDL_GetAndroidInternalStoragePath	left out: Android only
+SDL_system	SDL_GetAndroidExternalStorageState	left out: Android only
+SDL_system	SDL_GetAndroidExternalStoragePath	left out: Android only
+SDL_system	SDL_GetAndroidCachePath	left out: Android only
+SDL_system	SDL_RequestAndroidPermission	left out: Android only
+SDL_system	SDL_ShowAndroidToast	left out: Android only
+SDL_system	SDL_SendAndroidMessage	left out: Android only
+SDL_system	SDL_IsTablet	generated
+SDL_system	SDL_IsTV	generated
+SDL_system	SDL_GetSandbox	generated
+SDL_system	SDL_OnApplicationWillTerminate	left out: mobile app plumbing
+SDL_system	SDL_OnApplicationDidReceiveMemoryWarning	left out: mobile app plumbing
+SDL_system	SDL_OnApplicationWillEnterBackground	left out: mobile app plumbing
+SDL_system	SDL_OnApplicationDidEnterBackground	left out: mobile app plumbing
+SDL_system	SDL_OnApplicationWillEnterForeground	left out: mobile app plumbing
+SDL_system	SDL_OnApplicationDidEnterForeground	left out: mobile app plumbing
+SDL_system	SDL_OnApplicationDidChangeStatusBarOrientation	left out: mobile app plumbing
+SDL_system	SDL_GetGDKTaskQueue	left out: Xbox only
+SDL_system	SDL_GetGDKDefaultUser	left out: Xbox only
+SDL_thread	SDL_CreateThread	left out: threads: see SDL_mutex
+SDL_thread	SDL_CreateThreadWithProperties	left out: threads: see SDL_mutex
+SDL_thread	SDL_CreateThreadRuntime	left out: threads: see SDL_mutex
+SDL_thread	SDL_CreateThreadWithPropertiesRuntime	left out: threads: see SDL_mutex
+SDL_thread	SDL_GetThreadName	left out: threads: see SDL_mutex
+SDL_thread	SDL_GetCurrentThreadID	left out: threads: see SDL_mutex
+SDL_thread	SDL_GetThreadID	left out: threads: see SDL_mutex
+SDL_thread	SDL_SetCurrentThreadPriority	left out: threads: see SDL_mutex
+SDL_thread	SDL_WaitThread	left out: threads: see SDL_mutex
+SDL_thread	SDL_GetThreadState	left out: threads: see SDL_mutex
+SDL_thread	SDL_DetachThread	left out: threads: see SDL_mutex
+SDL_thread	SDL_GetTLS	left out: threads: see SDL_mutex
+SDL_thread	SDL_SetTLS	left out: threads: see SDL_mutex
+SDL_thread	SDL_CleanupTLS	left out: threads: see SDL_mutex
+SDL_time	SDL_GetDateTimeLocalePreferences	generated
+SDL_time	SDL_GetCurrentTime	generated
+SDL_time	SDL_TimeToDateTime	generated
+SDL_time	SDL_DateTimeToTime	generated
+SDL_time	SDL_TimeToWindows	generated
+SDL_time	SDL_TimeFromWindows	generated
+SDL_time	SDL_GetDaysInMonth	generated
+SDL_time	SDL_GetDayOfYear	generated
+SDL_time	SDL_GetDayOfWeek	generated
+SDL_timer	SDL_GetTicks	generated
+SDL_timer	SDL_GetTicksNS	generated
+SDL_timer	SDL_GetPerformanceCounter	generated
+SDL_timer	SDL_GetPerformanceFrequency	generated
+SDL_timer	SDL_Delay	generated
+SDL_timer	SDL_DelayNS	generated
+SDL_timer	SDL_DelayPrecise	generated
+SDL_timer	SDL_AddTimer	hand-written (src/special.cpp)
+SDL_timer	SDL_AddTimerNS	hand-written (src/special.cpp)
+SDL_timer	SDL_RemoveTimer	left out: the object releases itself when it goes (or with close())
+SDL_touch	SDL_GetTouchDevices	generated
+SDL_touch	SDL_GetTouchDeviceName	generated
+SDL_touch	SDL_GetTouchDeviceType	generated
+SDL_touch	SDL_GetTouchFingers	generated
+SDL_tray	SDL_CreateTray	generated
+SDL_tray	SDL_SetTrayIcon	generated
+SDL_tray	SDL_SetTrayTooltip	generated
+SDL_tray	SDL_CreateTrayMenu	generated
+SDL_tray	SDL_CreateTraySubmenu	generated
+SDL_tray	SDL_GetTrayMenu	generated
+SDL_tray	SDL_GetTraySubmenu	generated
+SDL_tray	SDL_GetTrayEntries	hand-written (src/special.cpp)
+SDL_tray	SDL_RemoveTrayEntry	generated
+SDL_tray	SDL_InsertTrayEntryAt	generated
+SDL_tray	SDL_SetTrayEntryLabel	generated
+SDL_tray	SDL_GetTrayEntryLabel	generated
+SDL_tray	SDL_SetTrayEntryChecked	generated
+SDL_tray	SDL_GetTrayEntryChecked	generated
+SDL_tray	SDL_SetTrayEntryEnabled	generated
+SDL_tray	SDL_GetTrayEntryEnabled	generated
+SDL_tray	SDL_SetTrayEntryCallback	hand-written (src/special.cpp)
+SDL_tray	SDL_ClickTrayEntry	generated
+SDL_tray	SDL_DestroyTray	left out: the object releases itself when it goes (or with close())
+SDL_tray	SDL_GetTrayEntryParent	generated
+SDL_tray	SDL_GetTrayMenuParentEntry	generated
+SDL_tray	SDL_GetTrayMenuParentTray	generated
+SDL_tray	SDL_UpdateTrays	generated
+SDL_version	SDL_GetVersion	generated
+SDL_version	SDL_GetRevision	generated
+SDL_video	SDL_GetNumVideoDrivers	generated
+SDL_video	SDL_GetVideoDriver	generated
+SDL_video	SDL_GetCurrentVideoDriver	generated
+SDL_video	SDL_GetSystemTheme	generated
+SDL_video	SDL_GetDisplays	generated
+SDL_video	SDL_GetPrimaryDisplay	generated
+SDL_video	SDL_GetDisplayProperties	generated
+SDL_video	SDL_GetDisplayName	generated
+SDL_video	SDL_GetDisplayBounds	generated
+SDL_video	SDL_GetDisplayUsableBounds	generated
+SDL_video	SDL_GetNaturalDisplayOrientation	generated
+SDL_video	SDL_GetCurrentDisplayOrientation	generated
+SDL_video	SDL_GetDisplayContentScale	generated
+SDL_video	SDL_GetFullscreenDisplayModes	generated
+SDL_video	SDL_GetClosestFullscreenDisplayMode	generated
+SDL_video	SDL_GetDesktopDisplayMode	generated
+SDL_video	SDL_GetCurrentDisplayMode	generated
+SDL_video	SDL_GetDisplayForPoint	generated
+SDL_video	SDL_GetDisplayForRect	generated
+SDL_video	SDL_GetDisplayForWindow	generated
+SDL_video	SDL_GetWindowPixelDensity	generated
+SDL_video	SDL_GetWindowDisplayScale	generated
+SDL_video	SDL_SetWindowFullscreenMode	generated
+SDL_video	SDL_GetWindowFullscreenMode	generated
+SDL_video	SDL_GetWindowICCProfile	hand-written (src/special.cpp)
+SDL_video	SDL_GetWindowPixelFormat	generated
+SDL_video	SDL_GetWindows	hand-written (src/special.cpp)
+SDL_video	SDL_CreateWindow	generated
+SDL_video	SDL_CreatePopupWindow	generated
+SDL_video	SDL_CreateWindowWithProperties	generated
+SDL_video	SDL_GetWindowID	generated
+SDL_video	SDL_GetWindowFromID	generated
+SDL_video	SDL_GetWindowParent	generated
+SDL_video	SDL_GetWindowProperties	generated
+SDL_video	SDL_GetWindowFlags	generated
+SDL_video	SDL_SetWindowTitle	generated
+SDL_video	SDL_GetWindowTitle	generated
+SDL_video	SDL_SetWindowIcon	generated
+SDL_video	SDL_SetWindowPosition	generated
+SDL_video	SDL_GetWindowPosition	generated
+SDL_video	SDL_SetWindowSize	generated
+SDL_video	SDL_GetWindowSize	generated
+SDL_video	SDL_GetWindowSafeArea	generated
+SDL_video	SDL_SetWindowAspectRatio	generated
+SDL_video	SDL_GetWindowAspectRatio	generated
+SDL_video	SDL_GetWindowBordersSize	generated
+SDL_video	SDL_GetWindowSizeInPixels	generated
+SDL_video	SDL_SetWindowMinimumSize	generated
+SDL_video	SDL_GetWindowMinimumSize	generated
+SDL_video	SDL_SetWindowMaximumSize	generated
+SDL_video	SDL_GetWindowMaximumSize	generated
+SDL_video	SDL_SetWindowBordered	generated
+SDL_video	SDL_SetWindowResizable	generated
+SDL_video	SDL_SetWindowAlwaysOnTop	generated
+SDL_video	SDL_SetWindowFillDocument	generated
+SDL_video	SDL_ShowWindow	generated
+SDL_video	SDL_HideWindow	generated
+SDL_video	SDL_RaiseWindow	generated
+SDL_video	SDL_MaximizeWindow	generated
+SDL_video	SDL_MinimizeWindow	generated
+SDL_video	SDL_RestoreWindow	generated
+SDL_video	SDL_SetWindowFullscreen	generated
+SDL_video	SDL_SyncWindow	generated
+SDL_video	SDL_WindowHasSurface	generated
+SDL_video	SDL_GetWindowSurface	generated
+SDL_video	SDL_SetWindowSurfaceVSync	generated
+SDL_video	SDL_GetWindowSurfaceVSync	generated
+SDL_video	SDL_UpdateWindowSurface	generated
+SDL_video	SDL_UpdateWindowSurfaceRects	generated
+SDL_video	SDL_DestroyWindowSurface	generated
+SDL_video	SDL_SetWindowKeyboardGrab	generated
+SDL_video	SDL_SetWindowMouseGrab	generated
+SDL_video	SDL_GetWindowKeyboardGrab	generated
+SDL_video	SDL_GetWindowMouseGrab	generated
+SDL_video	SDL_GetGrabbedWindow	generated
+SDL_video	SDL_SetWindowMouseRect	generated
+SDL_video	SDL_GetWindowMouseRect	generated
+SDL_video	SDL_SetWindowOpacity	generated
+SDL_video	SDL_GetWindowOpacity	generated
+SDL_video	SDL_SetWindowParent	generated
+SDL_video	SDL_SetWindowModal	generated
+SDL_video	SDL_SetWindowFocusable	generated
+SDL_video	SDL_ShowWindowSystemMenu	generated
+SDL_video	SDL_SetWindowHitTest	hand-written (src/special.cpp)
+SDL_video	SDL_SetWindowShape	generated
+SDL_video	SDL_FlashWindow	generated
+SDL_video	SDL_SetWindowProgressState	generated
+SDL_video	SDL_GetWindowProgressState	generated
+SDL_video	SDL_SetWindowProgressValue	generated
+SDL_video	SDL_GetWindowProgressValue	generated
+SDL_video	SDL_DestroyWindow	left out: the object releases itself when it goes (or with close())
+SDL_video	SDL_ScreenSaverEnabled	generated
+SDL_video	SDL_EnableScreenSaver	generated
+SDL_video	SDL_DisableScreenSaver	generated
+SDL_video	SDL_GL_LoadLibrary	left out: OpenGL loader plumbing
+SDL_video	SDL_GL_GetProcAddress	left out: native pointer
+SDL_video	SDL_EGL_GetProcAddress	left out: native pointer
+SDL_video	SDL_GL_UnloadLibrary	left out: OpenGL loader plumbing
+SDL_video	SDL_GL_ExtensionSupported	generated
+SDL_video	SDL_GL_ResetAttributes	generated
+SDL_video	SDL_GL_SetAttribute	generated
+SDL_video	SDL_GL_GetAttribute	generated
+SDL_video	SDL_GL_CreateContext	generated
+SDL_video	SDL_GL_MakeCurrent	generated
+SDL_video	SDL_GL_GetCurrentWindow	generated
+SDL_video	SDL_GL_GetCurrentContext	generated
+SDL_video	SDL_EGL_GetCurrentDisplay	left out: native handle
+SDL_video	SDL_EGL_GetCurrentConfig	left out: native handle
+SDL_video	SDL_EGL_GetWindowSurface	left out: native handle
+SDL_video	SDL_EGL_SetAttributeCallbacks	left out: native callbacks
+SDL_video	SDL_GL_SetSwapInterval	generated
+SDL_video	SDL_GL_GetSwapInterval	generated
+SDL_video	SDL_GL_SwapWindow	generated
+SDL_video	SDL_GL_DestroyContext	left out: the object releases itself when it goes (or with close())
+SDL_vulkan	SDL_Vulkan_LoadLibrary	left out: native Vulkan handles
+SDL_vulkan	SDL_Vulkan_GetVkGetInstanceProcAddr	left out: native Vulkan handles
+SDL_vulkan	SDL_Vulkan_UnloadLibrary	left out: native Vulkan handles
+SDL_vulkan	SDL_Vulkan_GetInstanceExtensions	left out: native Vulkan handles
+SDL_vulkan	SDL_Vulkan_CreateSurface	left out: native Vulkan handles
+SDL_vulkan	SDL_Vulkan_DestroySurface	left out: native Vulkan handles
+SDL_vulkan	SDL_Vulkan_GetPresentationSupport	left out: native Vulkan handles

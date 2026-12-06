@@ -1,0 +1,33 @@
+true Linux dummy
+42 hello true 1.5 false
+true
+8 4 32 SDL_PIXELFORMAT_ABGR8888
+255 0 0 255 128 [10, 20, 30, 255]
+16 8
+8 255 0 0
+12 1
+[104, 101, 108, 108, 111, 32, 115, 116, 114, 101, 97, 109, 33] true
+13 true
+[99, 100, 101] 5 6
+13
+SDL: this IOStream was given to SDL and is closed
+true
+user event 7
+timer 10
+true Space
+255 255 0
+255 0 0
+0 128 255
+4 4
+4.0 4.0 true
+test
+8 [0, 0, 0, 64, 0, 192, 255, 127]
+true dummy
+true
+[192]
+[102, 114, 111, 109, 32, 97, 32, 112, 114, 111, 99, 101, 115, 115, 10] 0
+true tag 13
+[115, 116, 114, 101, 97, 109] 99
+true
+CreateProcess: give at least the program
+SDL.GetSurfacePixels: argument 1 'surface' must be Surface, got None
