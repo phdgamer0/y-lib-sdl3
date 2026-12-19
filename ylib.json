@@ -1,7 +1,8 @@
 {
-  "name": "SDL",
+  "name": "sdl3",
+  "module": "SDL",
   "description": "SDL3 bindings: windows, rendering, input, audio.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "kind": "cpp",
   "entry": "liby-sdl.so",
   "abi": 1,
