@@ -294,7 +294,7 @@ def in_stmt(k, dst, src, field, what='what', l='l', c='c'):
     _, et, n = k
     if et == 'char':
         return f'textInto({dst}, sizeof {dst}, {src}, {W}, {l}, {c});'
-    return f'{{ const auto &xs = listOf({src}, {what}, {l}, {c}); if (xs.size() != sizeof {dst} / sizeof {dst}[0]) throw ValueError(std::string({what}) + ".{field}: wrong number of elements", {l}, {c}); for (size_t i = 0; i < xs.size(); i++) {dst}[i] = (std::remove_reference<decltype({dst}[0])>::type)num(xs[i], {W}, {l}, {c}); }}'
+    return f'{{ const Value held = {src}; const auto &xs = listOf(held, {what}, {l}, {c}); if (xs.size() != sizeof {dst} / sizeof {dst}[0]) throw ValueError(std::string({what}) + ".{field}: wrong number of elements", {l}, {c}); for (size_t i = 0; i < xs.size(); i++) {dst}[i] = (std::remove_reference<decltype({dst}[0])>::type)num(xs[i], {W}, {l}, {c}); }}'
 
 
 # ------------------------------------------------------------------------------------- GPU struct readers
@@ -754,7 +754,7 @@ def gen_functions():
         cover.append(f'{h}\t{n}\tgenerated')
         pj = ', '.join('{"%s", "%s"}' % p for p in ps)
         body = '\n'.join('\t\t' + l for l in lines)
-        entries.append(f'\tbindAs(m, "{n}", {{{pj}}}, "{ret}", {json.dumps(doc_of(f))}, [](Args &a) -> Value {{\n{body}\n\t}});')
+        entries.append(f'\tbindAs(m, "{n}", {{{pj}}}, "{ret}", {json.dumps(doc_of(f))}, []([[maybe_unused]] Args &a) -> Value {{\n{body}\n\t}});')
     files = []
     per = (len(entries) + 3) // 4
     for k in range(4):

@@ -557,7 +557,7 @@ void registerData(Module &m) {
 		const SDL_TrayEntry **p = SDL_GetTrayEntries((SDL_TrayMenu *)ptrOf(a.v(0), K_TrayMenu, L), &n);
 		std::vector<Value> out;
 		for (int k = 0; p && k < n; k++)
-			out.push_back(borrow(K_TrayEntry, (void *)p[k], handleOf(a.v(0), K_TrayMenu, L)));
+			out.push_back(borrow(K_TrayEntry, const_cast<SDL_TrayEntry *>(p[k]), handleOf(a.v(0), K_TrayMenu, L)));
 		return Value::List(out);
 	});
 

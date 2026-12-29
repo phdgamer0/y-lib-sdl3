@@ -666,14 +666,14 @@ SDL_GUID GUID_in(const Value &v, const char *what, int l, int c) {
 	SDL_GUID x;
 	memset(&x, 0, sizeof x);
 	if (isA(v, GUID_cls)) {
-		{ const auto &xs = listOf(fieldOf(v, "data"), what, l, c); if (xs.size() != sizeof x.data / sizeof x.data[0]) throw ValueError(std::string(what) + ".data: wrong number of elements", l, c); for (size_t i = 0; i < xs.size(); i++) x.data[i] = (std::remove_reference<decltype(x.data[0])>::type)num(xs[i], what, "data", l, c); }
+		{ const Value held = fieldOf(v, "data"); const auto &xs = listOf(held, what, l, c); if (xs.size() != sizeof x.data / sizeof x.data[0]) throw ValueError(std::string(what) + ".data: wrong number of elements", l, c); for (size_t i = 0; i < xs.size(); i++) x.data[i] = (std::remove_reference<decltype(x.data[0])>::type)num(xs[i], what, "data", l, c); }
 		return x;
 	}
 	if (v.type == ValueType::LIST || v.type == ValueType::TUPLE || v.type == ValueType::VECTOR) {
 		const auto &e = listOf(v, what, l, c);
 		if (e.size() != 1)
 			throw ValueError(std::string(what) + ": a GUID as a list has 1 elements (data)", l, c);
-		{ const auto &xs = listOf(e[0], what, l, c); if (xs.size() != sizeof x.data / sizeof x.data[0]) throw ValueError(std::string(what) + ".data: wrong number of elements", l, c); for (size_t i = 0; i < xs.size(); i++) x.data[i] = (std::remove_reference<decltype(x.data[0])>::type)num(xs[i], what, "data", l, c); }
+		{ const Value held = e[0]; const auto &xs = listOf(held, what, l, c); if (xs.size() != sizeof x.data / sizeof x.data[0]) throw ValueError(std::string(what) + ".data: wrong number of elements", l, c); for (size_t i = 0; i < xs.size(); i++) x.data[i] = (std::remove_reference<decltype(x.data[0])>::type)num(xs[i], what, "data", l, c); }
 		return x;
 	}
 	throw TypeError(std::string(what) + ": expected a GUID", l, c);
@@ -1664,7 +1664,7 @@ SDL_GamepadSensorEvent GamepadSensorEvent_in(const Value &v, const char *what, i
 		x.timestamp = (Uint64)num(fieldOf(v, "timestamp"), what, "timestamp", l, c);
 		x.which = (SDL_JoystickID)num(fieldOf(v, "which"), what, "which", l, c);
 		x.sensor = (Sint32)num(fieldOf(v, "sensor"), what, "sensor", l, c);
-		{ const auto &xs = listOf(fieldOf(v, "data"), what, l, c); if (xs.size() != sizeof x.data / sizeof x.data[0]) throw ValueError(std::string(what) + ".data: wrong number of elements", l, c); for (size_t i = 0; i < xs.size(); i++) x.data[i] = (std::remove_reference<decltype(x.data[0])>::type)num(xs[i], what, "data", l, c); }
+		{ const Value held = fieldOf(v, "data"); const auto &xs = listOf(held, what, l, c); if (xs.size() != sizeof x.data / sizeof x.data[0]) throw ValueError(std::string(what) + ".data: wrong number of elements", l, c); for (size_t i = 0; i < xs.size(); i++) x.data[i] = (std::remove_reference<decltype(x.data[0])>::type)num(xs[i], what, "data", l, c); }
 		x.sensor_timestamp = (Uint64)num(fieldOf(v, "sensor_timestamp"), what, "sensor_timestamp", l, c);
 		return x;
 	}
@@ -1676,7 +1676,7 @@ SDL_GamepadSensorEvent GamepadSensorEvent_in(const Value &v, const char *what, i
 		x.timestamp = (Uint64)num(e[1], what, "timestamp", l, c);
 		x.which = (SDL_JoystickID)num(e[2], what, "which", l, c);
 		x.sensor = (Sint32)num(e[3], what, "sensor", l, c);
-		{ const auto &xs = listOf(e[4], what, l, c); if (xs.size() != sizeof x.data / sizeof x.data[0]) throw ValueError(std::string(what) + ".data: wrong number of elements", l, c); for (size_t i = 0; i < xs.size(); i++) x.data[i] = (std::remove_reference<decltype(x.data[0])>::type)num(xs[i], what, "data", l, c); }
+		{ const Value held = e[4]; const auto &xs = listOf(held, what, l, c); if (xs.size() != sizeof x.data / sizeof x.data[0]) throw ValueError(std::string(what) + ".data: wrong number of elements", l, c); for (size_t i = 0; i < xs.size(); i++) x.data[i] = (std::remove_reference<decltype(x.data[0])>::type)num(xs[i], what, "data", l, c); }
 		x.sensor_timestamp = (Uint64)num(e[5], what, "sensor_timestamp", l, c);
 		return x;
 	}
@@ -1773,7 +1773,7 @@ SDL_SensorEvent SensorEvent_in(const Value &v, const char *what, int l, int c) {
 		x.type = (SDL_EventType)num(fieldOf(v, "type"), what, "type", l, c);
 		x.timestamp = (Uint64)num(fieldOf(v, "timestamp"), what, "timestamp", l, c);
 		x.which = (SDL_SensorID)num(fieldOf(v, "which"), what, "which", l, c);
-		{ const auto &xs = listOf(fieldOf(v, "data"), what, l, c); if (xs.size() != sizeof x.data / sizeof x.data[0]) throw ValueError(std::string(what) + ".data: wrong number of elements", l, c); for (size_t i = 0; i < xs.size(); i++) x.data[i] = (std::remove_reference<decltype(x.data[0])>::type)num(xs[i], what, "data", l, c); }
+		{ const Value held = fieldOf(v, "data"); const auto &xs = listOf(held, what, l, c); if (xs.size() != sizeof x.data / sizeof x.data[0]) throw ValueError(std::string(what) + ".data: wrong number of elements", l, c); for (size_t i = 0; i < xs.size(); i++) x.data[i] = (std::remove_reference<decltype(x.data[0])>::type)num(xs[i], what, "data", l, c); }
 		x.sensor_timestamp = (Uint64)num(fieldOf(v, "sensor_timestamp"), what, "sensor_timestamp", l, c);
 		return x;
 	}
@@ -1784,7 +1784,7 @@ SDL_SensorEvent SensorEvent_in(const Value &v, const char *what, int l, int c) {
 		x.type = (SDL_EventType)num(e[0], what, "type", l, c);
 		x.timestamp = (Uint64)num(e[1], what, "timestamp", l, c);
 		x.which = (SDL_SensorID)num(e[2], what, "which", l, c);
-		{ const auto &xs = listOf(e[3], what, l, c); if (xs.size() != sizeof x.data / sizeof x.data[0]) throw ValueError(std::string(what) + ".data: wrong number of elements", l, c); for (size_t i = 0; i < xs.size(); i++) x.data[i] = (std::remove_reference<decltype(x.data[0])>::type)num(xs[i], what, "data", l, c); }
+		{ const Value held = e[3]; const auto &xs = listOf(held, what, l, c); if (xs.size() != sizeof x.data / sizeof x.data[0]) throw ValueError(std::string(what) + ".data: wrong number of elements", l, c); for (size_t i = 0; i < xs.size(); i++) x.data[i] = (std::remove_reference<decltype(x.data[0])>::type)num(xs[i], what, "data", l, c); }
 		x.sensor_timestamp = (Uint64)num(e[4], what, "sensor_timestamp", l, c);
 		return x;
 	}
@@ -2833,7 +2833,7 @@ void registerStructs(Module &m) {
 		C.ctor({{"data?", "list"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			SDL_GUID x;
 			memset(&x, 0, sizeof x);
-			if (a.has(0)) { const auto &xs = listOf(a.v(0), "GUID", a.line, a.col); if (xs.size() != sizeof x.data / sizeof x.data[0]) throw ValueError(std::string("GUID") + ".data: wrong number of elements", a.line, a.col); for (size_t i = 0; i < xs.size(); i++) x.data[i] = (std::remove_reference<decltype(x.data[0])>::type)num(xs[i], "GUID", "data", a.line, a.col); }
+			if (a.has(0)) { const Value held = a.v(0); const auto &xs = listOf(held, "GUID", a.line, a.col); if (xs.size() != sizeof x.data / sizeof x.data[0]) throw ValueError(std::string("GUID") + ".data: wrong number of elements", a.line, a.col); for (size_t i = 0; i < xs.size(); i++) x.data[i] = (std::remove_reference<decltype(x.data[0])>::type)num(xs[i], "GUID", "data", a.line, a.col); }
 			GUID_back(a.all[0], x);
 			return nullptr;
 		});
@@ -3226,7 +3226,7 @@ void registerStructs(Module &m) {
 			if (a.has(1)) x.timestamp = (Uint64)num(a.v(1), "GamepadSensorEvent", "timestamp", a.line, a.col);
 			if (a.has(2)) x.which = (SDL_JoystickID)num(a.v(2), "GamepadSensorEvent", "which", a.line, a.col);
 			if (a.has(3)) x.sensor = (Sint32)num(a.v(3), "GamepadSensorEvent", "sensor", a.line, a.col);
-			if (a.has(4)) { const auto &xs = listOf(a.v(4), "GamepadSensorEvent", a.line, a.col); if (xs.size() != sizeof x.data / sizeof x.data[0]) throw ValueError(std::string("GamepadSensorEvent") + ".data: wrong number of elements", a.line, a.col); for (size_t i = 0; i < xs.size(); i++) x.data[i] = (std::remove_reference<decltype(x.data[0])>::type)num(xs[i], "GamepadSensorEvent", "data", a.line, a.col); }
+			if (a.has(4)) { const Value held = a.v(4); const auto &xs = listOf(held, "GamepadSensorEvent", a.line, a.col); if (xs.size() != sizeof x.data / sizeof x.data[0]) throw ValueError(std::string("GamepadSensorEvent") + ".data: wrong number of elements", a.line, a.col); for (size_t i = 0; i < xs.size(); i++) x.data[i] = (std::remove_reference<decltype(x.data[0])>::type)num(xs[i], "GamepadSensorEvent", "data", a.line, a.col); }
 			if (a.has(5)) x.sensor_timestamp = (Uint64)num(a.v(5), "GamepadSensorEvent", "sensor_timestamp", a.line, a.col);
 			GamepadSensorEvent_back(a.all[0], x);
 			return nullptr;
@@ -3271,7 +3271,7 @@ void registerStructs(Module &m) {
 			if (a.has(0)) x.type = (SDL_EventType)num(a.v(0), "SensorEvent", "type", a.line, a.col);
 			if (a.has(1)) x.timestamp = (Uint64)num(a.v(1), "SensorEvent", "timestamp", a.line, a.col);
 			if (a.has(2)) x.which = (SDL_SensorID)num(a.v(2), "SensorEvent", "which", a.line, a.col);
-			if (a.has(3)) { const auto &xs = listOf(a.v(3), "SensorEvent", a.line, a.col); if (xs.size() != sizeof x.data / sizeof x.data[0]) throw ValueError(std::string("SensorEvent") + ".data: wrong number of elements", a.line, a.col); for (size_t i = 0; i < xs.size(); i++) x.data[i] = (std::remove_reference<decltype(x.data[0])>::type)num(xs[i], "SensorEvent", "data", a.line, a.col); }
+			if (a.has(3)) { const Value held = a.v(3); const auto &xs = listOf(held, "SensorEvent", a.line, a.col); if (xs.size() != sizeof x.data / sizeof x.data[0]) throw ValueError(std::string("SensorEvent") + ".data: wrong number of elements", a.line, a.col); for (size_t i = 0; i < xs.size(); i++) x.data[i] = (std::remove_reference<decltype(x.data[0])>::type)num(xs[i], "SensorEvent", "data", a.line, a.col); }
 			if (a.has(4)) x.sensor_timestamp = (Uint64)num(a.v(4), "SensorEvent", "sensor_timestamp", a.line, a.col);
 			SensorEvent_back(a.all[0], x);
 			return nullptr;
