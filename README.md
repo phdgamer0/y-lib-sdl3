@@ -118,3 +118,9 @@ placement of every binding).
 - Not run here: a real window with input, real gamepads, haptics, sensors, cameras, file dialogs, message boxes, tray
   icons, audio you can hear, a GPU swapchain on a visible window, and the GPU 2D renderer (needs
   `VK_EXT_headless_surface`, missing from this machine's driver).
+
+## Code of other projects
+
+The library file contains SDL 3.4.22 on every system, linked statically. CMake downloads it and checks its SHA-256.
+
+- SDL 3.4.22. zlib licence: [LICENSE.txt](https://github.com/libsdl-org/SDL/blob/release-3.4.22/LICENSE.txt).
