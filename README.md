@@ -97,6 +97,8 @@ library, runs `tests/` on the VM, from `.ymc` and as a native executable, and wr
 - `gpu.ymm` (Vulkan; shaders compiled with glslc in `tests/shaders/`): a compute shader that scales a buffer and a
   triangle drawn into a texture, both read back, and the device's lifetime.
 
+`gpu.ymm` needs a Vulkan driver. On a machine without one (a CI runner) the test prints `SKIP` and the reason and stops.
+
 All three pass under AddressSanitizer.
 
 The bindings are generated: `gen/parse.py <SDL source>` reads SDL's headers into `gen/api.json`;

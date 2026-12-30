@@ -3,6 +3,10 @@ import SDL
 define function main(): {
     SDL.Hint.set_with_priority(SDL.Hint.VIDEO_DRIVER, "offscreen", SDL.HintPriority.OVERRIDE)
     SDL.Log.set_priorities(SDL.LogPriority.CRITICAL)
+    if not SDL.GPUDevice.supports_shader_formats(SDL.GPUShaderFormat.SPIRV, None): {
+        println("SKIP no GPU backend for SPIR-V (a Vulkan driver is needed)") ~ a machine without a GPU cannot run this test
+        return
+    }
     println(SDL.GPUDevice.supports_shader_formats(SDL.GPUShaderFormat.SPIRV, None))
     let dev = SDL.GPUDevice(SDL.GPUShaderFormat.SPIRV, false, None)
     println(dev.driver(), (dev.shader_formats() && SDL.GPUShaderFormat.SPIRV) !== 0)

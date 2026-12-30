@@ -18,7 +18,7 @@ define function waitResult(q): {
 define function main(): {
     SDL.Hint.set_with_priority(SDL.Hint.VIDEO_DRIVER, "offscreen", SDL.HintPriority.OVERRIDE)
     SDL.Hint.set_with_priority(SDL.Hint.AUDIO_DRIVER, "dummy", SDL.HintPriority.OVERRIDE)
-    println(SDL.get_version() >= 3004000, SDL.get_platform(), SDL.Hint.get(SDL.Hint.AUDIO_DRIVER))
+    println(SDL.get_version() >= 3004000, SDL.get_platform() is in ["Linux", "Windows", "macOS"], SDL.Hint.get(SDL.Hint.AUDIO_DRIVER))
     println(SDL.EventType.QUIT, SDL.EventType.name(SDL.EventType.KEY_DOWN), SDL.Scancode.SPACE, SDL.Keycode.A, SDL.PixelFormat.RGBA32 !== 0)
 
     ~ properties
