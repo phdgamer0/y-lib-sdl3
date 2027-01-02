@@ -564,6 +564,8 @@ void registerData(Module &m) {
 	// ----------------------------------------------------------------------------------------------- HID
 	Class &HI = m.cls("HidDeviceInfo", "Information about a HID device: path, vendor_id, product_id, serial_number, release_number, manufacturer_string, product_string, usage_page, usage, interface_number, interface_class, interface_subclass, interface_protocol, bus_type.");
 	HidDeviceInfo_cls = &HI;
+	for (const char *f : {"path", "serial_number", "manufacturer_string", "product_string"}) HI.property(f, "str", "");
+	for (const char *f : {"vendor_id", "product_id", "release_number", "usage_page", "usage", "interface_number", "interface_class", "interface_subclass", "interface_protocol", "bus_type"}) HI.property(f, "int", "");
 	bindAs(m, "SDL_hid_enumerate", {{"vendor_id", "int"}, {"product_id", "int"}}, "list[HidDeviceInfo]", "Enumerate the HID devices (0 matches any vendor or product).", [](Args &a) -> Value {
 		SDL_hid_device_info *d = SDL_hid_enumerate((unsigned short)a.i(0), (unsigned short)a.i(1));
 		std::vector<Value> out;
@@ -637,6 +639,7 @@ void registerData(Module &m) {
 	// -------------------------------------------------------------------------------------------- async I/O
 	Class &AO = m.cls("AsyncIOOutcome", "The result of an asynchronous I/O task: asyncio, type (ASYNCIO_TASK_*), result (ASYNCIO_*), buffer (the bytes read, or None), offset, bytes_requested, bytes_transferred, userdata.");
 	AsyncIOOutcome_cls = &AO;
+	for (const char *f : {"type", "result", "offset", "bytes_requested", "bytes_transferred"}) AO.property(f, "int", "");
 	bindAs(m, "SDL_ReadAsyncIO", {{"asyncio", "AsyncIO"}, {"offset", "int"}, {"size", "int"}, {"queue", "AsyncIOQueue"}, {"userdata?", "any"}}, "None", "Start an async read of size bytes at offset; the bytes come in the outcome's buffer.", [](Args &a) -> Value {
 		if (a.i(1) < 0 || a.i(2) < 0 || a.i(2) > (1LL << 31))
 			throw ValueError("AsyncIO.read: offset and size must not be negative (size at most 2 GiB)", L);
@@ -694,7 +697,7 @@ void registerData(Module &m) {
 
 static Value hidInfo(SDL_hid_device_info *d) {
 	Value r = newObject(HidDeviceInfo_cls);
-	setField(r, "path", str(d->path));
+	setField(r, "path", str(d->path ? d->path : ""));
 	setField(r, "vendor_id", Value::Int(d->vendor_id));
 	setField(r, "product_id", Value::Int(d->product_id));
 	setField(r, "serial_number", Value::String(wide(d->serial_number)));

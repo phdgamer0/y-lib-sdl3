@@ -212,6 +212,8 @@ void registerHandles(Module &m) {
 		C.resource([](void *p) { delete static_cast<std::shared_ptr<Res> *>(p); });
 		kindClass[k] = &C;
 	}
+	for (const char *f : {"w", "h", "format"}) kindClass[K_Texture]->property(f, "int", "");
+	for (const char *f : {"w", "h", "pitch", "format", "flags"}) kindClass[K_Surface]->property(f, "int", "");
 	// the numeric id of an id kind (an AudioDevice, Properties or Timer object), for functions that print or compare ids
 	for (int k : {K_AudioDevice, K_Properties, K_Timer})
 		kindClass[k]->method("id", {}, "int", "The id SDL uses for this object.", [k](Args &a) { return Value::Int((long long)(uintptr_t)ptrOf(a.all[0], k, a.line, a.col)); });

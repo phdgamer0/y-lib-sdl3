@@ -4975,6 +4975,10 @@ Every field is optional and starts at zero.
 .B SDL.Event
 .PP
 An event from PollEvent or WaitEvent: type, timestamp, and one field named as the member of SDL_Event its type uses (key, motion, button, window, ...), holding that event's fields.
+.SH CONSTRUCTOR
+.B SDL.Event() \-> Event
+.PP
+An event to fill and push.
 .SH METHOD
 .B Event.push() \-> bool
 .PP

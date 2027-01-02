@@ -4978,6 +4978,10 @@ CLASS: SDL.Event
     An event from PollEvent or WaitEvent: type, timestamp, and one field named as the member of SDL_Event its type uses (key, motion, button, window, ...), holding that event's fields.
 
 
+CONSTRUCTOR: SDL.Event() -> Event
+    An event to fill and push.
+
+
 METHOD: Event.push() -> bool
     Add an event to the event queue (an Event object: type plus the member for that type). Returns false when the event was filtered. [SDL: SDL_PushEvent]
 

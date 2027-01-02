@@ -1,0 +1,31 @@
+#mode=strict
+~ the fields of events and value classes have their types: a strict program can handle events and do arithmetic with them
+import SDL
+define function inside(const p: SDL.FPoint, const r: SDL.FRect) -> bool: { return p.x >= r.x and p.x < r.x + r.w and p.y >= r.y and p.y < r.y + r.h }
+define function main() -> None: {
+   let k := SDL.KeyboardEvent()
+   k.key = SDL.Keycode.UP
+   k.down = true
+   let e := SDL.Event()
+   e.type = SDL.EventType.KEY_DOWN
+   e.key = k
+   e.push()
+   let m := SDL.MouseMotionEvent()
+   m.x = 10.5
+   m.y = 4.0
+   let e2 := SDL.Event()
+   e2.type = SDL.EventType.MOUSE_MOTION
+   e2.motion = m
+   e2.push()
+   let got := SDL.Event()
+   while SDL.poll_event(@got) do: {
+      if got.type === SDL.EventType.KEY_DOWN: { println("key", got.key.key === SDL.Keycode.UP, got.key.down) }
+      elif got.type === SDL.EventType.MOUSE_MOTION: {
+         let const at := SDL.FPoint(got.motion.x * 2.0, got.motion.y)
+         println("mouse", at.x + at.y, inside(at, SDL.FRect(20.0, 0.0, 5.0, 5.0)))
+      }
+   }
+   let const r := SDL.Rect(1, 2, 30, 40)
+   println(r.x + r.w, r.w * r.h)
+   println(f"[{SDL.TextInputEvent().text}]")
+}

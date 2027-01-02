@@ -394,6 +394,7 @@ void registerUi(Module &m) {
 	});
 	Class &GB = m.cls("GamepadBinding", "One binding of a gamepad mapping: input_type (GAMEPAD_BINDTYPE_*) with input_button, input_axis, input_axis_min, input_axis_max, input_hat, input_hat_mask; output_type with output_button, output_axis, output_axis_min, output_axis_max.");
 	GamepadBinding_cls = &GB;
+	for (const char *f : {"input_type", "input_button", "input_axis", "input_axis_min", "input_axis_max", "input_hat", "input_hat_mask", "output_type", "output_button", "output_axis", "output_axis_min", "output_axis_max"}) GB.property(f, "int", "");
 	bindAs(m, "SDL_GetGamepadBindings", {{"gamepad", "Gamepad"}}, "list[GamepadBinding]", "Get the SDL joystick layer bindings for a gamepad.", [](Args &a) -> Value {
 		int n = 0;
 		SDL_GamepadBinding **b = SDL_GetGamepadBindings((SDL_Gamepad *)ptrOf(a.v(0), K_Gamepad, L), &n);

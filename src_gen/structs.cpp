@@ -632,12 +632,12 @@ SDL_PixelFormatDetails PixelFormatDetails_in(const Value &v, const char *what, i
 }
 Value Locale_out(const SDL_Locale &x) {
 	Value r = newObject(Locale_cls);
-	setField(r, "language", str(x.language));
+	setField(r, "language", str(x.language ? x.language : ""));
 	setField(r, "country", str(x.country));
 	return r;
 }
 void Locale_back(const Value &r, const SDL_Locale &x) {
-	setField(r, "language", str(x.language));
+	setField(r, "language", str(x.language ? x.language : ""));
 	setField(r, "country", str(x.country));
 }
 SDL_Locale Locale_in(const Value &v, const char *what, int l, int c) {
@@ -915,7 +915,7 @@ Value TextEditingEvent_out(const SDL_TextEditingEvent &x) {
 	setField(r, "type", Value::Int((long long)x.type));
 	setField(r, "timestamp", Value::Int((long long)x.timestamp));
 	setField(r, "window_id", Value::Int((long long)x.windowID));
-	setField(r, "text", str(x.text));
+	setField(r, "text", str(x.text ? x.text : ""));
 	setField(r, "start", Value::Int((long long)x.start));
 	setField(r, "length", Value::Int((long long)x.length));
 	return r;
@@ -924,7 +924,7 @@ void TextEditingEvent_back(const Value &r, const SDL_TextEditingEvent &x) {
 	setField(r, "type", Value::Int((long long)x.type));
 	setField(r, "timestamp", Value::Int((long long)x.timestamp));
 	setField(r, "window_id", Value::Int((long long)x.windowID));
-	setField(r, "text", str(x.text));
+	setField(r, "text", str(x.text ? x.text : ""));
 	setField(r, "start", Value::Int((long long)x.start));
 	setField(r, "length", Value::Int((long long)x.length));
 }
@@ -1001,14 +1001,14 @@ Value TextInputEvent_out(const SDL_TextInputEvent &x) {
 	setField(r, "type", Value::Int((long long)x.type));
 	setField(r, "timestamp", Value::Int((long long)x.timestamp));
 	setField(r, "window_id", Value::Int((long long)x.windowID));
-	setField(r, "text", str(x.text));
+	setField(r, "text", str(x.text ? x.text : ""));
 	return r;
 }
 void TextInputEvent_back(const Value &r, const SDL_TextInputEvent &x) {
 	setField(r, "type", Value::Int((long long)x.type));
 	setField(r, "timestamp", Value::Int((long long)x.timestamp));
 	setField(r, "window_id", Value::Int((long long)x.windowID));
-	setField(r, "text", str(x.text));
+	setField(r, "text", str(x.text ? x.text : ""));
 }
 SDL_TextInputEvent TextInputEvent_in(const Value &v, const char *what, int l, int c) {
 	SDL_TextInputEvent x;
@@ -2592,6 +2592,8 @@ void registerStructs(Module &m) {
 		Class &C = m.cls("Point", "SDL_Point: a value with fields x, y; a list in this order is accepted wherever one is asked");
 		Point_cls = &C;
 		addClass(&C);
+		C.property("x", "int", "");
+		C.property("y", "int", "");
 		C.ctor({{"x?", "int"}, {"y?", "int"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			SDL_Point x;
 			memset(&x, 0, sizeof x);
@@ -2605,6 +2607,8 @@ void registerStructs(Module &m) {
 		Class &C = m.cls("FPoint", "SDL_FPoint: a value with fields x, y; a list in this order is accepted wherever one is asked");
 		FPoint_cls = &C;
 		addClass(&C);
+		C.property("x", "float", "");
+		C.property("y", "float", "");
 		C.ctor({{"x?", "float"}, {"y?", "float"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			SDL_FPoint x;
 			memset(&x, 0, sizeof x);
@@ -2618,6 +2622,10 @@ void registerStructs(Module &m) {
 		Class &C = m.cls("Rect", "SDL_Rect: a value with fields x, y, w, h; a list in this order is accepted wherever one is asked");
 		Rect_cls = &C;
 		addClass(&C);
+		C.property("x", "int", "");
+		C.property("y", "int", "");
+		C.property("w", "int", "");
+		C.property("h", "int", "");
 		C.ctor({{"x?", "int"}, {"y?", "int"}, {"w?", "int"}, {"h?", "int"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			SDL_Rect x;
 			memset(&x, 0, sizeof x);
@@ -2633,6 +2641,10 @@ void registerStructs(Module &m) {
 		Class &C = m.cls("FRect", "SDL_FRect: a value with fields x, y, w, h; a list in this order is accepted wherever one is asked");
 		FRect_cls = &C;
 		addClass(&C);
+		C.property("x", "float", "");
+		C.property("y", "float", "");
+		C.property("w", "float", "");
+		C.property("h", "float", "");
 		C.ctor({{"x?", "float"}, {"y?", "float"}, {"w?", "float"}, {"h?", "float"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			SDL_FRect x;
 			memset(&x, 0, sizeof x);
@@ -2648,6 +2660,10 @@ void registerStructs(Module &m) {
 		Class &C = m.cls("Color", "SDL_Color: a value with fields r, g, b, a; a list in this order is accepted wherever one is asked");
 		Color_cls = &C;
 		addClass(&C);
+		C.property("r", "int", "");
+		C.property("g", "int", "");
+		C.property("b", "int", "");
+		C.property("a", "int", "");
 		C.ctor({{"r?", "int"}, {"g?", "int"}, {"b?", "int"}, {"a?", "int"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			SDL_Color x;
 			memset(&x, 0, sizeof x);
@@ -2663,6 +2679,10 @@ void registerStructs(Module &m) {
 		Class &C = m.cls("FColor", "SDL_FColor: a value with fields r, g, b, a; a list in this order is accepted wherever one is asked");
 		FColor_cls = &C;
 		addClass(&C);
+		C.property("r", "float", "");
+		C.property("g", "float", "");
+		C.property("b", "float", "");
+		C.property("a", "float", "");
 		C.ctor({{"r?", "float"}, {"g?", "float"}, {"b?", "float"}, {"a?", "float"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			SDL_FColor x;
 			memset(&x, 0, sizeof x);
@@ -2692,6 +2712,9 @@ void registerStructs(Module &m) {
 		Class &C = m.cls("AudioSpec", "SDL_AudioSpec: a value with fields format, channels, freq; a list in this order is accepted wherever one is asked");
 		AudioSpec_cls = &C;
 		addClass(&C);
+		C.property("format", "int", "");
+		C.property("channels", "int", "");
+		C.property("freq", "int", "");
 		C.ctor({{"format?", "int"}, {"channels?", "int"}, {"freq?", "int"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			SDL_AudioSpec x;
 			memset(&x, 0, sizeof x);
@@ -2706,6 +2729,12 @@ void registerStructs(Module &m) {
 		Class &C = m.cls("CameraSpec", "SDL_CameraSpec: a value with fields format, colorspace, width, height, framerate_numerator, framerate_denominator; a list in this order is accepted wherever one is asked");
 		CameraSpec_cls = &C;
 		addClass(&C);
+		C.property("format", "int", "");
+		C.property("colorspace", "int", "");
+		C.property("width", "int", "");
+		C.property("height", "int", "");
+		C.property("framerate_numerator", "int", "");
+		C.property("framerate_denominator", "int", "");
 		C.ctor({{"format?", "int"}, {"colorspace?", "int"}, {"width?", "int"}, {"height?", "int"}, {"framerate_numerator?", "int"}, {"framerate_denominator?", "int"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			SDL_CameraSpec x;
 			memset(&x, 0, sizeof x);
@@ -2723,6 +2752,15 @@ void registerStructs(Module &m) {
 		Class &C = m.cls("DateTime", "SDL_DateTime: a value with fields year, month, day, hour, minute, second, nanosecond, day_of_week, utc_offset; a list in this order is accepted wherever one is asked");
 		DateTime_cls = &C;
 		addClass(&C);
+		C.property("year", "int", "");
+		C.property("month", "int", "");
+		C.property("day", "int", "");
+		C.property("hour", "int", "");
+		C.property("minute", "int", "");
+		C.property("second", "int", "");
+		C.property("nanosecond", "int", "");
+		C.property("day_of_week", "int", "");
+		C.property("utc_offset", "int", "");
 		C.ctor({{"year?", "int"}, {"month?", "int"}, {"day?", "int"}, {"hour?", "int"}, {"minute?", "int"}, {"second?", "int"}, {"nanosecond?", "int"}, {"day_of_week?", "int"}, {"utc_offset?", "int"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			SDL_DateTime x;
 			memset(&x, 0, sizeof x);
@@ -2743,6 +2781,10 @@ void registerStructs(Module &m) {
 		Class &C = m.cls("Finger", "SDL_Finger: a value with fields id, x, y, pressure; a list in this order is accepted wherever one is asked");
 		Finger_cls = &C;
 		addClass(&C);
+		C.property("id", "int", "");
+		C.property("x", "float", "");
+		C.property("y", "float", "");
+		C.property("pressure", "float", "");
 		C.ctor({{"id?", "int"}, {"x?", "float"}, {"y?", "float"}, {"pressure?", "float"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			SDL_Finger x;
 			memset(&x, 0, sizeof x);
@@ -2758,6 +2800,11 @@ void registerStructs(Module &m) {
 		Class &C = m.cls("PathInfo", "SDL_PathInfo: a value with fields type, size, create_time, modify_time, access_time; a list in this order is accepted wherever one is asked");
 		PathInfo_cls = &C;
 		addClass(&C);
+		C.property("type", "int", "");
+		C.property("size", "int", "");
+		C.property("create_time", "int", "");
+		C.property("modify_time", "int", "");
+		C.property("access_time", "int", "");
 		C.ctor({{"type?", "int"}, {"size?", "int"}, {"create_time?", "int"}, {"modify_time?", "int"}, {"access_time?", "int"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			SDL_PathInfo x;
 			memset(&x, 0, sizeof x);
@@ -2774,6 +2821,14 @@ void registerStructs(Module &m) {
 		Class &C = m.cls("DisplayMode", "SDL_DisplayMode: a value with fields displayID, format, w, h, pixel_density, refresh_rate, refresh_rate_numerator, refresh_rate_denominator; a list in this order is accepted wherever one is asked");
 		DisplayMode_cls = &C;
 		addClass(&C);
+		C.property("display_id", "int", "");
+		C.property("format", "int", "");
+		C.property("w", "int", "");
+		C.property("h", "int", "");
+		C.property("pixel_density", "float", "");
+		C.property("refresh_rate", "float", "");
+		C.property("refresh_rate_numerator", "int", "");
+		C.property("refresh_rate_denominator", "int", "");
 		C.ctor({{"display_id?", "int"}, {"format?", "int"}, {"w?", "int"}, {"h?", "int"}, {"pixel_density?", "float"}, {"refresh_rate?", "float"}, {"refresh_rate_numerator?", "int"}, {"refresh_rate_denominator?", "int"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			SDL_DisplayMode x;
 			memset(&x, 0, sizeof x);
@@ -2793,6 +2848,21 @@ void registerStructs(Module &m) {
 		Class &C = m.cls("PixelFormatDetails", "SDL_PixelFormatDetails: a value with fields format, bits_per_pixel, bytes_per_pixel, Rmask, Gmask, Bmask, Amask, Rbits, Gbits, Bbits, Abits, Rshift, Gshift, Bshift, Ashift; a list in this order is accepted wherever one is asked");
 		PixelFormatDetails_cls = &C;
 		addClass(&C);
+		C.property("format", "int", "");
+		C.property("bits_per_pixel", "int", "");
+		C.property("bytes_per_pixel", "int", "");
+		C.property("rmask", "int", "");
+		C.property("gmask", "int", "");
+		C.property("bmask", "int", "");
+		C.property("amask", "int", "");
+		C.property("rbits", "int", "");
+		C.property("gbits", "int", "");
+		C.property("bbits", "int", "");
+		C.property("abits", "int", "");
+		C.property("rshift", "int", "");
+		C.property("gshift", "int", "");
+		C.property("bshift", "int", "");
+		C.property("ashift", "int", "");
 		C.ctor({{"format?", "int"}, {"bits_per_pixel?", "int"}, {"bytes_per_pixel?", "int"}, {"rmask?", "int"}, {"gmask?", "int"}, {"bmask?", "int"}, {"amask?", "int"}, {"rbits?", "int"}, {"gbits?", "int"}, {"bbits?", "int"}, {"abits?", "int"}, {"rshift?", "int"}, {"gshift?", "int"}, {"bshift?", "int"}, {"ashift?", "int"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			SDL_PixelFormatDetails x;
 			memset(&x, 0, sizeof x);
@@ -2819,6 +2889,7 @@ void registerStructs(Module &m) {
 		Class &C = m.cls("Locale", "SDL_Locale: a value with fields ; a list in this order is accepted wherever one is asked");
 		Locale_cls = &C;
 		addClass(&C);
+		C.property("language", "str", "");
 		C.ctor({}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			SDL_Locale x;
 			memset(&x, 0, sizeof x);
@@ -2842,6 +2913,9 @@ void registerStructs(Module &m) {
 		Class &C = m.cls("MessageBoxColor", "SDL_MessageBoxColor: a value with fields r, g, b; a list in this order is accepted wherever one is asked");
 		MessageBoxColor_cls = &C;
 		addClass(&C);
+		C.property("r", "int", "");
+		C.property("g", "int", "");
+		C.property("b", "int", "");
 		C.ctor({{"r?", "int"}, {"g?", "int"}, {"b?", "int"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			SDL_MessageBoxColor x;
 			memset(&x, 0, sizeof x);
@@ -2856,6 +2930,8 @@ void registerStructs(Module &m) {
 		Class &C = m.cls("CommonEvent", "An event of SDL (fields as in SDL_CommonEvent)");
 		CommonEvent_cls = &C;
 		addClass(&C);
+		C.property("type", "int", "");
+		C.property("timestamp", "int", "");
 		C.ctor({{"type?", "int"}, {"timestamp?", "int"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			SDL_CommonEvent x;
 			memset(&x, 0, sizeof x);
@@ -2869,6 +2945,11 @@ void registerStructs(Module &m) {
 		Class &C = m.cls("DisplayEvent", "An event of SDL (fields as in SDL_DisplayEvent)");
 		DisplayEvent_cls = &C;
 		addClass(&C);
+		C.property("type", "int", "");
+		C.property("timestamp", "int", "");
+		C.property("display_id", "int", "");
+		C.property("data1", "int", "");
+		C.property("data2", "int", "");
 		C.ctor({{"type?", "int"}, {"timestamp?", "int"}, {"display_id?", "int"}, {"data1?", "int"}, {"data2?", "int"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			SDL_DisplayEvent x;
 			memset(&x, 0, sizeof x);
@@ -2885,6 +2966,11 @@ void registerStructs(Module &m) {
 		Class &C = m.cls("WindowEvent", "An event of SDL (fields as in SDL_WindowEvent)");
 		WindowEvent_cls = &C;
 		addClass(&C);
+		C.property("type", "int", "");
+		C.property("timestamp", "int", "");
+		C.property("window_id", "int", "");
+		C.property("data1", "int", "");
+		C.property("data2", "int", "");
 		C.ctor({{"type?", "int"}, {"timestamp?", "int"}, {"window_id?", "int"}, {"data1?", "int"}, {"data2?", "int"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			SDL_WindowEvent x;
 			memset(&x, 0, sizeof x);
@@ -2901,6 +2987,9 @@ void registerStructs(Module &m) {
 		Class &C = m.cls("KeyboardDeviceEvent", "An event of SDL (fields as in SDL_KeyboardDeviceEvent)");
 		KeyboardDeviceEvent_cls = &C;
 		addClass(&C);
+		C.property("type", "int", "");
+		C.property("timestamp", "int", "");
+		C.property("which", "int", "");
 		C.ctor({{"type?", "int"}, {"timestamp?", "int"}, {"which?", "int"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			SDL_KeyboardDeviceEvent x;
 			memset(&x, 0, sizeof x);
@@ -2915,6 +3004,16 @@ void registerStructs(Module &m) {
 		Class &C = m.cls("KeyboardEvent", "An event of SDL (fields as in SDL_KeyboardEvent)");
 		KeyboardEvent_cls = &C;
 		addClass(&C);
+		C.property("type", "int", "");
+		C.property("timestamp", "int", "");
+		C.property("window_id", "int", "");
+		C.property("which", "int", "");
+		C.property("scancode", "int", "");
+		C.property("key", "int", "");
+		C.property("mod", "int", "");
+		C.property("raw", "int", "");
+		C.property("down", "bool", "");
+		C.property("repeat", "bool", "");
 		C.ctor({{"type?", "int"}, {"timestamp?", "int"}, {"window_id?", "int"}, {"which?", "int"}, {"scancode?", "int"}, {"key?", "int"}, {"mod?", "int"}, {"raw?", "int"}, {"down?", "bool"}, {"repeat?", "bool"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			SDL_KeyboardEvent x;
 			memset(&x, 0, sizeof x);
@@ -2936,6 +3035,12 @@ void registerStructs(Module &m) {
 		Class &C = m.cls("TextEditingEvent", "An event of SDL (fields as in SDL_TextEditingEvent)");
 		TextEditingEvent_cls = &C;
 		addClass(&C);
+		C.property("type", "int", "");
+		C.property("timestamp", "int", "");
+		C.property("window_id", "int", "");
+		C.property("text", "str", "");
+		C.property("start", "int", "");
+		C.property("length", "int", "");
 		C.ctor({{"type?", "int"}, {"timestamp?", "int"}, {"window_id?", "int"}, {"start?", "int"}, {"length?", "int"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			SDL_TextEditingEvent x;
 			memset(&x, 0, sizeof x);
@@ -2952,6 +3057,12 @@ void registerStructs(Module &m) {
 		Class &C = m.cls("TextEditingCandidatesEvent", "An event of SDL (fields as in SDL_TextEditingCandidatesEvent)");
 		TextEditingCandidatesEvent_cls = &C;
 		addClass(&C);
+		C.property("type", "int", "");
+		C.property("timestamp", "int", "");
+		C.property("window_id", "int", "");
+		C.property("num_candidates", "int", "");
+		C.property("selected_candidate", "int", "");
+		C.property("horizontal", "bool", "");
 		C.ctor({{"type?", "int"}, {"timestamp?", "int"}, {"window_id?", "int"}, {"num_candidates?", "int"}, {"selected_candidate?", "int"}, {"horizontal?", "bool"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			SDL_TextEditingCandidatesEvent x;
 			memset(&x, 0, sizeof x);
@@ -2969,6 +3080,10 @@ void registerStructs(Module &m) {
 		Class &C = m.cls("TextInputEvent", "An event of SDL (fields as in SDL_TextInputEvent)");
 		TextInputEvent_cls = &C;
 		addClass(&C);
+		C.property("type", "int", "");
+		C.property("timestamp", "int", "");
+		C.property("window_id", "int", "");
+		C.property("text", "str", "");
 		C.ctor({{"type?", "int"}, {"timestamp?", "int"}, {"window_id?", "int"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			SDL_TextInputEvent x;
 			memset(&x, 0, sizeof x);
@@ -2983,6 +3098,9 @@ void registerStructs(Module &m) {
 		Class &C = m.cls("MouseDeviceEvent", "An event of SDL (fields as in SDL_MouseDeviceEvent)");
 		MouseDeviceEvent_cls = &C;
 		addClass(&C);
+		C.property("type", "int", "");
+		C.property("timestamp", "int", "");
+		C.property("which", "int", "");
 		C.ctor({{"type?", "int"}, {"timestamp?", "int"}, {"which?", "int"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			SDL_MouseDeviceEvent x;
 			memset(&x, 0, sizeof x);
@@ -2997,6 +3115,15 @@ void registerStructs(Module &m) {
 		Class &C = m.cls("MouseMotionEvent", "An event of SDL (fields as in SDL_MouseMotionEvent)");
 		MouseMotionEvent_cls = &C;
 		addClass(&C);
+		C.property("type", "int", "");
+		C.property("timestamp", "int", "");
+		C.property("window_id", "int", "");
+		C.property("which", "int", "");
+		C.property("state", "int", "");
+		C.property("x", "float", "");
+		C.property("y", "float", "");
+		C.property("xrel", "float", "");
+		C.property("yrel", "float", "");
 		C.ctor({{"type?", "int"}, {"timestamp?", "int"}, {"window_id?", "int"}, {"which?", "int"}, {"state?", "int"}, {"x?", "float"}, {"y?", "float"}, {"xrel?", "float"}, {"yrel?", "float"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			SDL_MouseMotionEvent x;
 			memset(&x, 0, sizeof x);
@@ -3017,6 +3144,15 @@ void registerStructs(Module &m) {
 		Class &C = m.cls("MouseButtonEvent", "An event of SDL (fields as in SDL_MouseButtonEvent)");
 		MouseButtonEvent_cls = &C;
 		addClass(&C);
+		C.property("type", "int", "");
+		C.property("timestamp", "int", "");
+		C.property("window_id", "int", "");
+		C.property("which", "int", "");
+		C.property("button", "int", "");
+		C.property("down", "bool", "");
+		C.property("clicks", "int", "");
+		C.property("x", "float", "");
+		C.property("y", "float", "");
 		C.ctor({{"type?", "int"}, {"timestamp?", "int"}, {"window_id?", "int"}, {"which?", "int"}, {"button?", "int"}, {"down?", "bool"}, {"clicks?", "int"}, {"x?", "float"}, {"y?", "float"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			SDL_MouseButtonEvent x;
 			memset(&x, 0, sizeof x);
@@ -3037,6 +3173,17 @@ void registerStructs(Module &m) {
 		Class &C = m.cls("MouseWheelEvent", "An event of SDL (fields as in SDL_MouseWheelEvent)");
 		MouseWheelEvent_cls = &C;
 		addClass(&C);
+		C.property("type", "int", "");
+		C.property("timestamp", "int", "");
+		C.property("window_id", "int", "");
+		C.property("which", "int", "");
+		C.property("x", "float", "");
+		C.property("y", "float", "");
+		C.property("direction", "int", "");
+		C.property("mouse_x", "float", "");
+		C.property("mouse_y", "float", "");
+		C.property("integer_x", "int", "");
+		C.property("integer_y", "int", "");
 		C.ctor({{"type?", "int"}, {"timestamp?", "int"}, {"window_id?", "int"}, {"which?", "int"}, {"x?", "float"}, {"y?", "float"}, {"direction?", "int"}, {"mouse_x?", "float"}, {"mouse_y?", "float"}, {"integer_x?", "int"}, {"integer_y?", "int"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			SDL_MouseWheelEvent x;
 			memset(&x, 0, sizeof x);
@@ -3059,6 +3206,9 @@ void registerStructs(Module &m) {
 		Class &C = m.cls("JoyDeviceEvent", "An event of SDL (fields as in SDL_JoyDeviceEvent)");
 		JoyDeviceEvent_cls = &C;
 		addClass(&C);
+		C.property("type", "int", "");
+		C.property("timestamp", "int", "");
+		C.property("which", "int", "");
 		C.ctor({{"type?", "int"}, {"timestamp?", "int"}, {"which?", "int"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			SDL_JoyDeviceEvent x;
 			memset(&x, 0, sizeof x);
@@ -3073,6 +3223,11 @@ void registerStructs(Module &m) {
 		Class &C = m.cls("JoyAxisEvent", "An event of SDL (fields as in SDL_JoyAxisEvent)");
 		JoyAxisEvent_cls = &C;
 		addClass(&C);
+		C.property("type", "int", "");
+		C.property("timestamp", "int", "");
+		C.property("which", "int", "");
+		C.property("axis", "int", "");
+		C.property("value", "int", "");
 		C.ctor({{"type?", "int"}, {"timestamp?", "int"}, {"which?", "int"}, {"axis?", "int"}, {"value?", "int"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			SDL_JoyAxisEvent x;
 			memset(&x, 0, sizeof x);
@@ -3089,6 +3244,12 @@ void registerStructs(Module &m) {
 		Class &C = m.cls("JoyBallEvent", "An event of SDL (fields as in SDL_JoyBallEvent)");
 		JoyBallEvent_cls = &C;
 		addClass(&C);
+		C.property("type", "int", "");
+		C.property("timestamp", "int", "");
+		C.property("which", "int", "");
+		C.property("ball", "int", "");
+		C.property("xrel", "int", "");
+		C.property("yrel", "int", "");
 		C.ctor({{"type?", "int"}, {"timestamp?", "int"}, {"which?", "int"}, {"ball?", "int"}, {"xrel?", "int"}, {"yrel?", "int"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			SDL_JoyBallEvent x;
 			memset(&x, 0, sizeof x);
@@ -3106,6 +3267,11 @@ void registerStructs(Module &m) {
 		Class &C = m.cls("JoyHatEvent", "An event of SDL (fields as in SDL_JoyHatEvent)");
 		JoyHatEvent_cls = &C;
 		addClass(&C);
+		C.property("type", "int", "");
+		C.property("timestamp", "int", "");
+		C.property("which", "int", "");
+		C.property("hat", "int", "");
+		C.property("value", "int", "");
 		C.ctor({{"type?", "int"}, {"timestamp?", "int"}, {"which?", "int"}, {"hat?", "int"}, {"value?", "int"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			SDL_JoyHatEvent x;
 			memset(&x, 0, sizeof x);
@@ -3122,6 +3288,11 @@ void registerStructs(Module &m) {
 		Class &C = m.cls("JoyButtonEvent", "An event of SDL (fields as in SDL_JoyButtonEvent)");
 		JoyButtonEvent_cls = &C;
 		addClass(&C);
+		C.property("type", "int", "");
+		C.property("timestamp", "int", "");
+		C.property("which", "int", "");
+		C.property("button", "int", "");
+		C.property("down", "bool", "");
 		C.ctor({{"type?", "int"}, {"timestamp?", "int"}, {"which?", "int"}, {"button?", "int"}, {"down?", "bool"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			SDL_JoyButtonEvent x;
 			memset(&x, 0, sizeof x);
@@ -3138,6 +3309,11 @@ void registerStructs(Module &m) {
 		Class &C = m.cls("JoyBatteryEvent", "An event of SDL (fields as in SDL_JoyBatteryEvent)");
 		JoyBatteryEvent_cls = &C;
 		addClass(&C);
+		C.property("type", "int", "");
+		C.property("timestamp", "int", "");
+		C.property("which", "int", "");
+		C.property("state", "int", "");
+		C.property("percent", "int", "");
 		C.ctor({{"type?", "int"}, {"timestamp?", "int"}, {"which?", "int"}, {"state?", "int"}, {"percent?", "int"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			SDL_JoyBatteryEvent x;
 			memset(&x, 0, sizeof x);
@@ -3154,6 +3330,9 @@ void registerStructs(Module &m) {
 		Class &C = m.cls("GamepadDeviceEvent", "An event of SDL (fields as in SDL_GamepadDeviceEvent)");
 		GamepadDeviceEvent_cls = &C;
 		addClass(&C);
+		C.property("type", "int", "");
+		C.property("timestamp", "int", "");
+		C.property("which", "int", "");
 		C.ctor({{"type?", "int"}, {"timestamp?", "int"}, {"which?", "int"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			SDL_GamepadDeviceEvent x;
 			memset(&x, 0, sizeof x);
@@ -3168,6 +3347,11 @@ void registerStructs(Module &m) {
 		Class &C = m.cls("GamepadAxisEvent", "An event of SDL (fields as in SDL_GamepadAxisEvent)");
 		GamepadAxisEvent_cls = &C;
 		addClass(&C);
+		C.property("type", "int", "");
+		C.property("timestamp", "int", "");
+		C.property("which", "int", "");
+		C.property("axis", "int", "");
+		C.property("value", "int", "");
 		C.ctor({{"type?", "int"}, {"timestamp?", "int"}, {"which?", "int"}, {"axis?", "int"}, {"value?", "int"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			SDL_GamepadAxisEvent x;
 			memset(&x, 0, sizeof x);
@@ -3184,6 +3368,11 @@ void registerStructs(Module &m) {
 		Class &C = m.cls("GamepadButtonEvent", "An event of SDL (fields as in SDL_GamepadButtonEvent)");
 		GamepadButtonEvent_cls = &C;
 		addClass(&C);
+		C.property("type", "int", "");
+		C.property("timestamp", "int", "");
+		C.property("which", "int", "");
+		C.property("button", "int", "");
+		C.property("down", "bool", "");
 		C.ctor({{"type?", "int"}, {"timestamp?", "int"}, {"which?", "int"}, {"button?", "int"}, {"down?", "bool"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			SDL_GamepadButtonEvent x;
 			memset(&x, 0, sizeof x);
@@ -3200,6 +3389,14 @@ void registerStructs(Module &m) {
 		Class &C = m.cls("GamepadTouchpadEvent", "An event of SDL (fields as in SDL_GamepadTouchpadEvent)");
 		GamepadTouchpadEvent_cls = &C;
 		addClass(&C);
+		C.property("type", "int", "");
+		C.property("timestamp", "int", "");
+		C.property("which", "int", "");
+		C.property("touchpad", "int", "");
+		C.property("finger", "int", "");
+		C.property("x", "float", "");
+		C.property("y", "float", "");
+		C.property("pressure", "float", "");
 		C.ctor({{"type?", "int"}, {"timestamp?", "int"}, {"which?", "int"}, {"touchpad?", "int"}, {"finger?", "int"}, {"x?", "float"}, {"y?", "float"}, {"pressure?", "float"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			SDL_GamepadTouchpadEvent x;
 			memset(&x, 0, sizeof x);
@@ -3219,6 +3416,11 @@ void registerStructs(Module &m) {
 		Class &C = m.cls("GamepadSensorEvent", "An event of SDL (fields as in SDL_GamepadSensorEvent)");
 		GamepadSensorEvent_cls = &C;
 		addClass(&C);
+		C.property("type", "int", "");
+		C.property("timestamp", "int", "");
+		C.property("which", "int", "");
+		C.property("sensor", "int", "");
+		C.property("sensor_timestamp", "int", "");
 		C.ctor({{"type?", "int"}, {"timestamp?", "int"}, {"which?", "int"}, {"sensor?", "int"}, {"data?", "list"}, {"sensor_timestamp?", "int"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			SDL_GamepadSensorEvent x;
 			memset(&x, 0, sizeof x);
@@ -3236,6 +3438,10 @@ void registerStructs(Module &m) {
 		Class &C = m.cls("AudioDeviceEvent", "An event of SDL (fields as in SDL_AudioDeviceEvent)");
 		AudioDeviceEvent_cls = &C;
 		addClass(&C);
+		C.property("type", "int", "");
+		C.property("timestamp", "int", "");
+		C.property("which", "int", "");
+		C.property("recording", "bool", "");
 		C.ctor({{"type?", "int"}, {"timestamp?", "int"}, {"which?", "int"}, {"recording?", "bool"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			SDL_AudioDeviceEvent x;
 			memset(&x, 0, sizeof x);
@@ -3251,6 +3457,9 @@ void registerStructs(Module &m) {
 		Class &C = m.cls("CameraDeviceEvent", "An event of SDL (fields as in SDL_CameraDeviceEvent)");
 		CameraDeviceEvent_cls = &C;
 		addClass(&C);
+		C.property("type", "int", "");
+		C.property("timestamp", "int", "");
+		C.property("which", "int", "");
 		C.ctor({{"type?", "int"}, {"timestamp?", "int"}, {"which?", "int"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			SDL_CameraDeviceEvent x;
 			memset(&x, 0, sizeof x);
@@ -3265,6 +3474,10 @@ void registerStructs(Module &m) {
 		Class &C = m.cls("SensorEvent", "An event of SDL (fields as in SDL_SensorEvent)");
 		SensorEvent_cls = &C;
 		addClass(&C);
+		C.property("type", "int", "");
+		C.property("timestamp", "int", "");
+		C.property("which", "int", "");
+		C.property("sensor_timestamp", "int", "");
 		C.ctor({{"type?", "int"}, {"timestamp?", "int"}, {"which?", "int"}, {"data?", "list"}, {"sensor_timestamp?", "int"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			SDL_SensorEvent x;
 			memset(&x, 0, sizeof x);
@@ -3281,6 +3494,8 @@ void registerStructs(Module &m) {
 		Class &C = m.cls("QuitEvent", "An event of SDL (fields as in SDL_QuitEvent)");
 		QuitEvent_cls = &C;
 		addClass(&C);
+		C.property("type", "int", "");
+		C.property("timestamp", "int", "");
 		C.ctor({{"type?", "int"}, {"timestamp?", "int"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			SDL_QuitEvent x;
 			memset(&x, 0, sizeof x);
@@ -3294,6 +3509,10 @@ void registerStructs(Module &m) {
 		Class &C = m.cls("UserEvent", "An event of SDL (fields as in SDL_UserEvent)");
 		UserEvent_cls = &C;
 		addClass(&C);
+		C.property("type", "int", "");
+		C.property("timestamp", "int", "");
+		C.property("window_id", "int", "");
+		C.property("code", "int", "");
 		C.ctor({{"type?", "int"}, {"timestamp?", "int"}, {"window_id?", "int"}, {"code?", "int"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			SDL_UserEvent x;
 			memset(&x, 0, sizeof x);
@@ -3309,6 +3528,16 @@ void registerStructs(Module &m) {
 		Class &C = m.cls("TouchFingerEvent", "An event of SDL (fields as in SDL_TouchFingerEvent)");
 		TouchFingerEvent_cls = &C;
 		addClass(&C);
+		C.property("type", "int", "");
+		C.property("timestamp", "int", "");
+		C.property("touch_id", "int", "");
+		C.property("finger_id", "int", "");
+		C.property("x", "float", "");
+		C.property("y", "float", "");
+		C.property("dx", "float", "");
+		C.property("dy", "float", "");
+		C.property("pressure", "float", "");
+		C.property("window_id", "int", "");
 		C.ctor({{"type?", "int"}, {"timestamp?", "int"}, {"touch_id?", "int"}, {"finger_id?", "int"}, {"x?", "float"}, {"y?", "float"}, {"dx?", "float"}, {"dy?", "float"}, {"pressure?", "float"}, {"window_id?", "int"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			SDL_TouchFingerEvent x;
 			memset(&x, 0, sizeof x);
@@ -3330,6 +3559,10 @@ void registerStructs(Module &m) {
 		Class &C = m.cls("PinchFingerEvent", "An event of SDL (fields as in SDL_PinchFingerEvent)");
 		PinchFingerEvent_cls = &C;
 		addClass(&C);
+		C.property("type", "int", "");
+		C.property("timestamp", "int", "");
+		C.property("scale", "float", "");
+		C.property("window_id", "int", "");
 		C.ctor({{"type?", "int"}, {"timestamp?", "int"}, {"scale?", "float"}, {"window_id?", "int"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			SDL_PinchFingerEvent x;
 			memset(&x, 0, sizeof x);
@@ -3345,6 +3578,12 @@ void registerStructs(Module &m) {
 		Class &C = m.cls("PenProximityEvent", "An event of SDL (fields as in SDL_PenProximityEvent)");
 		PenProximityEvent_cls = &C;
 		addClass(&C);
+		C.property("type", "int", "");
+		C.property("timestamp", "int", "");
+		C.property("window_id", "int", "");
+		C.property("which", "int", "");
+		C.property("pen_state", "int", "");
+		C.property("device_type", "int", "");
 		C.ctor({{"type?", "int"}, {"timestamp?", "int"}, {"window_id?", "int"}, {"which?", "int"}, {"pen_state?", "int"}, {"device_type?", "int"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			SDL_PenProximityEvent x;
 			memset(&x, 0, sizeof x);
@@ -3362,6 +3601,16 @@ void registerStructs(Module &m) {
 		Class &C = m.cls("PenTouchEvent", "An event of SDL (fields as in SDL_PenTouchEvent)");
 		PenTouchEvent_cls = &C;
 		addClass(&C);
+		C.property("type", "int", "");
+		C.property("timestamp", "int", "");
+		C.property("window_id", "int", "");
+		C.property("which", "int", "");
+		C.property("pen_state", "int", "");
+		C.property("x", "float", "");
+		C.property("y", "float", "");
+		C.property("eraser", "bool", "");
+		C.property("down", "bool", "");
+		C.property("device_type", "int", "");
 		C.ctor({{"type?", "int"}, {"timestamp?", "int"}, {"window_id?", "int"}, {"which?", "int"}, {"pen_state?", "int"}, {"x?", "float"}, {"y?", "float"}, {"eraser?", "bool"}, {"down?", "bool"}, {"device_type?", "int"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			SDL_PenTouchEvent x;
 			memset(&x, 0, sizeof x);
@@ -3383,6 +3632,14 @@ void registerStructs(Module &m) {
 		Class &C = m.cls("PenMotionEvent", "An event of SDL (fields as in SDL_PenMotionEvent)");
 		PenMotionEvent_cls = &C;
 		addClass(&C);
+		C.property("type", "int", "");
+		C.property("timestamp", "int", "");
+		C.property("window_id", "int", "");
+		C.property("which", "int", "");
+		C.property("pen_state", "int", "");
+		C.property("x", "float", "");
+		C.property("y", "float", "");
+		C.property("device_type", "int", "");
 		C.ctor({{"type?", "int"}, {"timestamp?", "int"}, {"window_id?", "int"}, {"which?", "int"}, {"pen_state?", "int"}, {"x?", "float"}, {"y?", "float"}, {"device_type?", "int"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			SDL_PenMotionEvent x;
 			memset(&x, 0, sizeof x);
@@ -3402,6 +3659,16 @@ void registerStructs(Module &m) {
 		Class &C = m.cls("PenButtonEvent", "An event of SDL (fields as in SDL_PenButtonEvent)");
 		PenButtonEvent_cls = &C;
 		addClass(&C);
+		C.property("type", "int", "");
+		C.property("timestamp", "int", "");
+		C.property("window_id", "int", "");
+		C.property("which", "int", "");
+		C.property("pen_state", "int", "");
+		C.property("x", "float", "");
+		C.property("y", "float", "");
+		C.property("button", "int", "");
+		C.property("down", "bool", "");
+		C.property("device_type", "int", "");
 		C.ctor({{"type?", "int"}, {"timestamp?", "int"}, {"window_id?", "int"}, {"which?", "int"}, {"pen_state?", "int"}, {"x?", "float"}, {"y?", "float"}, {"button?", "int"}, {"down?", "bool"}, {"device_type?", "int"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			SDL_PenButtonEvent x;
 			memset(&x, 0, sizeof x);
@@ -3423,6 +3690,16 @@ void registerStructs(Module &m) {
 		Class &C = m.cls("PenAxisEvent", "An event of SDL (fields as in SDL_PenAxisEvent)");
 		PenAxisEvent_cls = &C;
 		addClass(&C);
+		C.property("type", "int", "");
+		C.property("timestamp", "int", "");
+		C.property("window_id", "int", "");
+		C.property("which", "int", "");
+		C.property("pen_state", "int", "");
+		C.property("x", "float", "");
+		C.property("y", "float", "");
+		C.property("axis", "int", "");
+		C.property("value", "float", "");
+		C.property("device_type", "int", "");
 		C.ctor({{"type?", "int"}, {"timestamp?", "int"}, {"window_id?", "int"}, {"which?", "int"}, {"pen_state?", "int"}, {"x?", "float"}, {"y?", "float"}, {"axis?", "int"}, {"value?", "float"}, {"device_type?", "int"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			SDL_PenAxisEvent x;
 			memset(&x, 0, sizeof x);
@@ -3444,6 +3721,9 @@ void registerStructs(Module &m) {
 		Class &C = m.cls("RenderEvent", "An event of SDL (fields as in SDL_RenderEvent)");
 		RenderEvent_cls = &C;
 		addClass(&C);
+		C.property("type", "int", "");
+		C.property("timestamp", "int", "");
+		C.property("window_id", "int", "");
 		C.ctor({{"type?", "int"}, {"timestamp?", "int"}, {"window_id?", "int"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			SDL_RenderEvent x;
 			memset(&x, 0, sizeof x);
@@ -3458,6 +3738,11 @@ void registerStructs(Module &m) {
 		Class &C = m.cls("DropEvent", "An event of SDL (fields as in SDL_DropEvent)");
 		DropEvent_cls = &C;
 		addClass(&C);
+		C.property("type", "int", "");
+		C.property("timestamp", "int", "");
+		C.property("window_id", "int", "");
+		C.property("x", "float", "");
+		C.property("y", "float", "");
 		C.ctor({{"type?", "int"}, {"timestamp?", "int"}, {"window_id?", "int"}, {"x?", "float"}, {"y?", "float"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			SDL_DropEvent x;
 			memset(&x, 0, sizeof x);
@@ -3474,6 +3759,10 @@ void registerStructs(Module &m) {
 		Class &C = m.cls("ClipboardEvent", "An event of SDL (fields as in SDL_ClipboardEvent)");
 		ClipboardEvent_cls = &C;
 		addClass(&C);
+		C.property("type", "int", "");
+		C.property("timestamp", "int", "");
+		C.property("owner", "bool", "");
+		C.property("num_mime_types", "int", "");
 		C.ctor({{"type?", "int"}, {"timestamp?", "int"}, {"owner?", "bool"}, {"num_mime_types?", "int"}}, "Every field is optional and starts at zero.", [](Args &a) -> void * {
 			SDL_ClipboardEvent x;
 			memset(&x, 0, sizeof x);
@@ -3487,5 +3776,50 @@ void registerStructs(Module &m) {
 	}
 	Event_cls = &m.cls("Event", "An event from PollEvent or WaitEvent: type, timestamp, and one field named as the member of SDL_Event its type uses (key, motion, button, window, ...), holding that event's fields.");
 	addClass(Event_cls);
+	Event_cls->ctor({}, "An event to fill and push.", [](Args &a) -> void * {
+		setField(a.all[0], "type", Value::Int(0));
+		setField(a.all[0], "timestamp", Value::Int(0));
+		return nullptr;
+	});
+	Event_cls->property("type", "int", "An EventType.");
+	Event_cls->property("timestamp", "int", "Nanoseconds since the start of SDL.");
+	Event_cls->property("quit", "QuitEvent", "There for the event types that use it.");
+	Event_cls->property("common", "CommonEvent", "There for the event types that use it.");
+	Event_cls->property("display", "DisplayEvent", "There for the event types that use it.");
+	Event_cls->property("window", "WindowEvent", "There for the event types that use it.");
+	Event_cls->property("key", "KeyboardEvent", "There for the event types that use it.");
+	Event_cls->property("edit", "TextEditingEvent", "There for the event types that use it.");
+	Event_cls->property("text", "TextInputEvent", "There for the event types that use it.");
+	Event_cls->property("kdevice", "KeyboardDeviceEvent", "There for the event types that use it.");
+	Event_cls->property("edit_candidates", "TextEditingCandidatesEvent", "There for the event types that use it.");
+	Event_cls->property("motion", "MouseMotionEvent", "There for the event types that use it.");
+	Event_cls->property("button", "MouseButtonEvent", "There for the event types that use it.");
+	Event_cls->property("wheel", "MouseWheelEvent", "There for the event types that use it.");
+	Event_cls->property("mdevice", "MouseDeviceEvent", "There for the event types that use it.");
+	Event_cls->property("jaxis", "JoyAxisEvent", "There for the event types that use it.");
+	Event_cls->property("jball", "JoyBallEvent", "There for the event types that use it.");
+	Event_cls->property("jhat", "JoyHatEvent", "There for the event types that use it.");
+	Event_cls->property("jbutton", "JoyButtonEvent", "There for the event types that use it.");
+	Event_cls->property("jdevice", "JoyDeviceEvent", "There for the event types that use it.");
+	Event_cls->property("jbattery", "JoyBatteryEvent", "There for the event types that use it.");
+	Event_cls->property("gaxis", "GamepadAxisEvent", "There for the event types that use it.");
+	Event_cls->property("gbutton", "GamepadButtonEvent", "There for the event types that use it.");
+	Event_cls->property("gdevice", "GamepadDeviceEvent", "There for the event types that use it.");
+	Event_cls->property("gtouchpad", "GamepadTouchpadEvent", "There for the event types that use it.");
+	Event_cls->property("gsensor", "GamepadSensorEvent", "There for the event types that use it.");
+	Event_cls->property("tfinger", "TouchFingerEvent", "There for the event types that use it.");
+	Event_cls->property("pinch", "PinchFingerEvent", "There for the event types that use it.");
+	Event_cls->property("clipboard", "ClipboardEvent", "There for the event types that use it.");
+	Event_cls->property("drop", "DropEvent", "There for the event types that use it.");
+	Event_cls->property("adevice", "AudioDeviceEvent", "There for the event types that use it.");
+	Event_cls->property("sensor", "SensorEvent", "There for the event types that use it.");
+	Event_cls->property("pproximity", "PenProximityEvent", "There for the event types that use it.");
+	Event_cls->property("ptouch", "PenTouchEvent", "There for the event types that use it.");
+	Event_cls->property("pbutton", "PenButtonEvent", "There for the event types that use it.");
+	Event_cls->property("pmotion", "PenMotionEvent", "There for the event types that use it.");
+	Event_cls->property("paxis", "PenAxisEvent", "There for the event types that use it.");
+	Event_cls->property("cdevice", "CameraDeviceEvent", "There for the event types that use it.");
+	Event_cls->property("render", "RenderEvent", "There for the event types that use it.");
+	Event_cls->property("user", "UserEvent", "There for the event types that use it.");
 }
 } // namespace ysdl
